@@ -357,7 +357,7 @@ mod tests {
         controls.family.set("DejaVu Sans".to_string());
         assert_eq!(
             shown().theme.family(),
-            Some(telar::FontFamily::from("DejaVu Sans"))
+            Some(telar::FontFamily::named("DejaVu Sans"))
         );
         assert_eq!(
             running_file(),

@@ -2,7 +2,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use telar::{
-    Children, Cursor, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList, Rect, RwSignal,
+    Cursor, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList, Rect, RwSignal,
     SizeDimension,
 };
 
@@ -340,12 +340,10 @@ fn handle(
             .value(own)
             .to_value(Rc::new(to_value))
             .to_point(Rc::new(to_point))
-            .min(CELLS.min)
-            .max(CELLS.max)
+            .range(CELLS.min..=CELLS.max)
             .cursor(cursor)
             .on_start(on_start)
-            .on_end(Rc::new(on_end))
+            .on_end(on_end)
             .build(),
-        Children::default(),
     )
 }

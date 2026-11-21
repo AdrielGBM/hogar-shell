@@ -1518,11 +1518,15 @@ mod tests {
             "`bar-top` is drawn above fullscreen windows, which keeps DP-1 off direct scanout"
         );
         assert_eq!(
-            live.warnings[0].message.render_in("es"),
+            live.warnings[0]
+                .message
+                .render_in(&telar::locale_tag!("es")),
             "`bar-top` se dibuja sobre las ventanas a pantalla completa, lo que deja a DP-1 sin escaneo directo"
         );
         assert_eq!(
-            checked.warnings[0].message.render_in("es"),
+            checked.warnings[0]
+                .message
+                .render_in(&telar::locale_tag!("es")),
             "`bar-top` se dibuja sobre las ventanas a pantalla completa, lo que deja a todas las salidas sin escaneo directo"
         );
 
@@ -3281,7 +3285,7 @@ mod tests {
 
     #[test]
     fn every_reply_is_english_whatever_language_the_shell_speaks() {
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         let store = shell_with("english", "mine");
         surfaces::reconcile::publish(&[]);
 
@@ -3316,7 +3320,7 @@ mod tests {
             let refused = refused.expect_err(says);
             assert!(refused.contains(says), "{refused}");
         }
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
     }
 
     fn written_shape(store: &LayoutStore) -> layout::BarShape {

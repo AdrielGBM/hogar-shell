@@ -100,7 +100,7 @@ mod tests {
         }
     }
 
-    fn on_screen(rect: Rect, [a, b, c, d, e, f]: [f32; 6]) -> Rect {
+    fn on_screen(rect: Rect, telar::Transform { a, b, c, d, e, f }: telar::Transform) -> Rect {
         Rect::new(
             a * rect.x + c * rect.y + e,
             b * rect.x + d * rect.y + f,

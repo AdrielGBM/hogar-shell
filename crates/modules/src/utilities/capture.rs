@@ -188,7 +188,7 @@ fn last_capture(theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
             let tint = if failed { theme.red } else { theme.subtle };
             theme
                 .text_over(inherited, FontRole::Caption, tint)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
     Ok(box_item(line))
@@ -300,7 +300,7 @@ fn row(
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Body, theme.text)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
     let subtitle = Text::declaring(

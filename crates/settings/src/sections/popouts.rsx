@@ -27,7 +27,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.popouts")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    text_row label:(Reactive::of(|| telar::t!("settings.field.open_delay"))) value:$open_delay placeholder:"280"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.close_delay"))) value:$close_delay placeholder:"200"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    text_row label:(Reactive::of(|| telar::t!("settings.field.open_delay"))) value:open_delay placeholder:"280"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.close_delay"))) value:close_delay placeholder:"200"
     save_row label:(Reactive::of(|| telar::t!("settings.save.popouts"))) on_press:save

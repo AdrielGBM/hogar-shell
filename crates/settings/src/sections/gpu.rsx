@@ -26,7 +26,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.gpu")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    text_row label:(Reactive::of(|| telar::t!("settings.field.backend"))) value:$backend placeholder:"auto"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.card"))) value:$card placeholder:"card1"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    text_row label:(Reactive::of(|| telar::t!("settings.field.backend"))) value:backend placeholder:"auto"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.card"))) value:card placeholder:"card1"
     save_row label:(Reactive::of(|| telar::t!("settings.save.gpu"))) on_press:save

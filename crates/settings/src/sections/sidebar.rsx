@@ -27,7 +27,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.sidebar")))
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.edge"))) value:$edge options:EDGES
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_toggles"))) value:$show_toggles
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_history"))) value:$show_history
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.edge"))) value:edge options:EDGES
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_toggles"))) value:show_toggles
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_history"))) value:show_history
     save_row label:(Reactive::of(|| telar::t!("settings.save.sidebar"))) on_press:save

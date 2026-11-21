@@ -43,7 +43,12 @@ pub fn meter(
     .with_transform(move |r| {
         let value = fraction.get().clamp(0.0, 1.0);
         // `box_transform` pivots scale on the rect centre; a bar has to grow rightward from its left edge.
-        Some(Transform::scale_around(value, 1.0, r.x, r.y + r.height / 2.0).to_array())
+        Some(Transform::scale_around(
+            value,
+            1.0,
+            r.x,
+            r.y + r.height / 2.0,
+        ))
     });
     Ok(Box::new(StyledContainer::new(
         LayoutStyle::new()
@@ -299,7 +304,7 @@ pub fn spectrum_ring(
                 height: length,
             };
             Some(RenderNode::transform_with(
-                Transform::rotate_around(spoke as f32 * 360.0 / spokes as f32, cx, cy).to_array(),
+                Transform::rotate_around(spoke as f32 * 360.0 / spokes as f32, cx, cy),
                 [RenderNode::rect(
                     bar,
                     RectStyle::filled(color, style.radius),

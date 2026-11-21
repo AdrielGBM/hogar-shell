@@ -196,10 +196,7 @@ pub struct PillGridProps {
     pub on_press: fn(i32),
 }
 
-pub fn pill_grid(
-    props: PillGridProps,
-    _children: telar::Children,
-) -> Result<Box<dyn LayoutItem>, LayoutError> {
+pub fn pill_grid(props: PillGridProps) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let PillGridProps {
         items,
         style,
@@ -776,7 +773,6 @@ mod tests {
                     .style(style)
                     .on_press(|_| {})
                     .build(),
-                telar::Children::default(),
             )
             .expect("the grid builds");
             let rect = track_layout(grid.layout_node()).expect("the grid registers its rect");
@@ -857,7 +853,6 @@ mod tests {
                             .style(style)
                             .on_press(|_| {})
                             .build(),
-                        telar::Children::default(),
                     )
                     .is_ok(),
                     "vertical={vertical} indicator={indicator}"
@@ -1039,7 +1034,6 @@ mod tests {
                 .style(style)
                 .on_press(|_| {})
                 .build(),
-            telar::Children::default(),
         )
         .expect("the grid builds");
         let root = Container::new(
@@ -1118,7 +1112,6 @@ mod tests {
                 .style(style)
                 .on_press(|_| {})
                 .build(),
-            telar::Children::default(),
         )
         .expect("the grid builds");
         let root = Container::new(

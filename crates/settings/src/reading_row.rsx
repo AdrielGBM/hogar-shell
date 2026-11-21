@@ -14,5 +14,5 @@ let label = props.label;
 let value = props.value;
 
 [view]
-field_row label:(Reactive::of(move || label.get()))
+field_row label:label
     text "{value.get()}" grow:1 color:$theme.text font_size:$theme.font(FontRole::Body)

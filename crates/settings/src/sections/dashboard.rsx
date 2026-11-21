@@ -35,9 +35,9 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.dashboard")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.tabs"))) value:$tabs placeholder:"dash, media, performance, weather"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.media_update_interval"))) value:$media placeholder:"500"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.resource_update_interval"))) value:$resources placeholder:"1000"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.first_day_of_week"))) value:$first_day options:WEEKDAYS
-    text_row label:(Reactive::of(|| telar::t!("settings.field.avatar"))) value:$avatar placeholder:"~/.face"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.tabs"))) value:tabs placeholder:"dash, media, performance, weather"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.media_update_interval"))) value:media placeholder:"500"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.resource_update_interval"))) value:resources placeholder:"1000"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.first_day_of_week"))) value:first_day options:WEEKDAYS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.avatar"))) value:avatar placeholder:"~/.face"
     save_row label:(Reactive::of(|| telar::t!("settings.save.dashboard"))) on_press:save

@@ -87,7 +87,7 @@ pub(crate) fn card_swiped(
             theme
                 .text_over(inherited, FontRole::Body, theme.text)
                 .with_font_weight(700)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
     let mut column: Vec<Box<dyn LayoutItem>> = vec![box_item(title)];
@@ -101,7 +101,7 @@ pub(crate) fn card_swiped(
             move |inherited| {
                 theme
                     .text_over(inherited, FontRole::Caption, theme.muted)
-                    .with_clamp(2, true)
+                    .with_clamp(const { std::num::NonZeroU16::new(2).unwrap() }, true)
             },
         )?;
         column.push(box_item(body));

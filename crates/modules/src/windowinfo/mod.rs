@@ -68,7 +68,7 @@ pub fn window_panel(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
             theme
                 .text_over(inherited, FontRole::Title, theme.text)
                 .with_font_weight(700)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -119,9 +119,9 @@ fn preview(
             .width(SizeDimension::Percent(1.0))
             .height(PREVIEW_HEIGHT),
         move || {
-            source
-                .get()
-                .unwrap_or_else(|| Arc::new(ImageData::new(Vec::new(), 0, 0)))
+            source.get().unwrap_or_else(|| {
+                Arc::new(ImageData::new(Vec::new(), 0, 0).expect("no pixels fill an empty image"))
+            })
         },
         || Raster::Smooth,
         // Contained, not cropped: a preview is for recognising the window, and a cover crop of a tall window shows a strip of its middle.
@@ -160,11 +160,10 @@ fn window_frame() -> Option<Arc<ImageData>> {
         height: client.size.1,
     };
     match screenshot::snapshot(Target::Area(area), false) {
-        Ok(image) => Some(Arc::new(ImageData::new(
-            image.pixels,
-            image.width,
-            image.height,
-        ))),
+        Ok(image) => Some(Arc::new(
+            ImageData::new(image.pixels, image.width, image.height)
+                .expect("a capture is width * height * 4 bytes"),
+        )),
         Err(reason) => {
             tracing::debug!("window preview: {reason}");
             None

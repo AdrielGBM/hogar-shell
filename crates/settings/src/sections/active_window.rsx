@@ -26,7 +26,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.active_window")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.compact"))) value:$compact
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_icon"))) value:$show_icon
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inverted"))) value:$inverted
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.compact"))) value:compact
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_icon"))) value:show_icon
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inverted"))) value:inverted
     save_row label:(Reactive::of(|| telar::t!("settings.save.active_window"))) on_press:save

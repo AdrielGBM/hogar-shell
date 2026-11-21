@@ -4,14 +4,15 @@ use std::cell::Cell;
 use std::sync::Mutex;
 
 use platform_wayland::EventSender;
+use telar::LocaleTag;
 
 struct State {
-    current: String,
-    subscribers: Vec<EventSender<String>>,
+    current: Option<LocaleTag>,
+    subscribers: Vec<EventSender<LocaleTag>>,
 }
 
 static STATE: Mutex<State> = Mutex::new(State {
-    current: String::new(),
+    current: None,
     subscribers: Vec::new(),
 });
 
@@ -21,40 +22,33 @@ thread_local! {
 }
 
 /// Seeds the current language (from config) without broadcasting. Called at startup and on each config reload.
-pub fn init(lang: String) {
-    STATE.lock().unwrap().current = lang;
+pub fn init(lang: LocaleTag) {
+    STATE.lock().unwrap().current = Some(lang);
 }
 
 /// The current language, or `fallback` if none has been set yet.
-pub fn current_or(fallback: String) -> String {
-    let current = STATE.lock().unwrap().current.clone();
-    if current.is_empty() {
-        fallback
-    } else {
-        current
-    }
+pub fn current_or(fallback: LocaleTag) -> LocaleTag {
+    STATE.lock().unwrap().current.clone().unwrap_or(fallback)
 }
 
 /// Registers `tx` (bound to a surface's event loop) and immediately sends the current language so the surface starts in sync. The `watch` producer for [`attach`].
-pub fn subscribe(tx: EventSender<String>) {
+pub fn subscribe(tx: EventSender<LocaleTag>) {
     let mut state = STATE.lock().unwrap();
-    let current = state.current.clone();
-    if !current.is_empty() {
+    if let Some(current) = state.current.clone() {
         let _ = tx.send(current);
     }
     state.subscribers.push(tx);
 }
 
 /// Switches the language and broadcasts it to every subscribed surface (dropping any whose loop has closed).
-pub fn set(lang: impl Into<String>) {
-    let lang = lang.into();
+pub fn set(lang: LocaleTag) {
     let mut state = STATE.lock().unwrap();
-    state.current = lang.clone();
+    state.current = Some(lang.clone());
     state.subscribers.retain(|tx| tx.send(lang.clone()));
 }
 
 /// Applies the current language on this thread. Call at the top of a surface builder (after loading config): it is what stops a surface appearing in the configured language one frame after it appeared.
-pub fn attach(fallback: String) {
+pub fn attach(fallback: LocaleTag) {
     telar::set_locale(current_or(fallback));
 }
 

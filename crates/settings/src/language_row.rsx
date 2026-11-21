@@ -27,15 +27,15 @@ let cycle = {
     let value = value.clone();
     Box::new(move || {
         let current = value.peek();
-        let index = LANGUAGES.iter().position(|o| *o == current).unwrap_or(0);
-        let next = LANGUAGES[(index + 1) % LANGUAGES.len()].to_string();
-        value.set(next.clone());
+        let index = LANGUAGES.iter().position(|o| o.to_string() == current).unwrap_or(0);
+        let next = LANGUAGES[(index + 1) % LANGUAGES.len()].clone();
+        value.set(next.to_string());
         services::locale::set(next);
     })
 };
 let rad = ::ui::scale::corner::md();
 
 [view]
-field_row label:(Reactive::of(move || label.get()))
+field_row label:label
     box grow:1 pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::sm()) fill:$theme.base radius:rad hover_style(fill:$theme.overlay) on_press:(|| cycle())
         text "{language_name(&$value)}" color:$theme.text font_size:$theme.font(FontRole::Body)

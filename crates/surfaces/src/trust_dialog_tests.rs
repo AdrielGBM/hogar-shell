@@ -187,7 +187,7 @@ module = "clock"
             transient::close_all();
             ui::descriptor::install(TABLE);
             telar::reset_layout_runtime();
-            telar::set_locale("en");
+            telar::set_locale(telar::locale_tag!("en"));
             telar::set_theme(config::Config::default().resolve_theme());
             let owner = telar::detached(|| telar::owner_scope().id());
             let (tree, root) = telar::with_owner(Some(owner), || {
@@ -289,19 +289,22 @@ module = "clock"
         /// Every text the window draws, where it is on screen.
         fn texts(&self) -> Vec<(String, Rect)> {
             let mut found = Vec::new();
-            telar::for_each_with_matrix(&self.tree().commands(), |command, [a, b, c, d, e, f]| {
-                if let DrawCommand::Text { text, rect, .. } = command {
-                    found.push((
-                        text.to_string(),
-                        Rect::new(
-                            a * rect.x + c * rect.y + e,
-                            b * rect.x + d * rect.y + f,
-                            rect.width,
-                            rect.height,
-                        ),
-                    ));
-                }
-            });
+            telar::for_each_with_matrix(
+                &self.tree().commands(),
+                |command, telar::Transform { a, b, c, d, e, f }| {
+                    if let DrawCommand::Text { text, rect, .. } = command {
+                        found.push((
+                            text.to_string(),
+                            Rect::new(
+                                a * rect.x + c * rect.y + e,
+                                b * rect.x + d * rect.y + f,
+                                rect.width,
+                                rect.height,
+                            ),
+                        ));
+                    }
+                },
+            );
             found
         }
 

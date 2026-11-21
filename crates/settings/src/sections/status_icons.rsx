@@ -24,6 +24,6 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.status_icons")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.icons"))) value:$icons placeholder:"volume, mic, network, battery"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.spacing"))) value:$spacing placeholder:"0.35"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.icons"))) value:icons placeholder:"volume, mic, network, battery"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.spacing"))) value:spacing placeholder:"0.35"
     save_row label:(Reactive::of(|| telar::t!("settings.save.status_icons"))) on_press:save

@@ -42,11 +42,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.media")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.preferred_player"))) value:$preferred placeholder:"auto"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_chars"))) value:$max_chars placeholder:"40"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.scroll"))) value:$scroll options:MEDIA_SCROLLS
-    text_row label:(Reactive::of(|| telar::t!("settings.field.seek_seconds"))) value:$seek_seconds placeholder:"5"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.marquee"))) value:$marquee
-    text_row label:(Reactive::of(|| telar::t!("settings.field.marquee_speed_ms"))) value:$marquee_speed placeholder:"220"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.cover_visualiser"))) value:$visualiser
+    text_row label:(Reactive::of(|| telar::t!("settings.field.preferred_player"))) value:preferred placeholder:"auto"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_chars"))) value:max_chars placeholder:"40"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.scroll"))) value:scroll options:MEDIA_SCROLLS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.seek_seconds"))) value:seek_seconds placeholder:"5"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.marquee"))) value:marquee
+    text_row label:(Reactive::of(|| telar::t!("settings.field.marquee_speed_ms"))) value:marquee_speed placeholder:"220"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.cover_visualiser"))) value:visualiser
     save_row label:(Reactive::of(|| telar::t!("settings.save.media"))) on_press:save

@@ -35,6 +35,8 @@ pub struct Props {
     pub drag_open: Option<DragOpen> = None,
     /// Where the surface placed the chip, handed back with each of its presses and drags.
     pub placement: Option<Placement> = None,
+    #[props(default)]
+    pub children: Children,
 }
 
 let output = crate::host::Host::current().ok().and_then(|host| host.output.clone());
@@ -82,37 +84,38 @@ let press = props
             let chip = crate::module::Pressed { rect: pressed.get(), output: output.clone(), placement: placement.clone() };
             from_chip(chip, || press())
         }
-    });
-let scroll = props.on_scroll;
-let long_press = props.on_long_press;
-let alt_press = props.on_alt_press;
+    })
+    .map(::telar::Handler::from);
+let scroll = props.on_scroll.map(|f| ::telar::Handler::<fn(f32, f32)>::from(move |dx, dy| f(dx, dy)));
+let long_press = props.on_long_press.map(|f| ::telar::Handler::from(move || f()));
+let alt_press = props.on_alt_press.map(|f| ::telar::Handler::<fn(::telar::PointerButton)>::from(move |button| f(button)));
 
 let dragged = chip.clone();
 let drag = props.drag_open;
 let origin: Rc<RefCell<Option<(f32, f32)>>> = Rc::new(RefCell::new(None));
 let released = Rc::clone(&origin);
 let arm = drag.is_some().then(|| {
-    move |x: f32, y: f32| {
+    ::telar::Handler::from(move |x: f32, y: f32| {
         origin.borrow_mut().get_or_insert((x, y));
-    }
+    })
 });
 let settle = drag.map(|drag| {
-    move |x: f32, y: f32| {
+    ::telar::Handler::from(move |x: f32, y: f32| {
         let from = released.borrow_mut().take().unwrap_or((x, y));
         if drag.travel(from, (x, y)) >= drag.threshold {
             let chip = crate::module::Pressed { rect: dragged.get(), output: dragged_on.clone(), placement: dragged_at.clone() };
             from_chip(chip, || (drag.open)());
         }
-    }
+    })
 });
 
 [view]
 // Both halves of the drag sit on the pressable box itself, not on a wrapper: a child hit-tests first, so a drag armed outside it would never see the press.
-row track_rect:$chip align:center justify:center pad_x:$inset_x pad_y:$inset_y shrink:shrink min_width:floor fill:$base radius:radius input_opaque hover_style(fill:hover) active_style(fill:active) on_press:press on_scroll:(scroll.map(|f| move |dx, dy| f(dx, dy))) on_long_press:(long_press.map(|f| move || f())) on_alt_press:(alt_press.map(|f| move |button| f(button))) on_drag:arm on_drag_end:settle
-    children
+row track_rect:chip align:center justify:center pad_x:$inset_x pad_y:$inset_y shrink:shrink min_width:floor fill:$base radius:radius input_opaque hover_style(fill:hover) active_style(fill:active) on_press:press on_scroll:scroll on_long_press:long_press on_alt_press:alt_press on_drag:arm on_drag_end:settle
+    children props.children
 
 [preview "Module chip" fixture:crate::preview::bar_chip]
 // Wrapped in a row so the chip keeps its own width: on the preview page's column it would stretch the full width instead, which is the one shape a bar never gives it.
 row
-    module_shell radius:8 square:true inset:(crate::host::Host::current()?.inset()) rest:(use_theme::<::config::theme::NordTheme>().overlay)
+    module_shell radius:8 square:true inset:(crate::host::Host::current().expect("the fixture lays the chip out on a bar").inset()) rest:(use_theme::<::config::theme::NordTheme>().overlay)
         icon_glyph name:(Reactive::of(|| "cpu".to_string())) size:18

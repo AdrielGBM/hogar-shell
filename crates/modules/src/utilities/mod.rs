@@ -377,7 +377,7 @@ fn tile(quick: Quick, theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutErr
             };
             theme
                 .text_over(inherited, FontRole::Caption, tint)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -387,7 +387,7 @@ fn tile(quick: Quick, theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutErr
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Caption, theme.subtle)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -453,7 +453,7 @@ fn unknown_tile(id: &str, theme: NordTheme) -> Result<Box<dyn LayoutItem>, Layou
     let caption = move |inherited| {
         theme
             .text_over(inherited, FontRole::Caption, ink)
-            .with_clamp(1, true)
+            .with_clamp(std::num::NonZeroU16::MIN, true)
     };
     let icon = icon_view(|| placeholder::GLYPH.to_string(), move || ink, TILE_ICON)?;
     let name = id.to_string();

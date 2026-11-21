@@ -2,9 +2,7 @@
 //!
 //! What is left here is the forms this area cannot say in `.rsx`: the ones whose rows are a list the machine decides the length of. The static-shape forms are `.rsx` components beside this file.
 
-use telar::{
-    Children, LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, Text, box_item, signal,
-};
+use telar::{LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, Text, box_item, signal};
 
 use crate::form::*;
 use config::MediaConfig;
@@ -54,7 +52,6 @@ pub(crate) fn media_aliases_section() -> Result<Box<dyn LayoutItem>, LayoutError
                 .value(*value)
                 .placeholder(key.clone())
                 .build(),
-            Children::default(),
         )?);
     }
 
@@ -77,7 +74,6 @@ pub(crate) fn media_aliases_section() -> Result<Box<dyn LayoutItem>, LayoutError
                 });
             }))
             .build(),
-        telar::Children::default(),
     )?;
     section(
         || telar::t!("settings.section.media_aliases"),

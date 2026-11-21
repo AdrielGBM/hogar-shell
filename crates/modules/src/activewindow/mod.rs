@@ -29,10 +29,7 @@ pub struct IconSlotProps {
     pub inverted: bool,
 }
 
-pub fn icon_slot(
-    props: IconSlotProps,
-    _children: telar::Children,
-) -> Result<Box<dyn telar::LayoutItem>, telar::LayoutError> {
+pub fn icon_slot(props: IconSlotProps) -> Result<Box<dyn telar::LayoutItem>, telar::LayoutError> {
     let IconSlotProps {
         class,
         size,
@@ -78,7 +75,6 @@ mod tests {
                         .size(16.0)
                         .inverted(inverted)
                         .build(),
-                    telar::Children::default(),
                 )
                 .expect("the slot builds"),
             ],

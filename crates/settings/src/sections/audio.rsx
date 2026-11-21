@@ -23,6 +23,6 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.audio")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.increment"))) value:$increment placeholder:"5"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_volume"))) value:$max_volume placeholder:"150"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.increment"))) value:increment placeholder:"5"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_volume"))) value:max_volume placeholder:"150"
     save_row label:(Reactive::of(|| telar::t!("settings.save.audio"))) on_press:save

@@ -543,7 +543,7 @@ mod tests {
     /// The popover says what each stack takes by the rule the stack itself follows: its routes where it has any, everything no route takes for the first stack with none, and nothing for any other.
     #[test]
     fn what_a_stack_takes_is_said_by_the_routing_rule() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let critical = Route {
             kind: Some(CardKind::Notification),
             app: None,

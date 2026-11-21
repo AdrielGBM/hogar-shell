@@ -1322,7 +1322,7 @@ mod tests {
             "`$probe` has no `levle`: it has `level`, `other`, `secret`, `asked`"
         );
         assert_eq!(
-            said.render_in("es"),
+            said.render_in(&telar::locale_tag!("es")),
             "`$probe` no tiene `levle`: tiene `level`, `other`, `secret`, `asked`"
         );
         assert_eq!(
@@ -1332,8 +1332,8 @@ mod tests {
         );
         let typed = env.compile("$probe.level + 'a'").unwrap_err().into_first();
         assert_eq!(
-            describe(&typed.code).render_in("es"),
-            Message::expression(&typed.code).render_in("es"),
+            describe(&typed.code).render_in(&telar::locale_tag!("es")),
+            Message::expression(&typed.code).render_in(&telar::locale_tag!("es")),
             "a failure of the language itself is the language's to word"
         );
     }

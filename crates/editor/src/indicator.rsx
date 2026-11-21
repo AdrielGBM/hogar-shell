@@ -60,7 +60,7 @@ let actions = crate::host::strip_actions();
 let open: RwSignal<Option<Open>> = signal(None);
 let folding: Rc<Cell<Option<telar::DismissRegistration>>> = Rc::new(Cell::new(None));
 effect(move || match open.get() {
-    Some(_) => folding.set(Some(telar::DismissRegistration::new(Rc::new(move || open.set(None))))),
+    Some(_) => folding.set(Some(telar::DismissRegistration::new(move || open.set(None)))),
     None => drop(folding.take()),
 });
 let toggle = move |which: Open| open.update(|shown| *shown = (*shown != Some(which)).then_some(which));
@@ -77,24 +77,24 @@ let add_label = telar::t!("editor.strip.add");
 let history_title = history_label();
 
 [view]
-col align:center gap:(::ui::scale::space::xs()) pad_x:(::ui::scale::space::lg()) pad_y:(::ui::scale::space::sm()) fill:panel_fill() radius:rad input_opaque label:said
+col align:center gap:(::ui::scale::space::xs()) pad_x:(::ui::scale::space::lg()) pad_y:(::ui::scale::space::sm()) fill:panel_fill() radius:rad input_opaque a11y_label:said
     row align:center gap:(::ui::scale::space::md())
-        box pad:(::ui::scale::space::xs()) radius:rad cursor:grab hover_style(fill:$theme.overlay) label:grip_label on_drag:(|_, _| crate::host::strip_dragged()) on_drag_end:(|_, _| crate::host::strip_let_go())
+        box pad:(::ui::scale::space::xs()) radius:rad cursor:grab hover_style(fill:$theme.overlay) a11y_label:grip_label on_drag:(|_, _| crate::host::strip_dragged()) on_drag_end:(|_, _| crate::host::strip_let_go())
             icon_glyph name:(Reactive::of(|| "grip-vertical".to_string())) tint:$theme.subtle size:16
         icon_glyph name:(Reactive::of(move || icon.to_string())) tint:$theme.accent size:18
-        box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:layers_label on_press:(move || toggle(Open::Layers))
+        box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:layers_label on_press:(move || toggle(Open::Layers))
             text "{layer_label.clone()}" color:$theme.text font_size:$theme.font(FontRole::Body)
         text "{output}" color:$theme.subtle font_size:$theme.font(FontRole::Caption)
         if add.is_some()
-            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:add_label on_press:(move || { open.set(None); if let Some(add) = add { mode::said(add()); } })
+            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:add_label on_press:(move || { open.set(None); if let Some(add) = add { mode::said(add()); } })
                 text "+" color:$theme.text font_size:$theme.font(FontRole::Body)
         if $walked
-            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:history_title on_press:(move || toggle(Open::History))
+            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:history_title on_press:(move || toggle(Open::History))
                 text "{history_label()}" color:$theme.text font_size:$theme.font(FontRole::Body)
         for action in actions.clone()
-            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:((action.0)()) on_press:(move || { open.set(None); (action.1)(); })
+            box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:((action.0)()) on_press:(move || { open.set(None); (action.1)(); })
                 text "{(action.0)()}" color:$theme.text font_size:$theme.font(FontRole::Body)
-        box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:(keys_label()) on_press:(move || help.update(|shown| *shown = !*shown))
+        box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:(keys_label()) on_press:(move || help.update(|shown| *shown = !*shown))
             text "{keys_label()}" color:$theme.text font_size:$theme.font(FontRole::Body)
         box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) fill:$theme.accent radius:rad hover_style(fill:$theme.accent.darken(0.08)) on_press:(|| { mode::leave(); })
             text "{done_label()}" color:$theme.base font_size:$theme.font(FontRole::Body)

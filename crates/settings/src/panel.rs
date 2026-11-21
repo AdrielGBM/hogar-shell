@@ -337,18 +337,18 @@ mod tests {
         reset_layout_runtime();
         set_theme(NordTheme::new());
         let panel = settings_panel(PANEL).expect("settings panel");
-        let mut tree = ComponentList::new(WindowRoot::wrapping(panel).expect("root"));
+        let mut tree = ComponentList::new(WindowRoot::new(panel));
         tree.on_event(&Event::WindowResized {
             width: 380,
             height: 1200,
         });
 
         // Force the locale after building so the assertion is independent of the machine's system locale; the labels are reactive `t!` closures, so `commands()` re-renders in whatever locale is active now.
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert!(has_text(&tree, "Settings"), "English title before switch");
         assert!(!has_text(&tree, "Ajustes"));
 
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert!(
             has_text(&tree, "Ajustes"),
             "Spanish title after live switch"
@@ -391,7 +391,7 @@ mod tests {
             reset_layout_runtime();
             set_theme(NordTheme::new());
             let panel = settings_panel(PANEL).expect("settings panel");
-            let mut tree = ComponentList::new(WindowRoot::wrapping(panel).expect("root"));
+            let mut tree = ComponentList::new(WindowRoot::new(panel));
             tree.on_event(&Event::WindowResized {
                 width: 900,
                 height: 600,
@@ -453,25 +453,27 @@ mod tests {
             set_theme(theme);
             let body = settings_panel(PANEL).expect("the settings panel builds");
             let frame = telar_components::window_frame(
-                MODULE.to_string(),
-                None,
-                SurfaceFrameStyle {
-                    radius: Some(12.0),
-                    body_inset: Some(12.0),
-                    ..SurfaceFrameStyle::default()
-                }
-                .background(theme.surface)
-                .title_bar(theme.overlay)
-                .title_text(theme.text)
-                .close(theme.muted)
-                .control_hover(telar::Color::TRANSPARENT)
-                .close_hover(telar::Color::TRANSPARENT),
-                std::rc::Rc::new(|| {}),
-                body,
-                None,
+                telar_components::WindowFrameProps::props()
+                    .title(MODULE.to_string())
+                    .style(
+                        SurfaceFrameStyle {
+                            radius: Some(12.0),
+                            body_inset: Some(12.0),
+                            ..SurfaceFrameStyle::default()
+                        }
+                        .background(theme.surface)
+                        .title_bar(theme.overlay)
+                        .title_text(theme.text)
+                        .close(theme.muted)
+                        .control_hover(telar::Color::TRANSPARENT)
+                        .close_hover(telar::Color::TRANSPARENT),
+                    )
+                    .close(|| {})
+                    .body(ui::layout::built_once(body))
+                    .build(),
             )
             .expect("surface frame");
-            let mut tree = ComponentList::new(WindowRoot::wrapping(frame).expect("root"));
+            let mut tree = ComponentList::new(WindowRoot::new(frame));
             tree.on_event(&Event::WindowResized {
                 width: 920,
                 height: 680,

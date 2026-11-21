@@ -229,7 +229,7 @@ mod tests {
         detail: NotificationDetail,
     ) -> Vec<String> {
         telar::reset_layout_runtime();
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::set_theme(NordTheme::new());
         let scope = telar::owner_scope();
         let owner = scope.id();

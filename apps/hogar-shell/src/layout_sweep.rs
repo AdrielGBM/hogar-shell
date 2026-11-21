@@ -138,7 +138,11 @@ impl Subject {
 
     fn build(&self) -> Result<Box<dyn LayoutItem>, LayoutError> {
         match self.source {
-            Source::Preview(ref entry) => (entry.build)(&PreviewCtx::for_entry(entry)),
+            Source::Preview(ref entry) => {
+                let ctx = PreviewCtx::for_entry(entry)
+                    .map_err(|unknown| LayoutError::Engine(unknown.to_string()))?;
+                (entry.build)(&ctx)
+            }
             Source::Module(module, representation) => {
                 let host = module_host(module.id, representation);
                 telar::batch(|| module.build(&host)).unwrap_or_else(|| {
@@ -283,11 +287,12 @@ fn measure(subject: &Subject) -> Result<Measured, LayoutError> {
     for _ in 0..crate::test_support::SETTLE_ROUNDS {
         canvas.relayout_if_dirty();
     }
-    let _entered = canvas.enter();
-    Ok((
-        on_screen(&canvas.frame_commands()),
-        telar::interactive_rects(),
-    ))
+    Ok(canvas.with_entered(|| {
+        (
+            on_screen(&canvas.frame_commands()),
+            telar::interactive_rects(),
+        )
+    }))
 }
 
 /// `commands` without whatever a `display: none` box drew. Telar still renders a hidden subtree, every rect in it at 0x0, so left in, a field waiting for a double-click to be typed into reads exactly like one the layout collapsed. Asked of the live tree, because nothing in the stream itself tells the two apart.
@@ -779,7 +784,7 @@ fn grown(commands: &[DrawCommand]) -> Vec<f32> {
     commands
         .iter()
         .filter_map(|command| match command {
-            DrawCommand::PushMatrix { matrix } if matrix[0] > 1.0 + 1e-3 => Some(matrix[0]),
+            DrawCommand::PushMatrix { transform } if transform.a > 1.0 + 1e-3 => Some(transform.a),
             _ => None,
         })
         .collect()
@@ -925,9 +930,7 @@ fn under_transform(commands: &[DrawCommand]) -> Vec<(&DrawCommand, Transform)> {
     for command in commands {
         let at = *stack.last().expect("the base transform is never popped");
         match command {
-            DrawCommand::PushMatrix { matrix } => {
-                stack.push(Transform::from_array(*matrix).then(at))
-            }
+            DrawCommand::PushMatrix { transform } => stack.push(transform.then(at)),
             DrawCommand::PopMatrix => {
                 if stack.len() > 1 {
                     stack.pop();
@@ -2381,10 +2384,14 @@ fn notch_pieces(commands: &[DrawCommand], radius: f32) -> Vec<(Rect, telar::Colo
                 return None;
             };
             match gradient.kind {
-                telar::GradientKind::Radial { radius: r, .. } if r == radius => Some((
-                    in_surface_space(*rect, at),
-                    gradient.stops.active().last()?.color,
-                )),
+                telar::GradientKind::Radial { transform }
+                    if transform.a == radius && transform.d == radius =>
+                {
+                    Some((
+                        in_surface_space(*rect, at),
+                        gradient.stops.active().last()?.color,
+                    ))
+                }
                 _ => None,
             }
         })

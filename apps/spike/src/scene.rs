@@ -14,7 +14,7 @@ use telar::{
     AlignItems, App, Border, BorderRadius, Clip, ClippedItem, Color, Component, Container, Event,
     EventResult, JustifyContent, LayoutError, LayoutItem, LayoutStyle, ReactiveList, Rect,
     RectStyle, RenderNode, RwSignal, SizeDimension, StyledContainer, Text, Transform, WindowConfig,
-    WindowRoot, box_item, signal, track_layout,
+    box_item, signal, track_layout,
 };
 
 use crate::timeline::LogicalRect;
@@ -441,7 +441,10 @@ pub fn drawer(scene: &Scene, outer: LayoutStyle) -> Built {
     )?
     .with_opacity(move || progress.get())
     .with_transform(move |_| {
-        Some(Transform::translate(-DRAWER_SLIDE * (1.0 - progress.get()), 0.0).to_array())
+        Some(Transform::translate(
+            -DRAWER_SLIDE * (1.0 - progress.get()),
+            0.0,
+        ))
     })
     .input_opaque();
     Ok(box_item(panel))
@@ -562,7 +565,7 @@ fn catcher() -> Built {
 
 /// Counts every press a surface's tree receives before handing the event on, whether or not anything in the tree answers it: the question is where the compositor sent the click, not what the scene did with it.
 struct Probe {
-    inner: Box<dyn Component>,
+    inner: Box<dyn LayoutItem>,
     role: Role,
     scene: Rc<Scene>,
 }
@@ -584,6 +587,12 @@ impl Component for Probe {
     }
 }
 
+impl LayoutItem for Probe {
+    fn layout_node(&self) -> telar::NodeId {
+        self.inner.layout_node()
+    }
+}
+
 /// One surface of the scene.
 pub struct SurfaceApp {
     pub scene: Rc<Scene>,
@@ -591,17 +600,16 @@ pub struct SurfaceApp {
 }
 
 impl SurfaceApp {
-    fn content(&self) -> Result<Box<dyn Component>, LayoutError> {
-        let scene = &self.scene;
-        Ok(match self.role {
-            Role::Top => Box::new(WindowRoot::new(merged(scene)?)),
-            Role::Catcher => Box::new(WindowRoot::new(catcher()?)),
-        })
+    fn content(&self) -> Built {
+        match self.role {
+            Role::Top => merged(&self.scene),
+            Role::Catcher => catcher(),
+        }
     }
 }
 
 impl App for SurfaceApp {
-    fn root(&self) -> Box<dyn Component> {
+    fn root(&self) -> Box<dyn LayoutItem> {
         telar::reset_layout_runtime();
         let inner = self.content().expect("the spike's scene lays out");
         Box::new(Probe {

@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use telar::{Children, Reactive, RwSignal, Slots, use_theme};
+use telar::{Children, LayoutItem, Reactive, RwSignal, use_theme};
 
 use config::theme::NordTheme;
 
@@ -21,32 +21,28 @@ pub fn listed_row(
             options
                 .iter()
                 .position(|(held, _)| held == now)
-                .unwrap_or(0) as u32
+                .unwrap_or(0)
         }
     };
-    let picked = telar::signal(value.peek_with(|now| index_of(now)));
+    let picked = telar::signal(Some(value.peek_with(|now| index_of(now))));
     telar::effect(move || {
-        let at = value.with(|now| index_of(now));
+        let at = Some(value.with(|now| index_of(now)));
         if picked.peek() != at {
             picked.set(at);
         }
     });
     let shown = Rc::clone(&options);
     let rows = Children::new(move || {
-        let items = shown
+        shown
             .iter()
             .map(|(_, label)| {
                 telar_components::item(
                     telar_components::ItemProps::props()
                         .label(label.clone())
                         .build(),
-                    Children::default(),
                 )
             })
-            .collect::<Result<Vec<_>, _>>()?;
-        let mut slots = Slots::new();
-        slots.extend_default(items);
-        Ok(slots)
+            .collect()
     });
     let theme = use_theme::<NordTheme>();
     let choosing = Rc::clone(&options);
@@ -54,17 +50,23 @@ pub fn listed_row(
         telar_components::SelectProps::props()
             .selected(picked)
             .color(Reactive::of(move || theme.accent))
-            .stretch(true)
-            .on_select(Rc::new(move |at: u32| {
-                if let Some((chosen, _)) = choosing.get(at as usize)
+            .on_select(move |at: usize| {
+                if let Some((chosen, _)) = choosing.get(at)
                     && value.peek_with(|now| now != chosen)
                 {
                     value.set(chosen.clone());
                 }
-            }))
+            })
+            .children(rows)
             .build(),
-        rows,
     )?;
+    telar::place_item(select.layout_node(), |style| {
+        style
+            .width(telar::SizeDimension::Auto)
+            .flex_grow(1.0)
+            .flex_basis(0.0)
+            .min_width(0.0)
+    });
     labelled(label, select)
 }
 

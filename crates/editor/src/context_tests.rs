@@ -295,19 +295,22 @@ mod tests {
     fn panel(tree: &ComponentList) -> Rect {
         let theme = use_theme::<NordTheme>();
         let mut found = None;
-        telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
-            if let DrawCommand::Rect { rect, style } = command
-                && found.is_none()
-                && style.fill == Some(Paint::Solid(theme.surface))
-            {
-                found = Some(Rect::new(
-                    a * rect.x + c * rect.y + e,
-                    b * rect.x + d * rect.y + f,
-                    rect.width,
-                    rect.height,
-                ));
-            }
-        });
+        telar::for_each_with_matrix(
+            &tree.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let DrawCommand::Rect { rect, style } = command
+                    && found.is_none()
+                    && style.fill == Some(Paint::Solid(theme.surface))
+                {
+                    found = Some(Rect::new(
+                        a * rect.x + c * rect.y + e,
+                        b * rect.x + d * rect.y + f,
+                        rect.width,
+                        rect.height,
+                    ));
+                }
+            },
+        );
         found.expect("the menu draws its panel")
     }
 
@@ -801,19 +804,22 @@ mod tests {
     /// Every text `tree` draws, where it is on screen.
     fn texts(tree: &ComponentList) -> Vec<(String, Rect)> {
         let mut found = Vec::new();
-        telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
-            if let DrawCommand::Text { text, rect, .. } = command {
-                found.push((
-                    text.to_string(),
-                    Rect::new(
-                        a * rect.x + c * rect.y + e,
-                        b * rect.x + d * rect.y + f,
-                        rect.width,
-                        rect.height,
-                    ),
-                ));
-            }
-        });
+        telar::for_each_with_matrix(
+            &tree.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let DrawCommand::Text { text, rect, .. } = command {
+                    found.push((
+                        text.to_string(),
+                        Rect::new(
+                            a * rect.x + c * rect.y + e,
+                            b * rect.x + d * rect.y + f,
+                            rect.width,
+                            rect.height,
+                        ),
+                    ));
+                }
+            },
+        );
         found
     }
 

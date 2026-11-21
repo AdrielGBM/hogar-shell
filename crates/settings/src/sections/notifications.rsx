@@ -55,13 +55,13 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.notifications")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.critical_sticky"))) value:$critical
-    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_max_secs"))) value:$critical_max placeholder:"120"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.fullscreen_popups"))) value:$fullscreen options:FULLSCREEN_POPUPS
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.group_by_app"))) value:$group_by_app
-    text_row label:(Reactive::of(|| telar::t!("settings.field.group_preview_num"))) value:$group_preview placeholder:"3"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.action_on_click"))) value:$action_on_click
-    text_row label:(Reactive::of(|| telar::t!("settings.field.body_lines"))) value:$body_lines placeholder:"4"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.open_expanded"))) value:$open_expanded
-    text_row label:(Reactive::of(|| telar::t!("settings.field.sound"))) value:$sound placeholder:"canberra-gtk-play -i message"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.critical_sticky"))) value:critical
+    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_max_secs"))) value:critical_max placeholder:"120"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.fullscreen_popups"))) value:fullscreen options:FULLSCREEN_POPUPS
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.group_by_app"))) value:group_by_app
+    text_row label:(Reactive::of(|| telar::t!("settings.field.group_preview_num"))) value:group_preview placeholder:"3"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.action_on_click"))) value:action_on_click
+    text_row label:(Reactive::of(|| telar::t!("settings.field.body_lines"))) value:body_lines placeholder:"4"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.open_expanded"))) value:open_expanded
+    text_row label:(Reactive::of(|| telar::t!("settings.field.sound"))) value:sound placeholder:"canberra-gtk-play -i message"
     save_row label:(Reactive::of(|| telar::t!("settings.save.notifications"))) on_press:save

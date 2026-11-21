@@ -1,7 +1,6 @@
 //! Every module the shell ships, one descriptor each: the only place that knows both the descriptor vocabulary and the modules themselves.
 
 use platform_wayland::KeyboardMode;
-use telar::Children;
 
 use config::{
     ActiveWindowConfig, AudioConfig, BatteryConfig, BluetoothConfig, BrightnessConfig, ClockConfig,
@@ -25,7 +24,7 @@ use crate::core::sources;
 macro_rules! rsx {
     ($($module:ident)::+, $component:ident, $props:ident) => {{
         fn build(_host: &Host) -> Built {
-            $($module)::+::$component($($module)::+::$props::props().build(), Children::default())
+            $($module)::+::$component($($module)::+::$props::props().build())
         }
         build
     }};
@@ -863,7 +862,7 @@ mod tests {
 
     #[test]
     fn every_descriptor_builds_each_representation_it_declares() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let mut failed = Vec::new();
         for module in MODULES {
             for representation in module.declared() {
@@ -883,7 +882,7 @@ mod tests {
     /// `ReadOnly` is what lets a representation be placed where no input may reach it — the lock screen — so it is checked against what the build actually does rather than trusted: any press, drag, wheel or hover target in its tree fails it.
     #[test]
     fn a_read_only_representation_answers_no_input() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let mut interactive = Vec::new();
         for module in MODULES {
             for representation in module.declared() {
@@ -915,7 +914,7 @@ mod tests {
         };
         use ui::host::{GRID_CELL, GRID_GAP};
 
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let config = Arc::new(Config::starter());
         let grid = WidgetSize::L.footprint();
         let area = WidgetSize::L.extent();
@@ -1024,7 +1023,7 @@ mod tests {
     /// The desktop's areas draw nothing themselves — they place what is in them — so with the table installed a grid holding the clock builds at every anchor and a dock holding the visualiser builds on every edge.
     #[test]
     fn a_desktop_grid_and_dock_build_their_widgets_through_the_table() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         ui::descriptor::install(MODULES);
         let config = Arc::new(Config::starter());
         let mut failed = Vec::new();
@@ -1143,7 +1142,7 @@ mod tests {
     /// A reading built for anyone in front of the screen — the lock layer — builds like one built for the user, with every service absent.
     #[test]
     fn every_reading_builds_for_anyone_with_every_service_absent() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let config = Arc::new(Config::starter());
         let mut failed = Vec::new();
         for module in MODULES {
@@ -1332,7 +1331,7 @@ mod tests {
         let config = Config::starter();
         reset_layout_runtime();
         set_theme(config.resolve_theme());
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         ui::descriptor::install(MODULES);
         let scope = telar::owner_scope();
         let owner = scope.id();

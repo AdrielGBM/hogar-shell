@@ -178,12 +178,12 @@ fn tree() -> Built {
     context_menu(
         ContextMenuProps::props()
             .at(shown.at)
-            .on_close(Rc::new(|| transient::close(ID)))
-            .width(WIDTH)
+            .on_close(|| transient::close(ID))
+            .panel_width(WIDTH)
             .within(shown.within)
             .tokens(tokens(theme, row))
+            .children(menu_entry::rows(shown.entries))
             .build(),
-        menu_entry::rows(shown.entries),
     )
 }
 
@@ -734,7 +734,7 @@ pub(crate) fn trigger_name(trigger: Trigger) -> String {
 pub fn action_label(id: &str) -> String {
     let catalog = &crate::__rsx_i18n::CATALOG;
     let active = telar::use_locale();
-    let locale = active.as_deref().unwrap_or(catalog.default_locale);
+    let locale = active.as_ref().unwrap_or(&catalog.default_locale);
     match catalog.message(&format!("editor.action.{id}"), locale) {
         Some(message) => message.select(locale, &[]).render(&[]),
         None => {

@@ -786,12 +786,16 @@ mod tests {
         let report = dashboard(&["wether"]).check(Path::new("config.toml"));
 
         assert_eq!(
-            report.errors[0].message.render_in("es"),
+            report.errors[0]
+                .message
+                .render_in(&telar::locale_tag!("es")),
             "el panel no tiene ninguna página llamada 'wether'",
             "the message reaches a notification, which shows it in the user's language"
         );
         assert_eq!(
-            report.warnings[0].message.render_in("es"),
+            report.warnings[0]
+                .message
+                .render_in(&telar::locale_tag!("es")),
             "ninguna página de esta lista es del panel, así que las muestra todas"
         );
     }

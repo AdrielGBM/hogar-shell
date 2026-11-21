@@ -31,18 +31,16 @@ pub(crate) fn dependencies_section() -> Result<Box<dyn LayoutItem>, LayoutError>
             .title(telar::Reactive::of(|| {
                 telar::t!("settings.section.dependencies")
             }))
+            .children(telar::Children::new({
+                let rows = std::cell::RefCell::new(Some(rows));
+                move || {
+                    let built = rows.borrow_mut().take().ok_or_else(|| {
+                        telar::LayoutError::Engine("dependency rows built twice".into())
+                    })?;
+                    Ok(vec![box_item(built)])
+                }
+            }))
             .build(),
-        telar::Children::new({
-            let rows = std::cell::RefCell::new(Some(rows));
-            move || {
-                let mut slots = telar::Slots::new();
-                let built = rows.borrow_mut().take().ok_or_else(|| {
-                    telar::LayoutError::Engine("dependency rows built twice".into())
-                })?;
-                slots.push(None, box_item(built));
-                Ok(slots)
-            }
-        }),
     )
 }
 
@@ -61,7 +59,6 @@ fn row(status: Status) -> Result<Box<dyn LayoutItem>, LayoutError> {
             .label(telar::Reactive::of(move || format!("{mark}  {id}")))
             .value(telar::Reactive::of(move || detail.clone()))
             .build(),
-        telar::Children::default(),
     )
 }
 

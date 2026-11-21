@@ -35,14 +35,10 @@ pub(super) fn value_tag(
         )?
         .with_transform(move |laid| {
             let (x, y) = at(rects::rect(&node).unwrap_or_default());
-            Some([
-                1.0,
-                0.0,
-                0.0,
-                1.0,
+            Some(telar::Transform::translate(
                 x - laid.width / 2.0 - laid.x,
                 y - laid.height / 2.0 - laid.y,
-            ])
+            ))
         })
         .input_transparent(),
     ))

@@ -44,7 +44,7 @@ mod tests {
 
     /// Two screens up, the transient registry pointed at their windows, and the mode watching them.
     fn shell_on(screens: &[&str]) -> Shell {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         mode::leave();
         let mut shell = Shell::new();
         shell.reconcile(&planned(screens), Content::Rebuild);
@@ -339,7 +339,7 @@ mod tests {
         let _shell = shell_on(&[LEFT]);
         let entered = mode::enter_as(LayerKind::Top, Some(LEFT), &compositor(true)).unwrap();
         let seen: Rc<RefCell<Vec<Option<Mode>>>> = Rc::default();
-        let _reading = telar::effect({
+        telar::effect({
             let seen = Rc::clone(&seen);
             move || seen.borrow_mut().push(mode::active().get())
         });

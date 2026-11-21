@@ -7,8 +7,9 @@ use std::time::Duration;
 
 use serde::Deserialize;
 use telar::{
-    AssetState, Color, LayoutError, LayoutItem, LayoutStyle, ObjectFit, Reactive, ReactiveList,
-    ReadSignal, RectStyle, StyledContainer, Svg, SvgData, use_theme,
+    AlignItems, AssetError, AssetState, Color, Container, IntoReading, JustifyContent, LayoutError,
+    LayoutItem, LayoutStyle, ObjectFit, ReactiveList, ReadSignal, RectStyle, StyledContainer, Svg,
+    SvgData, Tone, use_theme,
 };
 use telar_components::{SpinnerProps, spinner};
 use util::asset::{Load, Loader, Retry};
@@ -231,10 +232,10 @@ fn with_store<R>(read: impl FnOnce(&IconStore) -> R) -> R {
 pub fn icon_view(
     name: impl Fn() -> String + 'static,
     tint: impl Fn() -> Color + Clone + 'static,
-    size: impl Into<Reactive<f32>>,
+    size: impl IntoReading<f32>,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let icon_stroke = use_theme::<NordTheme>().icon_stroke;
-    let size = size.into();
+    let size = size.into_reading();
     let source = move || vec![(icon_state(&name()), size.get())];
     let key = |(state, size): &(AssetState<Arc<SvgData>>, f32)| {
         (state.as_ready().map(|svg| svg.id()), size.to_bits())
@@ -253,7 +254,7 @@ pub fn icon_view(
                 Ok(Box::new(widget))
             }
             // A glyph that has run out of retries is not still loading, and must not keep spinning as though it were: an unreachable provider and a misspelled icon name would look identical to a working one forever. It settles into a dim placeholder instead, which reads as "this icon is missing".
-            AssetState::Failed => {
+            AssetState::Failed(_) => {
                 let tint = tint.clone();
                 // Inset so the placeholder reads as a gap in the row rather than a filled chip, and keeps the module's footprint identical to a loaded glyph so nothing shifts when it settles.
                 let inset = (size * 0.25).max(1.0);
@@ -267,13 +268,23 @@ pub fn icon_view(
                     vec![],
                 )?))
             }
-            AssetState::Loading => spinner(
-                SpinnerProps::props()
-                    .color(telar::Reactive::of(tint.clone()))
-                    .size(size)
-                    .build(),
-                telar::Children::default(),
-            ),
+            AssetState::Loading => {
+                let tint = tint.clone();
+                let spinner = spinner(
+                    SpinnerProps::props()
+                        .tone(telar::Reactive::of(move || Tone::Color(tint())))
+                        .build(),
+                )?;
+                Ok(Box::new(Container::new(
+                    LayoutStyle::new()
+                        .flex_row()
+                        .width(size)
+                        .height(size)
+                        .align_items(AlignItems::CENTER)
+                        .justify_content(JustifyContent::CENTER),
+                    vec![spinner],
+                )?))
+            }
         }
     };
     Ok(Box::new(ReactiveList::new(source, key, build, 0.0)?))
@@ -294,7 +305,9 @@ pub(crate) fn icon_state(name: &str) -> AssetState<Arc<SvgData>> {
     match with_store(|store| store.svg(name)).get() {
         Load::Loading => AssetState::Loading,
         Load::Ready(svg) => AssetState::Ready(svg),
-        Load::Missing => AssetState::Failed,
+        Load::Missing => {
+            AssetState::Failed(AssetError::permanent(format!("no icon is called `{name}`")))
+        }
     }
 }
 

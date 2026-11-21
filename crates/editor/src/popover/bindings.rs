@@ -7,8 +7,7 @@ use std::collections::BTreeSet;
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, LayoutError, LayoutStyle, ReactiveList, SizeDimension,
-    box_item, signal,
+    AlignItems, Container, LayoutError, LayoutStyle, ReactiveList, SizeDimension, box_item, signal,
 };
 use telar_expression::Type;
 
@@ -170,8 +169,8 @@ pub(super) fn tool(draft: &InstanceDraft) -> Result<Inspector, LayoutError> {
     let add = telar_components::button(
         telar_components::ButtonProps::props()
             .label(label!("editor.expr.add"))
-            .variant(telar_components::ButtonVariant::Ghost)
-            .on_press(Rc::new(move || {
+            .variant(telar::Variant::Ghost)
+            .on_press(move || {
                 let bound = adding.bindings();
                 let target = targets
                     .iter()
@@ -187,9 +186,8 @@ pub(super) fn tool(draft: &InstanceDraft) -> Result<Inspector, LayoutError> {
                     seeds.len() - 1
                 };
                 shown.update(|rows| rows.push(row));
-            }))
+            })
             .build(),
-        Children::default(),
     )?;
     Ok(Inspector {
         rows: vec![
@@ -261,8 +259,8 @@ fn binding_row(
             telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(label!("editor.popover.remove"))
-                    .variant(telar_components::ButtonVariant::Ghost)
-                    .on_press(Rc::new(move || {
+                    .variant(telar::Variant::Ghost)
+                    .on_press(move || {
                         let original = (*original).as_ref();
                         let writer = original
                             .filter(|_| inherited)
@@ -279,9 +277,8 @@ fn binding_row(
                         };
                         apply(&draft, steps);
                         gone();
-                    }))
+                    })
                     .build(),
-                Children::default(),
             )?
         },
     ];

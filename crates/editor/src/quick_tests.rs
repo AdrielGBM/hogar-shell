@@ -605,7 +605,7 @@ mod tests {
     /// Each button says the key that does what it does, as the key table of the mode up has it, and none where no mode is up.
     #[test]
     fn the_buttons_name_their_keys_from_the_key_table() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let _rig = rig("quick-hints");
         let _owner = owner();
         let _mode = enter(LayerKind::Top);

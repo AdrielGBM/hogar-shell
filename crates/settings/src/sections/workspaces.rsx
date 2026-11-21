@@ -69,17 +69,17 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.workspaces")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.shown"))) value:$shown placeholder:"0"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.per_monitor"))) value:$per_monitor
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_special"))) value:$show_special
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.window_icons"))) value:$window_icons
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_window_icons"))) value:$max_icons placeholder:"4"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.occupied_background"))) value:$occupied
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.indicator"))) value:$indicator
-    text_row label:(Reactive::of(|| telar::t!("settings.field.indicator_trail"))) value:$indicator_trail placeholder:"0.35"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.scroll"))) value:$scroll
-    text_row label:(Reactive::of(|| telar::t!("settings.field.label"))) value:$label placeholder:"{{id}}"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.occupied_label"))) value:$occupied_label placeholder:"(label)"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.active_label"))) value:$active_label placeholder:"(label)"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.capitalize"))) value:$capitalize options:CAPITALIZATIONS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.shown"))) value:shown placeholder:"0"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.per_monitor"))) value:per_monitor
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_special"))) value:show_special
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.window_icons"))) value:window_icons
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_window_icons"))) value:max_icons placeholder:"4"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.occupied_background"))) value:occupied
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.indicator"))) value:indicator
+    text_row label:(Reactive::of(|| telar::t!("settings.field.indicator_trail"))) value:indicator_trail placeholder:"0.35"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.scroll"))) value:scroll
+    text_row label:(Reactive::of(|| telar::t!("settings.field.label"))) value:label placeholder:"{{id}}"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.occupied_label"))) value:occupied_label placeholder:"(label)"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.active_label"))) value:active_label placeholder:"(label)"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.capitalize"))) value:capitalize options:CAPITALIZATIONS
     save_row label:(Reactive::of(|| telar::t!("settings.save.workspaces"))) on_press:save

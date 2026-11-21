@@ -1199,7 +1199,7 @@ fn answer_use(
         cols,
         rows,
         gap: komponent.gap,
-        repeat: komponent.repeat.as_ref().filter(|_| !on_cell).map(&drawn),
+        repeat: komponent.repeat.as_ref().filter(|_| !on_cell).map(drawn),
         komponent: Some(Arc::clone(&used)),
         style: group.style.clone(),
         children,

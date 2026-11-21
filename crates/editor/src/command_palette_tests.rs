@@ -173,9 +173,7 @@ mod tests {
         let _host = enter(LayerKind::Desktop);
         assert!(session::select(Selection::of(weather())));
         let _page = opened(LayerKind::Desktop);
-        let _window = telar::DismissRegistration::new(std::rc::Rc::new(|| {
-            transient::close(command_palette::ID)
-        }));
+        let _window = telar::DismissRegistration::new(|| transient::close(command_palette::ID));
         tap(Key::Char('?'), NONE);
         assert!(!keys::help().peek(), "the palette has the keyboard");
 

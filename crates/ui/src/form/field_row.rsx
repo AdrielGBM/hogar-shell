@@ -7,6 +7,8 @@ use ::config::theme::FontRole;
 pub struct Props {
     #[props(into)]
     pub label: Reactive<String> = Reactive::of(String::new),
+    #[props(default)]
+    pub children: Children,
 }
 
 let label = props.label;
@@ -14,4 +16,4 @@ let label = props.label;
 [view]
 row align:center gap:(crate::scale::space::md()) width:100%
     text "{label.get()}" width:120 color:$theme.subtle font_size:$theme.font(FontRole::Body)
-    children
+    children props.children

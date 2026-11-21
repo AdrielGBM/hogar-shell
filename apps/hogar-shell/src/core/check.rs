@@ -469,7 +469,7 @@ impl Notices for Daemon {
 struct Notice {
     id: Option<u32>,
     showing: HashSet<(PathBuf, Message)>,
-    language: String,
+    language: Option<telar::LocaleTag>,
 }
 
 thread_local! {
@@ -490,7 +490,7 @@ pub(crate) fn showing() -> Vec<String> {
         notice
             .showing
             .iter()
-            .map(|(_, message)| message.render_in(&notice.language))
+            .map(|(_, message)| message.render_in(notice.language.as_ref().unwrap_or(&ENGLISH)))
             .collect()
     });
     messages.sort();
@@ -512,10 +512,10 @@ pub fn announce(report: &Report) {
 
 fn announce_to(report: &Report, notices: &mut impl Notices) {
     let current: HashSet<(PathBuf, Message)> = report.findings().map(identity).collect();
-    let language = telar::current_locale().unwrap_or_else(|| ENGLISH.to_string());
+    let language = telar::current_locale().unwrap_or_else(|| ENGLISH.clone());
     NOTICE.with(|notice| {
         let mut notice = notice.borrow_mut();
-        if current == notice.showing && language == notice.language {
+        if current == notice.showing && notice.language.as_ref() == Some(&language) {
             return;
         }
         let mut logged = HashSet::new();
@@ -545,12 +545,12 @@ fn announce_to(report: &Report, notices: &mut impl Notices) {
             );
         }
         notice.showing = current;
-        notice.language = language;
+        notice.language = Some(language);
     });
 }
 
 /// The notice's text, in `language`: each problem once, by what is wrong, then how many more there are and where to find them all.
-fn card(report: &Report, language: &str) -> String {
+fn card(report: &Report, language: &telar::LocaleTag) -> String {
     let mut seen = HashSet::new();
     let problems: Vec<String> = report
         .findings()
@@ -1136,7 +1136,7 @@ store = { var = "evening_from", value = "$clock.time" }
     /// The settings window saves at every pause in typing, and each save reloads the config — so `performance`, typed slowly, is three unknown pages on the way to a known one. One card follows them, showing only the latest, and goes away when the name is whole.
     #[test]
     fn typing_through_three_partial_ids_leaves_one_card_showing_the_last() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         fresh_notice();
         let mut daemon = Cards::default();
 
@@ -1164,7 +1164,7 @@ store = { var = "evening_from", value = "$clock.time" }
     /// The card shows the current set, so it is redrawn whenever the set changes — including when a problem goes away, or it would go on showing one that was fixed — and never when it has not, since every save reloads.
     #[test]
     fn the_card_is_redrawn_when_the_set_of_problems_changes_and_only_then() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         fresh_notice();
         let mut daemon = Cards::default();
         let both = config::DashboardConfig {
@@ -1198,9 +1198,9 @@ store = { var = "evening_from", value = "$clock.time" }
             daemon.shown[0].1
         );
 
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         announce_to(&typing("meda"), &mut daemon);
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert_eq!(
             daemon.posts, 3,
             "a language switch rewrites every message, and the card follows it into the new language"
@@ -1211,7 +1211,7 @@ store = { var = "evening_from", value = "$clock.time" }
     /// **A file that does not load is one of the problems on the one card, and loading again takes it off, leaving whatever else is still wrong.** It used to be a card of its own: a new one for every broken save, critical, and never withdrawn once the file was fixed. Now it is on the card the other problems are on — titled as a config not applied, and critical, while it lasts — and the fix redraws that card rather than adding one.
     #[test]
     fn a_parse_failure_shows_on_the_one_card_and_a_fix_takes_it_off_leaving_the_rest() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         fresh_notice();
         let dir = util::paths::isolated_root()
             .expect("a test process resolves under its scratch root")
@@ -1275,16 +1275,16 @@ store = { var = "evening_from", value = "$clock.time" }
     #[test]
     fn the_notice_speaks_the_users_language() {
         for (locale, title) in [
-            ("en", "Problems in the configuration"),
-            ("es", "Problemas en la configuración"),
+            (telar::locale_tag!("en"), "Problems in the configuration"),
+            (telar::locale_tag!("es"), "Problemas en la configuración"),
         ] {
-            telar::set_locale(locale);
+            telar::set_locale(locale.clone());
             assert_eq!(telar::t!("notice.problems_title"), title);
             assert!(!telar::t!("notice.problems_hint").is_empty());
             assert!(telar::t!("notice.problems_more", count = 2).contains('2'));
             assert!(
                 util::message!("finding.global_only", section = "general")
-                    .render_in(locale)
+                    .render_in(&locale)
                     .contains("[general]")
             );
             assert!(
@@ -1293,11 +1293,11 @@ store = { var = "evening_from", value = "$clock.time" }
                     key = "bars",
                     layout = "layouts/custom.toml"
                 )
-                .render_in(locale)
+                .render_in(&locale)
                 .contains("bars")
             );
         }
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
     }
 
     /// DEC-27: one finding, two readers. `config check` answers in English whatever language the shell speaks, and the notice the running shell raises says the same finding in the user's language.
@@ -1310,12 +1310,12 @@ store = { var = "evening_from", value = "$clock.time" }
         let path = dir.join("config.toml");
         std::fs::write(&path, "[dashboard]\ntabs = [\"wether\", \"dash\"]\n").expect("a config");
 
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         fresh_notice();
         let failed = command(&path).expect_err("an unknown page is an error");
         let mut daemon = Cards::default();
         announce_to(&on_disk(&path), &mut daemon);
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
 
         assert!(
             failed.contains("dashboard.tabs[0]: the dashboard has no page called 'wether'"),

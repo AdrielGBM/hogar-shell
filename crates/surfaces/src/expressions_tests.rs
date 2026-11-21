@@ -248,7 +248,7 @@ mod tests {
 
     /// One area built the way a top window builds it, in a window whose being on screen the test decides.
     struct Rig {
-        tree: ComponentList,
+        tree: telar::testing::Scoped<ComponentList>,
         root: telar::NodeId,
         mapped: RwSignal<bool>,
         owner: telar::OwnerId,
@@ -261,7 +261,6 @@ mod tests {
 
         /// [`Rig::new`] for `audience`: the lock screen's is anyone in the room.
         fn shown_to(area: ResolvedArea, audience: Audience) -> Self {
-            telar::reset_layout_runtime();
             let config = Arc::new(Config::default());
             set_theme(config.resolve_theme());
             ui::descriptor::install(TABLE);
@@ -293,7 +292,7 @@ mod tests {
             let page = Container::new(LayoutStyle::new().width(SIDE).height(SIDE), vec![node])
                 .expect("a page");
             let root = page.layout_node();
-            let tree = telar::testing::mount(page, SIDE as u32, SIDE as u32);
+            let tree = telar::testing::mount(|| page, SIDE as u32, SIDE as u32);
             drop(scope);
             Self {
                 tree,

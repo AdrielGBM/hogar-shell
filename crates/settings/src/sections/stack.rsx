@@ -27,7 +27,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.stack")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_visible"))) value:$max_visible placeholder:"4"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.timeout_ms"))) value:$timeout placeholder:"3000"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.clear_threshold"))) value:$clear_threshold placeholder:"0.35"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_visible"))) value:max_visible placeholder:"4"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.timeout_ms"))) value:timeout placeholder:"3000"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.clear_threshold"))) value:clear_threshold placeholder:"0.35"
     save_row label:(Reactive::of(|| telar::t!("settings.save.stack"))) on_press:save

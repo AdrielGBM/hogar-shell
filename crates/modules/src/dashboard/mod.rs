@@ -309,7 +309,7 @@ mod tests {
 
     #[test]
     fn every_tab_has_a_label_a_glyph_and_a_stable_id() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         for tab in DashboardTab::ALL {
             assert!(!tab_label(tab).is_empty(), "{tab:?} has no label");
             assert!(!tab.icon().is_empty(), "{tab:?} has no glyph");
@@ -372,7 +372,7 @@ mod tests {
     /// The only kind of test that runs a surface's closures. Every page reads a service and the theme at once, which is the shape that panics on a re-entrant borrow, and none of it fires until something builds.
     #[test]
     fn the_chip_and_every_page_build() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::reset_layout_runtime();
         telar::set_theme(NordTheme::new());
         assert!(
@@ -407,7 +407,7 @@ mod tests {
     /// The weather page has a second shape: `[weather] enabled = false` means no service to subscribe to, and the page has to say so rather than subscribe to a producer that was switched off.
     #[test]
     fn the_weather_page_builds_with_the_service_switched_off() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::reset_layout_runtime();
         let theme = NordTheme::new();
         telar::set_theme(theme);
@@ -440,7 +440,7 @@ mod tests {
 
     /// Builds `instance`'s panel on a fresh runtime against `config`, then tears it down as a closing surface would.
     fn build_panel(instance: &str, config: Config) {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::reset_layout_runtime();
         telar::set_theme(NordTheme::new());
         let host = ui::preview::host_on(

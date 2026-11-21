@@ -7,7 +7,7 @@ use std::sync::Arc;
 use ui::scale::space;
 
 use telar::{
-    Children, Container, LayoutError, LayoutItem, LayoutStyle, Reactive, RectStyle, RwSignal,
+    Container, LayoutError, LayoutItem, LayoutStyle, Reactive, RectStyle, RwSignal,
     StyledContainer, signal,
 };
 
@@ -106,7 +106,6 @@ fn accent_row(accent: RwSignal<String>) -> Result<Box<dyn LayoutItem>, LayoutErr
             .tokens(Rc::<[&'static str]>::from(ACCENTS))
             .accepts(Rc::new(NordTheme::has_accent))
             .build(),
-        Children::default(),
     )
 }
 
@@ -150,7 +149,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(mode)
                 .options(MODES)
                 .build(),
-            Children::default(),
         )?,
         enum_row(
             EnumRowProps::props()
@@ -158,7 +156,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(variant)
                 .options(VARIANTS)
                 .build(),
-            Children::default(),
         )?,
         enum_row(
             EnumRowProps::props()
@@ -166,7 +163,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(fallback)
                 .options(BUILT_IN_THEMES)
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -174,7 +170,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(font_family)
                 .placeholder("(default)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -182,7 +177,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(radius)
                 .placeholder("(theme)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -190,7 +184,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(spacing)
                 .placeholder("(theme)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -198,7 +191,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(font_size)
                 .placeholder("(theme)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -206,7 +198,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(opacity)
                 .placeholder("1")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -214,7 +205,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(icon_size)
                 .placeholder("(theme)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -222,7 +212,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(icon_stroke)
                 .placeholder("(glyph)")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -230,7 +219,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(scale_rounding)
                 .placeholder("1")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -238,7 +226,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(scale_spacing)
                 .placeholder("1")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -246,7 +233,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(scale_font)
                 .placeholder("1")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -254,7 +240,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(scale_icon)
                 .placeholder("1")
                 .build(),
-            Children::default(),
         )?,
     ];
     for (weight, role) in weights.into_iter().zip(FontRole::ALL) {
@@ -297,7 +282,6 @@ pub(crate) fn theme_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 persist(&path, "theme", &value);
             }))
             .build(),
-        telar::Children::default(),
     )?;
     section(|| telar::t!("settings.section.theme"), rows, save, theme)
 }
@@ -363,7 +347,6 @@ pub(crate) fn icons_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(provider)
                 .placeholder("https://api.iconify.design")
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -371,7 +354,6 @@ pub(crate) fn icons_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(default_set)
                 .placeholder("lucide")
                 .build(),
-            Children::default(),
         )?,
         listed_row(
             Reactive::of(|| telar::t!("settings.field.app_icon_theme")),
@@ -402,7 +384,6 @@ pub(crate) fn icons_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 );
             }))
             .build(),
-        Children::default(),
     )?;
     section(|| telar::t!("settings.section.icons"), rows, save, theme)
 }
@@ -463,7 +444,6 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
                 .value(naming)
                 .placeholder("dusk")
                 .build(),
-            Children::default(),
         )?,
         Box::new(telar::Text::declaring(
             move || status.get(),
@@ -474,7 +454,7 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
     let save = telar_components::button(
         telar_components::ButtonProps::props()
             .label(Reactive::of(|| telar::t!("settings.presets.save")))
-            .on_press(Rc::new(move || {
+            .on_press(move || {
                 let name = naming.peek().trim().to_string();
                 if !presets::is_name(&name) {
                     status.set(telar::t!("settings.presets.bad_name"));
@@ -486,9 +466,8 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
                         .map(|()| telar::t!("settings.presets.saved", name = name)),
                 );
                 refresh();
-            }))
+            })
             .build(),
-        Children::default(),
     )?;
     section(
         || telar::t!("settings.section.theme_presets"),
@@ -529,7 +508,6 @@ pub(crate) fn theme_colors_section() -> Result<Box<dyn LayoutItem>, LayoutError>
                 .value(value)
                 .placeholder(config::theme::hex(resolved.token(token)))
                 .build(),
-            Children::default(),
         )?);
     }
 
@@ -553,7 +531,6 @@ pub(crate) fn theme_colors_section() -> Result<Box<dyn LayoutItem>, LayoutError>
                 });
             }))
             .build(),
-        telar::Children::default(),
     )?;
     section(
         || telar::t!("settings.section.theme_colors"),

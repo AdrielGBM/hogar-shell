@@ -1060,7 +1060,7 @@ mod tests {
     #[test]
     fn following_focus_moves_the_column_without_an_exit_or_an_entrance() {
         telar::reset_layout_runtime();
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::set_theme(Config::default().resolve_theme());
         let scope = telar::owner_scope();
         let desktops = published();

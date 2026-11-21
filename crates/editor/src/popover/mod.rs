@@ -27,9 +27,9 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, JustifyContent, LayoutError, LayoutItem, LayoutScrollArea,
-    LayoutStyle, OwnerId, RectStyle, RwSignal, SizeDimension, StyledContainer, Text, box_item,
-    effect, on_cleanup, register_transaction, signal, use_theme,
+    AlignItems, Container, JustifyContent, LayoutError, LayoutItem, LayoutScrollArea, LayoutStyle,
+    OwnerId, RectStyle, RwSignal, SizeDimension, StyledContainer, Text, box_item, effect,
+    on_cleanup, register_transaction, signal, use_theme,
 };
 
 use config::Edge;
@@ -536,9 +536,8 @@ fn card(
     let done = telar_components::button(
         telar_components::ButtonProps::props()
             .label(label!("editor.done"))
-            .on_press(Rc::new(move || open.set(false)))
+            .on_press(move || open.set(false))
             .build(),
-        Children::default(),
     )?;
     let header = Container::new(
         LayoutStyle::new()
@@ -588,7 +587,7 @@ fn card(
             (laid.width, laid.height),
             crate::host::usable(output.as_deref()),
         );
-        Some([1.0, 0.0, 0.0, 1.0, x - laid.x, y - laid.y])
+        Some(telar::Transform::translate(x - laid.x, y - laid.y))
     });
     Ok(Box::new(body))
 }

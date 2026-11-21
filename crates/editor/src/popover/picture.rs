@@ -107,7 +107,7 @@ fn tile(entry: Entry, picture: RwSignal<String>, theme: NordTheme) -> Built {
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Caption, theme.subtle)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
     let path = entry.path.display().to_string();

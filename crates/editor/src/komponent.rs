@@ -399,7 +399,7 @@ fn tree() -> Built {
             (laid.width, laid.height),
             crate::host::usable(output.as_deref()),
         );
-        Some([1.0, 0.0, 0.0, 1.0, x - laid.x, y - laid.y])
+        Some(telar::Transform::translate(x - laid.x, y - laid.y))
     });
     Ok(Box::new(crate::host::passthrough(
         crate::host::whole(),

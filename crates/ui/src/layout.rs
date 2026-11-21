@@ -4,7 +4,7 @@ use std::cell::RefCell;
 
 use telar::{
     AlignItems, Children, Color, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
-    SizeDimension, Slots, StyledContainer,
+    SizeDimension, StyledContainer,
 };
 
 use config::Align;
@@ -45,13 +45,12 @@ pub fn justify(align: Align) -> JustifyContent {
 
 /// `content` as the children of a component that builds them once, which is what a shell wrapped around one module's tree hands it.
 pub fn built_once(content: Box<dyn LayoutItem>) -> Children {
-    let mut slots = Slots::new();
-    slots.push(None, content);
-    let slots = RefCell::new(Some(slots));
+    let content = RefCell::new(Some(content));
     Children::new(move || {
-        slots
+        content
             .borrow_mut()
             .take()
+            .map(|content| vec![content])
             .ok_or_else(|| LayoutError::Engine("children built twice".into()))
     })
 }

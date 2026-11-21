@@ -574,7 +574,7 @@ impl ThemeConfig {
             .as_deref()
             .map(str::trim)
             .filter(|family| !family.is_empty())
-            .map(telar::FontFamily::from)
+            .map(telar::FontFamily::named)
     }
 
     /// Whether this config asks for a wallpaper-derived palette rather than a built-in one.

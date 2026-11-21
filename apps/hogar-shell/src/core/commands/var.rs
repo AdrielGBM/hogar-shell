@@ -148,10 +148,10 @@ mod tests {
         );
         assert_eq!(
             reply("var set cmd_test_tint #ff8800 --type color"),
-            "ok cmd_test_tint = #ff8800 (colour)"
+            "ok cmd_test_tint = #ff8800 (color)"
         );
         assert!(
-            reply("var set cmd_test_tint orange").starts_with("err `cmd_test_tint` is a colour")
+            reply("var set cmd_test_tint orange").starts_with("err `cmd_test_tint` is a color")
         );
         assert_eq!(
             reply("var set cmd_test_sizes 1, 2, 3 --type list:number"),

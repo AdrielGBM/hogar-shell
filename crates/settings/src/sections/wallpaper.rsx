@@ -36,9 +36,9 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.wallpaper")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.recursive"))) value:$recursive
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_entries"))) value:$max_entries placeholder:"2000"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.thumbnail_size"))) value:$thumbnail_size placeholder:"320"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.extensions"))) value:$extensions placeholder:"png, jpg"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.recursive"))) value:recursive
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_entries"))) value:max_entries placeholder:"2000"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.thumbnail_size"))) value:thumbnail_size placeholder:"320"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.extensions"))) value:extensions placeholder:"png, jpg"
     save_row label:(Reactive::of(|| telar::t!("settings.save.wallpaper"))) on_press:save

@@ -46,12 +46,10 @@ fn private_icon(item: &TrayItem) -> Option<String> {
 }
 
 fn pixmap_widget(pixmap: &Arc<Pixmap>, size: f32) -> Result<Box<dyn LayoutItem>, LayoutError> {
-    // The service guarantees `rgba` is exactly `width * height * 4`, which is what `ImageData::new` asserts.
-    let data = Arc::new(ImageData::new(
-        pixmap.rgba.clone(),
-        pixmap.width,
-        pixmap.height,
-    ));
+    let data = Arc::new(
+        ImageData::new(pixmap.rgba.clone(), pixmap.width, pixmap.height)
+            .expect("the tray service refuses a pixmap that is not width * height * 4 bytes"),
+    );
     Ok(Box::new(telar::Image::new(
         LayoutStyle::new().width(size).height(size).flex_shrink(0.0),
         move || data.clone(),
@@ -121,10 +119,7 @@ pub struct TrayIconProps {
     pub theme: NordTheme,
 }
 
-pub fn tray_icon(
-    props: TrayIconProps,
-    _children: telar::Children,
-) -> Result<Box<dyn LayoutItem>, LayoutError> {
+pub fn tray_icon(props: TrayIconProps) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let TrayIconProps {
         item,
         config,

@@ -38,11 +38,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.recorder")))
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.backend"))) value:$backend options:RECORDER_BACKENDS
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.audio"))) value:$audio
-    text_row label:(Reactive::of(|| telar::t!("settings.field.audio_device"))) value:$device placeholder:"default_output"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.fps"))) value:$fps placeholder:"60"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.file_name"))) value:$file_name placeholder:"recording_%Y-%m-%d_%H-%M-%S"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.notify"))) value:$notify
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_entries"))) value:$max_entries placeholder:"12"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.backend"))) value:backend options:RECORDER_BACKENDS
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.audio"))) value:audio
+    text_row label:(Reactive::of(|| telar::t!("settings.field.audio_device"))) value:device placeholder:"default_output"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.fps"))) value:fps placeholder:"60"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.file_name"))) value:file_name placeholder:"recording_%Y-%m-%d_%H-%M-%S"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.notify"))) value:notify
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_entries"))) value:max_entries placeholder:"12"
     save_row label:(Reactive::of(|| telar::t!("settings.save.recorder"))) on_press:save

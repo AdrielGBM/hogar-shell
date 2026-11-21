@@ -71,21 +71,21 @@ pub(crate) fn ended() {
     }
 }
 
-pub(crate) fn holding(grip: Grip) -> Rc<dyn Fn()> {
-    Rc::new(move || {
+pub(crate) fn holding(grip: Grip) -> impl Fn() + 'static {
+    move || {
         grip.hold();
         started();
-    })
+    }
 }
 
-pub(crate) fn letting_go(grip: Grip) -> Rc<dyn Fn(bool)> {
-    Rc::new(move |let_go| {
+pub(crate) fn letting_go(grip: Grip) -> impl Fn(bool) + 'static {
+    move |let_go| {
         ended();
         match let_go {
             true => grip.release(),
             false => grip.put_back(),
         }
-    })
+    }
 }
 
 /// A list that answers `now` until `frozen` is set and then keeps answering what it answered last, so the targets a gesture started on are not rebuilt under it by its own preview.

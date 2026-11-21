@@ -3,9 +3,7 @@
 use std::rc::Rc;
 use ui::descriptor::ModuleDescriptor;
 
-use telar::{
-    Children, Container, LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, signal,
-};
+use telar::{Container, LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, signal};
 
 use crate::form::*;
 use crate::table::*;
@@ -72,7 +70,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 .value(entry.variant)
                 .options(VARIANT_STYLES)
                 .build(),
-            Children::default(),
         )?);
         rows.push(text_row(
             TextRowProps::props()
@@ -80,7 +77,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 .value(entry.accent)
                 .placeholder("(theme)")
                 .build(),
-            Children::default(),
         )?);
         rows.push(enum_row(
             EnumRowProps::props()
@@ -88,7 +84,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 .value(entry.open)
                 .options(OPEN_MODES)
                 .build(),
-            Children::default(),
         )?);
         rows.push(text_row(
             TextRowProps::props()
@@ -96,7 +91,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 .value(entry.float_width)
                 .placeholder("(default)")
                 .build(),
-            Children::default(),
         )?);
         rows.push(text_row(
             TextRowProps::props()
@@ -104,7 +98,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 .value(entry.float_height)
                 .placeholder("(default)")
                 .build(),
-            Children::default(),
         )?);
         fields.push(entry);
     }
@@ -139,7 +132,6 @@ pub(crate) fn module_overrides_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 persist(&path, "modules", &overrides);
             }))
             .build(),
-        telar::Children::default(),
     )?;
     section(|| telar::t!("settings.section.modules"), rows, save, theme)
 }
@@ -210,11 +202,8 @@ pub(crate) fn battery_warnings_section() -> Result<Box<dyn LayoutItem>, LayoutEr
         telar_components::button(
             telar_components::ButtonProps::props()
                 .label(telar::Reactive::of(|| telar::t!("settings.list.add")))
-                .on_press(std::rc::Rc::new(move || {
-                    list.add(BatteryWarning::default())
-                }))
+                .on_press(move || list.add(BatteryWarning::default()))
                 .build(),
-            telar::Children::default(),
         )?
     };
 
@@ -232,7 +221,6 @@ pub(crate) fn battery_warnings_section() -> Result<Box<dyn LayoutItem>, LayoutEr
                 });
             }))
             .build(),
-        telar::Children::default(),
     )?;
 
     section(

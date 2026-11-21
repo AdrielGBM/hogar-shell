@@ -34,9 +34,9 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.tray")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.compact"))) value:$compact
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.recolour"))) value:$recolour
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.background"))) value:$background
-    text_row label:(Reactive::of(|| telar::t!("settings.field.hidden"))) value:$hidden placeholder:"steam_app_*"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.compact"))) value:compact
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.recolour"))) value:recolour
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.background"))) value:background
+    text_row label:(Reactive::of(|| telar::t!("settings.field.hidden"))) value:hidden placeholder:"steam_app_*"
     save_row label:(Reactive::of(|| telar::t!("settings.save.tray"))) on_press:save

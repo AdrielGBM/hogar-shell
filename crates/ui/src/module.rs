@@ -160,8 +160,10 @@ mod tests {
             let label = Container::new(LayoutStyle::new().width(LABEL).height(20.0), vec![])
                 .expect("the label builds");
             let chip = module_shell(
-                ModuleShellProps::props().elastic(elastic).build(),
-                crate::layout::built_once(Box::new(label)),
+                ModuleShellProps::props()
+                    .elastic(elastic)
+                    .children(crate::layout::built_once(Box::new(label)))
+                    .build(),
             )
             .expect("the chip builds");
             let rect = track_layout(chip.layout_node()).expect("the chip registers its rect");
@@ -211,8 +213,8 @@ mod tests {
                     .variant(variant)
                     .rest(rest)
                     .accent(accent)
+                    .children(crate::layout::built_once(Box::new(label)))
                     .build(),
-                crate::layout::built_once(Box::new(label)),
             )
             .expect("the chip builds");
             let page = Container::new(

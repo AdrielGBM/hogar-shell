@@ -38,9 +38,9 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.paths")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.wallpapers"))) value:$wallpapers placeholder:wallpapers_hint
-    text_row label:(Reactive::of(|| telar::t!("settings.field.lyrics"))) value:$lyrics placeholder:lyrics_hint
-    text_row label:(Reactive::of(|| telar::t!("settings.field.recordings"))) value:$recordings placeholder:recordings_hint
-    text_row label:(Reactive::of(|| telar::t!("settings.field.screenshots"))) value:$screenshots placeholder:screenshots_hint
-    text_row label:(Reactive::of(|| telar::t!("settings.field.assets"))) value:$assets
+    text_row label:(Reactive::of(|| telar::t!("settings.field.wallpapers"))) value:wallpapers placeholder:wallpapers_hint
+    text_row label:(Reactive::of(|| telar::t!("settings.field.lyrics"))) value:lyrics placeholder:lyrics_hint
+    text_row label:(Reactive::of(|| telar::t!("settings.field.recordings"))) value:recordings placeholder:recordings_hint
+    text_row label:(Reactive::of(|| telar::t!("settings.field.screenshots"))) value:screenshots placeholder:screenshots_hint
+    text_row label:(Reactive::of(|| telar::t!("settings.field.assets"))) value:assets
     save_row label:(Reactive::of(|| telar::t!("settings.save.paths"))) on_press:save

@@ -604,7 +604,7 @@ mod tests {
 
     #[test]
     fn a_row_says_how_it_is_secured_and_where() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let saved = detail_line(&point("home", Security::Wpa3, true));
         assert!(saved.contains("WPA3") && saved.contains("5 GHz") && saved.contains("Saved"));
 

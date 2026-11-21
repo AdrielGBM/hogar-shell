@@ -25,11 +25,11 @@
     "telar": {
       "flake": false,
       "locked": {
-        "lastModified": 1792721439,
-        "narHash": "sha256-h6FWypZ4CY30wZ5Y/as2QQKtSb4Ve9McNuAeagh1BIk=",
+        "lastModified": 1795301216,
+        "narHash": "sha256-67Ksy6RaSkOGRupWmfpMN7ohAyDkW5I7EQHET2i2d6Y=",
         "ref": "refs/heads/dev",
-        "rev": "daf41b966063a603a046c0f9b803f47a4f3e6597",
-        "revCount": 1207,
+        "rev": "ac003d45ff49b1175f20d9414f5dde6010f7bd4a",
+        "revCount": 1558,
         "type": "git",
         "url": "file:///home/adrielgbm/projects/code/telar"
       },

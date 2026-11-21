@@ -1630,8 +1630,8 @@ pub(crate) fn chip_shell(
                 .on_scroll(wheel)
                 .drag_open(look.drag_open)
                 .placement(Some(Placement::new(at.clone())))
+                .children(built_once(content))
                 .build(),
-            built_once(content),
         )
     })
 }
@@ -2046,8 +2046,8 @@ mod tests {
                 .radius(8.0)
                 .square(true)
                 .on_press(Some(Rc::new(move || sink.set(true)) as Rc<dyn Fn()>))
+                .children(built_once(dummy(&test_host(Edge::Top)).unwrap()))
                 .build(),
-            built_once(dummy(&test_host(Edge::Top)).unwrap()),
         )
         .unwrap();
         let mut wrapped = chip_wrapper(

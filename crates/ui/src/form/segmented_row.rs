@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use telar::{Children, Reactive, RwSignal, effect, signal};
+use telar::{Reactive, RwSignal, effect, signal};
 
 use crate::descriptor::Built;
 use crate::form::labelled::labelled;
@@ -17,13 +17,13 @@ pub struct SegmentedRowProps {
     pub options: Rc<[&'static str]>,
 }
 
-pub fn segmented_row(props: SegmentedRowProps, _children: Children) -> Built {
+pub fn segmented_row(props: SegmentedRowProps) -> Built {
     let SegmentedRowProps {
         label,
         value,
         options,
     } = props;
-    let picked = option_index(value, Rc::clone(&options));
+    let picked = option_index(value, Rc::clone(&options), |at| at);
     let picking = Rc::clone(&options);
     let seeded = std::cell::Cell::new(false);
     effect(move || {
@@ -39,7 +39,6 @@ pub fn segmented_row(props: SegmentedRowProps, _children: Children) -> Built {
             .selected(picked)
             .color(Reactive::of(move || theme.accent))
             .build(),
-        Children::default(),
     )?;
     labelled(label, tabs)
 }

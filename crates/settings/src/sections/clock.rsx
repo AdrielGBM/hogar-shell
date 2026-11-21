@@ -40,8 +40,8 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.clock")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.twelve_hour"))) value:$twelve_hour
-    text_row label:(Reactive::of(|| telar::t!("settings.field.time_format"))) value:$format placeholder:"%H:%M:%S"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_date"))) value:$show_date
-    text_row label:(Reactive::of(|| telar::t!("settings.field.date_format"))) value:$date_format placeholder:"%a %d %b"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.twelve_hour"))) value:twelve_hour
+    text_row label:(Reactive::of(|| telar::t!("settings.field.time_format"))) value:format placeholder:"%H:%M:%S"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_date"))) value:show_date
+    text_row label:(Reactive::of(|| telar::t!("settings.field.date_format"))) value:date_format placeholder:"%a %d %b"
     save_row label:(Reactive::of(|| telar::t!("settings.save.clock"))) on_press:save

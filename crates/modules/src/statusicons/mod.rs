@@ -267,7 +267,7 @@ mod tests {
     /// The icon a typo costs used to go without a word — the cluster just drew one fewer — so it is reported at the entry that caused it, and the ones the cluster does draw are not.
     #[test]
     fn a_typo_is_reported_where_it_is_listed() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let config = StatusIconsConfig {
             icons: vec!["volume".into(), "nonesuch".into(), "battery".into()],
             ..StatusIconsConfig::default()
@@ -321,7 +321,7 @@ mod tests {
             StatusIcon::Num,
         ] {
             assert!(
-                icon(which, fg, NordTheme::new(), 16.0.into()).is_ok(),
+                icon(which, fg, NordTheme::new(), Reactive::Const(16.0)).is_ok(),
                 "'{}' builds",
                 which.as_str()
             );

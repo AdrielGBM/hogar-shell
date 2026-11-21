@@ -1,8 +1,8 @@
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, LayoutItem, LayoutStyle, ReactiveList, ReadSignal, SizeDimension, Text,
-    box_item, use_theme,
+    AlignItems, LayoutItem, LayoutStyle, ReactiveList, ReadSignal, SizeDimension, Text, box_item,
+    use_theme,
 };
 
 use config::theme::{FontRole, NordTheme};
@@ -51,9 +51,8 @@ pub fn named_list(
             telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(telar::Reactive::of(move || said()))
-                    .on_press(Rc::new(move || act(&name)))
+                    .on_press(move || act(&name))
                     .build(),
-                Children::default(),
             )
         };
         Ok(box_item(telar::Container::new(

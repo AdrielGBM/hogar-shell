@@ -29,8 +29,8 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.bluetooth")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.scan_on_open"))) value:$scan_on_open
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_devices"))) value:$max_devices placeholder:"12"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_unnamed"))) value:$show_unnamed
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.scan_on_open"))) value:scan_on_open
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_devices"))) value:max_devices placeholder:"12"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_unnamed"))) value:show_unnamed
     save_row label:(Reactive::of(|| telar::t!("settings.save.bluetooth"))) on_press:save

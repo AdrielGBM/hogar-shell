@@ -33,9 +33,9 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.utilities")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.toggles"))) value:$toggles placeholder:"wifi, bluetooth, mic, dnd"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_capture"))) value:$show_capture
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_recordings"))) value:$show_recordings
-    text_row label:(Reactive::of(|| telar::t!("settings.field.columns"))) value:$columns placeholder:"4"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.window_preview_ms"))) value:$preview placeholder:"1000"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.toggles"))) value:toggles placeholder:"wifi, bluetooth, mic, dnd"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_capture"))) value:show_capture
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_recordings"))) value:show_recordings
+    text_row label:(Reactive::of(|| telar::t!("settings.field.columns"))) value:columns placeholder:"4"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.window_preview_ms"))) value:preview placeholder:"1000"
     save_row label:(Reactive::of(|| telar::t!("settings.save.utilities"))) on_press:save

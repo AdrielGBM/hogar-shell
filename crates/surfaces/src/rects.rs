@@ -300,7 +300,7 @@ mod tests {
         let seen = Rc::new(RefCell::new(Vec::new()));
         let heard = Rc::clone(&seen);
         let reading = node.clone();
-        let _reader = telar::effect(move || heard.borrow_mut().push(rect(&reading)));
+        telar::effect(move || heard.borrow_mut().push(rect(&reading)));
 
         let built = telar::owner_scope();
         let owner = built.id();

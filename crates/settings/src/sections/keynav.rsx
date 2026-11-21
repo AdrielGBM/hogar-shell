@@ -15,5 +15,5 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.keynav")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.vim"))) value:$vim
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.vim"))) value:vim
     save_row label:(Reactive::of(|| telar::t!("settings.save.keynav"))) on_press:save

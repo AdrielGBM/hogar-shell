@@ -72,7 +72,7 @@ pub(crate) fn with_offset(
     })
     .with_transform(move |_rect| {
         let dx = offset.get();
-        (dx != 0.0).then_some([1.0, 0.0, 0.0, 1.0, dx, 0.0])
+        (dx != 0.0).then_some(telar::Transform::translate(dx, 0.0))
     })
     .with_opacity(move || 1.0 - (fade.get().abs() / threshold).clamp(0.0, 0.85))
 }

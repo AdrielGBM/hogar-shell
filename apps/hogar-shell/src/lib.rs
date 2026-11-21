@@ -81,7 +81,7 @@ fn preview_window() -> telar::AppConfig {
 /// The family every surface this shell opens starts in, before its own tree sets it from the config it is drawn with and follows that config's reloads and previews from then on.
 fn surface_fonts(config: &Config) -> telar::AppConfig {
     telar::AppConfig {
-        font_family: config.theme.font_family.clone(),
+        font_family: config.theme.family(),
         ..telar::AppConfig::default()
     }
 }
@@ -120,12 +120,7 @@ pub enum Layouts {
 
 pub fn run(layouts: Layouts) {
     // `cargo telar preview`/`test` has to answer while a shell is already up, so this precedes the single-instance check below — it opens no surface and takes no bus name.
-    if telar::dev_entry(
-        previews,
-        preview_window(),
-        seed_preview_world,
-        telar::preview::host::PreviewApp::new,
-    ) {
+    if telar::dev_entry(previews, preview_window(), seed_preview_world) {
         return;
     }
     Reach::of(None).open();
@@ -1027,7 +1022,7 @@ mod reloader_tests {
 
     /// A config directory holding `SAVED`, with a monitor override naming a module nobody has — a problem in a file the edits below never touch — and the reload path as a startup from it leaves it, with this thread's notice fresh.
     fn started(name: &str) -> (PathBuf, Reloader) {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         check::fresh_notice();
         ui::descriptor::install(crate::core::modules::MODULES);
         let dir = util::paths::isolated_root()
@@ -1236,9 +1231,9 @@ mod i18n_tests {
     /// The shell's own catalog resolves, and a locale switch changes what it answers. The modules' catalogs are checked in their own crate — a `t!` key is resolved against the catalog of the crate that writes it.
     #[test]
     fn catalog_translates_and_switches() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert_eq!(telar::t!("notice.error_title"), "Configuration not applied");
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert_eq!(telar::t!("notice.error_title"), "Configuración no aplicada");
     }
 }
@@ -1367,7 +1362,7 @@ mod lock_layer_tests {
         );
 
         telar::reset_layout_runtime();
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let app = modules::lock::LockApp {
             config: Some(config),
             output: None,

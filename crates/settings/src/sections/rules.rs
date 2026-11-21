@@ -24,21 +24,15 @@ pub(crate) fn rules_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
     crate::form_section::form_section(
         crate::form_section::FormSectionProps::props()
             .title(telar::Reactive::of(|| telar::t!("settings.section.rules")))
-            .build(),
-        telar::Children::new({
-            let rows = std::cell::RefCell::new(Some(rows));
-            move || {
-                let mut slots = telar::Slots::new();
-                let built = rows
-                    .borrow_mut()
-                    .take()
-                    .ok_or_else(|| LayoutError::Engine("rule rows built twice".into()))?;
-                for row in built {
-                    slots.push(None, row);
+            .children(telar::Children::new({
+                let rows = std::cell::RefCell::new(Some(rows));
+                move || {
+                    rows.borrow_mut()
+                        .take()
+                        .ok_or_else(|| LayoutError::Engine("rule rows built twice".into()))
                 }
-                Ok(slots)
-            }
-        }),
+            }))
+            .build(),
     )
 }
 
@@ -63,7 +57,6 @@ fn reading(label: String, value: String) -> Result<Box<dyn LayoutItem>, LayoutEr
             .label(telar::Reactive::of(move || label.clone()))
             .value(telar::Reactive::of(move || value.clone()))
             .build(),
-        telar::Children::default(),
     )
 }
 

@@ -111,6 +111,7 @@ where
             std::sync::Arc::new(telar::NoPaths),
             "hogar-shell",
             crate::platform::surface_fonts_for_lock(),
+            telar::SurfaceConventions::default(),
         )
     });
     LOCK_QUEUE.with(|queue| {

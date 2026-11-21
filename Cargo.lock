@@ -2807,13 +2807,14 @@ dependencies = [
 
 [[package]]
 name = "telar"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "ctor",
  "libc",
  "raw-window-handle",
  "serde",
  "serde_json",
+ "telar-fs-atomic",
  "telar-geometry-core",
  "telar-i18n-core",
  "telar-layout-core",
@@ -2842,7 +2843,7 @@ dependencies = [
 
 [[package]]
 name = "telar-components"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar",
  "web-time",
@@ -2850,38 +2851,46 @@ dependencies = [
 
 [[package]]
 name = "telar-dynamic"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "sha2 0.11.1",
  "telar",
- "tempfile",
  "tracing",
 ]
 
 [[package]]
 name = "telar-expression"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar",
 ]
 
 [[package]]
+name = "telar-fs-atomic"
+version = "0.2.4"
+dependencies = [
+ "tempfile",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "telar-geometry-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-wire-core",
 ]
 
 [[package]]
 name = "telar-i18n-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-reactive-core",
+ "telar-semantics-core",
 ]
 
 [[package]]
 name = "telar-icons-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde",
  "serde_json",
@@ -2889,9 +2898,10 @@ dependencies = [
 
 [[package]]
 name = "telar-layout-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rustc-hash 2.1.3",
+ "slotmap",
  "taffy",
  "telar-geometry-core",
  "telar-i18n-core",
@@ -2900,7 +2910,7 @@ dependencies = [
 
 [[package]]
 name = "telar-layout-reactive"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rustc-hash 2.1.3",
  "telar-geometry-core",
@@ -2912,7 +2922,7 @@ dependencies = [
 
 [[package]]
 name = "telar-macros"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "prettyplease",
  "proc-macro2",
@@ -2923,7 +2933,7 @@ dependencies = [
 
 [[package]]
 name = "telar-motion-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-geometry-core",
  "telar-preferences-core",
@@ -2934,20 +2944,22 @@ dependencies = [
 
 [[package]]
 name = "telar-platform-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "raw-window-handle",
+ "serde",
  "telar-geometry-core",
  "telar-reactive-local",
  "telar-semantics-core",
  "telar-wire-core",
  "thiserror 2.0.20",
  "tracing",
+ "web-time",
 ]
 
 [[package]]
 name = "telar-platform-headless"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "raw-window-handle",
  "telar-platform-core",
@@ -2956,7 +2968,7 @@ dependencies = [
 
 [[package]]
 name = "telar-preferences-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-platform-core",
  "telar-reactive-core",
@@ -2964,18 +2976,21 @@ dependencies = [
 
 [[package]]
 name = "telar-project"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde",
  "serde_json",
+ "telar-fs-atomic",
  "telar-icons-core",
- "tempfile",
+ "telar-platform-core",
+ "telar-renderer-core",
+ "telar-semantics-core",
  "toml",
 ]
 
 [[package]]
 name = "telar-reactive-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rustc-hash 2.1.3",
  "slotmap",
@@ -2988,11 +3003,11 @@ dependencies = [
 
 [[package]]
 name = "telar-reactive-local"
-version = "0.2.3"
+version = "0.2.4"
 
 [[package]]
 name = "telar-renderer-assets"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "resvg",
  "rustc-hash 2.1.3",
@@ -3004,7 +3019,7 @@ dependencies = [
 
 [[package]]
 name = "telar-renderer-cache"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "clru",
  "rustc-hash 2.1.3",
@@ -3014,7 +3029,7 @@ dependencies = [
 
 [[package]]
 name = "telar-renderer-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "bytemuck",
  "icu_casemap",
@@ -3035,7 +3050,7 @@ dependencies = [
 
 [[package]]
 name = "telar-renderer-hardware"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "bytemuck",
  "js-sys",
@@ -3044,12 +3059,12 @@ dependencies = [
  "pollster",
  "raw-window-handle",
  "rustc-hash 2.1.3",
+ "telar-fs-atomic",
  "telar-geometry-core",
  "telar-reactive-local",
  "telar-renderer-cache",
  "telar-renderer-core",
  "telar-renderer-text",
- "tempfile",
  "tracing",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -3059,7 +3074,7 @@ dependencies = [
 
 [[package]]
 name = "telar-renderer-software"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "memmap2",
  "ndk",
@@ -3082,7 +3097,7 @@ dependencies = [
 
 [[package]]
 name = "telar-renderer-text"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "cosmic-text",
  "etagere",
@@ -3100,16 +3115,19 @@ dependencies = [
 
 [[package]]
 name = "telar-semantics-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
+ "icu_locale_core",
+ "serde",
  "telar-wire-core",
 ]
 
 [[package]]
 name = "telar-services-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rustc-hash 2.1.3",
+ "telar-fs-atomic",
  "telar-geometry-core",
  "telar-platform-core",
  "telar-reactive-core",
@@ -3117,14 +3135,13 @@ dependencies = [
  "telar-renderer-core",
  "telar-semantics-core",
  "telar-wire-core",
- "tempfile",
  "thiserror 2.0.20",
  "tracing",
 ]
 
 [[package]]
 name = "telar-theme-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-geometry-core",
  "telar-preferences-core",
@@ -3134,7 +3151,7 @@ dependencies = [
 
 [[package]]
 name = "telar-ui-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rustc-hash 2.1.3",
  "telar-geometry-core",
@@ -3158,7 +3175,7 @@ dependencies = [
 
 [[package]]
 name = "telar-ui-tree"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "telar-geometry-core",
  "telar-layout-reactive",
@@ -3171,7 +3188,7 @@ dependencies = [
 
 [[package]]
 name = "telar-wire-core"
-version = "0.2.3"
+version = "0.2.4"
 
 [[package]]
 name = "tempfile"

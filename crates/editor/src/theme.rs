@@ -6,8 +6,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use telar::{
-    Children, Container, JustifyContent, LayoutItem, LayoutStyle, ReactiveList, RwSignal, Text,
-    box_item, detached, effect, memo, signal, use_theme,
+    Container, JustifyContent, LayoutItem, LayoutStyle, ReactiveList, RwSignal, Text, box_item,
+    detached, effect, memo, signal, use_theme,
 };
 
 use config::presets;
@@ -571,9 +571,8 @@ fn buttons(open: RwSignal<bool>, cancel: impl Fn() + 'static) -> Built {
         telar_components::button(
             telar_components::ButtonProps::props()
                 .label(label)
-                .on_press(press)
+                .on_press(move || press())
                 .build(),
-            Children::default(),
         )
     };
     Ok(box_item(Container::new(

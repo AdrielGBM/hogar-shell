@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use platform_wayland::KeyboardMode;
 use telar::{
-    AvailableSpace, Children, Component, Container, ErrorBoundary, Event, EventResult, LayoutError,
+    AvailableSpace, Component, Container, ErrorBoundary, Event, EventResult, LayoutError,
     LayoutItem, LayoutStyle, PointerButton, PointerSource, ScrollDelta, SizeDimension,
     compute_layout,
 };
@@ -563,7 +563,7 @@ pub struct PanelProps {
     pub host: Host,
 }
 
-pub fn panel(props: PanelProps, _children: Children) -> Built {
+pub fn panel(props: PanelProps) -> Built {
     build_panel(&props.host)
 }
 

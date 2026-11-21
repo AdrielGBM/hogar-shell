@@ -84,7 +84,7 @@ fn rig_across(
         special: None,
     });
     telar::reset_layout_runtime();
-    telar::set_locale("en");
+    telar::set_locale(telar::locale_tag!("en"));
     telar::set_theme(Config::default().resolve_theme());
     let dir = util::paths::isolated_root()
         .expect("a test process resolves under its scratch root")
@@ -151,18 +151,21 @@ fn rig_across(
 pub(crate) fn card_of(tree: &telar::ComponentList) -> telar::Rect {
     let surface = telar::use_theme::<config::theme::NordTheme>().surface;
     let mut found = Vec::new();
-    telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
-        if let telar::DrawCommand::Rect { rect, style } = command
-            && style.fill == Some(telar::Paint::Solid(surface))
-        {
-            found.push(telar::Rect::new(
-                a * rect.x + c * rect.y + e,
-                b * rect.x + d * rect.y + f,
-                rect.width,
-                rect.height,
-            ));
-        }
-    });
+    telar::for_each_with_matrix(
+        &tree.commands(),
+        |command, telar::Transform { a, b, c, d, e, f }| {
+            if let telar::DrawCommand::Rect { rect, style } = command
+                && style.fill == Some(telar::Paint::Solid(surface))
+            {
+                found.push(telar::Rect::new(
+                    a * rect.x + c * rect.y + e,
+                    b * rect.x + d * rect.y + f,
+                    rect.width,
+                    rect.height,
+                ));
+            }
+        },
+    );
     found
         .into_iter()
         .max_by(|a, b| a.height.total_cmp(&b.height))
@@ -213,7 +216,7 @@ pub(crate) fn enter(layer: LayerKind) -> DismissRegistration {
 pub(crate) fn enter_on(layer: LayerKind, output: &str) -> DismissRegistration {
     mode::enter_as(layer, Some(output), &compositor()).expect("the mode opens");
     let id = crate::host::transient_id(output);
-    DismissRegistration::new(Rc::new(move || transient::close(&id)))
+    DismissRegistration::new(move || transient::close(&id))
 }
 
 /// Lays `node` out over a window of `size` as the runner does each frame, until it settles: a card takes the height its rows were laid out at, which is known only once they are.
@@ -525,16 +528,19 @@ impl Page {
     /// Where the text `wanted` is drawn, a little inside its start.
     pub(crate) fn at(&self, wanted: &str) -> (f32, f32) {
         let mut found = None;
-        telar::for_each_with_matrix(&self.0.commands(), |command, [a, b, c, d, e, f]| {
-            if let telar::DrawCommand::Text { text, rect, .. } = command
-                && text.to_string() == wanted
-            {
-                found = Some((
-                    a * (rect.x + 2.0) + c * (rect.y + rect.height / 2.0) + e,
-                    b * (rect.x + 2.0) + d * (rect.y + rect.height / 2.0) + f,
-                ));
-            }
-        });
+        telar::for_each_with_matrix(
+            &self.0.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let telar::DrawCommand::Text { text, rect, .. } = command
+                    && text.to_string() == wanted
+                {
+                    found = Some((
+                        a * (rect.x + 2.0) + c * (rect.y + rect.height / 2.0) + e,
+                        b * (rect.x + 2.0) + d * (rect.y + rect.height / 2.0) + f,
+                    ));
+                }
+            },
+        );
         found.unwrap_or_else(|| panic!("{wanted:?} is drawn"))
     }
 }
@@ -615,19 +621,22 @@ impl Card {
     pub(crate) fn texts(&self) -> Vec<(String, telar::Rect)> {
         self.lay_out();
         let mut found = Vec::new();
-        telar::for_each_with_matrix(&self.tree.commands(), |command, [a, b, c, d, e, f]| {
-            if let telar::DrawCommand::Text { text, rect, .. } = command {
-                found.push((
-                    text.to_string(),
-                    telar::Rect::new(
-                        a * rect.x + c * rect.y + e,
-                        b * rect.x + d * rect.y + f,
-                        rect.width,
-                        rect.height,
-                    ),
-                ));
-            }
-        });
+        telar::for_each_with_matrix(
+            &self.tree.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let telar::DrawCommand::Text { text, rect, .. } = command {
+                    found.push((
+                        text.to_string(),
+                        telar::Rect::new(
+                            a * rect.x + c * rect.y + e,
+                            b * rect.x + d * rect.y + f,
+                            rect.width,
+                            rect.height,
+                        ),
+                    ));
+                }
+            },
+        );
         found
     }
 

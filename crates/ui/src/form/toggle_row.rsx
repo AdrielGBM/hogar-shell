@@ -14,5 +14,5 @@ record_field(&value);
 let label = props.label;
 
 [view]
-field_row label:(Reactive::of(move || label.get()))
-    toggle checked:$value color:$theme.accent
+field_row label:label
+    toggle checked:value color:$theme.accent

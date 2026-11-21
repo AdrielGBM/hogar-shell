@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use telar::{AlignItems, Children, Container, LayoutStyle, Reactive, RwSignal, box_item, signal};
+use telar::{AlignItems, Container, LayoutStyle, Reactive, RwSignal, box_item, signal};
 
 use crate::descriptor::Built;
 use crate::form::labelled::labelled;
@@ -27,7 +27,7 @@ pub struct ScrubRowProps {
     pub stepper: bool,
 }
 
-pub fn scrub_row(props: ScrubRowProps, _children: Children) -> Built {
+pub fn scrub_row(props: ScrubRowProps) -> Built {
     let ScrubRowProps {
         label,
         value,
@@ -40,8 +40,7 @@ pub fn scrub_row(props: ScrubRowProps, _children: Children) -> Built {
     record_field(&value);
     let mut field = telar_components::ScrubFieldProps::props()
         .value(value)
-        .min(min)
-        .max(max)
+        .range(min..=max)
         .step(step);
     if integer {
         field = field
@@ -55,19 +54,14 @@ pub fn scrub_row(props: ScrubRowProps, _children: Children) -> Built {
                     .map(f32::round)
             }));
     }
-    let mut controls = vec![telar_components::scrub_field(
-        field.build(),
-        Children::default(),
-    )?];
+    let mut controls = vec![telar_components::scrub_field(field.build())?];
     if stepper {
         controls.push(telar_components::stepper(
             telar_components::StepperProps::props()
                 .value(value)
-                .min(min.max(f32::MIN))
-                .max(max.min(f32::MAX))
+                .range(min.max(f32::MIN)..=max.min(f32::MAX))
                 .step(step)
                 .build(),
-            Children::default(),
         )?);
     }
     let row = Container::new(

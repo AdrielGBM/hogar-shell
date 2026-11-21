@@ -22,5 +22,5 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.panels")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.drag_threshold"))) value:$drag_threshold placeholder:"48"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.drag_threshold"))) value:drag_threshold placeholder:"48"
     save_row label:(Reactive::of(|| telar::t!("settings.save.panels"))) on_press:save

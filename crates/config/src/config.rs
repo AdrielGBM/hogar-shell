@@ -155,18 +155,16 @@ impl Config {
     }
 
     /// The effective UI language (BCP-47 tag): the `[general] language` override, else the shipped locale that best matches the environment's, else the catalog's default. Each surface applies it via `telar::set_locale` when it builds.
-    pub fn language(&self) -> String {
+    pub fn language(&self) -> telar::LocaleTag {
+        let catalog = &crate::__rsx_i18n::CATALOG;
         let configured = self.general.language.trim();
         if !configured.is_empty() {
-            return configured.to_string();
+            return telar::LocaleTag::parse(configured)
+                .unwrap_or_else(|_| catalog.default_locale.clone());
         }
-        let catalog = &crate::__rsx_i18n::CATALOG;
-        telar::negotiate_locale(
-            &telar::system_locales_from_env(),
-            catalog.locales,
-            catalog.default_locale,
-        )
-        .to_string()
+        telar::negotiate_locale(&telar::system_locales_from_env(), catalog.locales)
+            .unwrap_or(&catalog.default_locale)
+            .clone()
     }
 
     /// How `module` is presented: its `[modules.<id>]` table with an instance's own `options` over it (TA-2), so a chip, the panel it opens and the card it shows on hover are all dressed and sized by one answer.

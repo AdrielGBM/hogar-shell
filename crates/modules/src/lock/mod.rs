@@ -11,7 +11,7 @@ use std::sync::Arc;
 use ui::scale::space;
 
 use telar::{
-    AlignItems, App, BorderRadius, Color, Component, Container, Input, JustifyContent, LayoutError,
+    AlignItems, App, BorderRadius, Color, Container, Input, JustifyContent, LayoutError,
     LayoutItem, LayoutStyle, RectStyle, SizeDimension, StyledContainer, Text, WindowConfig,
     box_item, reset_layout_runtime, set_theme, signal, use_theme,
 };
@@ -25,7 +25,6 @@ use layout::{
 use services::lock::{self, LockState, Method, Screen};
 use surfaces::area::Surround;
 use surfaces::layer_window::Reserved;
-use telar::WindowRoot;
 use ui::host::Audience;
 use util::report::Report;
 
@@ -113,7 +112,7 @@ pub struct LockApp {
 }
 
 impl App for LockApp {
-    fn root(&self) -> Box<dyn Component> {
+    fn root(&self) -> Box<dyn LayoutItem> {
         reset_layout_runtime();
         let config = self
             .config
@@ -230,18 +229,14 @@ fn fallen_back(theme: NordTheme, why: String) -> Result<Box<dyn LayoutItem>, Lay
     )?))
 }
 
-fn mount(screen: impl FnOnce() -> Result<Box<dyn LayoutItem>, LayoutError>) -> Box<dyn Component> {
-    match screen().and_then(WindowRoot::wrapping) {
-        Ok(root) => Box::new(root),
+fn mount(screen: impl FnOnce() -> Result<Box<dyn LayoutItem>, LayoutError>) -> Box<dyn LayoutItem> {
+    match screen() {
+        Ok(root) => root,
         Err(err) => {
             tracing::error!("lock screen failed to build, mounting the minimal lock: {err}");
             reset_layout_runtime();
             // Fixed code a test builds: if even this fails no field can exist in this process, and dying leaves the compositor holding the lock for whatever takes it next.
-            Box::new(
-                minimal_screen(Prompting::Live)
-                    .and_then(WindowRoot::wrapping)
-                    .expect("minimal lock failed to build"),
-            )
+            minimal_screen(Prompting::Live).expect("minimal lock failed to build")
         }
     }
 }
@@ -665,8 +660,8 @@ pub fn offered_methods(config: &Config) -> Vec<Method> {
 #[cfg(test)]
 mod tests {
     use telar::{
-        AvailableSpace, ComponentList, DrawCommand, Event, EventResult, Key, ModifiersState,
-        compute_layout,
+        AvailableSpace, Component, ComponentList, DrawCommand, Event, EventResult, Key,
+        ModifiersState, compute_layout,
     };
 
     use config::{LockConfig, NotificationDetail};
@@ -948,7 +943,7 @@ mod tests {
 
     fn seed(config: &Arc<Config>) {
         telar::reset_layout_runtime();
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::set_theme(config.resolve_theme());
     }
 
@@ -1131,9 +1126,9 @@ mod tests {
                 lock: None,
             };
             telar::reset_layout_runtime();
-            telar::set_locale("en");
+            telar::set_locale(telar::locale_tag!("en"));
             let mounted = app.root();
-            let tree = ComponentList::new(mounted);
+            let tree = ComponentList::new(telar::WindowRoot::new(mounted));
             let shown: Vec<String> = text_of(&tree.commands().clone());
             assert!(
                 shown.iter().any(|text| text == &telar::t!("lock.password")),
@@ -1154,8 +1149,8 @@ mod tests {
             lock: None,
         };
         telar::reset_layout_runtime();
-        telar::set_locale("en");
-        let tree = ComponentList::new(app.root());
+        telar::set_locale(telar::locale_tag!("en"));
+        let tree = ComponentList::new(telar::WindowRoot::new(app.root()));
         let password = telar::t!("lock.password");
         let family = tree
             .commands()

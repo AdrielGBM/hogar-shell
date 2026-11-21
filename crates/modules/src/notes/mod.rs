@@ -1,12 +1,12 @@
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::rc::Rc;
 use std::time::Duration;
 
 use platform_wayland::timeout;
 use telar::{
-    AlignItems, Container, Effect, Input, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
-    NodeId, ReactiveList, ReadSignal, Rect, RectStyle, RwSignal, SizeDimension, StyledContainer,
-    Text, TextArea, box_item, effect, signal, track_layout, use_theme,
+    AlignItems, Container, Input, JustifyContent, LayoutError, LayoutItem, LayoutStyle, NodeId,
+    ReactiveList, ReadSignal, Rect, RectStyle, RwSignal, SizeDimension, StyledContainer, Text,
+    TextArea, box_item, effect, signal, track_layout, use_theme,
 };
 
 use config::theme::{FontRole, NordTheme};
@@ -19,12 +19,11 @@ use ui::scale::{corner, space};
 /// How long after the last edit to a note before it is written to disk (trailing-edge debounce).
 const SAVE_DEBOUNCE: Duration = Duration::from_millis(400);
 
-/// Panel-wide state. `notes` holds only plain data — never nested signals, since a signal that stored other signals in its value would re-enter the reactive runtime's borrow when the surface tears down (dropping the value while `drop_signal` holds the borrow). Each note's editable fields are per-card signals owned by the card's widgets; a card's sync effect (parked in `effects` for the panel's lifetime) mirrors those edits back into `notes` and schedules a save.
+/// Panel-wide state. `notes` holds only plain data — never nested signals, since a signal that stored other signals in its value would re-enter the reactive runtime's borrow when the surface tears down (dropping the value while `drop_signal` holds the borrow). Each note's editable fields are per-card signals owned by the card's widgets; a card's sync effect, which lives as long as the panel, mirrors those edits back into `notes` and schedules a save.
 #[derive(Clone)]
 struct PanelState {
     notes: RwSignal<Vec<Note>>,
     save_generation: Rc<Cell<u64>>,
-    effects: Rc<RefCell<Vec<Effect>>>,
 }
 
 /// The bar chip: a sticky-note glyph that opens the notes panel.
@@ -44,7 +43,6 @@ pub fn notes_panel(_host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let state = PanelState {
         notes: signal(notes::load()),
         save_generation: Rc::new(Cell::new(0)),
-        effects: Rc::new(RefCell::new(Vec::new())),
     };
 
     let header = header(&state, theme)?;
@@ -208,7 +206,7 @@ fn wire_persist(
 ) {
     let notes = state.notes;
     let generation = Rc::clone(&state.save_generation);
-    let sync = effect(move || {
+    effect(move || {
         let icon = icon.get();
         let title = title.get();
         let body = body.get();
@@ -221,7 +219,6 @@ fn wire_persist(
         });
         schedule_save(notes.read_only(), Rc::clone(&generation));
     });
-    state.effects.borrow_mut().push(sync);
 }
 
 /// The per-note icon picker, opened as a floating popover anchored to the note's icon button while that note's picker is open. Choosing an icon sets the note's icon (which persists via its sync effect); the popover closes on pick or on a click outside.

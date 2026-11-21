@@ -57,9 +57,8 @@ pub(crate) fn idle_stages_section() -> Result<Box<dyn LayoutItem>, LayoutError> 
         telar_components::button(
             telar_components::ButtonProps::props()
                 .label(telar::Reactive::of(|| telar::t!("settings.list.add")))
-                .on_press(std::rc::Rc::new(move || list.add(IdleStage::default())))
+                .on_press(move || list.add(IdleStage::default()))
                 .build(),
-            telar::Children::default(),
         )?
     };
 
@@ -77,7 +76,6 @@ pub(crate) fn idle_stages_section() -> Result<Box<dyn LayoutItem>, LayoutError> 
                 });
             }))
             .build(),
-        telar::Children::default(),
     )?;
 
     section(

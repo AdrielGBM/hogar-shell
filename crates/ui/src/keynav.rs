@@ -11,7 +11,7 @@ use config::KeyNavConfig;
 /// A vertical list reading the shell's configured bindings.
 pub fn from_config(config: &KeyNavConfig) -> KeyNav {
     KeyNav {
-        vim: config.vim,
+        letter_keys: config.vim,
         ..KeyNav::default()
     }
 }

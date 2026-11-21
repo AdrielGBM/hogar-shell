@@ -24,6 +24,6 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.brightness")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.increment"))) value:$increment placeholder:"5"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.external_monitors"))) value:$external
+    text_row label:(Reactive::of(|| telar::t!("settings.field.increment"))) value:increment placeholder:"5"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.external_monitors"))) value:external
     save_row label:(Reactive::of(|| telar::t!("settings.save.brightness"))) on_press:save

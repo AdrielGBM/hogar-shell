@@ -4,8 +4,8 @@ use std::rc::Rc;
 use ui::scale::{corner, paint, space};
 
 use telar::{
-    AlignItems, Children, Color, Container, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
-    Reactive, ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, signal,
+    AlignItems, Color, Container, JustifyContent, LayoutError, LayoutItem, LayoutStyle, Reactive,
+    ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, signal,
 };
 
 use config::theme::NordTheme;
@@ -123,7 +123,6 @@ pub(crate) fn bound_field<T: Clone + 'static>(
             .value(value)
             .placeholder(placeholder)
             .build(),
-        Children::default(),
     )
 }
 
@@ -147,7 +146,6 @@ pub(crate) fn bound_toggle<T: Clone + 'static>(
             .label(Reactive::of(label))
             .value(value)
             .build(),
-        Children::default(),
     )
 }
 

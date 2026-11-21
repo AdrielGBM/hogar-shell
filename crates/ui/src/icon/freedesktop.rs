@@ -89,11 +89,9 @@ fn load(path: &Path) -> Option<AppIcon> {
         _ => {
             let rgba = image::open(path).ok()?.to_rgba8();
             let (width, height) = rgba.dimensions();
-            Some(AppIcon::Raster(Arc::new(ImageData::new(
-                rgba.into_raw(),
-                width,
-                height,
-            ))))
+            Some(AppIcon::Raster(Arc::new(
+                ImageData::new(rgba.into_raw(), width, height).ok()?,
+            )))
         }
     }
 }

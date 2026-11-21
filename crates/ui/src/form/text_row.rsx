@@ -19,6 +19,6 @@ let label = props.label;
 let rad = crate::scale::corner::md();
 
 [view]
-field_row label:(Reactive::of(move || label.get()))
+field_row label:label
     box grow:1 pad_x:(crate::scale::space::md()) pad_y:(crate::scale::space::sm()) fill:$theme.base radius:rad
-        input value:$value placeholder:placeholder.get() color:$theme.text font_size:$theme.font(FontRole::Body)
+        input value:value placeholder:placeholder.get() color:$theme.text font_size:$theme.font(FontRole::Body)

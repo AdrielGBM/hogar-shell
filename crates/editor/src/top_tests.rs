@@ -1129,7 +1129,7 @@ mod tests {
     /// Shift+N in the top mode puts an empty group on a plate in the selected bar, called a plate wherever it is named — its id, the history and the key list.
     #[test]
     fn shift_n_puts_a_group_on_a_plate_and_says_so() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let rig = rig_with("top-plate", |_| {});
         let _owner = owner();
         let _mode = enter(LayerKind::Top);

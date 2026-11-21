@@ -61,8 +61,7 @@ pub(crate) fn osd_card(
 ) -> Box<dyn LayoutItem> {
     set_theme(theme);
     util::state::set_context(OsdCtx { kind, shown_level });
-    let content = osd::osd(osd::OsdProps::props().build(), telar::Children::default())
-        .expect("osd content build failed");
+    let content = osd::osd(osd::OsdProps::props().build()).expect("osd content build failed");
     let Some(threshold) = swipeable
         .then(crate::stack::swipe::column_threshold)
         .flatten()
@@ -75,8 +74,7 @@ pub(crate) fn osd_card(
         |_| RectStyle::filled(Color::TRANSPARENT, 0.0),
         vec![content],
     ) else {
-        return osd::osd(osd::OsdProps::props().build(), telar::Children::default())
-            .expect("osd content build failed");
+        return osd::osd(osd::OsdProps::props().build()).expect("osd content build failed");
     };
     Box::new(crate::stack::swipe::swipe_aside(
         draggable,

@@ -1,6 +1,7 @@
 pub mod reading;
 
 use std::collections::BTreeSet;
+use std::num::NonZeroU16;
 use std::sync::Arc;
 use ui::scale::paint;
 
@@ -290,7 +291,7 @@ struct CardStyle {
     /// Two answers, because a card is two different things. In the popup stack it *is* the panel — nothing else is in that area — so it takes `[theme] opacity` and the compositor's blur has something to show through. In the history it sits inside a panel that is already translucent, and a second translucent layer over the first would only make the card harder to read than the drawer under it.
     fill: Color,
     /// The body's line cap, or `None` for the whole body (`open_expanded`).
-    body_lines: Option<u16>,
+    body_lines: Option<NonZeroU16>,
     /// A tap on the card body invokes the notification's `default` action, when it declares one.
     action_on_click: bool,
     /// How far sideways the card must be dragged before letting go dismisses it, in px; `None` is off.
@@ -362,7 +363,7 @@ fn notification_card(
             theme
                 .text_over(inherited, FontRole::Body, theme.text)
                 .with_font_weight(700)
-                .with_clamp(1, true)
+                .with_clamp(NonZeroU16::MIN, true)
         },
     )?;
 
@@ -466,7 +467,11 @@ fn leading_visual(
     accent: Color,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     if let Some(img) = &notification.image {
-        let data = Arc::new(ImageData::new(img.rgba.clone(), img.width, img.height));
+        let data = Arc::new(
+            ImageData::new(img.rgba.clone(), img.width, img.height).expect(
+                "the notification service refuses an image that is not width * height * 4 bytes",
+            ),
+        );
         let image = Image::new(
             LayoutStyle::new().width(36.0).height(36.0).flex_shrink(0.0),
             move || data.clone(),
@@ -892,7 +897,7 @@ fn group_header(
             theme
                 .text_over(inherited, FontRole::Caption, theme.muted)
                 .with_font_weight(700)
-                .with_clamp(1, true)
+                .with_clamp(NonZeroU16::MIN, true)
         },
     )?;
     // A count of one is what a header without a badge already says.

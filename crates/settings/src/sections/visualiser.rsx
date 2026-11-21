@@ -33,10 +33,10 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.visualiser")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.visualiser_bars"))) value:$bars placeholder:"48"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.smoothing"))) value:$smoothing placeholder:"0.6"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.floor_db"))) value:$floor_db placeholder:"-60"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.gain"))) value:$gain placeholder:"1"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.beat_sensitivity"))) value:$beat placeholder:"1.35"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.frame_rate"))) value:$frame_rate placeholder:"60"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.visualiser_bars"))) value:bars placeholder:"48"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.smoothing"))) value:smoothing placeholder:"0.6"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.floor_db"))) value:floor_db placeholder:"-60"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.gain"))) value:gain placeholder:"1"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.beat_sensitivity"))) value:beat placeholder:"1.35"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.frame_rate"))) value:frame_rate placeholder:"60"
     save_row label:(Reactive::of(|| telar::t!("settings.save.visualiser"))) on_press:save

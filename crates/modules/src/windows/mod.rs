@@ -382,7 +382,7 @@ fn entry(
             move |inherited| {
                 theme
                     .text_over(inherited, FontRole::Caption, theme.text)
-                    .with_clamp(1, true)
+                    .with_clamp(std::num::NonZeroU16::MIN, true)
             },
         )?;
         content.push(box_item(title));
@@ -521,7 +521,7 @@ fn empty(strip: &Rc<Strip>, look: Look) -> Result<Box<dyn LayoutItem>, LayoutErr
                 move |inherited| {
                     theme
                         .text_over(inherited, FontRole::Caption, muted)
-                        .with_clamp(2, true)
+                        .with_clamp(const { std::num::NonZeroU16::new(2).unwrap() }, true)
                 },
             )?;
             Ok(Box::new(StyledContainer::new(

@@ -43,11 +43,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.automation")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_timeout"))) value:$timeout_seconds placeholder:"5"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_line"))) value:$max_line_kib placeholder:"64"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_run"))) value:$max_run_kib placeholder:"1024"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_min_interval"))) value:$min_interval_seconds placeholder:"1"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_backoff"))) value:$backoff_seconds placeholder:"2"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_backoff"))) value:$max_backoff_seconds placeholder:"300"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.shutdown_grace"))) value:$shutdown_grace_seconds placeholder:"3"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_timeout"))) value:timeout_seconds placeholder:"5"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_line"))) value:max_line_kib placeholder:"64"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_run"))) value:max_run_kib placeholder:"1024"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_min_interval"))) value:min_interval_seconds placeholder:"1"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_backoff"))) value:backoff_seconds placeholder:"2"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.source_max_backoff"))) value:max_backoff_seconds placeholder:"300"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.shutdown_grace"))) value:shutdown_grace_seconds placeholder:"3"
     save_row label:(Reactive::of(|| telar::t!("settings.save.automation"))) on_press:save

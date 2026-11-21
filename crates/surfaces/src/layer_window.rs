@@ -12,9 +12,9 @@ use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
 use telar::{
-    App, Color, Component, Container, LayoutError, LayoutItem, LayoutStyle, ReactiveList,
-    ReadSignal, Rect, RwSignal, ScopedTheme, SizeDimension, WindowConfig, WindowRoot, box_item,
-    effect, on_cleanup, provide_theme, reset_layout_runtime, set_context, signal, track_layout,
+    App, Color, Container, LayoutError, LayoutItem, LayoutStyle, ReactiveList, ReadSignal, Rect,
+    RwSignal, ScopedTheme, SizeDimension, WindowConfig, box_item, effect, on_cleanup,
+    provide_theme, reset_layout_runtime, set_context, signal, track_layout,
 };
 
 use config::theme::NordTheme;
@@ -1454,7 +1454,7 @@ fn follow_font_family(config: LiveConfig, generation: RwSignal<Builds>) {
 }
 
 impl App for LayerApp {
-    fn root(&self) -> Box<dyn Component> {
+    fn root(&self) -> Box<dyn LayoutItem> {
         reset_layout_runtime();
         let config = self.config.get();
         let theme = ScopedTheme::new(config.resolve_theme());
@@ -1492,7 +1492,7 @@ impl App for LayerApp {
         })
         .map(box_item);
         let root = ui::chrome::or_empty(self.kind.as_str(), content);
-        Box::new(WindowRoot::new(Box::new(crate::menu::Pointed::new(root))))
+        Box::new(crate::menu::Pointed::new(root))
     }
 
     /// Nothing behind the areas: a layer window covers its whole output, and whatever an area does not paint is whatever is under the window.
@@ -1521,8 +1521,8 @@ mod tests {
 
     use platform_headless::{HeadlessPlatform, SurfaceFrameSink};
     use telar::{
-        AppConfig, AppPathsProvider, NoPaths, StyledContainer, SurfaceId, run_multi_with_platform,
-        run_with_platform,
+        AppConfig, AppPathsProvider, Component, NoPaths, StyledContainer, SurfaceId, WindowRoot,
+        run_multi_with_platform, run_with_platform,
     };
 
     use config::{Edge, Shape};
@@ -2391,7 +2391,7 @@ mod tests {
         commands
             .iter()
             .filter_map(|command| match command {
-                telar::DrawCommand::Image { data, .. } if data.width > 1 => Some(data.id),
+                telar::DrawCommand::Image { data, .. } if data.width() > 1 => Some(data.id()),
                 _ => None,
             })
             .collect()
@@ -2429,7 +2429,7 @@ mod tests {
             },
             Rc::new(crate::area::ShellAreas),
         );
-        let tree = telar::testing::mount(app.root(), WIDE, HIGH);
+        let tree = telar::testing::mount(|| app.root(), WIDE, HIGH);
         let frame = || {
             telar::relayout_if_dirty();
             tree.commands().to_vec()
@@ -2500,8 +2500,13 @@ mod tests {
         }]);
         let reconciled = crate::reconcile::desktops();
         let (top, wallpaper) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
-        let _top = counting_app(LayerKind::Top, &resolved, &top).root();
-        let _wallpaper = counting_app(LayerKind::Background, &resolved, &wallpaper).root();
+        let window = |kind: LayerKind, builds: &Rc<Cell<u32>>| {
+            let app = counting_app(kind, &resolved, builds);
+            telar::SurfaceCanvas::new(telar::Size::new(1920.0, 1080.0), || Ok(app.root()))
+                .expect("the window builds")
+        };
+        let _top = window(LayerKind::Top, &top);
+        let _wallpaper = window(LayerKind::Background, &wallpaper);
         assert_eq!((top.get(), wallpaper.get()), (1, 1));
 
         crate::reconcile::preview(&stored, &known);
@@ -2748,7 +2753,7 @@ mod tests {
             }),
         ));
 
-        let mut root = app.root();
+        let mut root = WindowRoot::new(app.root());
         root.on_event(&Event::WindowResized {
             width: 400,
             height: 300,
@@ -3075,7 +3080,7 @@ mod tests {
         )
     }
 
-    fn laid_out(root: &mut Box<dyn Component>) {
+    fn laid_out(root: &mut WindowRoot) {
         root.on_event(&telar::Event::WindowResized {
             width: 600,
             height: 400,
@@ -3098,7 +3103,7 @@ mod tests {
                     layer(vec![bar_on(edge, &["dot-a", "dot-b"], &[], None)]),
                 ),
             );
-            let mut root = app.root();
+            let mut root = WindowRoot::new(app.root());
             laid_out(&mut root);
             let at = crate::rects::Node::area(Some(SCREEN), LayerKind::Top, &AreaId::new("bar"));
             let (start, end) = (GroupId::new("start"), GroupId::new("end"));
@@ -3193,7 +3198,7 @@ mod tests {
                     LayerKind::Overlay,
                     WindowAreas::of(&resolved, LayerKind::Overlay),
                 );
-                let mut root = app.root();
+                let mut root = WindowRoot::new(app.root());
                 laid_out(&mut root);
 
                 let at =
@@ -3249,7 +3254,7 @@ mod tests {
             screen(),
             Rc::new(crate::area::ShellAreas),
         );
-        let tree = telar::testing::mount(app.root(), 800, 200);
+        let tree = telar::testing::mount(|| app.root(), 800, 200);
         let family = || {
             telar::relayout_if_dirty();
             tree.commands()
@@ -3292,7 +3297,7 @@ mod grid_tests {
         AreaId, GroupId, LayerKind, Representation, ResolvedArea, ResolvedGroup, ResolvedLayer,
     };
 
-    use telar::{Component, LayoutError, LayoutItem, set_theme};
+    use telar::{Component, LayoutError, LayoutItem, WindowRoot, set_theme};
 
     use super::*;
 
@@ -3346,8 +3351,8 @@ mod grid_tests {
             },
             Rc::new(Counted(Rc::clone(&builds))),
         );
-        let mut root = app.root();
-        let lay_out = |root: &mut Box<dyn Component>| {
+        let mut root = WindowRoot::new(app.root());
+        let lay_out = |root: &mut WindowRoot| {
             root.on_event(&telar::Event::WindowResized {
                 width: 1200,
                 height: 800,

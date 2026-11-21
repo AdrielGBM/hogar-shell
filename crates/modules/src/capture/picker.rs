@@ -252,11 +252,10 @@ fn still_image(
     let Some(still) = borrowed.as_ref() else {
         return Ok(None);
     };
-    let data = Arc::new(ImageData::new(
-        still.pixels.clone(),
-        still.width,
-        still.height,
-    ));
+    let data = Arc::new(
+        ImageData::new(still.pixels.clone(), still.width, still.height)
+            .expect("a capture is width * height * 4 bytes"),
+    );
     let image = Image::new(
         LayoutStyle::new().absolute_fill(),
         move || data.clone(),

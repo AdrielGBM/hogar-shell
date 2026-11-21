@@ -128,8 +128,8 @@ fn placeholder_chip(
             .on_press(presses.press)
             .on_long_press(presses.long_press)
             .on_alt_press(presses.alt_press)
+            .children(built_once(content))
             .build(),
-        built_once(content),
     )
 }
 
@@ -168,7 +168,9 @@ fn placeholder_box(
     Ok(Box::new(crate::layout::painted_chrome(
         StyledContainer::new(boxed.get(), move |_| RectStyle::filled(fill, radius), lines)?
             .styled_by(move || boxed.get())
-            .maybe_on_alt_press(alt_press.map(|run| move |button| run(button))),
+            .maybe_on_alt_press(
+                alt_press.map(|run| telar::Handler::from(move |button| run(button))),
+            ),
         fill,
     )))
 }

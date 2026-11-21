@@ -118,7 +118,7 @@ mod tests {
 
     struct Shown {
         app: LayerApp,
-        tree: ComponentList,
+        tree: telar::testing::Scoped<ComponentList>,
         layer: LayerKind,
     }
 
@@ -257,7 +257,7 @@ mod tests {
             },
             Rc::new(crate::area::ShellAreas),
         );
-        let tree = telar::testing::mount(app.root(), WIDE, HIGH);
+        let tree = telar::testing::mount(|| app.root(), WIDE, HIGH);
         let shown = Shown { app, tree, layer };
         shown.frame();
         shown
@@ -372,7 +372,7 @@ mod tests {
             },
             Rc::new(crate::area::ShellAreas),
         );
-        let tree = telar::testing::mount(app.root(), size.0, size.1);
+        let tree = telar::testing::mount(|| app.root(), size.0, size.1);
         let shown = Shown { app, tree, layer };
         shown.frame();
         shown
@@ -872,6 +872,7 @@ mod tests {
         let frame = shown.frame();
         assert_eq!(cuts(&frame, shown.panel_rect()), [12.0]);
         crate::panel::close_owned(&owner());
+        drop(shown);
 
         let shown = show(LayerKind::Top, vec![bar(Edge::Top), rounded(10_000.0)]);
         crate::panel::open_owned(&owner());
@@ -1117,12 +1118,13 @@ mod tests {
     /// `panel toggle <instance>` opens the panel the layout gives the instance, else its module's panel; a module id keeps toggling its module's panel, and a name that is neither is refused.
     #[test]
     fn panel_toggle_names_an_instance_or_a_module() {
-        let _shown = show(LayerKind::Top, vec![bar(Edge::Top), panel(false)]);
+        let shown = show(LayerKind::Top, vec![bar(Edge::Top), panel(false)]);
         crate::panel::toggle_named("owner").expect("the instance has a panel");
         assert!(crate::panel::is_owned_open(&owner()));
         assert!(!transient::is_open("probe"));
         crate::panel::toggle_named("owner").expect("again");
         assert!(!crate::panel::is_owned_open(&owner()));
+        drop(shown);
 
         let _shown = show(LayerKind::Top, vec![bar(Edge::Top)]);
         crate::panel::toggle_named("owner").expect("its module has a panel");
@@ -1186,7 +1188,7 @@ mod tests {
         frame
             .iter()
             .filter_map(|command| match command {
-                DrawCommand::PushMatrix { matrix } => Some(-matrix[5]),
+                DrawCommand::PushMatrix { transform } => Some(-transform.f),
                 _ => None,
             })
             .fold(0.0, f32::max)

@@ -261,7 +261,7 @@ mod tests {
         }
     }
 
-    fn on_screen(rect: Rect, [a, b, c, d, e, f]: [f32; 6]) -> Rect {
+    fn on_screen(rect: Rect, telar::Transform { a, b, c, d, e, f }: telar::Transform) -> Rect {
         Rect::new(
             a * rect.x + c * rect.y + e,
             b * rect.x + d * rect.y + f,
@@ -467,7 +467,7 @@ mod tests {
         screen.press_on("Add binding");
         screen.press_on(PLACEHOLDER);
         screen.type_in("if($battery.level < 20, #ff0000, #00ff00)");
-        assert!(screen.shows("= #00ff00 · colour"));
+        assert!(screen.shows("= #00ff00 · color"));
         let bound = popover::instance_draft()
             .expect("the clock's draft")
             .instance()
@@ -860,7 +860,7 @@ mod tests {
         let _rig = rig("expr-spanish");
         let _scope = scope();
         let mut screen = opened_on_widgets();
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         screen.retype("$batery.level < 20");
         screen.lay_out();
         let spanish = screen.shows("nada se llama `$batery`");
@@ -868,7 +868,7 @@ mod tests {
         screen.retype("$battery.level < 20");
         screen.lay_out();
         let typed = screen.shows("= false · booleano");
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert!(spanish, "the typo says what is wrong, in Spanish");
         assert!(underlined, "and is underlined as in any language");
         assert!(typed, "the type of what it gives is named in Spanish too");
@@ -884,12 +884,15 @@ mod tests {
         };
         assert_eq!(errors[0].message.key(), Some("expression.nothing_called"));
         assert_eq!(errors[0].message.english(), "nothing is called `$batery`");
-        assert_eq!(errors[0].message.render_in("es"), "nada se llama `$batery`");
+        assert_eq!(
+            errors[0].message.render_in(&telar::locale_tag!("es")),
+            "nada se llama `$batery`"
+        );
         let Checked::Invalid(errors) = expr_field::check(&env, "1", &Wanted::AnyList) else {
             panic!("a number is no list to repeat over");
         };
         assert_eq!(
-            errors[0].message.render_in("es"),
+            errors[0].message.render_in(&telar::locale_tag!("es")),
             "se esperaba una lista sobre la que repetir los hijos del grupo, pero esto da número"
         );
     }

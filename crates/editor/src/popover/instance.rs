@@ -5,7 +5,7 @@
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, LayoutItem, LayoutStyle, Reactive, ReactiveList, RwSignal,
+    AlignItems, Container, LayoutItem, LayoutStyle, Reactive, ReactiveList, RwSignal,
     SizeDimension, box_item, signal,
 };
 use toml::Value;
@@ -367,17 +367,16 @@ fn list(
             list.push(telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(label!("editor.popover.add"))
-                    .variant(telar_components::ButtonVariant::Ghost)
-                    .on_press(Rc::new(move || {
+                    .variant(telar::Variant::Ghost)
+                    .on_press(move || {
                         let mut items = match adding.shown_at(&added) {
                             Some(Value::Array(items)) => items,
                             _ => Vec::new(),
                         };
                         items.push(blank.clone());
                         adding.set_option(&added, Value::Array(items));
-                    }))
+                    })
                     .build(),
-                Children::default(),
             )?);
             Ok(list)
         }
@@ -436,8 +435,8 @@ fn map(
             list.push(telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(label!("editor.popover.add"))
-                    .variant(telar_components::ButtonVariant::Ghost)
-                    .on_press(Rc::new(move || {
+                    .variant(telar::Variant::Ghost)
+                    .on_press(move || {
                         let name = named.peek().trim().to_string();
                         let mut entries = match adding.shown_at(&added) {
                             Some(Value::Table(entries)) => entries,
@@ -448,9 +447,8 @@ fn map(
                         }
                         entries.insert(name, blank.clone());
                         adding.set_option(&added, Value::Table(entries));
-                    }))
+                    })
                     .build(),
-                Children::default(),
             )?);
             Ok(list)
         }
@@ -480,8 +478,8 @@ fn removable(draft: &InstanceDraft, path: &Path, step: Step, row: Box<dyn Layout
     let remove = telar_components::button(
         telar_components::ButtonProps::props()
             .label(label!("editor.popover.remove"))
-            .variant(telar_components::ButtonVariant::Ghost)
-            .on_press(Rc::new(move || {
+            .variant(telar::Variant::Ghost)
+            .on_press(move || {
                 let Some(held) = draft.shown_at(&path) else {
                     return;
                 };
@@ -497,9 +495,8 @@ fn removable(draft: &InstanceDraft, path: &Path, step: Step, row: Box<dyn Layout
                     _ => return,
                 };
                 draft.set_option(&path, without);
-            }))
+            })
             .build(),
-        Children::default(),
     )?;
     Ok(box_item(Container::new(
         LayoutStyle::new()
@@ -570,10 +567,9 @@ fn folded(
                     };
                     format!("{marker} {} ({})", label.get(), count())
                 }))
-                .variant(telar_components::ButtonVariant::Ghost)
-                .on_press(Rc::new(move || open.set(!open.peek())))
+                .variant(telar::Variant::Ghost)
+                .on_press(move || open.set(!open.peek()))
                 .build(),
-            Children::default(),
         )?
     };
     let heading = rows::explained(label, help, heading)?;

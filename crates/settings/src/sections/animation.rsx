@@ -38,11 +38,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.animation")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    text_row label:(Reactive::of(|| telar::t!("settings.field.duration_scale"))) value:$scale placeholder:"1"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.curve"))) value:$curve options:CURVES
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.easing"))) value:$easing options:EASINGS
-    text_row label:(Reactive::of(|| telar::t!("settings.field.panel_duration_ms"))) value:$panel_ms placeholder:"180"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.autohide_duration_ms"))) value:$autohide_ms placeholder:"160"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.reduced_motion"))) value:$reduced options:REDUCED_MOTION
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    text_row label:(Reactive::of(|| telar::t!("settings.field.duration_scale"))) value:scale placeholder:"1"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.curve"))) value:curve options:CURVES
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.easing"))) value:easing options:EASINGS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.panel_duration_ms"))) value:panel_ms placeholder:"180"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.autohide_duration_ms"))) value:autohide_ms placeholder:"160"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.reduced_motion"))) value:reduced options:REDUCED_MOTION
     save_row label:(Reactive::of(|| telar::t!("settings.save.animation"))) on_press:save

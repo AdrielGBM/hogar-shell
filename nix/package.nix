@@ -29,7 +29,7 @@ let
       lockFile = "${telarSrc}/Cargo.lock";
       # The transpiler parses Rust with rust-analyzer's own front end, which telar takes from git rather than crates.io, so vendoring it needs the tree's hash stated here. One entry covers every crate from that repository, since they share a revision.
       outputHashes = {
-        "base-db-0.0.0" = "sha256-cq+wrv+Zadl1NiJIWxYKHpcXfUQXDKBYa/7eq0JWFZk=";
+        "base-db-0.0.0" = "sha256-3/DMV3Lpmthk6OV2b7bJSJ5Okouyvl755YZENyLwllo=";
       };
     };
     cargoBuildFlags = [

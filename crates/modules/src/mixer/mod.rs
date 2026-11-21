@@ -437,7 +437,7 @@ mod tests {
 
     #[test]
     fn a_stream_says_what_it_is_playing_and_a_device_says_whether_it_is_the_default() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let stream = Node {
             app: "Firefox".into(),
             media: "A video".into(),

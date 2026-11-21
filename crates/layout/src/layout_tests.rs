@@ -2706,7 +2706,11 @@ mod tests {
             "{}",
             report.render()
         );
-        assert!(report.findings().all(|f| f.message.is_translated_in("es")));
+        assert!(
+            report
+                .findings()
+                .all(|f| f.message.is_translated_in(&telar::locale_tag!("es")))
+        );
     }
 
     #[test]
@@ -5286,7 +5290,7 @@ mod tests {
             "nothing gives `bindings.show_date` of `clock` on `HDMI-A-1`, so there is nothing to take back"
         );
         assert_eq!(
-            refused.render_in("es"),
+            refused.render_in(&telar::locale_tag!("es")),
             "nada da el `bindings.show_date` de `clock` en `HDMI-A-1`, así que no hay nada que retirar"
         );
     }
@@ -5316,7 +5320,7 @@ mod tests {
             "expected bool, but this gives number"
         );
         assert_eq!(
-            finding.message.render_in("es"),
+            finding.message.render_in(&telar::locale_tag!("es")),
             "se esperaba booleano, pero esto da número"
         );
     }

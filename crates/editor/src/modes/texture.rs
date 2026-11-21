@@ -8,8 +8,8 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use telar::{
-    Border, Children, Color, Cursor, Key, LayoutError, LayoutItem, LayoutStyle, NamedKey,
-    ReactiveList, Rect, RectStyle, Role, RwSignal, StyledContainer, Transaction, effect, signal,
+    Border, Color, Cursor, Key, LayoutError, LayoutItem, LayoutStyle, NamedKey, ReactiveList, Rect,
+    RectStyle, Role, RwSignal, StyledContainer, Transaction, effect, signal,
 };
 
 use config::theme::NordTheme;
@@ -733,14 +733,12 @@ impl Parts {
                                 _ => (rect.x + inset, cy),
                             }
                         }))
-                        .min(0.0)
-                        .max(max)
+                        .range(0.0..=max)
                         .step(1.0)
                         .cursor(cursor)
                         .on_start(gesture::holding(grip.clone()))
                         .on_end(gesture::letting_go(grip))
                         .build(),
-                    Children::default(),
                 )
             })
             .collect()
@@ -835,14 +833,12 @@ impl Parts {
                 .to_point(Rc::new(move |angle: f32| {
                     Axis::of(placing.texture_rect(), angle).end
                 }))
-                .min(0.0)
-                .max(360.0)
+                .range(0.0..=360.0)
                 .step(1.0)
                 .cursor(Cursor::Grab)
                 .on_start(gesture::holding(grip.clone()))
                 .on_end(gesture::letting_go(grip))
                 .build(),
-            Children::default(),
         )
     }
 

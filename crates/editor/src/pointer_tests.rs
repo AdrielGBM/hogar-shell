@@ -209,19 +209,22 @@ mod tests {
         /// Every box drawn, where it is on the screen, with how it is painted.
         fn boxes(&self) -> Vec<(Rect, RectStyle)> {
             let mut found = Vec::new();
-            telar::for_each_with_matrix(&self.0.commands(), |command, [a, b, c, d, e, f]| {
-                if let DrawCommand::Rect { rect, style } = command {
-                    found.push((
-                        Rect::new(
-                            a * rect.x + c * rect.y + e,
-                            b * rect.x + d * rect.y + f,
-                            rect.width,
-                            rect.height,
-                        ),
-                        RectStyle::clone(style),
-                    ));
-                }
-            });
+            telar::for_each_with_matrix(
+                &self.0.commands(),
+                |command, telar::Transform { a, b, c, d, e, f }| {
+                    if let DrawCommand::Rect { rect, style } = command {
+                        found.push((
+                            Rect::new(
+                                a * rect.x + c * rect.y + e,
+                                b * rect.x + d * rect.y + f,
+                                rect.width,
+                                rect.height,
+                            ),
+                            **style,
+                        ));
+                    }
+                },
+            );
             found
         }
 
@@ -251,19 +254,22 @@ mod tests {
         /// Every text drawn, with where it is on the screen.
         fn texts(&self) -> Vec<(String, Rect)> {
             let mut found = Vec::new();
-            telar::for_each_with_matrix(&self.0.commands(), |command, [a, b, c, d, e, f]| {
-                if let DrawCommand::Text { text, rect, .. } = command {
-                    found.push((
-                        text.to_string(),
-                        Rect::new(
-                            a * rect.x + c * rect.y + e,
-                            b * rect.x + d * rect.y + f,
-                            rect.width,
-                            rect.height,
-                        ),
-                    ));
-                }
-            });
+            telar::for_each_with_matrix(
+                &self.0.commands(),
+                |command, telar::Transform { a, b, c, d, e, f }| {
+                    if let DrawCommand::Text { text, rect, .. } = command {
+                        found.push((
+                            text.to_string(),
+                            Rect::new(
+                                a * rect.x + c * rect.y + e,
+                                b * rect.x + d * rect.y + f,
+                                rect.width,
+                                rect.height,
+                            ),
+                        ));
+                    }
+                },
+            );
             found
         }
 

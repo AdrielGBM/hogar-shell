@@ -14,8 +14,8 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use telar::{
-    Border, Children, Color, Cursor, JustifyContent, LayoutError, LayoutStyle, ReactiveList, Rect,
-    RectStyle, RwSignal, StyledContainer, detached, effect, signal, use_theme,
+    Border, Color, Cursor, JustifyContent, LayoutError, LayoutStyle, ReactiveList, Rect, RectStyle,
+    RwSignal, StyledContainer, detached, effect, signal, use_theme,
 };
 
 use config::theme::NordTheme;
@@ -1593,13 +1593,11 @@ fn width_handle(draft: &AreaDraft, value: RwSignal<f32>) -> Built {
             .value(value)
             .to_value(to_value)
             .to_point(to_point)
-            .min(crate::steps::WIDTHS.0)
-            .max(crate::steps::WIDTHS.1)
+            .range(crate::steps::WIDTHS.0..=crate::steps::WIDTHS.1)
             .step(1.0)
             .cursor(Cursor::EwResize)
             .on_start(gesture::holding(grip.clone()))
             .on_end(gesture::letting_go(grip))
             .build(),
-        Children::default(),
     )
 }

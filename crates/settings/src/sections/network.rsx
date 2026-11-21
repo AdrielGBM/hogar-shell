@@ -29,8 +29,8 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.network")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    text_row label:(Reactive::of(|| telar::t!("settings.field.rescan_seconds"))) value:$rescan placeholder:"300"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_networks"))) value:$max_networks placeholder:"20"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_hidden"))) value:$show_hidden
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    text_row label:(Reactive::of(|| telar::t!("settings.field.rescan_seconds"))) value:rescan placeholder:"300"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_networks"))) value:max_networks placeholder:"20"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.show_hidden"))) value:show_hidden
     save_row label:(Reactive::of(|| telar::t!("settings.save.network"))) on_press:save

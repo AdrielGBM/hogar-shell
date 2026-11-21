@@ -7,7 +7,6 @@
 //! **One table.** Every key an edit mode answers is a row of [`table`], generic rows and the ones the per-layer tools add through [`add_key_op`] and [`add_mode_key_op`]; what a key does is looked up there, and the strip's key list is drawn from it. A tool's row wins over a generic row on the same key.
 
 use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 use std::sync::Arc;
 use std::thread::LocalKey;
 use std::time::Duration;
@@ -393,7 +392,7 @@ fn fold_while(slot: &'static LocalKey<Fold>, wanted: bool, dismiss: fn()) {
     let held = slot.with(|held| held.borrow().is_some());
     match (wanted, held) {
         (true, false) => {
-            let fold = DismissRegistration::new(Rc::new(dismiss));
+            let fold = DismissRegistration::new(dismiss);
             slot.with(|held| *held.borrow_mut() = Some(fold));
         }
         (false, true) => drop(slot.with(|held| held.borrow_mut().take())),
@@ -411,7 +410,7 @@ pub(crate) fn reclaim() {
     ] {
         if let Some(stale) = slot.with(|held| held.borrow_mut().take()) {
             drop(stale);
-            let fold = DismissRegistration::new(Rc::new(dismiss));
+            let fold = DismissRegistration::new(dismiss);
             slot.with(|held| *held.borrow_mut() = Some(fold));
         }
     }
@@ -879,7 +878,7 @@ pub(crate) fn command_palette_chords(vim: bool) -> Vec<Chord> {
 
 /// Every keyboard operation of the mode of `layer`: the generic rows, then what the tools added for the mode, then what they added for area kinds, which answer in every mode an area of theirs is in.
 pub fn table(layer: LayerKind) -> Vec<Row> {
-    table_for(layer, navigation().vim)
+    table_for(layer, navigation().letter_keys)
 }
 
 /// [`table`] as it reads with the vim keys on or off, whatever the edited screen's `[keynav]` says.

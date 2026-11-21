@@ -75,7 +75,7 @@ pub fn language(registry: &mut Registry) {
                 .filter_map(|pair| Some((pair[0].as_text()?, pair[1].as_text()?)))
                 .collect();
             Ok(Value::text(
-                pick(&active, &translations).unwrap_or(fallback),
+                pick(&active.to_string(), &translations).unwrap_or(fallback),
             ))
         },
     );
@@ -169,7 +169,7 @@ mod tests {
 
     #[test]
     fn tr_picks_the_text_for_the_language_the_shell_speaks() {
-        telar::set_locale("es-MX");
+        telar::set_locale(telar::locale_tag!("es-MX"));
         assert_eq!(
             evaluate("tr('Battery', 'de', 'Akku', 'es', 'Batería')"),
             Ok(Value::text("Batería")),
@@ -185,7 +185,7 @@ mod tests {
             Ok(Value::text("Battery"))
         );
         assert!(evaluate("tr('Battery', 'de')").is_err());
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
     }
 
     #[test]

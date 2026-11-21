@@ -3,8 +3,8 @@
 //! What is left here is the forms this area cannot say in `.rsx`: the ones whose rows are a list the machine decides the length of. The static-shape forms are `.rsx` components beside this file.
 
 use telar::{
-    AlignItems, Children, Container, Input, LayoutError, LayoutItem, LayoutStyle, Reactive,
-    ReactiveList, RwSignal, SizeDimension, StyledContainer, Text, VirtualList, box_item, signal,
+    AlignItems, Container, Input, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList,
+    RwSignal, SizeDimension, StyledContainer, Text, VirtualList, box_item, signal,
 };
 use ui::scale::{paint, space};
 
@@ -48,7 +48,6 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
             .value(query)
             .placeholder("firefox")
             .build(),
-        Children::default(),
     )?;
 
     let source_apps = installed.read_only();
@@ -120,7 +119,6 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 });
             }))
             .build(),
-        telar::Children::default(),
     )?;
 
     section(

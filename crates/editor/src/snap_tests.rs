@@ -405,19 +405,22 @@ mod tests {
         fn guides(&self) -> Vec<telar::Rect> {
             let accent = Paint::Solid(use_theme::<NordTheme>().accent);
             let mut found = Vec::new();
-            telar::for_each_with_matrix(&self.0.commands(), |command, [a, b, c, d, e, f]| {
-                if let DrawCommand::Rect { rect, style } = command
-                    && style.fill == Some(accent)
-                    && (rect.width <= 1.0 || rect.height <= 1.0)
-                {
-                    found.push(telar::Rect::new(
-                        a * rect.x + c * rect.y + e,
-                        b * rect.x + d * rect.y + f,
-                        rect.width,
-                        rect.height,
-                    ));
-                }
-            });
+            telar::for_each_with_matrix(
+                &self.0.commands(),
+                |command, telar::Transform { a, b, c, d, e, f }| {
+                    if let DrawCommand::Rect { rect, style } = command
+                        && style.fill == Some(accent)
+                        && (rect.width <= 1.0 || rect.height <= 1.0)
+                    {
+                        found.push(telar::Rect::new(
+                            a * rect.x + c * rect.y + e,
+                            b * rect.x + d * rect.y + f,
+                            rect.width,
+                            rect.height,
+                        ));
+                    }
+                },
+            );
             found
         }
     }

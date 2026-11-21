@@ -285,7 +285,7 @@ mod tests {
     #[test]
     fn the_add_tools_are_the_toolbar_buttons_that_add() {
         let _rig = rig_with("shell-menu-add-tools", with_desktop_grid);
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let said = |buttons: Vec<crate::host::StripButton>| -> Vec<String> {
             buttons.iter().map(|(label, _)| label()).collect()
         };

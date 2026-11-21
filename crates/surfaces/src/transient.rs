@@ -979,7 +979,7 @@ fn placed(
     let id = spec.id.clone();
     *entry.claims.borrow_mut() = Some((
         frame.demands.keyboard(spec.keyboard),
-        DismissRegistration::new(Rc::new(move || close(&id))),
+        DismissRegistration::new(move || close(&id)),
     ));
     let claimed = Rc::clone(entry);
     on_cleanup(move || drop(claimed.claims.borrow_mut().take()));
@@ -1093,7 +1093,7 @@ fn position(place: &Place, content: Box<dyn LayoutItem>, screen: ReadSignal<Scre
     let moved = |place: Place| {
         move |laid: Rect| {
             let to = settled(&place, laid, screen.get());
-            Some([1.0, 0.0, 0.0, 1.0, to.x - laid.x, to.y - laid.y])
+            Some(telar::Transform::translate(to.x - laid.x, to.y - laid.y))
         }
     };
     match place.clone() {

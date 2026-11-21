@@ -252,7 +252,7 @@ fn along(edge: Edge, rect: Rect) -> (f32, f32) {
 }
 
 /// Pivoted on the side facing the dock's edge, so an entry grows into the screen and never past the edge.
-fn magnified(edge: Edge, rect: Rect, lens: Lens) -> Option<[f32; 6]> {
+fn magnified(edge: Edge, rect: Rect, lens: Lens) -> Option<Transform> {
     if lens == Lens::REST {
         return None;
     }
@@ -265,8 +265,7 @@ fn magnified(edge: Edge, rect: Rect, lens: Lens) -> Option<[f32; 6]> {
     };
     Some(
         Transform::scale_around(lens.scale, lens.scale, pivot.0, pivot.1)
-            .then(Transform::translate(shift.0, shift.1))
-            .to_array(),
+            .then(Transform::translate(shift.0, shift.1)),
     )
 }
 
@@ -890,14 +889,14 @@ mod tests {
                 .pinned
         }
 
-        fn matrices(&self) -> Vec<[f32; 6]> {
+        fn matrices(&self) -> Vec<telar::Transform> {
             self.commands()
                 .iter()
                 .filter_map(|command| match command {
-                    DrawCommand::PushMatrix { matrix } => Some(*matrix),
+                    DrawCommand::PushMatrix { transform } => Some(*transform),
                     _ => None,
                 })
-                .filter(|matrix| matrix[0] > 1.0 + 1e-3)
+                .filter(|matrix| matrix.a > 1.0 + 1e-3)
                 .collect()
         }
     }
@@ -1097,7 +1096,7 @@ mod tests {
                 !grown.is_empty(),
                 "{edge:?}: the entries near the pointer grow"
             );
-            let largest = grown.iter().map(|matrix| matrix[0]).fold(0.0, f32::max);
+            let largest = grown.iter().map(|matrix| matrix.a).fold(0.0, f32::max);
             assert!((largest - 1.8).abs() < 1e-3, "{edge:?}: {largest}");
             assert_eq!(rig.entries(), laid, "{edge:?}: the layout is untouched");
             assert_eq!(
@@ -1117,7 +1116,7 @@ mod tests {
     fn largest(rig: &Rig) -> f32 {
         rig.matrices()
             .iter()
-            .map(|matrix| matrix[0])
+            .map(|matrix| matrix.a)
             .fold(1.0, f32::max)
     }
 

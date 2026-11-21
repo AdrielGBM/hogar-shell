@@ -1,8 +1,8 @@
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, BorderRadius, Children, Color, Container, Input, LayoutStyle, Reactive, RectStyle,
-    RwSignal, ShapeStyle, StyledContainer, TextStyle, box_item, children, effect, signal,
+    AlignItems, BorderRadius, Color, Container, Input, LayoutStyle, Reactive, RectStyle, RwSignal,
+    ShapeStyle, StyledContainer, TextStyle, box_item, children, effect, signal,
 };
 
 use config::theme::{FontRole, NordTheme, hex, parse_hex};
@@ -50,7 +50,7 @@ fn resolved(value: &str, theme: &NordTheme) -> [u8; CHANNELS] {
     [r, g, b]
 }
 
-pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
+pub fn swatch_row(props: SwatchRowProps) -> Built {
     let SwatchRowProps {
         label,
         value,
@@ -99,15 +99,14 @@ pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
             .colors(tokens.iter().map(|token| theme.token(token)).collect())
             .names(tokens.iter().map(|token| token.to_string()).collect())
             .selected(selected)
-            .on_select(Rc::new(move |at: u32| {
+            .on_select(move |at: u32| {
                 if let Some(name) = picking.get(at as usize)
                     && value.peek() != *name
                 {
                     value.set(name.to_string());
                 }
-            }))
+            })
             .build(),
-        Children::default(),
     )?;
 
     let mut picker = Vec::new();
@@ -115,8 +114,7 @@ pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
         picker.push(telar_components::scrub_field(
             telar_components::ScrubFieldProps::props()
                 .value(channel)
-                .min(0.0)
-                .max(255.0)
+                .range(0.0..=255.0)
                 .step(1.0)
                 .format(Rc::new(|level: f32| format!("{}", level.round() as u8)))
                 .parse(Rc::new(|typed: &str| {
@@ -128,7 +126,6 @@ pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
                         .map(f32::round)
                 }))
                 .build(),
-            Children::default(),
         )?);
     }
     let picker = Container::new(

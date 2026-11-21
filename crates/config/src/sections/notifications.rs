@@ -2,6 +2,8 @@
 //!
 //! One type per `[toml]` table, each with the defaults the shell falls back to. The doc comment on a field is what `hogar-shell config schema` prints for it, so it is written for a user reading the reference.
 
+use std::num::NonZeroU16;
+
 use serde::{Deserialize, Serialize};
 
 use crate::sections::*;
@@ -137,8 +139,11 @@ impl NotificationsConfig {
     }
 
     /// The card's body cap, or `None` when `open_expanded` asks for the whole thing. Clamped so a `0` cannot render a card with no body at all.
-    pub fn body_max_lines(&self) -> Option<u16> {
-        (!self.open_expanded).then(|| self.body_lines.clamp(1, 100) as u16)
+    pub fn body_max_lines(&self) -> Option<NonZeroU16> {
+        (!self.open_expanded).then(|| {
+            NonZeroU16::new(self.body_lines.clamp(1, 100) as u16)
+                .expect("clamped to at least one line")
+        })
     }
 
     /// The command to run when a notification pops, if one is configured.

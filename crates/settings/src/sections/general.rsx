@@ -8,7 +8,7 @@ use crate::form::{persist, source};
 use ::config::{AppsConfig, GeneralConfig};
 
 let (config, path) = source();
-let lang = signal(telar::current_locale().unwrap_or_else(|| config.language()));
+let lang = signal(telar::current_locale().unwrap_or_else(|| config.language()).to_string());
 let logo = signal(config.general.logo.clone());
 let apps = config.general.apps.clone();
 let legacy_terminal = config.general.terminal.clone();
@@ -50,12 +50,12 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.general")))
-    language_row label:(Reactive::of(|| telar::t!("settings.field.language"))) value:$lang
-    text_row label:(Reactive::of(|| telar::t!("settings.field.logo"))) value:$logo placeholder:"auto"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.terminal"))) value:$terminal placeholder:"xterm"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.file_manager"))) value:$file_manager placeholder:"xdg-open"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.audio_mixer"))) value:$audio_mixer placeholder:"pavucontrol"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.media_player"))) value:$media_player placeholder:"xdg-open"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.browser"))) value:$browser placeholder:"xdg-open"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.editor"))) value:$editor placeholder:"xdg-open"
+    language_row label:(Reactive::of(|| telar::t!("settings.field.language"))) value:lang
+    text_row label:(Reactive::of(|| telar::t!("settings.field.logo"))) value:logo placeholder:"auto"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.terminal"))) value:terminal placeholder:"xterm"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.file_manager"))) value:file_manager placeholder:"xdg-open"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.audio_mixer"))) value:audio_mixer placeholder:"pavucontrol"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.media_player"))) value:media_player placeholder:"xdg-open"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.browser"))) value:browser placeholder:"xdg-open"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.editor"))) value:editor placeholder:"xdg-open"
     save_row label:(Reactive::of(|| telar::t!("settings.save.general"))) on_press:save

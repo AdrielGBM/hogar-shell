@@ -11,10 +11,9 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, JustifyContent, Key, LayoutError, LayoutItem,
-    LayoutScrollArea, LayoutStyle, NamedKey, NodeId, ReactiveList, RectStyle, RwSignal,
-    SizeDimension, StyledContainer, Text, box_item, detached, effect, focus, on_cleanup, signal,
-    use_theme,
+    AlignItems, Container, JustifyContent, Key, LayoutError, LayoutItem, LayoutScrollArea,
+    LayoutStyle, NamedKey, NodeId, ReactiveList, RectStyle, RwSignal, SizeDimension,
+    StyledContainer, Text, box_item, detached, effect, focus, on_cleanup, signal, use_theme,
 };
 
 use config::theme::{FontRole, NordTheme};
@@ -544,23 +543,21 @@ fn answers(
 ) -> Built {
     let press = |decide: Rc<dyn Fn() -> Result<Vec<Item>, Message>>| {
         let (key, held) = (key.to_string(), held.clone());
-        Rc::new(move || held.answer(&key, || decide())) as Rc<dyn Fn()>
+        move || held.answer(&key, || decide())
     };
     let declining = telar_components::button(
         telar_components::ButtonProps::props()
             .label(telar::Reactive::of(decline.0))
-            .variant(telar_components::ButtonVariant::Outline)
-            .color(telar::Reactive::of(move || theme.muted))
+            .variant(telar::Variant::Outline)
+            .tone(theme.muted)
             .on_press(press(Rc::new(decline.1)))
             .build(),
-        Children::default(),
     )?;
     let accepting = telar_components::button(
         telar_components::ButtonProps::props()
             .label(telar::Reactive::of(accept.0))
             .on_press(press(Rc::new(accept.1)))
             .build(),
-        Children::default(),
     )?;
     Ok(box_item(Container::new(
         LayoutStyle::new()
@@ -589,10 +586,9 @@ fn footer(held: &Held, theme: NordTheme) -> Result<Container, LayoutError> {
     let later = telar_components::button(
         telar_components::ButtonProps::props()
             .label(telar::Reactive::of(|| telar::t!("trust.later")))
-            .variant(telar_components::ButtonVariant::Ghost)
-            .on_press(Rc::new(close))
+            .variant(telar::Variant::Ghost)
+            .on_press(close)
             .build(),
-        Children::default(),
     )?;
     let row = Container::new(
         LayoutStyle::new()

@@ -53,18 +53,18 @@ surfaces = { package = "hogar-shell-surfaces", path = "crates/surfaces", version
 modules = { package = "hogar-shell-modules", path = "crates/modules", version = "0.1.0" }
 settings = { package = "hogar-shell-settings", path = "crates/settings", version = "0.1.0" }
 automation = { package = "hogar-shell-automation", path = "crates/automation", version = "0.1.0" }
-platform-headless = { package = "telar-platform-headless", version = "0.2.0" }
-telar-expression = "0.2.1"
+platform-headless = { package = "telar-platform-headless", version = "0.2.4" }
+telar-expression = "0.2.4"
 # The decoders left the facade, so the runtime SVG parser behind `SvgData::from_str` is reached by depending on the crate that now holds them.
-telar-dynamic = { version = "0.2.0", default-features = false, features = [
+telar-dynamic = { version = "0.2.4", default-features = false, features = [
     "svg",
 ] }
 # `software` only: every telar.toml here pins `backend = "software"`, so wgpu would be compiled and never called.
-telar = { version = "0.2.1", default-features = false, features = [
+telar = { version = "0.2.4", default-features = false, features = [
     "runtime",
     "software",
 ] }
-telar-components = "0.2.3"
+telar-components = "0.2.4"
 smithay-client-toolkit = "0.20"
 wayland-client = "0.31"
 raw-window-handle = "0.6"

@@ -33,7 +33,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.battery")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_level"))) value:$critical_level placeholder:"0"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_action"))) value:$critical_action placeholder:"suspend"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_level"))) value:critical_level placeholder:"0"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.critical_action"))) value:critical_action placeholder:"suspend"
     save_row label:(Reactive::of(|| telar::t!("settings.save.battery"))) on_press:save

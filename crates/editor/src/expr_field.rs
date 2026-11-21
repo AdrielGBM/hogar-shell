@@ -12,9 +12,9 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, Input, Key, LayoutStyle, ModifiersState, NamedKey,
-    ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, Text, Underline, box_item,
-    effect, focus, memo, signal, use_theme,
+    AlignItems, Container, Input, Key, LayoutStyle, ModifiersState, NamedKey, ReactiveList,
+    RectStyle, RwSignal, SizeDimension, StyledContainer, Text, Underline, box_item, effect, focus,
+    memo, signal, use_theme,
 };
 use telar_expression::{Compiled, Error, Reference, Resolver, Type, Value};
 
@@ -761,10 +761,9 @@ fn browser(
                     telar::t!("editor.expr.sources", count = count)
                 )
             }))
-            .variant(telar_components::ButtonVariant::Ghost)
-            .on_press(Rc::new(move || browsing.set(!browsing.peek())))
+            .variant(telar::Variant::Ghost)
+            .on_press(move || browsing.set(!browsing.peek()))
             .build(),
-        Children::default(),
     )?;
     let listed: Vec<usize> = all
         .iter()

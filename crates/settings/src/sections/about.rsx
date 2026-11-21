@@ -21,7 +21,7 @@ let config_file = Config::default_path().display().to_string();
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.about")))
-    reading_row label:(Reactive::of(|| telar::t!("settings.field.version"))) value:(Reactive::of(move || version.clone()))
-    reading_row label:(Reactive::of(|| telar::t!("settings.field.compositor"))) value:(Reactive::of(move || compositor.clone()))
-    reading_row label:(Reactive::of(|| telar::t!("settings.field.session"))) value:(Reactive::of(move || session.clone()))
-    reading_row label:(Reactive::of(|| telar::t!("settings.field.config_file"))) value:(Reactive::of(move || config_file.clone()))
+    reading_row label:(Reactive::of(|| telar::t!("settings.field.version"))) value:version
+    reading_row label:(Reactive::of(|| telar::t!("settings.field.compositor"))) value:compositor
+    reading_row label:(Reactive::of(|| telar::t!("settings.field.session"))) value:session
+    reading_row label:(Reactive::of(|| telar::t!("settings.field.config_file"))) value:config_file

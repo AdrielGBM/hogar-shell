@@ -423,7 +423,7 @@ mod tests {
     fn every_change_to_the_store_moves_its_revision() {
         let (store, redrawn) = shell_with("revision", "mine");
         let seen: Rc<RefCell<Vec<u64>>> = Rc::default();
-        let _watching = telar::effect({
+        telar::effect({
             let seen = Rc::clone(&seen);
             move || seen.borrow_mut().push(revision().get())
         });

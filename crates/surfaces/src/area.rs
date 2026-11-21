@@ -13,7 +13,7 @@ use std::time::SystemTime;
 
 use telar::{
     AlignItems, BlendMode, ChildSlot, Clip, ClippedItem, Color, ConsumedKeys, Container, Gradient,
-    Image, ImageData, ImageSlice, Insets, Key, LayoutError, LayoutItem, LayoutStyle, Memo,
+    Handler, Image, ImageData, ImageSlice, Insets, Key, LayoutError, LayoutItem, LayoutStyle, Memo,
     ObjectFit, Paint, Point, Raster, ReactiveList, RectStyle, Role, RwSignal, SizeDimension,
     StyledContainer, TemplateTrack, Text, box_item, motion::Animated, signal, track_layout,
 };
@@ -781,7 +781,7 @@ thread_local! {
 /// The size, in its own pixels, of the picture the area `id` on the screen `output` last drew — a region's, a texture's — where it drew one: what a nine-slice's insets are measured in.
 pub fn picture_size(output: Option<&str>, id: &AreaId) -> Option<(u32, u32)> {
     opened(&(output.map(str::to_string), id.clone()))
-        .map(|shown| (shown.image.width, shown.image.height))
+        .map(|shown| (shown.image.width(), shown.image.height()))
 }
 
 fn opened(key: &RegionKey) -> Option<Opened> {
@@ -939,7 +939,7 @@ fn image_layer(
 
     let laid = move |held: Option<Arc<ImageData>>| match (covers, held) {
         (true, Some(image)) => pixels(covering(
-            (image.width as f32, image.height as f32),
+            (image.width() as f32, image.height() as f32),
             laying.size,
             laying.focus,
             laying.parallax,
@@ -970,7 +970,7 @@ fn image_layer(
             if slides {
                 by += (fade() - visible_at).abs() * laying.size.0;
             }
-            (by != 0.0).then_some([1.0, 0.0, 0.0, 1.0, by, 0.0])
+            (by != 0.0).then_some(telar::Transform::translate(by, 0.0))
         });
     }
     Ok(Box::new(layer))
@@ -1110,7 +1110,9 @@ fn gradient_paint(gradient: &layout::Gradient, theme: NordTheme, size: (f32, f32
 /// Shared rather than built per call: `ImageData::new` mints a new id every time, and a slot that handed the renderer a fresh id on every frame would fill the texture cache with copies of nothing.
 fn blank() -> Arc<ImageData> {
     thread_local! {
-        static BLANK: Arc<ImageData> = Arc::new(ImageData::new(vec![0, 0, 0, 0], 1, 1));
+        static BLANK: Arc<ImageData> = Arc::new(
+            ImageData::new(vec![0, 0, 0, 0], 1, 1).expect("four bytes are one RGBA pixel"),
+        );
     }
     BLANK.with(Arc::clone)
 }
@@ -2195,7 +2197,7 @@ fn bare(
     )?;
     let wrapper = painted_chrome(wrapper, plate.map_or(Color::TRANSPARENT, |look| look.fill));
     Ok(Box::new(gestures.presses(wrapper).maybe_on_scroll(
-        wheel.map(|run| move |dx, dy| run(dx, dy)),
+        wheel.map(|run| Handler::from(move |dx, dy| run(dx, dy))),
     )))
 }
 
@@ -3003,8 +3005,8 @@ mod tests {
         for command in tree.commands().iter() {
             let here = *offsets.last().expect("the page's own origin");
             match command {
-                telar::DrawCommand::PushMatrix { matrix } => {
-                    offsets.push((here.0 + matrix[4], here.1 + matrix[5]))
+                telar::DrawCommand::PushMatrix { transform } => {
+                    offsets.push((here.0 + transform.e, here.1 + transform.f))
                 }
                 telar::DrawCommand::PopMatrix => {
                     offsets.pop();
@@ -3314,8 +3316,8 @@ mod tests {
         for command in tree.commands().iter() {
             let here = *offsets.last().expect("the page's own origin");
             match command {
-                telar::DrawCommand::PushMatrix { matrix } => {
-                    offsets.push((here.0 + matrix[4], here.1 + matrix[5]))
+                telar::DrawCommand::PushMatrix { transform } => {
+                    offsets.push((here.0 + transform.e, here.1 + transform.f))
                 }
                 telar::DrawCommand::PopMatrix => {
                     offsets.pop();
@@ -4027,7 +4029,9 @@ mod tests {
         shows(&removed_group, "weather");
         shows(&removed_child, "clock");
         shows(&kept, "weather");
-        let picture = Arc::new(ImageData::new(vec![0, 0, 0, 0], 1, 1));
+        let picture = Arc::new(
+            ImageData::new(vec![0, 0, 0, 0], 1, 1).expect("four bytes are one RGBA pixel"),
+        );
         let region = |area: &str| (Some("DP-1".to_string()), AreaId::new(area));
         remember(
             &region("wall-gone"),

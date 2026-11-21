@@ -799,7 +799,7 @@ mod kept {
 
     /// `area` built into a desktop window of [`SCREEN`], as the window builds it, and laid out on a page that size.
     struct Window {
-        tree: ComponentList,
+        tree: telar::testing::Scoped<ComponentList>,
         _scope: telar::OwnerGuard,
     }
 
@@ -844,7 +844,7 @@ mod kept {
             let root = Container::new(LayoutStyle::new().width(page.0).height(page.1), vec![built])
                 .expect("a page");
             let node = root.layout_node();
-            let tree = telar::testing::mount(root, PAGE.0, PAGE.1);
+            let tree = telar::testing::mount(|| root, PAGE.0, PAGE.1);
             telar::compute_layout(
                 node,
                 telar::AvailableSpace::Definite(page.0),
@@ -1176,6 +1176,7 @@ mod kept {
         set_edited(None);
         assert!(!window.shows(&hint), "and the edit mode closing hides it");
 
+        drop(window);
         set_edited(Some((Some(SCREEN.to_string()), LayerKind::Desktop)));
         let filled = grid(container(
             Arrange::Pages,

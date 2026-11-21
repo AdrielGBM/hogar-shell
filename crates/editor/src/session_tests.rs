@@ -248,7 +248,7 @@ mod tests {
         let before = reconcile::desktops();
         let open = signal(false);
         let edit = Edit::new(MOVE);
-        let _registered = telar::register_transaction(open, edit.transaction());
+        telar::register_transaction(open, edit.transaction());
 
         open.set(true);
         edit.preview(vec![move_clock("start")])

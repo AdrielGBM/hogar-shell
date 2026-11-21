@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn a_forecast_date_reads_as_its_weekday_and_a_broken_one_reads_as_itself() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         // 2026-07-27 is a Monday.
         assert_eq!(
             weekday_label("2026-07-27"),

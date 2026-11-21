@@ -5,10 +5,10 @@ use std::time::Duration;
 
 use platform_wayland::timeout;
 use telar::{
-    AlignItems, Component, Container, Effect, Event, EventResult, Input, JustifyContent,
-    LayoutError, LayoutItem, LayoutScrollArea, LayoutStyle, NodeId, Overlay, ReactiveList,
-    ReadSignal, Rect, RectStyle, RenderNode, RwSignal, ScrollViewport, SizeDimension,
-    StyledContainer, Text, anchor_rect, box_item, effect, signal, use_theme,
+    AlignItems, Container, Input, JustifyContent, LayoutError, LayoutItem, LayoutScrollArea,
+    LayoutStyle, NodeId, Overlay, ReactiveList, ReadSignal, Rect, RectStyle, RwSignal,
+    ScrollViewport, SizeDimension, StyledContainer, Text, anchor_rect, box_item, effect, signal,
+    use_theme,
 };
 
 use super::{icon_collection, icon_view};
@@ -83,7 +83,7 @@ fn picker_body(
     let query = signal(String::new());
     let filtered = signal(Vec::<String>::new());
 
-    let filter_effect = debounced_filter(query.read_only(), collection, filtered);
+    debounced_filter(query.read_only(), collection, filtered);
 
     let search = search_box(query, theme)?;
     let scroll = LayoutScrollArea::new_with(
@@ -102,10 +102,7 @@ fn picker_body(
             .width(SizeDimension::Percent(1.0)),
         vec![search, Box::new(scroll)],
     )?;
-    Ok(Box::new(WithEffect {
-        inner: Box::new(column),
-        _effect: filter_effect,
-    }))
+    Ok(Box::new(column))
 }
 
 /// Re-filters `filtered` from `collection` a short beat after `query` (or the collection) last changed, so the grid only rebuilds once typing settles rather than on every keystroke.
@@ -113,7 +110,7 @@ fn debounced_filter(
     query: ReadSignal<String>,
     collection: ReadSignal<Load<Vec<String>>>,
     filtered: RwSignal<Vec<String>>,
-) -> Effect {
+) {
     let generation = Rc::new(Cell::new(0u64));
     effect(move || {
         let needle = query.get();
@@ -133,7 +130,7 @@ fn debounced_filter(
             });
             filtered.set(ids);
         });
-    })
+    });
 }
 
 /// Icons ranked against `query` by the shared matcher, best first; an empty query keeps them all in collection order. Capped at [`MAX_RESULTS`].
@@ -377,32 +374,6 @@ pub(crate) fn grid_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
     )?))
 }
 
-/// Wraps a layout item so it also owns an effect for its lifetime — the two drop together when the subtree is disposed. Lets a plain component tree keep a background effect (here, the debounced filter) alive.
-struct WithEffect {
-    inner: Box<dyn LayoutItem>,
-    _effect: Effect,
-}
-
-impl LayoutItem for WithEffect {
-    fn layout_node(&self) -> NodeId {
-        self.inner.layout_node()
-    }
-}
-
-impl Component for WithEffect {
-    fn view(&self) -> RenderNode {
-        self.inner.view()
-    }
-
-    fn on_event(&mut self, event: &Event) -> EventResult {
-        self.inner.on_event(event)
-    }
-
-    fn debug_name(&self) -> &'static str {
-        "IconPicker"
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -535,7 +506,7 @@ mod tests {
             Box::new(card),
         )
         .expect("scroll");
-        let root = WindowRoot::wrapping(Box::new(scroll)).expect("surface root");
+        let root = WindowRoot::new(Box::new(scroll));
 
         let tree = ComponentList::new(root);
         let _ = tree.commands();
@@ -597,7 +568,7 @@ mod tests {
             Box::new(card),
         )
         .expect("scroll");
-        let root = WindowRoot::wrapping(Box::new(scroll)).expect("surface root");
+        let root = WindowRoot::new(Box::new(scroll));
 
         let tree = ComponentList::new(root);
         let _ = tree.commands();
@@ -636,7 +607,7 @@ mod tests {
         )
         .expect("root");
 
-        let tree = ComponentList::new(WindowRoot::wrapping(Box::new(root)).expect("surface root"));
+        let tree = ComponentList::new(WindowRoot::new(Box::new(root)));
         let _ = tree.commands();
         drop(tree);
     }

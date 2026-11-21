@@ -130,7 +130,7 @@ pub(crate) fn picked() -> RwSignal<Option<Pick>> {
 /// Picks `chosen` to be put where the next press lands; Esc drops it.
 fn pick(chosen: Pick) {
     picked().set(Some(chosen));
-    let dropping = DismissRegistration::new(Rc::new(unpick));
+    let dropping = DismissRegistration::new(unpick);
     PLACING.with(|placing| *placing.borrow_mut() = Some(dropping));
 }
 

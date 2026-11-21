@@ -1020,7 +1020,7 @@ mod tests {
             .clone();
 
         assert_eq!(
-            message.render_in("es"),
+            message.render_in(&telar::locale_tag!("es")),
             "no hay ningún tema llamado 'gruvbx', así que se usa nord"
         );
     }

@@ -60,7 +60,7 @@ impl OptionField {
         let name = self.key.rsplit('.').next().unwrap_or(&self.key);
         let catalog = &crate::__rsx_i18n::CATALOG;
         let active = telar::use_locale();
-        let locale = active.as_deref().unwrap_or(catalog.default_locale);
+        let locale = active.as_ref().unwrap_or(&catalog.default_locale);
         match catalog.message(&format!("option.{name}"), locale) {
             Some(message) => message.select(locale, &[]).render(&[]),
             None => words(name),
@@ -484,9 +484,9 @@ mod tests {
         );
         assert_eq!(popout.default, Some(toml::Value::Float(264.0)));
         assert_eq!(popout.label(), "Popout width");
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert_eq!(popout.label(), "Ancho de la tarjeta emergente");
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let (min, max) = ModuleOverride {
             popout_width: 1.0,
             popout_max_height: 1.0e6,

@@ -187,7 +187,7 @@ pub fn type_name(ty: &VarType) -> String {
         VarType::Text => "text".to_string(),
         VarType::Number => "number".to_string(),
         VarType::Bool => "bool".to_string(),
-        VarType::Color => "colour".to_string(),
+        VarType::Color => "color".to_string(),
         VarType::Image => "image".to_string(),
         VarType::Font => "font".to_string(),
         VarType::List(element) => format!("list:{}", type_name(element)),

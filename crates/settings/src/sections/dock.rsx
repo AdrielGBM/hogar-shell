@@ -22,5 +22,5 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.dock")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.magnification"))) value:$magnification placeholder:"1.5"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.magnification"))) value:magnification placeholder:"1.5"
     save_row label:(Reactive::of(|| telar::t!("settings.save.dock"))) on_press:save

@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use ui::scale::{corner, paint, space};
 
 use telar::{
-    AlignItems, Children, Container, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList,
-    RectStyle, RwSignal, SizeDimension, StyledContainer, Text, box_item, signal,
+    AlignItems, Container, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList, RectStyle,
+    RwSignal, SizeDimension, StyledContainer, Text, box_item, signal,
 };
 
 use crate::form::*;
@@ -53,7 +53,6 @@ pub(crate) fn wallpaper_browser_section() -> Result<Box<dyn LayoutItem>, LayoutE
             .value(query)
             .placeholder("sunset")
             .build(),
-        Children::default(),
     )?;
 
     let source_library = library.read_only();
@@ -101,9 +100,8 @@ pub(crate) fn wallpaper_browser_section() -> Result<Box<dyn LayoutItem>, LayoutE
             .label(telar::Reactive::of(|| {
                 telar::t!("settings.wallpaper.clear")
             }))
-            .on_press(std::rc::Rc::new(|| services::wallpaper::clear(None)))
+            .on_press(|| services::wallpaper::clear(None))
             .build(),
-        telar::Children::default(),
     )?;
 
     Ok(Box::new(Container::new(
@@ -229,7 +227,7 @@ fn wallpaper_tile(
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Caption, theme.subtle)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -292,7 +290,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .label(Reactive::of(|| telar::t!("settings.field.enabled")))
                 .value(enabled)
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -300,7 +297,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(image)
                 .placeholder("~/wall.png")
                 .build(),
-            Children::default(),
         )?,
         enum_row(
             EnumRowProps::props()
@@ -308,7 +304,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(transition)
                 .options(TRANSITIONS)
                 .build(),
-            Children::default(),
         )?,
         text_row(
             TextRowProps::props()
@@ -316,7 +311,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(transition_ms)
                 .placeholder("600")
                 .build(),
-            Children::default(),
         )?,
     ];
 
@@ -343,7 +337,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 .value(value)
                 .placeholder("(global image)")
                 .build(),
-            Children::default(),
         )?);
         monitors.push((name, value));
     }
@@ -373,7 +366,6 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
                 persist(&path, "background", &value);
             }))
             .build(),
-        telar::Children::default(),
     )?;
     section(
         || telar::t!("settings.section.background"),

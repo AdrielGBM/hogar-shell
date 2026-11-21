@@ -2,9 +2,7 @@
 
 use std::rc::Rc;
 
-use telar::{
-    Children, LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, Text, box_item, use_theme,
-};
+use telar::{LayoutError, LayoutItem, LayoutStyle, Reactive, RwSignal, Text, box_item, use_theme};
 
 use config::theme::{FontRole, NordTheme};
 use ui::descriptor::Built;
@@ -62,16 +60,17 @@ pub fn explained(label: Reactive<String>, help: Option<String>, row: Box<dyn Lay
     let Some(help) = help.filter(|help| !help.trim().is_empty()) else {
         return Ok(row);
     };
-    let mut slots = telar::Slots::new();
-    slots.push(None, row);
-    telar_components::tooltip(
+    let tip = telar_components::tooltip(
         telar_components::TooltipProps::props()
             .text(label)
             .description(Reactive::of(move || help.clone()))
-            .stretch(true)
+            .children(ui::layout::built_once(row))
             .build(),
-        Children::from(slots),
-    )
+    )?;
+    telar::place_item(tip.layout_node(), |style| {
+        style.flex_grow(1.0).align_self_stretch()
+    });
+    Ok(tip)
 }
 
 pub fn number(
@@ -90,7 +89,6 @@ pub fn number(
             .integer(range.integer)
             .stepper(range.countable())
             .build(),
-        Children::default(),
     )?;
     explained(label, help, row)
 }
@@ -101,7 +99,6 @@ pub fn toggle(label: Reactive<String>, help: Option<String>, value: RwSignal<boo
             .label(label.clone())
             .value(value)
             .build(),
-        Children::default(),
     )?;
     explained(label, help, row)
 }
@@ -120,7 +117,6 @@ pub fn choice(
                 .value(value)
                 .options(options)
                 .build(),
-            Children::default(),
         )?,
         false => enum_row(
             EnumRowProps::props()
@@ -128,7 +124,6 @@ pub fn choice(
                 .value(value)
                 .options(options)
                 .build(),
-            Children::default(),
         )?,
     };
     explained(label, help, row)
@@ -153,9 +148,8 @@ pub fn action(label: impl Fn() -> String + 'static, act: impl Fn() + 'static) ->
     telar_components::button(
         telar_components::ButtonProps::props()
             .label(Reactive::of(label))
-            .on_press(Rc::new(act))
+            .on_press(act)
             .build(),
-        Children::default(),
     )
 }
 
@@ -175,7 +169,6 @@ pub fn colour(
             .accepts(accepts)
             .placeholder(Reactive::of(|| telar::t!("editor.popover.colour_hint")))
             .build(),
-        Children::default(),
     )?;
     explained(label, help, row)
 }
@@ -186,7 +179,6 @@ pub fn text(label: Reactive<String>, help: Option<String>, value: RwSignal<Strin
             .label(label.clone())
             .value(value)
             .build(),
-        Children::default(),
     )?;
     explained(label, help, row)
 }

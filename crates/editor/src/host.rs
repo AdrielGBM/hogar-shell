@@ -11,8 +11,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use telar::{
-    AlignItems, Border, Children, Color, JustifyContent, LayoutItem, LayoutStyle, ReactiveList,
-    RectStyle, RwSignal, SizeDimension, StyledContainer, detached, signal, use_theme,
+    AlignItems, Border, Color, JustifyContent, LayoutItem, LayoutStyle, ReactiveList, RectStyle,
+    RwSignal, SizeDimension, StyledContainer, detached, signal, use_theme,
 };
 
 use config::Edge;
@@ -414,9 +414,8 @@ fn toolbar(mode: &Mode) -> Built {
             telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(telar::Reactive::of(label))
-                    .on_press(Rc::new(act))
+                    .on_press(act)
                     .build(),
-                Children::default(),
             )
         })
         .collect::<Result<Vec<_>, _>>()?;
@@ -457,7 +456,6 @@ fn strip(mode: &Mode) -> Built {
             .output(mode.output.clone())
             .refused(mode.refused.as_ref().map(util::report::Message::render))
             .build(),
-        Children::default(),
     )?;
     let (output, layer) = (mode.output.clone(), mode.layer);
     let moved = strip_moved();
@@ -490,14 +488,10 @@ pub(crate) fn centred(
 ) -> StyledContainer {
     target.with_transform(move |laid| {
         let (x, y) = at().unwrap_or((-2.0 * side, -2.0 * side));
-        Some([
-            1.0,
-            0.0,
-            0.0,
-            1.0,
+        Some(telar::Transform::translate(
             x - side / 2.0 - laid.x,
             y - side / 2.0 - laid.y,
-        ])
+        ))
     })
 }
 

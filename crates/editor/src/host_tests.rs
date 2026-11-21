@@ -44,7 +44,7 @@ mod tests {
     /// Everything the host's tree says, laid out over a whole screen.
     fn said(mode: &Mode, under: Under) -> Vec<String> {
         telar::reset_layout_runtime();
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         telar::set_theme(Arc::new(Config::default()).resolve_theme());
         let item = tree(mode, under).expect("the host builds");
         let page = LayoutStyle::new().width(SCREEN.0).height(SCREEN.1);

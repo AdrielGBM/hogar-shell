@@ -369,7 +369,7 @@ fn browser(
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Caption, theme.muted)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -493,7 +493,7 @@ fn choice_tile(
         move |inherited| {
             theme
                 .text_over(inherited, FontRole::Caption, theme.subtle)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 

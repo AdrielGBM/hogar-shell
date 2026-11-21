@@ -6,11 +6,11 @@
 mod tests {
     #[test]
     fn catalog_translates_and_switches() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         // The crate's own catalog, and a per-module one — the scan merges every `i18n/` under `src`, so one of each is what proves the whole tree was picked up rather than only the root.
         assert_eq!(telar::t!("common.on"), "On");
         assert_eq!(telar::t!("battery.remaining", time = "5m"), "5m remaining");
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert_eq!(telar::t!("common.on"), "Sí");
         assert_eq!(telar::t!("battery.remaining", time = "5m"), "5m restante");
     }

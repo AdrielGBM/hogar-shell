@@ -110,7 +110,6 @@ pub const PAGES: &[Page] = &[
             ),
             section!("shape", ["shape"], || crate::sections::shape::shape(
                 crate::sections::shape::ShapeProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "theme_presets",
@@ -125,7 +124,6 @@ pub const PAGES: &[Page] = &[
             section!("animation", ["animation"], || {
                 crate::sections::animation::animation(
                     crate::sections::animation::AnimationProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
         ],
@@ -141,34 +139,28 @@ pub const PAGES: &[Page] = &[
             ),
             section!("panels", ["panels"], || crate::sections::panels::panels(
                 crate::sections::panels::PanelsProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "popouts",
                 ["popouts"],
                 || crate::sections::popouts::popouts(
                     crate::sections::popouts::PopoutsProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
             section!("stack", ["stack"], || crate::sections::stack::stack(
                 crate::sections::stack::StackProps::props().build(),
-                telar::Children::default(),
             )),
             section!("clock", ["clock"], || crate::sections::clock::clock(
                 crate::sections::clock::ClockProps::props().build(),
-                telar::Children::default(),
             )),
             section!("active_window", ["active_window"], || {
                 crate::sections::active_window::active_window(
                     crate::sections::active_window::ActiveWindowProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("workspaces", ["workspaces"], || {
                 crate::sections::workspaces::workspaces(
                     crate::sections::workspaces::WorkspacesProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!(
@@ -176,29 +168,24 @@ pub const PAGES: &[Page] = &[
                 ["windows"],
                 || crate::sections::windows::windows(
                     crate::sections::windows::WindowsProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
             section!("dock", ["dock"], || crate::sections::dock::dock(
                 crate::sections::dock::DockProps::props().build(),
-                telar::Children::default(),
             )),
             section!("status_icons", ["status_icons"], || {
                 crate::sections::status_icons::status_icons(
                     crate::sections::status_icons::StatusIconsProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("tray", ["tray"], || crate::sections::tray::tray(
                 crate::sections::tray::TrayProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "battery",
                 ["battery"],
                 || crate::sections::battery::battery(
                     crate::sections::battery::BatteryProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
             section!(
@@ -209,13 +196,11 @@ pub const PAGES: &[Page] = &[
             section!("lock_status", ["lock_status"], || {
                 crate::sections::lock_status::lock_status(
                     crate::sections::lock_status::LockStatusProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("temperature", ["temperature"], || {
                 crate::sections::temperature::temperature(
                     crate::sections::temperature::TemperatureProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
         ],
@@ -226,17 +211,14 @@ pub const PAGES: &[Page] = &[
         sections: &[
             section!("audio", ["audio"], || crate::sections::audio::audio(
                 crate::sections::audio::AudioProps::props().build(),
-                telar::Children::default(),
             )),
             section!("visualiser", ["visualiser"], || {
                 crate::sections::visualiser::visualiser(
                     crate::sections::visualiser::VisualiserProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("media", ["media"], || crate::sections::media::media(
                 crate::sections::media::MediaProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "media_aliases",
@@ -245,7 +227,6 @@ pub const PAGES: &[Page] = &[
             ),
             section!("lyrics", ["lyrics"], || crate::sections::lyrics::lyrics(
                 crate::sections::lyrics::LyricsProps::props().build(),
-                telar::Children::default(),
             )),
         ],
     },
@@ -255,7 +236,6 @@ pub const PAGES: &[Page] = &[
         sections: &[section!("network", ["network"], || {
             crate::sections::network::network(
                 crate::sections::network::NetworkProps::props().build(),
-                telar::Children::default(),
             )
         })],
     },
@@ -265,7 +245,6 @@ pub const PAGES: &[Page] = &[
         sections: &[section!("bluetooth", ["bluetooth"], || {
             crate::sections::bluetooth::bluetooth(
                 crate::sections::bluetooth::BluetoothProps::props().build(),
-                telar::Children::default(),
             )
         })],
     },
@@ -281,7 +260,6 @@ pub const PAGES: &[Page] = &[
             section!("launcher", ["launcher"], || {
                 crate::sections::launcher::launcher(
                     crate::sections::launcher::LauncherProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
         ],
@@ -293,19 +271,16 @@ pub const PAGES: &[Page] = &[
             section!("notifications", ["notifications"], || {
                 crate::sections::notifications::notifications(
                     crate::sections::notifications::NotificationsProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("toasts", ["toasts"], || crate::sections::toasts::toasts(
                 crate::sections::toasts::ToastsProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "sidebar",
                 ["sidebar"],
                 || crate::sections::sidebar::sidebar(
                     crate::sections::sidebar::SidebarProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
         ],
@@ -316,11 +291,9 @@ pub const PAGES: &[Page] = &[
         sections: &[
             section!("lock", ["lock"], || crate::sections::lock::lock(
                 crate::sections::lock::LockProps::props().build(),
-                telar::Children::default(),
             )),
             section!("idle", ["idle"], || crate::sections::idle::idle(
                 crate::sections::idle::IdleProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "idle_stages",
@@ -346,7 +319,6 @@ pub const PAGES: &[Page] = &[
             section!("wallpaper", ["wallpaper"], || {
                 crate::sections::wallpaper::wallpaper(
                     crate::sections::wallpaper::WallpaperProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
         ],
@@ -360,13 +332,11 @@ pub const PAGES: &[Page] = &[
                 ["general"],
                 || crate::sections::general::general(
                     crate::sections::general::GeneralProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
             section!("dashboard", ["dashboard"], || {
                 crate::sections::dashboard::dashboard(
                     crate::sections::dashboard::DashboardProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
         ],
@@ -380,49 +350,40 @@ pub const PAGES: &[Page] = &[
                 ["weather"],
                 || crate::sections::weather::weather(
                     crate::sections::weather::WeatherProps::props().build(),
-                    telar::Children::default(),
                 )
             ),
             section!("gpu", ["gpu"], || crate::sections::gpu::gpu(
                 crate::sections::gpu::GpuProps::props().build(),
-                telar::Children::default(),
             )),
             section!("brightness", ["brightness"], || {
                 crate::sections::brightness::brightness(
                     crate::sections::brightness::BrightnessProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("paths", ["paths"], || crate::sections::paths::paths(
                 crate::sections::paths::PathsProps::props().build(),
-                telar::Children::default(),
             )),
             section!("screenshot", ["screenshot"], || {
                 crate::sections::screenshot::screenshot(
                     crate::sections::screenshot::ScreenshotProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("recorder", ["recorder"], || {
                 crate::sections::recorder::recorder(
                     crate::sections::recorder::RecorderProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("utilities", ["utilities"], || {
                 crate::sections::utilities::utilities(
                     crate::sections::utilities::UtilitiesProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("keynav", ["keynav"], || crate::sections::keynav::keynav(
                 crate::sections::keynav::KeynavProps::props().build(),
-                telar::Children::default(),
             )),
             section!("automation", ["automation"], || {
                 crate::sections::automation::automation(
                     crate::sections::automation::AutomationProps::props().build(),
-                    telar::Children::default(),
                 )
             }),
             section!("rules", ["rules"], crate::sections::rules::rules_section),
@@ -434,7 +395,6 @@ pub const PAGES: &[Page] = &[
         sections: &[
             section!("about", [], || crate::sections::about::about(
                 crate::sections::about::AboutProps::props().build(),
-                telar::Children::default(),
             )),
             section!(
                 "dependencies",
@@ -497,7 +457,7 @@ mod tests {
     }
 
     fn english() {
-        services::locale::attach("en".to_string());
+        services::locale::attach(telar::locale_tag!("en"));
     }
 
     #[test]
@@ -552,8 +512,8 @@ mod tests {
     #[test]
     fn every_label_has_a_translation() {
         // The check `t!` would have made, moved: these keys are assembled at runtime from the table above, so a page added without its catalogue entry would draw the literal `settings.page.foo` at a user.
-        for locale in ["en", "es"] {
-            services::locale::attach(locale.to_string());
+        for locale in [telar::locale_tag!("en"), telar::locale_tag!("es")] {
+            services::locale::attach(locale.clone());
             for page in PAGES {
                 let key = format!("settings.page.{}", page.label);
                 assert_ne!(label("settings.page", page.label), key, "{locale}: {key}");

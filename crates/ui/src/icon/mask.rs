@@ -24,14 +24,18 @@ pub(super) fn masked(
             move |_| RectStyle::filled(Color::WHITE, size / 2.0),
             vec![],
         )?),
-        IconMask::Squircle => Box::new(telar::Path::static_data(
-            square(size),
-            Arc::new(squircle(size)),
-            || PathStyle {
-                fill: Some(Paint::Solid(Color::WHITE)),
-                ..PathStyle::default()
-            },
-        )?),
+        IconMask::Squircle => {
+            let outline = Arc::new(squircle(size));
+            Box::new(telar::Path::new(square(size), move |_| {
+                (
+                    Arc::clone(&outline),
+                    PathStyle {
+                        fill: Some(Paint::Solid(Color::WHITE)),
+                        ..PathStyle::default()
+                    },
+                )
+            })?)
+        }
     };
     Ok(Box::new(Mask::new(
         square(size).flex_shrink(0.0),

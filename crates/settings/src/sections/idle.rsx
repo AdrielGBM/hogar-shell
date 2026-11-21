@@ -32,8 +32,8 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.idle")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:$enabled
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inhibit_when_audio"))) value:$inhibit_when_audio
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inhibit_when_charging"))) value:$inhibit_when_charging
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.respect_inhibitors"))) value:$respect_inhibitors
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enabled"))) value:enabled
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inhibit_when_audio"))) value:inhibit_when_audio
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.inhibit_when_charging"))) value:inhibit_when_charging
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.respect_inhibitors"))) value:respect_inhibitors
     save_row label:(Reactive::of(|| telar::t!("settings.save.idle"))) on_press:save

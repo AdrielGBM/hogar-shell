@@ -33,7 +33,8 @@ let tint = memo(move || tint_fn.get());
 match $state as s key (s.0.as_ready().map(|svg| svg.id()), s.1.to_bits())
     (AssetState::Ready(svg), size)
         svg src:svg color:$tint stroke:stroke width:size height:size
-    (AssetState::Failed, size)
+    (AssetState::Failed(_), size)
         box width:(side(size)) height:(side(size)) margin_start:(inset(size)) margin_end:(inset(size)) fill:$tint radius:(side(size))
     (_, size)
-        spinner color:$tint size:size
+        row width:size height:size align:center justify:center
+            spinner tone:$tint

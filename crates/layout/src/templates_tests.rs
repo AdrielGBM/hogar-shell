@@ -51,7 +51,11 @@ mod tests {
                 "{name}: what the gallery says is the i18n description alone"
             );
             for said in [&template.title, &template.description] {
-                assert!(said.is_translated_in("es"), "{name}: {}", said.english());
+                assert!(
+                    said.is_translated_in(&telar::locale_tag!("es")),
+                    "{name}: {}",
+                    said.english()
+                );
             }
         }
     }

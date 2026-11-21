@@ -568,17 +568,20 @@ mod tests {
     /// Every text the tree draws, where it is drawn.
     fn texts(tree: &ComponentList) -> Vec<(String, Rect)> {
         let mut found = Vec::new();
-        telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
-            if let telar::DrawCommand::Text { text, rect, .. } = command {
-                let at = Rect::new(
-                    a * rect.x + c * rect.y + e,
-                    b * rect.x + d * rect.y + f,
-                    rect.width,
-                    rect.height,
-                );
-                found.push((text.to_string(), at));
-            }
-        });
+        telar::for_each_with_matrix(
+            &tree.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let telar::DrawCommand::Text { text, rect, .. } = command {
+                    let at = Rect::new(
+                        a * rect.x + c * rect.y + e,
+                        b * rect.x + d * rect.y + f,
+                        rect.width,
+                        rect.height,
+                    );
+                    found.push((text.to_string(), at));
+                }
+            },
+        );
         found
     }
 

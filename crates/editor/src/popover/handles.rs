@@ -5,7 +5,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use telar::{Children, Color, Cursor, LayoutError, LayoutItem, Rect, RwSignal, Transaction, batch};
+use telar::{Color, Cursor, LayoutError, LayoutItem, Rect, RwSignal, Transaction, batch};
 
 use config::Edge;
 use surfaces::rects::{self, Node};
@@ -667,15 +667,13 @@ fn four_handle(
             .transaction(transaction)
             .to_value(Rc::new(to_value))
             .to_point(Rc::new(move |value| to_point(rect_of(&placing), value)))
-            .min(0.0)
-            .max(most)
+            .range(0.0..=most)
             .cursor(geometry.cursor)
             .clamped(clamped)
             .color(color)
-            .on_start(Rc::new(on_start))
-            .on_end(Rc::new(on_end))
+            .on_start(on_start)
+            .on_end(on_end)
             .build(),
-        Children::default(),
     )
 }
 
@@ -905,13 +903,11 @@ fn along_or_across(
             .value(value)
             .to_value(to_value)
             .to_point(to_point)
-            .min(range.min)
-            .max(range.max)
+            .range(range.min..=range.max)
             .step(range.step)
             .cursor(cursor)
             .on_start(gesture::holding(grip.clone()))
             .on_end(gesture::letting_go(grip))
             .build(),
-        Children::default(),
     )
 }

@@ -839,7 +839,7 @@ mod tests {
             d.action_on_click,
             "a tap opens what the notification is about"
         );
-        assert_eq!(d.body_max_lines(), Some(4));
+        assert_eq!(d.body_max_lines(), std::num::NonZeroU16::new(4));
         assert_eq!(
             d.sound_command(),
             None,
@@ -858,7 +858,7 @@ mod tests {
             ..NotificationsConfig::default()
         };
         assert_eq!(zeroed.group_preview(), 1);
-        assert_eq!(zeroed.body_max_lines(), Some(1));
+        assert_eq!(zeroed.body_max_lines(), Some(std::num::NonZeroU16::MIN));
         assert_eq!(
             zeroed.sound_command(),
             None,

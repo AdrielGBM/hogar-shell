@@ -10,8 +10,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use telar::{
-    Children, LayoutError, LayoutStyle, ReactiveList, RwSignal, Text, box_item, detached, effect,
-    signal, use_theme,
+    LayoutError, LayoutStyle, ReactiveList, RwSignal, Text, box_item, detached, effect, signal,
+    use_theme,
 };
 
 use config::theme::{FontRole, NordTheme};
@@ -541,9 +541,8 @@ pub(crate) fn privacy_card(output: &str) -> Built {
         telar_components::button(
             telar_components::ButtonProps::props()
                 .label(label!("editor.done"))
-                .on_press(Rc::new(move || open.set(false)))
+                .on_press(move || open.set(false))
                 .build(),
-            Children::default(),
         )?,
     ];
     config_popover::card(output, WIDTH, rows)

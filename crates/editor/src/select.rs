@@ -483,7 +483,7 @@ fn pointer_tag(said: String, edge: Color, place: impl Fn(Rect) -> (f32, f32) + '
         )?
         .with_transform(move |laid| {
             let (x, y) = place(laid);
-            Some([1.0, 0.0, 0.0, 1.0, x - laid.x, y - laid.y])
+            Some(telar::Transform::translate(x - laid.x, y - laid.y))
         })
         .input_transparent(),
     ))

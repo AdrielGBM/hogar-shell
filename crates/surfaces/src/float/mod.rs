@@ -1,15 +1,15 @@
-use std::rc::Rc;
 use ui::scale::paint;
 
 use telar::{
     Color, Container, LayoutError, LayoutItem, LayoutStyle, StyledContainer, box_item, use_theme,
 };
-use telar_components::{SurfaceFrameStyle, window_frame};
+use telar_components::{SurfaceFrameStyle, WindowFrameProps, window_frame};
 
 use config::theme::NordTheme;
 use ui::chrome::{Chrome, content_radius};
 use ui::descriptor::Built;
 use ui::host::{Host, Instance, Representation, Size};
+use ui::layout::built_once;
 
 /// There is no resize grip: a layer surface has no interactive-resize protocol, and a client-drawn grip reads the laid-out rects the input region is carved from, so throttling it throttles the pointer.
 pub(crate) fn content(instance: &Instance, chrome: &Chrome) -> Built {
@@ -28,8 +28,14 @@ pub(crate) fn content(instance: &Instance, chrome: &Chrome) -> Built {
     let body = ui::descriptor::build_panel(&host)?;
     let style = frame_style(theme, chrome.config.panel_fill(), content_radius());
     let module = module_id.to_string();
-    let close: Rc<dyn Fn()> = Rc::new(move || crate::transient::close(&module));
-    let frame = window_frame(module_id.to_string(), None, style, close, body, None)?;
+    let frame = window_frame(
+        WindowFrameProps::props()
+            .title(module_id.to_string())
+            .style(style)
+            .close(move || crate::transient::close(&module))
+            .body(built_once(body))
+            .build(),
+    )?;
     Ok(box_item(Container::new(
         LayoutStyle::new()
             .flex_column()
@@ -63,7 +69,14 @@ pub(crate) fn frame_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
         vec![],
     )?);
     let style = frame_style(theme, theme.surface, 14.0);
-    window_frame("Clock", None, style, Rc::new(|| {}), body, None)
+    window_frame(
+        WindowFrameProps::props()
+            .title("Clock")
+            .style(style)
+            .close(|| {})
+            .body(built_once(body))
+            .build(),
+    )
 }
 
 #[cfg(test)]
@@ -72,8 +85,8 @@ mod tests {
 
     use platform_headless::{FrameSink, HeadlessPlatform};
     use telar::{
-        App, AppConfig, AppPathsProvider, Color, Component, WindowConfig, WindowRoot,
-        reset_layout_runtime, run_with_platform, set_theme,
+        App, AppConfig, AppPathsProvider, Color, LayoutItem, SurfaceFade, SurfaceTransition,
+        WindowConfig, reset_layout_runtime, run_with_platform, set_theme,
     };
 
     use config::theme::NordTheme;
@@ -82,15 +95,11 @@ mod tests {
     struct AnimatedFloat;
 
     impl App for AnimatedFloat {
-        fn root(&self) -> Box<dyn Component> {
+        fn root(&self) -> Box<dyn LayoutItem> {
             reset_layout_runtime();
             set_theme(NordTheme::new());
             let frame = super::frame_preview().expect("float frame build failed");
-            Box::new(
-                WindowRoot::wrapping(frame)
-                    .expect("float surface root failed")
-                    .animate_in(),
-            )
+            Box::new(SurfaceFade::new(frame, SurfaceTransition::enter()))
         }
         fn window_config(&self) -> Option<WindowConfig> {
             Some(WindowConfig {

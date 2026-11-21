@@ -1203,7 +1203,7 @@ mod tests {
     #[test]
     fn the_restack_chords_answer_however_the_layout_reports_the_bracket() {
         use crate::stacking::Order;
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let ctrl_shift = ModifiersState {
             is_shift: true,
             ..CTRL
@@ -1238,7 +1238,7 @@ mod tests {
 
     #[test]
     fn chords_sharing_modifiers_are_spelled_once() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         let shift = ModifiersState {
             is_shift: true,
             ..ModifiersState::default()

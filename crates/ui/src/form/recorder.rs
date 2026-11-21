@@ -5,17 +5,15 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use telar::{Effect, ReadSignal, RwSignal, effect, signal};
+use telar::{ReadSignal, RwSignal, effect, signal};
 
-/// What a form's fields came to: a revision that moves whenever one of them changes, and the effects that move it, which live exactly as long as whoever holds them.
+/// What a form's fields came to: a revision that moves whenever one of them changes. The effects that move it belong to the owner the form was built under.
 pub struct Recorded {
     pub revision: ReadSignal<u64>,
-    pub subscriptions: Vec<Effect>,
 }
 
 struct Recorder {
     revision: RwSignal<u64>,
-    subscriptions: Vec<Effect>,
 }
 
 thread_local! {
@@ -43,7 +41,6 @@ pub fn take() -> Option<Recorded> {
         .with(|recording| recording.borrow_mut().take())
         .map(|recorder| Recorded {
             revision: recorder.revision.read_only(),
-            subscriptions: recorder.subscriptions,
         })
 }
 
@@ -57,28 +54,33 @@ pub fn record_field<T: Clone + PartialEq + 'static>(value: &RwSignal<T>) {
         let mut recording = recording.borrow_mut();
         let recorder = recording.get_or_insert_with(|| Recorder {
             revision: signal(0u64),
-            subscriptions: Vec::new(),
         });
         let revision = recorder.revision;
         // An effect runs once as it is registered, and that run is the field being seeded, not a change to it.
         let seeded = Cell::new(false);
-        recorder.subscriptions.push(effect(move || {
+        effect(move || {
             let _ = watched.get();
             if seeded.replace(true) {
                 revision.set(revision.peek() + 1);
             }
-        }));
+        });
     });
 }
 
-/// Binds a `String` field to the index a picker speaks in, both ways, and registers it: a value written back from elsewhere moves the picker with it.
-pub fn option_index(value: RwSignal<String>, options: Rc<[&'static str]>) -> RwSignal<u32> {
+/// Binds a `String` field to the index a picker speaks in, both ways, and registers it: a value written back from elsewhere moves the picker with it. `index` is how the picker holds a position: as it is, or as the chosen one of a picker that may hold none.
+pub fn option_index<I: Copy + PartialEq + 'static>(
+    value: RwSignal<String>,
+    options: Rc<[&'static str]>,
+    index: fn(usize) -> I,
+) -> RwSignal<I> {
     record_field(&value);
     let index_of = move |current: &str| {
-        options
-            .iter()
-            .position(|option| *option == current)
-            .unwrap_or(0) as u32
+        index(
+            options
+                .iter()
+                .position(|option| *option == current)
+                .unwrap_or(0),
+        )
     };
     let picked = signal(index_of(&value.peek()));
     let follow = value.read_only();
@@ -92,8 +94,8 @@ pub fn option_index(value: RwSignal<String>, options: Rc<[&'static str]>) -> RwS
 }
 
 /// Writes the option at `at` to the field it came from; picking what is already there changes nothing.
-pub fn pick_option(value: &RwSignal<String>, options: &[&'static str], at: u32) {
-    let Some(next) = options.get(at as usize) else {
+pub fn pick_option(value: &RwSignal<String>, options: &[&'static str], at: usize) {
+    let Some(next) = options.get(at) else {
         return;
     };
     if value.peek() != *next {
@@ -115,7 +117,6 @@ mod tests {
             record_field(&filled);
             take().expect("two fields were recorded")
         });
-        assert_eq!(recorded.subscriptions.len(), 2);
         assert_eq!(
             recorded.revision.peek(),
             0,

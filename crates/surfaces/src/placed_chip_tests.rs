@@ -154,7 +154,7 @@ mod tests {
 
     struct Shown {
         _app: LayerApp,
-        tree: ComponentList,
+        tree: telar::testing::Scoped<ComponentList>,
     }
 
     impl Shown {
@@ -194,7 +194,7 @@ mod tests {
                 screen,
                 Rc::new(crate::area::ShellAreas),
             );
-            let tree = telar::testing::mount(app.root(), WIDE, HIGH);
+            let tree = telar::testing::mount(|| app.root(), WIDE, HIGH);
             let shown = Self { _app: app, tree };
             shown.frame();
             shown

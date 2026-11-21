@@ -6,7 +6,7 @@ use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-use telar::{LayoutItem, PointerButton, StyledContainer, track_layout};
+use telar::{Handler, LayoutItem, PointerButton, StyledContainer, track_layout};
 
 use layout::{Action, AreaId, LayerKind, Trigger};
 use ui::host::{Audience, OwnSecondary};
@@ -197,7 +197,7 @@ impl Bound {
     pub fn on(&self, container: StyledContainer) -> StyledContainer {
         let wheel = self.wheel(None);
         self.presses(container)
-            .maybe_on_scroll(wheel.map(|run| move |dx, dy| run(dx, dy)))
+            .maybe_on_scroll(wheel.map(|run| Handler::from(move |dx, dy| run(dx, dy))))
     }
 
     /// The bound presses alone — primary, long, middle and secondary, the last falling back to the menu — for a root whose wheel is merged with its own elsewhere.
@@ -206,9 +206,9 @@ impl Bound {
         let long_press = self.long_press();
         let alt_press = self.alt_press();
         container
-            .maybe_on_press(press.map(|run| move || run()))
-            .maybe_on_long_press(long_press.map(|run| move || run()))
-            .maybe_on_alt_press(alt_press.map(|run| move |button| run(button)))
+            .maybe_on_press(press.map(|run| Handler::from(move || run())))
+            .maybe_on_long_press(long_press.map(|run| Handler::from(move || run())))
+            .maybe_on_alt_press(alt_press.map(|run| Handler::from(move |button| run(button))))
     }
 
     /// The presses alone, for a placeholder standing in for the instance.
@@ -293,10 +293,10 @@ impl Bound {
                 let origin = rect.peek();
                 pointer.set(Some((origin.x + x, origin.y + y)));
             })
-            .maybe_on_press(press.map(|run| move || run()))
-            .maybe_on_long_press(long_press.map(|run| move || run()))
-            .maybe_on_alt_press(alt_press)
-            .maybe_on_scroll(wheel)
+            .maybe_on_press(press.map(|run| Handler::from(move || run())))
+            .maybe_on_long_press(long_press.map(|run| Handler::from(move || run())))
+            .maybe_on_alt_press(alt_press.map(Handler::from))
+            .maybe_on_scroll(wheel.map(Handler::from))
     }
 }
 

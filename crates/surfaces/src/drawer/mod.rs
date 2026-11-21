@@ -31,8 +31,5 @@ pub fn current_drawer_host() -> Result<Host, LayoutError> {
 
 pub(crate) fn content(instance: &Instance, chrome: &Chrome) -> Built {
     set_drawer_host(instance, chrome);
-    drawer_panel::drawer_panel(
-        drawer_panel::DrawerPanelProps::props().build(),
-        telar::Children::default(),
-    )
+    drawer_panel::drawer_panel(drawer_panel::DrawerPanelProps::props().build())
 }

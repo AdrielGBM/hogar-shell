@@ -279,7 +279,7 @@ mod tests {
             "",
             Message::verbatim("not read"),
         ));
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
 
         assert_eq!(
             report.render(),
@@ -288,7 +288,7 @@ mod tests {
             "`file:line:column: severity:` is the prefix editors and terminals turn into a link; a finding with no span \
              or no key drops that part rather than printing an empty one, and it is in English whatever the shell speaks"
         );
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert_eq!(report.summary(), "1 error, 1 warning");
     }
 

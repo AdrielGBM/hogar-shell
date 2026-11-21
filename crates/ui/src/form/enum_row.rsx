@@ -13,11 +13,11 @@ pub struct Props {
 
 let options = props.options;
 let value = props.value;
-let picked = option_index(value.clone(), options.clone());
+let picked = option_index(value.clone(), options.clone(), Some);
 let label = props.label;
 
 [view]
-field_row label:(Reactive::of(move || label.get()))
-    select selected:$picked color:$theme.accent stretch:true on_select:(move |at| pick_option(&value, &options, at))
+field_row label:label
+    select selected:picked color:$theme.accent width:(::telar::SizeDimension::Auto) grow:1 basis:0 min_width:0 on_select:(move |at| pick_option(&value, &options, at))
         for opt in options.iter()
             item label:opt.to_string()

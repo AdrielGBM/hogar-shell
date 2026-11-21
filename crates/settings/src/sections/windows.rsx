@@ -20,5 +20,5 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.windows")))
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.titles"))) value:$titles
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.titles"))) value:titles
     save_row label:(Reactive::of(|| telar::t!("settings.save.windows"))) on_press:save

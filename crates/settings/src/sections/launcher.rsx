@@ -45,11 +45,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.launcher")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.width"))) value:$width placeholder:"640"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.height"))) value:$height placeholder:"420"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_results"))) value:$max_results placeholder:"12"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.fuzzy"))) value:$fuzzy
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.calculator"))) value:$calculator
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.qalc"))) value:$qalc
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enable_dangerous_actions"))) value:$dangerous
+    text_row label:(Reactive::of(|| telar::t!("settings.field.width"))) value:width placeholder:"640"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.height"))) value:height placeholder:"420"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_results"))) value:max_results placeholder:"12"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.fuzzy"))) value:fuzzy
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.calculator"))) value:calculator
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.qalc"))) value:qalc
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.enable_dangerous_actions"))) value:dangerous
     save_row label:(Reactive::of(|| telar::t!("settings.save.launcher"))) on_press:save

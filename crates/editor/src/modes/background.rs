@@ -9,8 +9,7 @@
 use std::rc::Rc;
 
 use telar::{
-    Children, Cursor, LayoutError, LayoutItem, LayoutStyle, ReactiveList, Rect, Transaction,
-    effect, signal,
+    Cursor, LayoutError, LayoutItem, LayoutStyle, ReactiveList, Rect, Transaction, effect, signal,
 };
 
 use layout::{
@@ -512,23 +511,21 @@ fn edge_grip(
                     ),
                 }
             }))
-            .min(range.0)
-            .max(range.1)
+            .range(range.0..=range.1)
             .step(regions::STEP)
-            .size(GRIP)
+            .diameter(GRIP)
             .cursor(match cut {
                 Cut::SideBySide => Cursor::EwResize,
                 Cut::Stacked => Cursor::NsResize,
             })
-            .on_start(Rc::new(gesture::started))
-            .on_end(Rc::new(move |let_go| {
+            .on_start(gesture::started)
+            .on_end(move |let_go| {
                 gesture::ended();
                 if !let_go && reverting.is_open() {
                     let _ = reverting.revert();
                 }
-            }))
+            })
             .build(),
-        Children::default(),
     )
 }
 

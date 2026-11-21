@@ -32,8 +32,8 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.temperature")))
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.unit"))) value:$unit options:TEMPERATURE_UNITS
-    text_row label:(Reactive::of(|| telar::t!("settings.field.sensor"))) value:$sensor placeholder:"(hottest)"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.warn"))) value:$warn placeholder:"70"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.critical"))) value:$critical placeholder:"85"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.unit"))) value:unit options:TEMPERATURE_UNITS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.sensor"))) value:sensor placeholder:"(hottest)"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.warn"))) value:warn placeholder:"70"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.critical"))) value:critical placeholder:"85"
     save_row label:(Reactive::of(|| telar::t!("settings.save.temperature"))) on_press:save

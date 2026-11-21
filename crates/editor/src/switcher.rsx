@@ -17,7 +17,7 @@ let petals = petals(current);
 let pie = crate::pie::shown();
 let folding: Rc<Cell<Option<telar::DismissRegistration>>> = Rc::new(Cell::new(None));
 effect(move || match pie.get() {
-    true => folding.set(Some(telar::DismissRegistration::new(Rc::new(move || pie.set(false))))),
+    true => folding.set(Some(telar::DismissRegistration::new(move || pie.set(false)))),
     false => drop(folding.take()),
 });
 let rad = ::ui::scale::corner::md();
@@ -28,12 +28,12 @@ let modes_label = telar::t!("editor.modes");
 col align:center gap:(::ui::scale::space::xs())
     row align:center gap:(::ui::scale::space::xs())
         for petal in petals.clone()
-            box pad:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:(telar::t!("editor.edit", layer = name_of(petal.layer))) on_press:(move || mode::switch(petal.layer))
+            box pad:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:(telar::t!("editor.edit", layer = name_of(petal.layer))) on_press:(move || mode::switch(petal.layer))
                 icon_glyph name:(Reactive::of(move || icon_of(petal.layer).to_string())) tint:$theme.text size:16
-        box pad:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:modes_label on_press:(move || pie.update(|open| *open = !*open))
+        box pad:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) a11y_label:modes_label on_press:(move || pie.update(|open| *open = !*open))
             icon_glyph name:(Reactive::of(|| "circle-dot".to_string())) tint:$theme.subtle size:16
     if $pie
         box width:PIE height:PIE
             for petal in petals.clone()
-                box absolute inset_start:petal.x inset_top:petal.y width:PETAL height:PETAL align:center justify:center fill:panel_fill() radius:round hover_style(fill:$theme.overlay) label:(telar::t!("editor.edit", layer = name_of(petal.layer))) on_press:(move || { pie.set(false); mode::switch(petal.layer); })
+                box absolute inset_start:petal.x inset_top:petal.y width:PETAL height:PETAL align:center justify:center fill:panel_fill() radius:round hover_style(fill:$theme.overlay) a11y_label:(telar::t!("editor.edit", layer = name_of(petal.layer))) on_press:(move || { pie.set(false); mode::switch(petal.layer); })
                     icon_glyph name:(Reactive::of(move || icon_of(petal.layer).to_string())) tint:$theme.text size:16

@@ -451,7 +451,7 @@ fn panel_of(
     let query_watch = query.read_only();
     // An effect fires once when it is registered, and on a rebuild that run is the *tree* being seeded, not the user typing — counting it would put the selection back to the top every time the config changed.
     let seeded = std::cell::Cell::new(false);
-    let follow_query = telar::effect(move || {
+    telar::effect(move || {
         query_watch.get();
         if !seeded.replace(true) {
             return;
@@ -477,9 +477,8 @@ fn panel_of(
         selected,
         armed.read_only(),
     )?
-    // `on_key` fires before the event reaches the children, which is what lets the arrows drive the list while the search field holds focus and keeps every other keystroke going to the field as typing. It also owns the query-reset subscription above: an `Effect` deregisters when its handle drops, and this closure lives for exactly as long as the panel it is attached to.
+    // `on_key` fires before the event reaches the children, which is what lets the arrows drive the list while the search field holds focus and keeps every other keystroke going to the field as typing.
     .on_key(move |key| {
-        let _ = &follow_query;
         // Which bindings apply is a property of the shape the results are in, and that changes as the query does: a grid answers to both pairs of arrows, a list only to one.
         let columns = keys_columns.with(|columns| *columns);
         let reading = if columns > 1 { grid_nav } else { nav };
@@ -948,7 +947,7 @@ fn tile(
             };
             theme
                 .text_over(inherited, FontRole::Caption, colour)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -1060,7 +1059,7 @@ fn row(
             let colour = if armed_title() { theme.red } else { theme.text };
             theme
                 .text_over(inherited, FontRole::Body, colour)
-                .with_clamp(1, true)
+                .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
 
@@ -1085,7 +1084,7 @@ fn row(
                 };
                 theme
                     .text_over(inherited, FontRole::Caption, colour)
-                    .with_clamp(1, true)
+                    .with_clamp(std::num::NonZeroU16::MIN, true)
             },
         )?;
         lines.push(box_item(subtitle));

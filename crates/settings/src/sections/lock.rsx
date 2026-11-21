@@ -55,12 +55,12 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 
 [view]
 form_section title:(Reactive::of(|| telar::t!("settings.section.lock")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.pam_service"))) value:$pam_service placeholder:"login"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.max_tries"))) value:$max_tries placeholder:"5"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.lockout_seconds"))) value:$lockout_seconds placeholder:"30"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.lock_before_sleep"))) value:$lock_before_sleep
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.fingerprint"))) value:$fingerprint
-    text_row label:(Reactive::of(|| telar::t!("settings.field.howdy_command"))) value:$howdy_command placeholder:"howdy compare"
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.notification_detail"))) value:$notification_detail options:NOTIFICATION_DETAILS
-    enum_row label:(Reactive::of(|| telar::t!("settings.field.media_detail"))) value:$media_detail options:MEDIA_DETAILS
+    text_row label:(Reactive::of(|| telar::t!("settings.field.pam_service"))) value:pam_service placeholder:"login"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.max_tries"))) value:max_tries placeholder:"5"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.lockout_seconds"))) value:lockout_seconds placeholder:"30"
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.lock_before_sleep"))) value:lock_before_sleep
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.fingerprint"))) value:fingerprint
+    text_row label:(Reactive::of(|| telar::t!("settings.field.howdy_command"))) value:howdy_command placeholder:"howdy compare"
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.notification_detail"))) value:notification_detail options:NOTIFICATION_DETAILS
+    enum_row label:(Reactive::of(|| telar::t!("settings.field.media_detail"))) value:media_detail options:MEDIA_DETAILS
     save_row label:(Reactive::of(|| telar::t!("settings.save.lock"))) on_press:save

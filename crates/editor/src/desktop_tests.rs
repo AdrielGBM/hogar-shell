@@ -1218,16 +1218,19 @@ mod tests {
 
     fn where_drawn(tree: &ComponentList, wanted: &str) -> (f32, f32) {
         let mut found = None;
-        telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
-            if let telar::DrawCommand::Text { text, rect, .. } = command
-                && text.to_string() == wanted
-            {
-                found = Some((
-                    a * (rect.x + 4.0) + c * (rect.y + rect.height / 2.0) + e,
-                    b * (rect.x + 4.0) + d * (rect.y + rect.height / 2.0) + f,
-                ));
-            }
-        });
+        telar::for_each_with_matrix(
+            &tree.commands(),
+            |command, telar::Transform { a, b, c, d, e, f }| {
+                if let telar::DrawCommand::Text { text, rect, .. } = command
+                    && text.to_string() == wanted
+                {
+                    found = Some((
+                        a * (rect.x + 4.0) + c * (rect.y + rect.height / 2.0) + e,
+                        b * (rect.x + 4.0) + d * (rect.y + rect.height / 2.0) + f,
+                    ));
+                }
+            },
+        );
         found.unwrap_or_else(|| panic!("{wanted:?} is drawn"))
     }
 

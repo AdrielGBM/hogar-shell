@@ -1,5 +1,4 @@
 use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 use telar::{
     Accessible, AlignItems, Border, Color, Cursor, DismissRegistration, JustifyContent, Key,
@@ -88,9 +87,7 @@ pub(crate) fn install() {
             FOLD.with(|fold| {
                 let folded = fold.borrow().is_some();
                 match (held, folded) {
-                    (true, false) => {
-                        *fold.borrow_mut() = Some(DismissRegistration::new(Rc::new(release)))
-                    }
+                    (true, false) => *fold.borrow_mut() = Some(DismissRegistration::new(release)),
                     (false, true) => drop(fold.borrow_mut().take()),
                     _ => {}
                 }
@@ -272,7 +269,7 @@ fn drawn(bar: Bar, output: String) -> Built {
     .a11y_label(|| telar::t!("editor.quick.bar"))
     .with_transform(move |laid| {
         let (x, y) = placed_now(&node, vertical, (laid.width, laid.height), &output);
-        Some([1.0, 0.0, 0.0, 1.0, x - laid.x, y - laid.y])
+        Some(telar::Transform::translate(x - laid.x, y - laid.y))
     });
     FACES.with(|kept| *kept.borrow_mut() = faces);
     if let Some(at) = held() {

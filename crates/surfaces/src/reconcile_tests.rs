@@ -576,7 +576,7 @@ mod tests {
         shell.reconcile(&on(&layout, &two, None).0, Content::Rebuild);
 
         let seen: Rc<RefCell<Vec<Vec<Option<String>>>>> = Rc::default();
-        let _watching = telar::effect({
+        telar::effect({
             let seen = Rc::clone(&seen);
             move || {
                 let outputs = reconcile::desktops()

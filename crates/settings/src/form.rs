@@ -20,7 +20,8 @@ use config::{
 use crate::panel::MODULE;
 
 pub(crate) const EDGES: &[&str] = &["top", "bottom", "left", "right"];
-pub(crate) const LANGUAGES: &[&str] = &["en", "es"];
+pub(crate) static LANGUAGES: [telar::LocaleTag; 2] =
+    [telar::locale_tag!("en"), telar::locale_tag!("es")];
 pub(crate) const MEDIA_SCROLLS: &[&str] = &["volume", "track", "seek", "none"];
 pub(crate) const CAPITALIZATIONS: &[&str] = &["none", "upper", "lower", "title"];
 pub(crate) const TEMPERATURE_UNITS: &[&str] = &["celsius", "fahrenheit"];
@@ -43,16 +44,12 @@ const LIVE_DEBOUNCE: std::time::Duration = std::time::Duration::from_millis(700)
 
 /// Wires the form just built — the fields [`recorder::take`] hands over — to `apply`, debounced: the second half of K14.
 ///
-/// Returns the subscriptions for the caller to hold. The reload its own write causes passes the window by (see [`persist`]), so what the user is typing into is the same field it was before the change landed.
-pub(crate) fn live_apply(apply: Rc<dyn Fn()>) -> Vec<telar::Effect> {
-    let Some(Recorded {
-        revision,
-        mut subscriptions,
-    }) = recorder::take()
-    else {
-        return Vec::new();
+/// The reload its own write causes passes the window by (see [`persist`]), so what the user is typing into is the same field it was before the change landed.
+pub(crate) fn live_apply(apply: Rc<dyn Fn()>) {
+    let Some(Recorded { revision }) = recorder::take() else {
+        return;
     };
-    subscriptions.push(telar::effect(move || {
+    telar::effect(move || {
         let at = revision.get();
         if at == 0 {
             return;
@@ -64,8 +61,7 @@ pub(crate) fn live_apply(apply: Rc<dyn Fn()>) -> Vec<telar::Effect> {
                 apply();
             }
         });
-    }));
-    subscriptions
+    });
 }
 
 thread_local! {
@@ -267,10 +263,7 @@ pub struct SaveButtonProps {
     pub on_press: std::rc::Rc<dyn Fn()>,
 }
 
-pub(crate) fn save_button(
-    props: SaveButtonProps,
-    _children: telar::Children,
-) -> Result<Box<dyn LayoutItem>, LayoutError> {
+pub(crate) fn save_button(props: SaveButtonProps) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let SaveButtonProps { label, on_press } = props;
     live_apply(Rc::clone(&on_press));
 
@@ -278,9 +271,8 @@ pub(crate) fn save_button(
     let button = telar_components::button(
         telar_components::ButtonProps::props()
             .label(label)
-            .on_press(on_press)
+            .on_press(move || on_press())
             .build(),
-        telar::Children::default(),
     )?;
     Ok(button)
 }

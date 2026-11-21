@@ -490,9 +490,9 @@ mod tests {
     fn every_failure_of_the_language_has_words_in_every_language_the_shell_speaks() {
         for code in every_code() {
             let message = Message::expression(&code);
-            for locale in ["en", "es"] {
+            for locale in [telar::locale_tag!("en"), telar::locale_tag!("es")] {
                 assert!(
-                    message.is_translated_in(locale),
+                    message.is_translated_in(&locale),
                     "`{}` has no words of its own in {locale}: {message:?}",
                     code.key()
                 );
@@ -529,7 +529,7 @@ mod tests {
             "expected bool, but this gives list of number"
         );
         assert_eq!(
-            message.render_in("es"),
+            message.render_in(&telar::locale_tag!("es")),
             "se esperaba booleano, pero esto da lista de número"
         );
         assert_eq!(message.key(), Some("expression.expected_type"));
@@ -542,7 +542,7 @@ mod tests {
             "`$battery.level` has no reading yet",
         );
         assert_eq!(
-            Message::expression(&ErrorCode::Host(host)).render_in("es"),
+            Message::expression(&ErrorCode::Host(host)).render_in(&telar::locale_tag!("es")),
             "`$battery.level` has no reading yet"
         );
     }
@@ -558,12 +558,12 @@ mod tests {
         let back = Message::from_host_error(catalog, &error);
         assert_eq!(back, message);
         assert_eq!(
-            back.render_in("es"),
+            back.render_in(&telar::locale_tag!("es")),
             "la posición 4 está fuera de una lista de 2"
         );
         let foreign = HostError::new("elsewhere.unknown", "said elsewhere");
         assert_eq!(
-            Message::from_host_error(catalog, &foreign).render_in("es"),
+            Message::from_host_error(catalog, &foreign).render_in(&telar::locale_tag!("es")),
             "said elsewhere"
         );
     }

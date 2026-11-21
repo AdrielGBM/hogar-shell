@@ -13,7 +13,7 @@ use telar::{
 pub fn decode(path: &Path) -> Option<ImageData> {
     let rgba = ::image::open(path).ok()?.to_rgba8();
     let (width, height) = rgba.dimensions();
-    Some(ImageData::new(rgba.into_raw(), width, height))
+    ImageData::new(rgba.into_raw(), width, height).ok()
 }
 
 /// A fixed-size, cover-cropped picture with rounded corners — a cover, a tile.

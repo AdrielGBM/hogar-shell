@@ -53,10 +53,7 @@ pub struct IndicatorProps {
     pub pad: telar::Reactive<f32>,
 }
 
-pub fn indicator(
-    props: IndicatorProps,
-    _children: telar::Children,
-) -> Result<Box<dyn LayoutItem>, LayoutError> {
+pub fn indicator(props: IndicatorProps) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let IndicatorProps {
         lock,
         keys,

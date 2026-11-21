@@ -6,16 +6,16 @@ mod tests {
 
     #[test]
     fn catalog_translates_and_switches() {
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert_eq!(telar::t!("editor.done"), "Done");
         assert_eq!(crate::mode::name_of(layout::LayerKind::Lock), "Lock screen");
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert_eq!(telar::t!("editor.done"), "Listo");
         assert_eq!(
             crate::mode::name_of(layout::LayerKind::Lock),
             "Pantalla de bloqueo"
         );
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
     }
 
     /// A count is said in the plural its language gives it.
@@ -23,14 +23,14 @@ mod tests {
     fn a_count_takes_its_languages_plural() {
         let said =
             |count: usize| telar::t!("editor.palette.komponent", name = "pill", count = count);
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
         assert_eq!(said(1), "pill · 1 parameter");
         assert_eq!(said(2), "pill · 2 parameters");
         assert_eq!(said(0), "pill · 0 parameters");
-        telar::set_locale("es");
+        telar::set_locale(telar::locale_tag!("es"));
         assert_eq!(said(1), "pill · 1 parámetro");
         assert_eq!(said(3), "pill · 3 parámetros");
-        telar::set_locale("en");
+        telar::set_locale(telar::locale_tag!("en"));
     }
 
     fn sources(dir: &Path, into: &mut String) {
@@ -54,7 +54,7 @@ mod tests {
     #[test]
     fn the_catalogue_holds_what_the_editor_asks_for_in_every_language() {
         let catalog = &crate::__rsx_i18n::CATALOG;
-        let untranslated: Vec<(&str, &str)> = catalog
+        let untranslated: Vec<(&str, &telar::LocaleTag)> = catalog
             .entries
             .iter()
             .flat_map(|entry| {
@@ -62,7 +62,7 @@ mod tests {
                     .locales
                     .iter()
                     .filter(|locale| !entry.messages.iter().any(|(held, _)| held == *locale))
-                    .map(|locale| (entry.key, *locale))
+                    .map(|locale| (entry.key, locale))
             })
             .collect();
         assert!(

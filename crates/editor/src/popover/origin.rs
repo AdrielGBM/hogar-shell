@@ -8,7 +8,7 @@ use std::rc::Rc;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use telar::{
-    AlignItems, Children, Container, LayoutItem, LayoutStyle, Reactive, ReactiveList, RwSignal,
+    AlignItems, Container, LayoutItem, LayoutStyle, Reactive, ReactiveList, RwSignal,
     SizeDimension, box_item,
 };
 
@@ -196,10 +196,9 @@ pub(crate) fn noted(
             telar_components::button(
                 telar_components::ButtonProps::props()
                     .label(action.clone())
-                    .variant(telar_components::ButtonVariant::Ghost)
-                    .on_press(Rc::new(move || press()))
+                    .variant(telar::Variant::Ghost)
+                    .on_press(move || press())
                     .build(),
-                Children::default(),
             )
         },
     )?;

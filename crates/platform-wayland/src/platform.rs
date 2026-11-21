@@ -1572,6 +1572,7 @@ pub fn open_layer_window<A: App + 'static>(
         Arc::new(telar::NoPaths),
         "hogar-shell",
         surface_fonts(),
+        telar::SurfaceConventions::default(),
     );
     DYN_QUEUE.with(|q| {
         q.0.borrow_mut().push(PendingSurface {
@@ -2292,7 +2293,7 @@ mod tests {
     }
 
     impl App for Tracked {
-        fn root(&self) -> Box<dyn telar::Component> {
+        fn root(&self) -> Box<dyn telar::LayoutItem> {
             use telar::LayoutItem;
 
             telar::reset_layout_runtime();
@@ -2314,7 +2315,7 @@ mod tests {
             )
             .expect("a rectangle lays out");
             self.node.set(Some(tint.layout_node()));
-            Box::new(telar::WindowRoot::new(telar::box_item(tint)))
+            telar::box_item(tint)
         }
 
         fn window_config(&self) -> Option<WindowConfig> {
@@ -2347,6 +2348,7 @@ mod tests {
             Arc::new(telar::NoPaths),
             "hogar-shell-test",
             telar::AppConfig::default(),
+            telar::SurfaceConventions::default(),
         );
         let sources = SourceSink::default();
         let draw = |handler: &mut BoxedCountingHandler| {
