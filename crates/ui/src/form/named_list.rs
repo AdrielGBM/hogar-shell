@@ -48,8 +48,8 @@ pub fn named_list(
         )?;
         let button = |said: &Rc<dyn Fn() -> String>, act: &Rc<dyn Fn(&str)>| {
             let (said, act, name) = (Rc::clone(said), Rc::clone(act), name.clone());
-            telar::button(
-                telar::ButtonProps::props()
+            telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(telar::Reactive::of(move || said()))
                     .on_press(Rc::new(move || act(&name)))
                     .build(),

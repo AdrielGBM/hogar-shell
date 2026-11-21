@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use telar::MenuEntry;
+    use crate::menu_entry::MenuEntry;
 
     use layout::{LayerKind, LayoutId};
     use surfaces::transient;
@@ -12,7 +12,7 @@ mod tests {
 
     fn picked(entry: &MenuEntry) {
         match entry {
-            MenuEntry::Custom { act: Some(act), .. } => act(),
+            MenuEntry::Custom { act, .. } => act(),
             _ => panic!("a template is a row that picks"),
         }
     }

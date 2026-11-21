@@ -911,8 +911,7 @@ mod tests {
     #[test]
     fn every_widget_size_lays_out_on_its_grid_footprint() {
         use telar::{
-            AvailableSpace, ComponentList, Container, DrawCommand, LayoutStyle, TemplateTrack,
-            compute_layout, new_container, track_layout,
+            ComponentList, Container, DrawCommand, LayoutStyle, TemplateTrack, track_layout,
         };
         use ui::host::{GRID_CELL, GRID_GAP};
 
@@ -956,14 +955,10 @@ mod tests {
                             .width(area.width)
                             .height(area.height)
                     };
-                    let root = new_container(desktop(), &[placed_node])?;
-                    let tree =
-                        ComponentList::new(Container::new(desktop(), vec![Box::new(placed)])?);
-                    compute_layout(
-                        root,
-                        AvailableSpace::Definite(area.width),
-                        AvailableSpace::Definite(area.height),
-                    )?;
+                    let root = Container::new(desktop(), vec![Box::new(placed)])?;
+                    let root_node = root.layout_node();
+                    let tree = ComponentList::new(root);
+                    crate::test_support::lay_out_settled(root_node, area.width, area.height)?;
                     let extent = size.extent();
                     let rect = |node| {
                         track_layout(node)

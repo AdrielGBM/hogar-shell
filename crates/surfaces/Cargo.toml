@@ -15,6 +15,7 @@ layout = { workspace = true }
 platform-wayland = { workspace = true }
 services = { workspace = true }
 telar = { workspace = true, features = ["async-assets", "previews"] }
+telar-components = { workspace = true }
 telar-expression = { workspace = true }
 toml = { workspace = true }
 tracing = { workspace = true }

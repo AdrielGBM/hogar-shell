@@ -8,7 +8,7 @@
 //!
 //! **Where it is written.** Every change is the child's own `weight`, `cell` or `rect`, or its place in its group's `children`, through the edit the layout writes for its area; an empty container stays until it is removed itself.
 
-use telar::{MenuEntry, Rect};
+use telar::Rect;
 
 use layout::{
     AreaId, Arrange, ChildCell, GroupId, GroupKind, Instance, InstanceId, LayerKind, Layout,
@@ -18,6 +18,7 @@ use surfaces::reconcile::{self, Desktop};
 use surfaces::rects::{Node, Part};
 
 use crate::keys::{Chord, Direction, KeyOp, Run};
+use crate::menu_entry::MenuEntry;
 use crate::mode::said;
 use crate::session::{self, EditError, Selection};
 use crate::snap::{self, Guide, Motion, Moving};

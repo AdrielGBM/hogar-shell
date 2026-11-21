@@ -260,7 +260,7 @@ pub(crate) fn subheader(
 
 /// A form's action button — and, with live preview on, where that form's fields get wired to it.
 ///
-/// The wiring lives here because every `*_section` builds its fields inside a [`recorder::recording`] and then calls this exactly once, so this is the one point that has both the form's fields (through [`recorder::take`]) and the action they feed. A button that applies no form — an Add, a Clear — is a plain `telar::button`, or it would claim the fields built above it.
+/// The wiring lives here because every `*_section` builds its fields inside a [`recorder::recording`] and then calls this exactly once, so this is the one point that has both the form's fields (through [`recorder::take`]) and the action they feed. A button that applies no form — an Add, a Clear — is a plain `telar_components::button`, or it would claim the fields built above it.
 #[derive(telar::Props)]
 pub struct SaveButtonProps {
     pub label: telar::Reactive<String>,
@@ -275,8 +275,8 @@ pub(crate) fn save_button(
     live_apply(Rc::clone(&on_press));
 
     // The catalogue's button with no `fill` of its own: unset means "the theme's `primary`", which is this theme's accent, darkened on hover — the three states this form used to spell out by hand.
-    let button = telar::button(
-        telar::ButtonProps::props()
+    let button = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(label)
             .on_press(on_press)
             .build(),

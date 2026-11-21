@@ -9,8 +9,8 @@ use std::collections::BTreeMap;
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Container, LayoutStyle, MenuEntry, Reactive, RectStyle, RwSignal, StyledContainer,
-    Text, box_item, signal, use_theme,
+    AlignItems, Container, LayoutStyle, Reactive, RectStyle, RwSignal, StyledContainer, Text,
+    box_item, signal, use_theme,
 };
 
 use config::Edge;
@@ -28,6 +28,7 @@ use surfaces::transient::{self, Anchor, Place, Spec};
 use ui::chrome::Chrome;
 use ui::descriptor::Built;
 
+use crate::menu_entry::MenuEntry;
 use crate::mode::said;
 use crate::modes::desktop;
 use crate::modes::grid::Cells;

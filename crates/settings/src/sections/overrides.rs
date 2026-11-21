@@ -207,8 +207,8 @@ pub(crate) fn battery_warnings_section() -> Result<Box<dyn LayoutItem>, LayoutEr
 
     let add = {
         let list = Rc::clone(&list);
-        telar::button(
-            telar::ButtonProps::props()
+        telar_components::button(
+            telar_components::ButtonProps::props()
                 .label(telar::Reactive::of(|| telar::t!("settings.list.add")))
                 .on_press(std::rc::Rc::new(move || {
                     list.add(BatteryWarning::default())

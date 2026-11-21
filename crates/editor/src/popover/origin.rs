@@ -193,10 +193,10 @@ pub(crate) fn noted(
         |_: &()| (),
         move |()| {
             let press = Rc::clone(&press);
-            telar::button(
-                telar::ButtonProps::props()
+            telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(action.clone())
-                    .ghost(true)
+                    .variant(telar_components::ButtonVariant::Ghost)
                     .on_press(Rc::new(move || press()))
                     .build(),
                 Children::default(),

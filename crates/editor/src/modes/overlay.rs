@@ -772,20 +772,22 @@ fn trying_on(node: &Node) -> bool {
     })
 }
 
-fn try_rows() -> telar::MenuEntry {
-    telar::MenuEntry::Sub {
+fn try_rows() -> crate::menu_entry::MenuEntry {
+    crate::menu_entry::MenuEntry::Sub {
         label: telar::t!("editor.overlay.try.menu"),
         entries: Try::ALL
             .into_iter()
             .map(|kind| {
-                telar::MenuEntry::row(kind.label(), String::new(), move || said(try_card(kind)))
+                crate::menu_entry::MenuEntry::row(kind.label(), String::new(), move || {
+                    said(try_card(kind))
+                })
             })
             .collect(),
     }
 }
 
 /// A stack's menu rows: volume and brightness here or not — except on the stack that takes what no route takes, which takes them already — the launcher here or not, and in its mode a new stack.
-fn stack_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
+fn stack_rows(area: &ResolvedArea, node: &Node) -> Vec<crate::menu_entry::MenuEntry> {
     let ResolvedAreaKind::Stack {
         routes, launcher, ..
     } = &area.kind
@@ -799,7 +801,7 @@ fn stack_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
     });
     if !rest {
         let at_osd = node.clone();
-        rows.push(telar::MenuEntry::row(
+        rows.push(crate::menu_entry::MenuEntry::row(
             match shows_osd(routes) {
                 true => telar::t!("editor.overlay.osd_off"),
                 false => telar::t!("editor.overlay.osd_here"),
@@ -809,7 +811,7 @@ fn stack_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
         ));
     }
     let at_launcher = node.clone();
-    rows.push(telar::MenuEntry::row(
+    rows.push(crate::menu_entry::MenuEntry::row(
         match launcher {
             true => telar::t!("editor.overlay.launcher_off"),
             false => telar::t!("editor.overlay.launcher_here"),
@@ -821,7 +823,7 @@ fn stack_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
         rows.push(try_rows());
     }
     if crate::mode::editing(node) {
-        rows.push(telar::MenuEntry::row(
+        rows.push(crate::menu_entry::MenuEntry::row(
             telar::t!("editor.overlay.new_stack"),
             stack_key().spelled(),
             || said(add_stack()),
@@ -1586,8 +1588,8 @@ fn width_handle(draft: &AreaDraft, value: RwSignal<f32>) -> Built {
         let (side, down) = across();
         width_point(lane, pinned::anchor_of(side, down), width)
     });
-    telar::handle(
-        telar::HandleProps::props()
+    telar_components::handle(
+        telar_components::HandleProps::props()
             .value(value)
             .to_value(to_value)
             .to_point(to_point)

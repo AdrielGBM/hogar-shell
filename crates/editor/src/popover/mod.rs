@@ -533,8 +533,8 @@ fn card(
                 .with_font_weight(700)
         },
     )?;
-    let done = telar::button(
-        telar::ButtonProps::props()
+    let done = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(label!("editor.done"))
             .on_press(Rc::new(move || open.set(false)))
             .build(),

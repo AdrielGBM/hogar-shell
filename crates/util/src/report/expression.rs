@@ -35,6 +35,9 @@ impl Message {
                 message!("expression.unexpected_character", found = found)
             }
             ErrorCode::EmptyExpression => message!("expression.empty_expression"),
+            ErrorCode::SourceTooLong { limit } => {
+                message!("expression.source_too_long", limit = limit)
+            }
             ErrorCode::TrailingToken { found } => {
                 message!("expression.trailing_token", found = thing(found))
             }
@@ -177,8 +180,8 @@ impl Message {
             ErrorCode::DivisionByZero => message!("expression.division_by_zero"),
             ErrorCode::NoRealResult => message!("expression.no_real_result"),
             ErrorCode::ResultTooLarge => message!("expression.result_too_large"),
-            ErrorCode::TextTooLong { limit } => {
-                message!("expression.text_too_long", limit = limit)
+            ErrorCode::TooMuchMemory { budget } => {
+                message!("expression.too_much_memory", budget = budget)
             }
             ErrorCode::MistypedValue => message!("expression.mistyped_value"),
             ErrorCode::MissingArgument { index } => {
@@ -335,6 +338,7 @@ mod tests {
             },
             ErrorCode::UnexpectedCharacter { found: '@' },
             ErrorCode::EmptyExpression,
+            ErrorCode::SourceTooLong { limit: 1 << 14 },
             ErrorCode::TrailingToken {
                 found: Found::Number,
             },
@@ -453,7 +457,7 @@ mod tests {
             ErrorCode::DivisionByZero,
             ErrorCode::NoRealResult,
             ErrorCode::ResultTooLarge,
-            ErrorCode::TextTooLong { limit: 65536 },
+            ErrorCode::TooMuchMemory { budget: 1 << 20 },
             ErrorCode::MistypedValue,
             ErrorCode::MissingArgument { index: 1 },
             ErrorCode::ExpectedArgument {

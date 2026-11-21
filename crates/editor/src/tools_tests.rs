@@ -153,6 +153,7 @@ mod tests {
             self.send(Event::KeyPressed {
                 key: Key::Named(named),
                 modifiers,
+                unmodified: None,
             });
         }
 
@@ -328,7 +329,7 @@ mod tests {
         let alone = handle_point(
             rect,
             Corner::BottomRight,
-            [before[0], before[1], 15.0, before[3]],
+            [before[0], before[1], 17.0, before[3]],
             shown_from,
         );
         let start = corner_handle(&bar(), Corner::BottomRight, before[2]);
@@ -347,7 +348,7 @@ mod tests {
         screen.alt(false);
         assert_eq!(
             bar_radius(&rig),
-            Some(Corners::each(before[0], before[1], 15.0, before[3])),
+            Some(Corners::each(before[0], before[1], 17.0, before[3])),
             "with Alt only the dragged corner moves"
         );
     }

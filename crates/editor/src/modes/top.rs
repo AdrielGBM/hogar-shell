@@ -1175,14 +1175,15 @@ pub(crate) fn create_on(edge: Edge) -> Result<(), EditError> {
 }
 
 /// A bar's menu rows: adding a komponent to one of its zones, splitting it, joining it with the bar before or after it and sending it to each other screen, and, in its own mode, a new bar on each edge.
-fn bar_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
+fn bar_rows(area: &ResolvedArea, node: &Node) -> Vec<crate::menu_entry::MenuEntry> {
     let Some(desktop) = reconcile::desktop(node.output.as_deref()) else {
         return Vec::new();
     };
-    let mut rows: Vec<telar::MenuEntry> = crate::komponent::bar_entry(node).into_iter().collect();
+    let mut rows: Vec<crate::menu_entry::MenuEntry> =
+        crate::komponent::bar_entry(node).into_iter().collect();
     if let (Some(span), Some(edge)) = (span_of(&desktop, area), area.kind.edge()) {
         let cut = node.clone();
-        rows.push(telar::MenuEntry::row(
+        rows.push(crate::menu_entry::MenuEntry::row(
             telar::t!("editor.top.split_half"),
             keys::spell(&[Chord::char('s')]),
             move || {
@@ -1196,7 +1197,7 @@ fn bar_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
             continue;
         };
         let joining = node.clone();
-        rows.push(telar::MenuEntry::row(
+        rows.push(crate::menu_entry::MenuEntry::row(
             telar::t!("editor.top.join_with", other = other.to_string()),
             "",
             move || said(join(&joining, &other)),
@@ -1204,7 +1205,7 @@ fn bar_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
     }
     if crate::mode::editing(node) {
         for edge in Edge::ALL {
-            rows.push(telar::MenuEntry::row(
+            rows.push(crate::menu_entry::MenuEntry::row(
                 telar::t!("editor.top.new_bar", edge = edge_name(edge).render()),
                 "",
                 move || said(create_on(edge)),
@@ -1216,7 +1217,7 @@ fn bar_rows(area: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
             continue;
         };
         let moving = node.clone();
-        rows.push(telar::MenuEntry::row(
+        rows.push(crate::menu_entry::MenuEntry::row(
             telar::t!("editor.top.to_output", output = output.clone()),
             "",
             move || said(send_to(&moving, &output)),

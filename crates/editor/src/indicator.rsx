@@ -80,8 +80,8 @@ let history_title = history_label();
 col align:center gap:(::ui::scale::space::xs()) pad_x:(::ui::scale::space::lg()) pad_y:(::ui::scale::space::sm()) fill:panel_fill() radius:rad input_opaque label:said
     row align:center gap:(::ui::scale::space::md())
         box pad:(::ui::scale::space::xs()) radius:rad cursor:grab hover_style(fill:$theme.overlay) label:grip_label on_drag:(|_, _| crate::host::strip_dragged()) on_drag_end:(|_, _| crate::host::strip_let_go())
-            icon_glyph name:(Reactive::of(|| "grip-vertical".to_string())) tint:(Reactive::of(move || use_theme::<::config::theme::NordTheme>().subtle)) size:16
-        icon_glyph name:(Reactive::of(move || icon.to_string())) tint:(Reactive::of(move || use_theme::<::config::theme::NordTheme>().accent)) size:18
+            icon_glyph name:(Reactive::of(|| "grip-vertical".to_string())) tint:$theme.subtle size:16
+        icon_glyph name:(Reactive::of(move || icon.to_string())) tint:$theme.accent size:18
         box pad_x:(::ui::scale::space::md()) pad_y:(::ui::scale::space::xs()) radius:rad hover_style(fill:$theme.overlay) label:layers_label on_press:(move || toggle(Open::Layers))
             text "{layer_label.clone()}" color:$theme.text font_size:$theme.font(FontRole::Body)
         text "{output}" color:$theme.subtle font_size:$theme.font(FontRole::Caption)

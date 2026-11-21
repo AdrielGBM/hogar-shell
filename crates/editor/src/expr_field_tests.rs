@@ -145,6 +145,7 @@ mod tests {
             self.route(&Event::KeyPressed {
                 key,
                 modifiers: NONE,
+                unmodified: None,
             });
         }
 
@@ -169,6 +170,7 @@ mod tests {
                     is_ctrl: true,
                     ..NONE
                 },
+                unmodified: None,
             });
             self.type_in(text);
         }
@@ -373,6 +375,7 @@ mod tests {
         let event = Event::KeyPressed {
             key: undo.clone(),
             modifiers: ctrl,
+            unmodified: None,
         };
         telar::observe_keyboard(&event);
         assert!(telar::dispatch_overlays(&event) || keys::press_as(&undo, ctrl, Press::First));

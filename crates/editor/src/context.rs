@@ -10,9 +10,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, Children, Container, ContextMenuProps, JustifyContent, LayoutStyle, MenuEntry,
-    MenuStyle, Rect, SizeDimension, Text, context_menu, use_theme,
+    AlignItems, Container, JustifyContent, LayoutStyle, Rect, SizeDimension, Text, use_theme,
 };
+use telar_components::{ContextMenuProps, MenuTokens, context_menu};
 
 use config::Edge;
 use config::theme::{FontRole, NordTheme};
@@ -29,6 +29,7 @@ use ui::chrome::Chrome;
 use ui::descriptor::{Built, ModuleDescriptor};
 
 use crate::keys::Chord;
+use crate::menu_entry::{self, MenuEntry};
 use crate::mode::{self, said};
 use crate::popover;
 use crate::session::{self, EditError, Way};
@@ -39,7 +40,6 @@ pub const ID: &str = "editor:menu";
 
 const WIDTH: f32 = 260.0;
 const ROW: f32 = 28.0;
-/// telar's panel pads itself by 4 px whatever the style says, and keeps itself on screen by a height reckoned from the style's padding: the two agree only while the style says 4 too.
 const PADDING: f32 = 4.0;
 
 /// The menu that is open: where it was asked for, the screen it is kept inside, and its rows.
@@ -174,31 +174,30 @@ fn tree() -> Built {
         )?));
     };
     let theme = use_theme::<NordTheme>();
+    let row = menu_entry::row_height(&shown.entries, ROW);
     context_menu(
         ContextMenuProps::props()
             .at(shown.at)
-            .entries(shown.entries)
             .on_close(Rc::new(|| transient::close(ID)))
             .width(WIDTH)
             .within(shown.within)
-            .style(style(theme))
+            .tokens(tokens(theme, row))
             .build(),
-        Children::default(),
+        menu_entry::rows(shown.entries),
     )
 }
 
-fn style(theme: NordTheme) -> MenuStyle {
-    MenuStyle {
-        background: theme.surface,
-        border: theme.overlay,
-        label: theme.text,
-        faint: theme.muted,
-        highlight: theme.overlay,
-        radius: ui::scale::corner::md(),
-        font_size: theme.font(FontRole::Body),
-        row_height: ROW,
-        padding: PADDING,
-        ..MenuStyle::default()
+fn tokens(theme: NordTheme, row: f32) -> MenuTokens {
+    MenuTokens {
+        background: Some(theme.surface),
+        border: Some(theme.overlay),
+        label: Some(theme.text),
+        faint: Some(theme.muted),
+        highlight: Some(theme.overlay),
+        radius: Some(ui::scale::corner::md()),
+        row_height: Some(row),
+        padding: Some(PADDING),
+        ..MenuTokens::default()
     }
 }
 
@@ -371,7 +370,8 @@ pub(crate) fn edit_mode_rows() -> Vec<MenuEntry> {
 pub(crate) fn dimmed_row(label: String, hint: String, act: impl Fn() + 'static) -> MenuEntry {
     MenuEntry::Custom {
         widget: Rc::new(move || dimmed_face(label.clone(), hint.clone())),
-        act: Some(Rc::new(act)),
+        act: Rc::new(act),
+        height: ROW,
     }
 }
 
@@ -388,10 +388,8 @@ fn dimmed_face(label: String, hint: String) -> Built {
         LayoutStyle::new()
             .flex_row()
             .width(SizeDimension::Percent(1.0))
-            .height(ROW)
             .align_items(AlignItems::CENTER)
-            .justify_content(JustifyContent::SPACE_BETWEEN)
-            .padding_horizontal(PADDING * 1.5),
+            .justify_content(JustifyContent::SPACE_BETWEEN),
         vec![Box::new(text(label)?), Box::new(text(hint)?)],
     )?))
 }

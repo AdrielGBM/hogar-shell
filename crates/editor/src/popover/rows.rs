@@ -64,8 +64,8 @@ pub fn explained(label: Reactive<String>, help: Option<String>, row: Box<dyn Lay
     };
     let mut slots = telar::Slots::new();
     slots.push(None, row);
-    telar::tooltip(
-        telar::TooltipProps::props()
+    telar_components::tooltip(
+        telar_components::TooltipProps::props()
             .text(label)
             .description(Reactive::of(move || help.clone()))
             .stretch(true)
@@ -150,8 +150,8 @@ pub fn listed(
 
 /// A button across the card that does `act` when pressed.
 pub fn action(label: impl Fn() -> String + 'static, act: impl Fn() + 'static) -> Built {
-    telar::button(
-        telar::ButtonProps::props()
+    telar_components::button(
+        telar_components::ButtonProps::props()
             .label(Reactive::of(label))
             .on_press(Rc::new(act))
             .build(),

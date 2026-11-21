@@ -14,7 +14,8 @@ use std::rc::Rc;
 pub struct Props {
     pub variant: Variant = Variant::Default,
     /// The resting background: transparent when blending into the bar, the surface token as a free-standing chip.
-    pub rest: Color = Color::TRANSPARENT,
+    #[props(into)]
+    pub rest: Reactive<Color> = Reactive::Const(Color::TRANSPARENT),
     pub accent: Color = Color::TRANSPARENT,
     pub radius: f32 = 0.0,
     /// A square icon chip that scales with the bar, rather than a content-width text pill.
@@ -43,8 +44,10 @@ let dragged_at = placement.clone();
 let theme = use_theme::<NordTheme>();
 let radius = props.radius;
 let accent = props.accent;
-let base = crate::module::resting_fill(props.variant, props.rest, accent);
-let (hover, active) = match props.variant {
+let variant = props.variant;
+let rest = props.rest;
+let base = memo(move || crate::module::resting_fill(variant, rest.get(), accent));
+let (hover, active) = match variant {
     Variant::Default => (theme.overlay, theme.overlay.darken(0.14)),
     Variant::Filled => (accent.darken(0.08), accent.darken(0.16)),
 };
@@ -105,7 +108,7 @@ let settle = drag.map(|drag| {
 
 [view]
 // Both halves of the drag sit on the pressable box itself, not on a wrapper: a child hit-tests first, so a drag armed outside it would never see the press.
-row track_rect:$chip align:center justify:center pad_x:$inset_x pad_y:$inset_y shrink:shrink min_width:floor fill:base radius:radius input_opaque hover_style(fill:hover) active_style(fill:active) on_press:press on_scroll:(scroll.map(|f| move |dx, dy| f(dx, dy))) on_long_press:(long_press.map(|f| move || f())) on_alt_press:(alt_press.map(|f| move |button| f(button))) on_drag:arm on_drag_end:settle
+row track_rect:$chip align:center justify:center pad_x:$inset_x pad_y:$inset_y shrink:shrink min_width:floor fill:$base radius:radius input_opaque hover_style(fill:hover) active_style(fill:active) on_press:press on_scroll:(scroll.map(|f| move |dx, dy| f(dx, dy))) on_long_press:(long_press.map(|f| move || f())) on_alt_press:(alt_press.map(|f| move |button| f(button))) on_drag:arm on_drag_end:settle
     children
 
 [preview "Module chip" fixture:crate::preview::bar_chip]

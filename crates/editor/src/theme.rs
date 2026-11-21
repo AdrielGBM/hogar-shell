@@ -568,8 +568,8 @@ fn preset_rows(controls: Controls, running: &Arc<Config>) -> rows::Rows {
 
 fn buttons(open: RwSignal<bool>, cancel: impl Fn() + 'static) -> Built {
     let button = |label: telar::Reactive<String>, press: Rc<dyn Fn()>| {
-        telar::button(
-            telar::ButtonProps::props()
+        telar_components::button(
+            telar_components::ButtonProps::props()
                 .label(label)
                 .on_press(press)
                 .build(),

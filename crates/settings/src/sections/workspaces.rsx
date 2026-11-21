@@ -78,7 +78,7 @@ form_section title:(Reactive::of(|| telar::t!("settings.section.workspaces")))
     toggle_row label:(Reactive::of(|| telar::t!("settings.field.indicator"))) value:$indicator
     text_row label:(Reactive::of(|| telar::t!("settings.field.indicator_trail"))) value:$indicator_trail placeholder:"0.35"
     toggle_row label:(Reactive::of(|| telar::t!("settings.field.scroll"))) value:$scroll
-    text_row label:(Reactive::of(|| telar::t!("settings.field.label"))) value:$label placeholder:"{id}"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.label"))) value:$label placeholder:"{{id}}"
     text_row label:(Reactive::of(|| telar::t!("settings.field.occupied_label"))) value:$occupied_label placeholder:"(label)"
     text_row label:(Reactive::of(|| telar::t!("settings.field.active_label"))) value:$active_label placeholder:"(label)"
     enum_row label:(Reactive::of(|| telar::t!("settings.field.capitalize"))) value:$capitalize options:CAPITALIZATIONS

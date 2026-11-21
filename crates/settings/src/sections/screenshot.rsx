@@ -46,5 +46,5 @@ form_section title:(Reactive::of(|| telar::t!("settings.section.screenshot")))
     toggle_row label:(Reactive::of(|| telar::t!("settings.field.notify"))) value:$notify
     enum_row label:(Reactive::of(|| telar::t!("settings.field.backend"))) value:$backend options:SHOT_BACKENDS
     text_row label:(Reactive::of(|| telar::t!("settings.field.file_name"))) value:$file_name placeholder:"screenshot_%Y-%m-%d_%H-%M-%S"
-    text_row label:(Reactive::of(|| telar::t!("settings.field.annotator"))) value:$annotator placeholder:"satty --filename {file}"
+    text_row label:(Reactive::of(|| telar::t!("settings.field.annotator"))) value:$annotator placeholder:"satty --filename {{file}}"
     save_row label:(Reactive::of(|| telar::t!("settings.save.screenshot"))) on_press:save

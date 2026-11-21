@@ -1039,6 +1039,7 @@ mod tests {
         telar::dispatch_overlays(&Event::KeyPressed {
             key: Key::Named(NamedKey::Escape),
             modifiers: ModifiersState::default(),
+            unmodified: None,
         });
         assert_eq!(edge_of(&bar_top()), Some(Edge::Top), "Esc put it back");
     }

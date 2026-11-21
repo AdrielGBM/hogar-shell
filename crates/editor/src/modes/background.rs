@@ -476,8 +476,8 @@ fn edge_grip(
             .find(|line| line.key() == key)
             .map_or((0.0, 1.0), |line| regions::range(&tiles, &line))
     };
-    telar::handle(
-        telar::HandleProps::props()
+    telar_components::handle(
+        telar_components::HandleProps::props()
             .transaction(transaction)
             .to_value(Rc::new(move |x: f32, y: f32| {
                 let (output, key) = &reading;
@@ -603,16 +603,16 @@ fn region_tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
 }
 
 /// A region's menu rows: its two splits, and a texture laid over it.
-fn region_rows(_: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
+fn region_rows(_: &ResolvedArea, node: &Node) -> Vec<crate::menu_entry::MenuEntry> {
     let splits = [
         (Cut::SideBySide, telar::t!("editor.region.split_side")),
         (Cut::Stacked, telar::t!("editor.region.split_stacked")),
     ];
-    let mut rows: Vec<telar::MenuEntry> = splits
+    let mut rows: Vec<crate::menu_entry::MenuEntry> = splits
         .into_iter()
         .map(|(cut, label)| {
             let node = node.clone();
-            telar::MenuEntry::row(label, "", move || {
+            crate::menu_entry::MenuEntry::row(label, "", move || {
                 let selection = Selection::Area(node.clone());
                 let done = split_by(&selection, &session::draft().peek(), cut).and_then(|ops| {
                     context::commit(
@@ -625,7 +625,7 @@ fn region_rows(_: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
         })
         .collect();
     let node = node.clone();
-    rows.push(telar::MenuEntry::row(
+    rows.push(crate::menu_entry::MenuEntry::row(
         telar::t!("editor.region.add_texture"),
         "",
         move || said(add_texture(&node)),

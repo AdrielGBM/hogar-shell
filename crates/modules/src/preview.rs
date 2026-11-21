@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use telar::{PreviewEntry, PreviewSurface};
+use telar::preview::{Preview, PreviewSurface, preview};
 
 use services::hyprland::{ActiveWindow, Snapshot, Workspace};
 use services::tray::{Pixmap, Status, TrayItem};
@@ -12,60 +12,37 @@ use services::volume::Volume;
 
 const MONITOR: &str = "DP-1";
 
-/// The previews this crate registers by hand, for the surfaces whose content is still built by a Rust function and so has no `.rsx` component for a `[preview]` block to hang off. Each replaces a `TELAR_VISUAL_*` test that rendered the same tree only when an environment variable asked it to.
-pub fn entries() -> Vec<PreviewEntry> {
+/// The previews this crate writes in Rust, for the surfaces whose content is still built by a Rust function and so has no `.rsx` component for a `[preview]` block to hang off. Each replaces a `TELAR_VISUAL_*` test that rendered the same tree only when an environment variable asked it to.
+pub fn previews() -> Vec<Preview> {
+    let lock_screen =
+        PreviewSurface::new(crate::lock::PREVIEW_SCREEN.0, crate::lock::PREVIEW_SCREEN.1);
     vec![
-        PreviewEntry {
-            component_name: "notifications",
-            preview_name: "Popup stack",
-            build: crate::notifications::popups_preview,
-            surface: Some(PreviewSurface::new(
-                crate::stack::swipe::DEFAULT_WIDTH,
-                360.0,
-            )),
-        },
-        PreviewEntry {
-            component_name: "notifications",
-            preview_name: "History panel",
-            build: crate::notifications::panel_preview,
-            surface: Some(PreviewSurface::new(340.0, 360.0)),
-        },
-        PreviewEntry {
-            component_name: "toast",
-            preview_name: "Toast stack",
-            build: crate::toast::stack_preview,
-            surface: Some(PreviewSurface::new(300.0, 200.0)),
-        },
-        PreviewEntry {
-            component_name: "utilities",
-            preview_name: "Utilities panel",
-            build: crate::utilities::panel_preview,
-            surface: Some(PreviewSurface::new(420.0, 520.0)),
-        },
-        PreviewEntry {
-            component_name: "launcher",
-            preview_name: "Wallpaper grid",
-            build: crate::launcher::wallpaper_grid_preview,
-            surface: Some(PreviewSurface::new(640.0, 320.0)),
-        },
-        PreviewEntry {
-            component_name: "lock",
-            preview_name: "Lock screen",
-            build: crate::lock::screen_preview,
-            surface: Some(PreviewSurface::new(
-                crate::lock::PREVIEW_SCREEN.0,
-                crate::lock::PREVIEW_SCREEN.1,
-            )),
-        },
-        PreviewEntry {
-            component_name: "lock",
-            preview_name: "Minimal lock",
-            build: || crate::lock::minimal_screen(crate::lock::Prompting::Live),
-            surface: Some(PreviewSurface::new(
-                crate::lock::PREVIEW_SCREEN.0,
-                crate::lock::PREVIEW_SCREEN.1,
-            )),
-        },
+        preview!(notifications, "Popup stack", |_| {
+            crate::notifications::popups_preview()
+        })
+        .surface(PreviewSurface::new(
+            crate::stack::swipe::DEFAULT_WIDTH,
+            360.0,
+        )),
+        preview!(notifications, "History panel", |_| {
+            crate::notifications::panel_preview()
+        })
+        .surface(PreviewSurface::new(340.0, 360.0)),
+        preview!(toast, "Toast stack", |_| crate::toast::stack_preview())
+            .surface(PreviewSurface::new(300.0, 200.0)),
+        preview!(utilities, "Utilities panel", |_| {
+            crate::utilities::panel_preview()
+        })
+        .surface(PreviewSurface::new(420.0, 520.0)),
+        preview!(launcher, "Wallpaper grid", |_| {
+            crate::launcher::wallpaper_grid_preview()
+        })
+        .surface(PreviewSurface::new(640.0, 320.0)),
+        preview!(lock, "Lock screen", |_| crate::lock::screen_preview()).surface(lock_screen),
+        preview!(lock, "Minimal lock", |_| {
+            crate::lock::minimal_screen(crate::lock::Prompting::Live)
+        })
+        .surface(lock_screen),
     ]
 }
 

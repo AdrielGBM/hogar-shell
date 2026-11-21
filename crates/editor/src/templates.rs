@@ -1,6 +1,9 @@
 use std::rc::Rc;
 
-use telar::{Container, LayoutItem, LayoutStyle, MenuEntry, Rect, SizeDimension, Text, use_theme};
+use telar::{
+    Container, Inherited, LayoutError, LayoutItem, LayoutStyle, Rect, SizeDimension, Text,
+    TextStyle, TextWrap, measure_text, use_theme,
+};
 
 use config::Edge;
 use config::theme::{FontRole, NordTheme};
@@ -10,6 +13,7 @@ use surfaces::reconcile;
 use ui::descriptor::Built;
 
 use crate::host;
+use crate::menu_entry::MenuEntry;
 use crate::mode;
 use crate::session::EditError;
 
@@ -38,8 +42,9 @@ pub fn gallery() -> Vec<MenuEntry> {
             let name = template.name().to_string();
             let (title, description) = (template.title.render(), template.description.render());
             MenuEntry::Custom {
+                height: face_height(&title, &description),
                 widget: Rc::new(move || face(title.clone(), description.clone())),
-                act: Some(Rc::new(move || mode::said(use_template(&name).map(drop)))),
+                act: Rc::new(move || mode::said(use_template(&name).map(drop))),
             }
         })
         .collect()
@@ -60,30 +65,49 @@ pub fn use_template(name: &str) -> Result<LayoutId, EditError> {
 }
 
 fn face(title: String, description: String) -> Built {
-    let theme = use_theme::<NordTheme>();
-    let line = |said: String, role: FontRole, muted: bool| {
-        Text::declaring(
-            move || said.clone(),
-            LayoutStyle::new().width(SizeDimension::Percent(1.0)),
-            move |inherited| {
-                let ink = match muted {
-                    true => theme.muted,
-                    false => theme.text,
-                };
-                theme.text_over(inherited, role, ink)
-            },
-        )
-    };
     let lines: Vec<Box<dyn LayoutItem>> = vec![
-        Box::new(line(title, FontRole::Body, false)?),
-        Box::new(line(description, FontRole::Caption, true)?),
+        Box::new(line(title, FontRole::Body)?),
+        Box::new(line(description, FontRole::Caption)?),
     ];
     Ok(Box::new(Container::new(
         LayoutStyle::new()
             .flex_column()
-            .width(SizeDimension::Percent(1.0))
-            .padding_horizontal(ui::scale::space::sm())
-            .padding_vertical(ui::scale::space::xs()),
+            .width(SizeDimension::Percent(1.0)),
         lines,
     )?))
+}
+
+fn line(said: String, role: FontRole) -> Result<Text, LayoutError> {
+    Text::declaring(
+        move || said.clone(),
+        LayoutStyle::new().width(SizeDimension::Percent(1.0)),
+        move |inherited| ink(inherited, role),
+    )
+}
+
+fn ink(inherited: TextStyle, role: FontRole) -> TextStyle {
+    let theme = use_theme::<NordTheme>();
+    let paint = match role {
+        FontRole::Caption => theme.muted,
+        _ => theme.text,
+    };
+    theme
+        .text_over(inherited, role, paint)
+        .with_text_wrap(TextWrap::NoWrap)
+}
+
+/// A menu row is as tall as its menu says, so the gallery's has to say how tall its two lines stand, with the gap a row keeps above and below them.
+fn face_height(title: &str, description: &str) -> f32 {
+    let measured = |said: &str, role| {
+        measure_text(
+            said,
+            None,
+            f32::INFINITY,
+            &ink(Inherited::initial().text, role),
+        )
+        .1
+    };
+    measured(title, FontRole::Body)
+        + measured(description, FontRole::Caption)
+        + 2.0 * ui::scale::space::xs()
 }

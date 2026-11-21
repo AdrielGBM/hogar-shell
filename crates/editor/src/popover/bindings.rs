@@ -167,10 +167,10 @@ pub(super) fn tool(draft: &InstanceDraft) -> Result<Inspector, LayoutError> {
     )?;
 
     let adding = draft.clone();
-    let add = telar::button(
-        telar::ButtonProps::props()
+    let add = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(label!("editor.expr.add"))
-            .ghost(true)
+            .variant(telar_components::ButtonVariant::Ghost)
             .on_press(Rc::new(move || {
                 let bound = adding.bindings();
                 let target = targets
@@ -258,10 +258,10 @@ fn binding_row(
         {
             let (draft, touched, original) =
                 (draft.clone(), Rc::clone(&touched), Rc::clone(&original));
-            telar::button(
-                telar::ButtonProps::props()
+            telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(label!("editor.popover.remove"))
-                    .ghost(true)
+                    .variant(telar_components::ButtonVariant::Ghost)
                     .on_press(Rc::new(move || {
                         let original = (*original).as_ref();
                         let writer = original

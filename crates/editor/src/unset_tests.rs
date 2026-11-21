@@ -136,6 +136,7 @@ mod tests {
             self.route(&Event::KeyPressed {
                 key: Key::Named(NamedKey::Escape),
                 modifiers: ModifiersState::default(),
+                unmodified: None,
             });
         }
     }

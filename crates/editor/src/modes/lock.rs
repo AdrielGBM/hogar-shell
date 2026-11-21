@@ -538,8 +538,8 @@ pub(crate) fn privacy_card(output: &str) -> Built {
             ]),
         )?,
         rows::note(|| telar::t!("editor.lock.privacy_note"))?,
-        telar::button(
-            telar::ButtonProps::props()
+        telar_components::button(
+            telar_components::ButtonProps::props()
                 .label(label!("editor.done"))
                 .on_press(Rc::new(move || open.set(false)))
                 .build(),

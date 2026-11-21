@@ -96,8 +96,8 @@ pub(crate) fn wallpaper_browser_section() -> Result<Box<dyn LayoutItem>, LayoutE
         move |inherited| theme.text_over(inherited, FontRole::Caption, theme.muted),
     )?;
 
-    let clear = telar::button(
-        telar::ButtonProps::props()
+    let clear = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(telar::Reactive::of(|| {
                 telar::t!("settings.wallpaper.clear")
             }))

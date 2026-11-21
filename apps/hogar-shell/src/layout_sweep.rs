@@ -12,17 +12,17 @@
 
 use std::sync::Arc;
 
+use telar::preview::{Preview, PreviewCtx, PreviewSurface};
 use telar::{
     AvailableSpace, ComponentList, Container, DrawCommand, LayoutError, LayoutItem, LayoutStyle,
-    Paint, Point, PreviewSurface, Rect, Transform, compute_layout, new_container,
-    reset_layout_runtime, set_theme,
+    Paint, Point, Rect, Transform, compute_layout, reset_layout_runtime, set_theme,
 };
 
 use config::{Config, Edge, Shape};
 use ui::descriptor::{ChipFrame, ModuleDescriptor};
 use ui::host::{Host, Instance, Representation, Size};
 
-use crate::test_support::placed;
+use crate::test_support::{lay_out_settled, placed};
 
 /// The page a preview is measured on when it is a tree rather than a surface. Wide enough that a bar-width module is not the thing under test.
 const PAGE: (f32, f32) = (1000.0, 760.0);
@@ -122,7 +122,7 @@ struct Subject {
 }
 
 enum Source {
-    Preview(fn() -> Result<Box<dyn LayoutItem>, LayoutError>),
+    Preview(Box<Preview>),
     Module(&'static ModuleDescriptor, Representation),
 }
 
@@ -138,7 +138,7 @@ impl Subject {
 
     fn build(&self) -> Result<Box<dyn LayoutItem>, LayoutError> {
         match self.source {
-            Source::Preview(build) => build(),
+            Source::Preview(ref entry) => (entry.build)(&PreviewCtx::for_entry(entry)),
             Source::Module(module, representation) => {
                 let host = module_host(module.id, representation);
                 telar::batch(|| module.build(&host)).unwrap_or_else(|| {
@@ -153,13 +153,13 @@ impl Subject {
 }
 
 fn previews() -> Vec<Subject> {
-    crate::preview_entries()
+    crate::previews()
         .into_iter()
         .map(|entry| Subject {
-            component_name: entry.component_name,
-            preview_name: entry.preview_name.to_string(),
+            component_name: entry.component,
+            preview_name: entry.name.to_string(),
             surface: entry.surface,
-            source: Source::Preview(entry.build),
+            source: Source::Preview(Box::new(entry)),
         })
         .collect()
 }
@@ -273,17 +273,40 @@ fn measure(subject: &Subject) -> Result<Measured, LayoutError> {
         .surface
         .map(|surface| (surface.width, surface.height))
         .unwrap_or(PAGE);
-    let page = || LayoutStyle::new().flex_column().width(width).height(height);
+    let page = LayoutStyle::new().flex_column().width(width).height(height);
+    let size = telar::Size::new(width, height);
+    // A surface of its own, as the catalogue mounts each preview: what one subject keeps with `telar::kept` lives on its surface, and on a shared one it opens the next subject on its page.
+    let canvas = telar::SurfaceCanvas::new(size, || {
+        Ok(Box::new(Container::new(page, vec![subject.build()?])?) as Box<dyn LayoutItem>)
+    })?;
+    canvas.lay_out(size);
+    for _ in 0..crate::test_support::SETTLE_ROUNDS {
+        canvas.relayout_if_dirty();
+    }
+    let _entered = canvas.enter();
+    Ok((
+        on_screen(&canvas.frame_commands()),
+        telar::interactive_rects(),
+    ))
+}
 
-    let built = subject.build()?;
-    let root_node = new_container(page(), &[built.layout_node()])?;
-    let tree = ComponentList::new(Container::new(page(), vec![built])?);
-    compute_layout(
-        root_node,
-        AvailableSpace::Definite(width),
-        AvailableSpace::Definite(height),
-    )?;
-    Ok((tree.commands().to_vec(), telar::interactive_rects()))
+/// `commands` without whatever a `display: none` box drew. Telar still renders a hidden subtree, every rect in it at 0x0, so left in, a field waiting for a double-click to be typed into reads exactly like one the layout collapsed. Asked of the live tree, because nothing in the stream itself tells the two apart.
+fn on_screen(commands: &[DrawCommand]) -> Vec<DrawCommand> {
+    let mut shown = Vec::with_capacity(commands.len());
+    let mut hidden_depth = 0usize;
+    for command in commands {
+        match command {
+            DrawCommand::PushElement { element }
+                if hidden_depth > 0 || telar::is_hidden(telar::NodeId::from(element.id.0)) =>
+            {
+                hidden_depth += 1;
+            }
+            DrawCommand::PopElement if hidden_depth > 0 => hidden_depth -= 1,
+            _ if hidden_depth > 0 => {}
+            other => shown.push(other.clone()),
+        }
+    }
+    shown
 }
 
 /// The **layout box** a command is answerable for, and whether it has any content to put there — an empty `Text` shapes to nothing and is the one zero-area draw that is not a fault. `Line` and `Path` carry artwork rather than a box, and the matrix and layer markers cover nothing of their own.
@@ -299,15 +322,6 @@ fn painted_rect(command: &DrawCommand) -> Option<Rect> {
         DrawCommand::PushClip { rect, .. } => Some(*rect),
         _ => None,
     }
-}
-
-/// A `Rect` with no fill, border or shadow draws nothing at any size, which is all a `display: none` container leaves behind: telar still emits its box at 0x0 and no command names the node it came from.
-fn is_invisible_box(command: &DrawCommand) -> bool {
-    matches!(
-        command,
-        DrawCommand::Rect { style, .. }
-            if style.fill.is_none() && style.border.is_none() && style.shadow.is_none()
-    )
 }
 
 /// Whether this command puts ink on the screen at all.
@@ -412,7 +426,7 @@ fn nothing_a_preview_draws_collapses_to_nothing() {
             let Some(rect) = painted_rect(&command) else {
                 continue;
             };
-            if is_invisible_box(&command) || (rect.width >= COLLAPSED && rect.height >= COLLAPSED) {
+            if rect.width >= COLLAPSED && rect.height >= COLLAPSED {
                 continue;
             }
             collapsed.push(format!(
@@ -1466,14 +1480,10 @@ fn measure_area_beside(
 }
 
 fn laid_out(built: Box<dyn LayoutItem>, size: (f32, f32)) -> Result<Vec<DrawCommand>, LayoutError> {
-    let page = || LayoutStyle::new().width(size.0).height(size.1);
-    let root_node = new_container(page(), &[built.layout_node()])?;
-    let tree = ComponentList::new(Container::new(page(), vec![built])?);
-    compute_layout(
-        root_node,
-        AvailableSpace::Definite(size.0),
-        AvailableSpace::Definite(size.1),
-    )?;
+    let root = Container::new(LayoutStyle::new().width(size.0).height(size.1), vec![built])?;
+    let root_node = root.layout_node();
+    let tree = ComponentList::new(root);
+    lay_out_settled(root_node, size.0, size.1)?;
     Ok(tree.commands().to_vec())
 }
 

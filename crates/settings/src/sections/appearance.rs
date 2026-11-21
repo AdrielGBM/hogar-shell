@@ -471,8 +471,8 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
             move |inherited| theme.text_over(inherited, FontRole::Caption, theme.subtle),
         )?) as Box<dyn LayoutItem>,
     ];
-    let save = telar::button(
-        telar::ButtonProps::props()
+    let save = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(Reactive::of(|| telar::t!("settings.presets.save")))
             .on_press(Rc::new(move || {
                 let name = naming.peek().trim().to_string();

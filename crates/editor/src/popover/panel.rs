@@ -335,8 +335,8 @@ fn handle(
             }
         }
     };
-    telar::handle(
-        telar::HandleProps::props()
+    telar_components::handle(
+        telar_components::HandleProps::props()
             .value(own)
             .to_value(Rc::new(to_value))
             .to_point(Rc::new(to_point))

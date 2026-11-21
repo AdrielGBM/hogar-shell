@@ -666,7 +666,7 @@ pub fn offered_methods(config: &Config) -> Vec<Method> {
 mod tests {
     use telar::{
         AvailableSpace, ComponentList, DrawCommand, Event, EventResult, Key, ModifiersState,
-        compute_layout, new_container,
+        compute_layout,
     };
 
     use config::{LockConfig, NotificationDetail};
@@ -959,8 +959,9 @@ mod tests {
                 .width(SCREEN.0)
                 .height(SCREEN.1)
         };
-        let root = new_container(page(), &[item.layout_node()]).expect("a root");
-        let tree = ComponentList::new(Container::new(page(), vec![item]).expect("a page"));
+        let page = Container::new(page(), vec![item]).expect("a page");
+        let root = page.layout_node();
+        let tree = ComponentList::new(page);
         compute_layout(
             root,
             AvailableSpace::Definite(SCREEN.0),
@@ -1007,6 +1008,7 @@ mod tests {
         page.on_event(&Event::KeyPressed {
             key: Key::Char('x'),
             modifiers: ModifiersState::default(),
+            unmodified: None,
         })
     }
 

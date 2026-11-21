@@ -1125,6 +1125,7 @@ mod tests {
         route(Event::KeyPressed {
             key: Key::Named(NamedKey::Escape),
             modifiers: NONE,
+            unmodified: None,
         });
         assert_eq!(middle(), 0.5, "Esc put it back");
         route(release((960.0, 640.0)));

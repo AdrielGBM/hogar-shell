@@ -8,8 +8,9 @@ use std::time::Duration;
 use serde::Deserialize;
 use telar::{
     AssetState, Color, LayoutError, LayoutItem, LayoutStyle, ObjectFit, Reactive, ReactiveList,
-    ReadSignal, RectStyle, SpinnerProps, StyledContainer, Svg, SvgData, spinner, use_theme,
+    ReadSignal, RectStyle, StyledContainer, Svg, SvgData, use_theme,
 };
+use telar_components::{SpinnerProps, spinner};
 use util::asset::{Load, Loader, Retry};
 
 use crate::chrome::Chrome;

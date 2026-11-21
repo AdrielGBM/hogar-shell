@@ -1,34 +1,19 @@
 //! The settings application's previews, registered in Rust because the page they open is assembled by [`crate::panel`] from a nav and a search rather than owned by one `.rsx` component. The forms on it are `.rsx`; the window around them is not.
 
-use telar::{LayoutError, LayoutItem, PreviewEntry, PreviewSurface};
+use telar::preview::{Preview, PreviewSurface, preview};
+use telar::{LayoutError, LayoutItem};
 
 /// The float this application opens in (`ModuleOverride::float_size`), so both previews are laid out at the size the user actually reads them at.
-const FLOAT: PreviewSurface = PreviewSurface {
-    width: 920.0,
-    height: 680.0,
-    animate: false,
-};
+const FLOAT: PreviewSurface = PreviewSurface::new(920.0, 680.0);
 
-pub fn entries() -> Vec<PreviewEntry> {
+pub fn previews() -> Vec<Preview> {
     vec![
-        PreviewEntry {
-            component_name: "settings",
-            preview_name: "Settings panel",
-            build: || crate::panel::settings_panel(FLOAT.height),
-            surface: Some(FLOAT),
-        },
-        PreviewEntry {
-            component_name: "settings",
-            preview_name: "A page of switches",
-            build: switches_page,
-            surface: Some(FLOAT),
-        },
-        PreviewEntry {
-            component_name: "settings",
-            preview_name: "The application list",
-            build: applications_page,
-            surface: Some(FLOAT),
-        },
+        preview!(settings, "Settings panel", |_| {
+            crate::panel::settings_panel(FLOAT.height)
+        })
+        .surface(FLOAT),
+        preview!(settings, "A page of switches", |_| switches_page()).surface(FLOAT),
+        preview!(settings, "The application list", |_| applications_page()).surface(FLOAT),
     ]
 }
 

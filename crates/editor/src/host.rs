@@ -411,8 +411,8 @@ fn toolbar(mode: &Mode) -> Built {
     let buttons = added
         .into_iter()
         .map(|(label, act)| {
-            telar::button(
-                telar::ButtonProps::props()
+            telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(telar::Reactive::of(label))
                     .on_press(Rc::new(act))
                     .build(),

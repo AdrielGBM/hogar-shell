@@ -87,6 +87,7 @@ mod tests {
             let pressed = Event::KeyPressed {
                 key: key.clone(),
                 modifiers,
+                unmodified: None,
             };
             telar::observe_keyboard(&pressed);
             let taken = telar::dispatch_overlays(&pressed)

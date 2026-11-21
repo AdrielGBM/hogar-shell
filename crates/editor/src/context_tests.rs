@@ -37,6 +37,8 @@ mod tests {
     use crate::session::{self, Selection};
 
     const SIZE: (f32, f32) = (1920.0, 1080.0);
+    /// How far inside the window's edges telar keeps a menu's panel.
+    const EDGE_MARGIN: f32 = 4.0;
 
     static PROBES: &[ModuleDescriptor] = &[ModuleDescriptor {
         id: "clock",
@@ -194,7 +196,11 @@ mod tests {
     }
 
     fn key(key: Key, modifiers: ModifiersState) -> Event {
-        Event::KeyPressed { key, modifiers }
+        Event::KeyPressed {
+            key,
+            modifiers,
+            unmodified: None,
+        }
     }
 
     fn named(named: NamedKey) -> Event {
@@ -237,9 +243,11 @@ mod tests {
                 .expect("a menu is open")
                 .expect("its tree builds");
             self.lay_out();
+            let root = item.layout_node();
             let tree = ComponentList::new(item);
             Menu {
                 tree: Some(tree),
+                root,
                 owner: owner.id(),
             }
         }
@@ -248,6 +256,7 @@ mod tests {
     /// A menu's tree under an owner of its own, gone with it as the transient's row would take it: the tree's own effects keep it alive until then, and a menu left alive would still take every press in the window.
     struct Menu {
         tree: Option<ComponentList>,
+        root: telar::NodeId,
         owner: telar::OwnerId,
     }
 
@@ -273,6 +282,7 @@ mod tests {
         fn drop(&mut self) {
             self.tree.take();
             telar::dispose_owner(self.owner);
+            telar::remove_node(self.root);
         }
     }
 
@@ -284,17 +294,21 @@ mod tests {
     /// Where the open menu's panel is drawn: the one box painted in its background.
     fn panel(tree: &ComponentList) -> Rect {
         let theme = use_theme::<NordTheme>();
-        tree.commands()
-            .iter()
-            .find_map(|command| match command {
-                DrawCommand::Rect { rect, style }
-                    if style.fill == Some(Paint::Solid(theme.surface)) =>
-                {
-                    Some(*rect)
-                }
-                _ => None,
-            })
-            .expect("the menu draws its panel")
+        let mut found = None;
+        telar::for_each_with_matrix(&tree.commands(), |command, [a, b, c, d, e, f]| {
+            if let DrawCommand::Rect { rect, style } = command
+                && found.is_none()
+                && style.fill == Some(Paint::Solid(theme.surface))
+            {
+                found = Some(Rect::new(
+                    a * rect.x + c * rect.y + e,
+                    b * rect.x + d * rect.y + f,
+                    rect.width,
+                    rect.height,
+                ));
+            }
+        });
+        found.expect("the menu draws its panel")
     }
 
     /// The middle of the open menu's row that says `label`: its rows are 28 px each, inside the panel's 4 px of padding.
@@ -430,13 +444,14 @@ mod tests {
                     drawn.height >= rows as f32 * 28.0,
                     "every row is inside the panel: {drawn:?}"
                 );
-                if at.0 + drawn.width <= SIZE.0 {
+                let across = at.0.max(EDGE_MARGIN);
+                if across + drawn.width <= SIZE.0 - EDGE_MARGIN {
                     assert_eq!(
-                        drawn.x, at.0,
-                        "where it fits across, it opens at the pointer"
+                        drawn.x, across,
+                        "where it fits across, it opens at the pointer, kept off the window's edge"
                     );
                 }
-                if at.1 + drawn.height <= SIZE.1 {
+                if at.1 + drawn.height <= SIZE.1 - EDGE_MARGIN {
                     assert_eq!(drawn.y, at.1, "where it fits down, it opens at the pointer");
                 }
                 transient::close(context::ID);
@@ -1100,9 +1115,7 @@ mod tests {
             route(&mut menu, &named(NamedKey::ArrowDown));
         }
         route(&mut menu, &named(NamedKey::ArrowRight));
-        route(&mut menu, &named(NamedKey::ArrowDown));
         route(&mut menu, &named(NamedKey::ArrowRight));
-        route(&mut menu, &named(NamedKey::ArrowDown));
         route(&mut menu, &named(NamedKey::Enter));
         drop(menu);
 
@@ -1388,7 +1401,6 @@ mod tests {
             route(&mut menu, &named(NamedKey::ArrowDown));
         }
         route(&mut menu, &named(NamedKey::ArrowRight));
-        route(&mut menu, &named(NamedKey::ArrowDown));
         route(&mut menu, &named(NamedKey::Enter));
         assert_eq!(
             crate::rig::stored(&rig),

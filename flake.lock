@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1790689126,
-        "narHash": "sha256-ilerN1WLSvF+HMjziC/Wv99J5y02maDH+6hZPwsORKg=",
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "b4fd65b198c599cbe814fcb9f42d25d021595ec9",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "github"
       },
       "original": {
@@ -25,11 +25,11 @@
     "telar": {
       "flake": false,
       "locked": {
-        "lastModified": 1791342340,
-        "narHash": "sha256-4U2ePlcHfhd63uvex+n/7cYMsTGIBN+6VbtdrHmrTS4=",
+        "lastModified": 1792721439,
+        "narHash": "sha256-h6FWypZ4CY30wZ5Y/as2QQKtSb4Ve9McNuAeagh1BIk=",
         "ref": "refs/heads/dev",
-        "rev": "4bbca216558e9a289a1168994d9fbc6d340c2294",
-        "revCount": 1019,
+        "rev": "daf41b966063a603a046c0f9b803f47a4f3e6597",
+        "revCount": 1207,
         "type": "git",
         "url": "file:///home/adrielgbm/projects/code/telar"
       },

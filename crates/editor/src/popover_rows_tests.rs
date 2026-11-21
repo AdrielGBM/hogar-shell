@@ -754,11 +754,13 @@ mod tests {
         card.route(&Event::KeyPressed {
             key: Key::Char('a'),
             modifiers: ctrl,
+            unmodified: None,
         });
         for ch in typed.chars() {
             card.route(&Event::KeyPressed {
                 key: Key::Char(ch),
                 modifiers: ModifiersState::default(),
+                unmodified: None,
             });
         }
     }
@@ -794,5 +796,55 @@ mod tests {
         card.escape();
         assert_eq!(fill(), None, "the next puts the popover back");
         assert_eq!(rig.undo_label(), None);
+    }
+
+    #[test]
+    fn a_listed_dropdown_names_its_choice_and_opens_on_every_click() {
+        let _rig = grid_rig("rows-listed-dropdown");
+        let _scope = Scope::new();
+        place_grid();
+        popover::open_area(widgets()).expect("the grid's popover opens");
+        let mut card = Card::open();
+        let kinds = ["None", "Soft", "Medium", "Strong"];
+        for _ in 0..2 {
+            assert!(
+                kinds.iter().all(|kind| !card.shows(kind)),
+                "the list is shut"
+            );
+            card.press("Its kind's");
+            assert!(
+                kinds.iter().all(|kind| card.shows(kind)),
+                "the trigger names the chosen row and opens the list: {:?}",
+                card.said()
+            );
+            card.escape();
+        }
+    }
+
+    #[test]
+    fn a_rows_hint_opens_beside_it_where_the_card_is_drawn() {
+        let _rig = rig_with("rows-hint-placed", |_| {});
+        let _scope = Scope::new();
+        rects::track_spanning(bar(), vec![signal(Rect::new(0.0, 0.0, 1920.0, 34.0))]);
+        popover::open_area(bar()).expect("the bar's popover opens");
+        let mut card = Card::open();
+        let frame = crate::rig::card_of(&card.tree);
+        let shown = card.texts();
+        let (_, row) = shown
+            .iter()
+            .find(|(text, _)| text == "Thickness")
+            .cloned()
+            .expect("the thickness row is drawn");
+        card.route(&crate::rig::pointer_at(crate::rig::centre(row)));
+        let hint = card
+            .texts()
+            .into_iter()
+            .find(|(text, _)| !shown.iter().any(|(was, _)| was == text))
+            .map(|(_, rect)| rect)
+            .expect("hovering the row shows its hint");
+        assert!(
+            hint.x >= frame.x && hint.x < frame.x + frame.width && hint.y > row.y,
+            "the hint {hint:?} opens under its row {row:?} inside the card {frame:?}"
+        );
     }
 }

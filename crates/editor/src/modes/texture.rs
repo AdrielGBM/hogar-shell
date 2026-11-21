@@ -711,8 +711,8 @@ impl Parts {
             .map(|(side, max, cursor)| {
                 let (reading, placing) = (self.draft.clone(), self.draft.clone());
                 let grip = self.draft.grip();
-                telar::handle(
-                    telar::HandleProps::props()
+                telar_components::handle(
+                    telar_components::HandleProps::props()
                         .value(self.insets[side])
                         .to_value(Rc::new(move |x: f32, y: f32| {
                             let rect = reading.rect().unwrap_or_default();
@@ -825,8 +825,8 @@ impl Parts {
     fn angle_handle(&self) -> Result<Box<dyn LayoutItem>, LayoutError> {
         let (reading, placing) = (self.clone(), self.clone());
         let grip = self.draft.grip();
-        telar::handle(
-            telar::HandleProps::props()
+        telar_components::handle(
+            telar_components::HandleProps::props()
                 .value(self.angle)
                 .to_value(Rc::new(move |x: f32, y: f32| {
                     let centre = reading.axis().centre();

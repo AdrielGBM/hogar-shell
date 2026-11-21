@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use telar::{PreviewEntry, PreviewSurface};
+use telar::preview::{Preview, PreviewSurface, preview};
 
 use config::{Config, Edge, Variant};
 
@@ -12,35 +12,19 @@ use crate::module::module_foreground;
 
 const BAR: f32 = 34.0;
 
-/// The previews this crate registers by hand, because what they draw is built by a Rust function and a `[preview]` block needs a `.rsx` component to hang off. The app collects these next to every generated `telar_all_preview_entries()`, so `cargo telar preview`/`test` sees no difference between the two.
+/// The previews this crate writes in Rust, because what they draw is built by a Rust function and a `[preview]` block needs a `.rsx` component to hang off. The crate's `telar_all_previews` lists them after its `.rsx` ones, so `cargo telar preview`/`test` sees no difference between the two.
 ///
-/// Each one replaces a `TELAR_VISUAL_*` test that rendered the same tree only when asked by an environment variable; as an entry it is rendered on every run instead.
-pub fn entries() -> Vec<PreviewEntry> {
+/// Each one replaces a `TELAR_VISUAL_*` test that rendered the same tree only when asked by an environment variable; as a preview it is rendered on every run instead.
+pub fn previews() -> Vec<Preview> {
     vec![
-        PreviewEntry {
-            component_name: "icon_picker",
-            preview_name: "Glyph grid",
-            build: crate::icon::grid_preview,
-            surface: Some(PreviewSurface::new(304.0, 280.0)),
-        },
-        PreviewEntry {
-            component_name: "spectrum",
-            preview_name: "Sweep",
-            build: crate::widget::spectrum_preview,
-            surface: Some(PreviewSurface::new(520.0, 480.0)),
-        },
-        PreviewEntry {
-            component_name: "card",
-            preview_name: "Compact",
-            build: crate::card::compact_preview,
-            surface: Some(PreviewSurface::new(264.0, 200.0)),
-        },
-        PreviewEntry {
-            component_name: "card",
-            preview_name: "Page",
-            build: crate::card::page_preview,
-            surface: Some(PreviewSurface::new(420.0, 240.0)),
-        },
+        preview!(icon_picker, "Glyph grid", |_| crate::icon::grid_preview())
+            .surface(PreviewSurface::new(304.0, 280.0)),
+        preview!(spectrum, "Sweep", |_| crate::widget::spectrum_preview())
+            .surface(PreviewSurface::new(520.0, 480.0)),
+        preview!(card, "Compact", |_| crate::card::compact_preview())
+            .surface(PreviewSurface::new(264.0, 200.0)),
+        preview!(card, "Page", |_| crate::card::page_preview())
+            .surface(PreviewSurface::new(420.0, 240.0)),
     ]
 }
 

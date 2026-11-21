@@ -364,10 +364,10 @@ fn list(
             let adding = draft.clone();
             let added = path.clone();
             let blank = blank(&element);
-            list.push(telar::button(
-                telar::ButtonProps::props()
+            list.push(telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(label!("editor.popover.add"))
-                    .ghost(true)
+                    .variant(telar_components::ButtonVariant::Ghost)
                     .on_press(Rc::new(move || {
                         let mut items = match adding.shown_at(&added) {
                             Some(Value::Array(items)) => items,
@@ -433,10 +433,10 @@ fn map(
             let adding = draft.clone();
             let added = path.clone();
             let blank = blank(&element);
-            list.push(telar::button(
-                telar::ButtonProps::props()
+            list.push(telar_components::button(
+                telar_components::ButtonProps::props()
                     .label(label!("editor.popover.add"))
-                    .ghost(true)
+                    .variant(telar_components::ButtonVariant::Ghost)
                     .on_press(Rc::new(move || {
                         let name = named.peek().trim().to_string();
                         let mut entries = match adding.shown_at(&added) {
@@ -477,10 +477,10 @@ fn table(
 fn removable(draft: &InstanceDraft, path: &Path, step: Step, row: Box<dyn LayoutItem>) -> Built {
     let draft = draft.clone();
     let path = path.clone();
-    let remove = telar::button(
-        telar::ButtonProps::props()
+    let remove = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(label!("editor.popover.remove"))
-            .ghost(true)
+            .variant(telar_components::ButtonVariant::Ghost)
             .on_press(Rc::new(move || {
                 let Some(held) = draft.shown_at(&path) else {
                     return;
@@ -561,8 +561,8 @@ fn folded(
     let heading = {
         let count = Rc::clone(&count);
         let label = label.clone();
-        telar::button(
-            telar::ButtonProps::props()
+        telar_components::button(
+            telar_components::ButtonProps::props()
                 .label(Reactive::of(move || {
                     let marker = match open.get() {
                         true => "▾",
@@ -570,7 +570,7 @@ fn folded(
                     };
                     format!("{marker} {} ({})", label.get(), count())
                 }))
-                .ghost(true)
+                .variant(telar_components::ButtonVariant::Ghost)
                 .on_press(Rc::new(move || open.set(!open.peek())))
                 .build(),
             Children::default(),

@@ -12,7 +12,6 @@ use config::KeyNavConfig;
 pub fn from_config(config: &KeyNavConfig) -> KeyNav {
     KeyNav {
         vim: config.vim,
-        horizontal: false,
-        grid: false,
+        ..KeyNav::default()
     }
 }

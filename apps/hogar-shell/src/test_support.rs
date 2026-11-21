@@ -87,3 +87,23 @@ pub fn shell_holding(
     surfaces::layouts::install(Rc::clone(&store), Rc::new(|| {}));
     store
 }
+
+/// How many frames a page gets to hold still in, the bound `telar`'s own play harness settles a mount within.
+pub const SETTLE_ROUNDS: usize = 32;
+
+/// Lays `root` out, then again as a runner's next frames would: what a layout hands out can build more of the tree, as a list that makes its rows from its viewport's size does, and that is only placed by the pass after.
+pub fn lay_out_settled(
+    root: telar::NodeId,
+    width: f32,
+    height: f32,
+) -> Result<(), telar::LayoutError> {
+    telar::compute_layout(
+        root,
+        telar::AvailableSpace::Definite(width),
+        telar::AvailableSpace::Definite(height),
+    )?;
+    for _ in 0..SETTLE_ROUNDS {
+        telar::relayout_if_dirty();
+    }
+    Ok(())
+}

@@ -62,9 +62,9 @@ telar-dynamic = { version = "0.2.0", default-features = false, features = [
 # `software` only: every telar.toml here pins `backend = "software"`, so wgpu would be compiled and never called.
 telar = { version = "0.2.1", default-features = false, features = [
     "runtime",
-    "components",
     "software",
 ] }
+telar-components = "0.2.3"
 smithay-client-toolkit = "0.20"
 wayland-client = "0.31"
 raw-window-handle = "0.6"
@@ -103,5 +103,6 @@ strip = "symbols"
 [patch.crates-io]
 telar = { path = "../telar/crates/telar" }
 telar-platform-headless = { path = "../telar/crates/platform/platform-headless" }
-telar-dynamic = { path = "../telar/crates/telar-dynamic" }
-telar-expression = { path = "../telar/crates/telar-expression" }
+telar-dynamic = { path = "../telar/plugins/telar-dynamic" }
+telar-expression = { path = "../telar/plugins/telar-expression" }
+telar-components = { path = "../telar/plugins/telar-components" }

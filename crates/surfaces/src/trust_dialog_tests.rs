@@ -256,6 +256,7 @@ module = "clock"
             self.route(&Event::KeyPressed {
                 key: Key::Named(named),
                 modifiers: ModifiersState::default(),
+                unmodified: None,
             });
         }
 

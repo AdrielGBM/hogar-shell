@@ -10,7 +10,7 @@ use std::time::Duration;
 use telar::{
     App, Cursor, Event, EventHandler, Key, KeyPairing, LocalApp, ModifiersState,
     MultiSurfacePlatform, NamedKey, PlatformError, PointerButton, PointerSource, ScrollDelta,
-    SurfaceId, Window, WindowConfig, begin_batch, build_surface_handler, end_batch,
+    SurfaceId, Window, WindowConfig, batch, build_surface_handler,
 };
 use smithay_client_toolkit::compositor::{CompositorHandler, CompositorState, Region};
 use smithay_client_toolkit::globals::ProvidesBoundGlobal;
@@ -1234,10 +1234,8 @@ where
             );
         }
 
-        // Bracket the dispatch in a reactive batch so signal writes from Wayland/calloop callbacks (an icon download landing, a service update) are deferred and flushed once here, not synchronously mid-callback — which under M3's shared runtime would re-enter a callback still holding a RefCell borrow. This mirrors the winit runner bracketing each dispatch with the handler's new_events/about_to_wait.
-        begin_batch();
-        let dispatched = event_loop.dispatch(next_timeout, &mut driver);
-        end_batch();
+        // Signal writes from Wayland callbacks (an icon download landing, a service update) must flush once after the dispatch, not mid-callback, where they would re-enter a callback still holding a RefCell borrow.
+        let dispatched = batch(|| event_loop.dispatch(next_timeout, &mut driver));
         if dispatched.is_err() {
             break;
         }
@@ -2006,6 +2004,7 @@ impl KeyboardHandler for Driver {
             self.send_key(Event::KeyPressed {
                 key,
                 modifiers: self.modifiers,
+                unmodified: None,
             });
         }
     }
@@ -2036,6 +2035,7 @@ impl KeyboardHandler for Driver {
             self.send_key(Event::KeyPressed {
                 key,
                 modifiers: self.modifiers,
+                unmodified: None,
             });
         }
     }
@@ -2367,9 +2367,7 @@ mod tests {
         let first_tree = tree.borrow().clone();
         let first_local = local.get().expect("the tree made its signal");
         let redraws_when_shown = window.redraws();
-        begin_batch();
-        first_local.set(3);
-        end_batch();
+        batch(|| first_local.set(3));
         assert!(
             window.redraws() > redraws_when_shown,
             "precondition: the same change on a shown window asks for a frame"
@@ -2383,9 +2381,7 @@ mod tests {
             "a hidden window holds no renderer, and with it nothing it drew into"
         );
         let redraws_when_hidden = window.redraws();
-        begin_batch();
-        first_local.set(7);
-        end_batch();
+        batch(|| first_local.set(7));
         assert_eq!(
             window.redraws(),
             redraws_when_hidden,

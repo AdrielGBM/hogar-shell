@@ -6,7 +6,7 @@ mod tests {
 
     use telar::{
         AvailableSpace, ComponentList, Container, DrawCommand, LayoutStyle, Text, box_item,
-        compute_layout, new_container, use_theme,
+        compute_layout, use_theme, LayoutItem,
     };
 
     use config::Config;
@@ -47,9 +47,10 @@ mod tests {
         telar::set_locale("en");
         telar::set_theme(Arc::new(Config::default()).resolve_theme());
         let item = tree(mode, under).expect("the host builds");
-        let page = || LayoutStyle::new().width(SCREEN.0).height(SCREEN.1);
-        let root = new_container(page(), &[item.layout_node()]).expect("a root");
-        let tree = ComponentList::new(Container::new(page(), vec![item]).expect("a page"));
+        let page = LayoutStyle::new().width(SCREEN.0).height(SCREEN.1);
+        let page = Container::new(page, vec![item]).expect("a page");
+        let root = page.layout_node();
+        let tree = ComponentList::new(page);
         compute_layout(
             root,
             AvailableSpace::Definite(SCREEN.0),
@@ -148,12 +149,11 @@ mod tests {
         for (layer, id, _, at) in areas {
             crate::rig::open_mode(layer);
             let mode = crate::mode::current().expect("the mode is up");
-            let page = || LayoutStyle::new().width(SCREEN.0).height(SCREEN.1);
+            let page = LayoutStyle::new().width(SCREEN.0).height(SCREEN.1);
             let built = tools(&mode).expect("the tools build");
-            let root = new_container(page(), &[built.layout_node()]).expect("a root");
-            let mut tree = ComponentList::new(surfaces::menu::Pointed::new(Box::new(
-                Container::new(page(), vec![built]).expect("a page"),
-            )));
+            let page = Container::new(page, vec![built]).expect("a page");
+            let root = page.layout_node();
+            let mut tree = ComponentList::new(surfaces::menu::Pointed::new(Box::new(page)));
             compute_layout(
                 root,
                 AvailableSpace::Definite(SCREEN.0),

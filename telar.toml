@@ -1,6 +1,7 @@
 [telar]
 backend = "software"
 theme = "::config::theme::NordTheme"
+prelude = ["telar_components"]
 
 [telar.i18n]
 scan = "i18n"

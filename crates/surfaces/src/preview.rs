@@ -1,10 +1,11 @@
 //! What this crate's previews need before they build, and the ones it registers in Rust.
 //!
-//! Each of these is a *surface*, so each declares the size the compositor would give it and is rendered under the same root the runner mounts — see [`telar::PreviewSurface`]. What is still the surface host's alone is the clear colour behind the tree and the window's own transparency.
+//! Each of these is a *surface*, so each declares the size the compositor would give it and is rendered under the same root the runner mounts — see [`telar::preview::PreviewSurface`]. What is still the surface host's alone is the clear colour behind the tree and the window's own transparency.
 
 use std::sync::Arc;
 
-use telar::{LayoutError, LayoutItem, PreviewEntry, PreviewSurface, Rect};
+use telar::preview::{Preview, PreviewSurface, preview};
+use telar::{LayoutError, LayoutItem, Rect};
 
 use config::Config;
 use layout::{
@@ -18,43 +19,27 @@ use crate::layer_window::Reserved;
 /// The screen a preview of an area stands on. Areas place themselves on an output now, so a preview of one has to be an output rather than the strip the area happens to occupy — a bar previewed on a surface its own size would be a bar with nowhere to sit at its gap. Square, so a vertical bar is given the same length to lay its chips out in as a horizontal one.
 const SCREEN: (f32, f32) = (940.0, 940.0);
 
-/// The previews this crate registers by hand, for the surfaces whose content is still built by a Rust function. The drawer is not among them: its panel is `drawer_panel.rsx`, so its preview is a `[preview]` block there.
-pub fn entries() -> Vec<PreviewEntry> {
+/// The previews this crate writes in Rust, for the surfaces whose content is still built by a Rust function. The drawer is not among them: its panel is `drawer_panel.rsx`, so its preview is a `[preview]` block there.
+pub fn previews() -> Vec<Preview> {
     let (popout_width, popout_height) = config::ModuleOverride::default().popout_size();
     vec![
-        PreviewEntry {
-            component_name: "bar",
-            preview_name: "Configured bar",
-            build: || {
-                area_preview(LayerKind::Top, |area| {
-                    matches!(area.kind, ResolvedAreaKind::Bar { .. })
-                })
-            },
-            surface: Some(PreviewSurface::new(SCREEN.0, SCREEN.1)),
-        },
-        PreviewEntry {
-            component_name: "float",
-            preview_name: "Window frame",
-            build: crate::float::frame_preview,
-            // The one preview that animates: a float fades in from transparent, and a transition that never settles is a window the user cannot see while every other check passes.
-            surface: Some(PreviewSurface::new(360.0, 240.0).animated()),
-        },
-        PreviewEntry {
-            component_name: "wallpaper",
-            preview_name: "Desktop",
-            build: || {
-                area_preview(LayerKind::Background, |area| {
-                    matches!(area.kind, ResolvedAreaKind::WallpaperRegion { .. })
-                })
-            },
-            surface: Some(PreviewSurface::new(SCREEN.0, SCREEN.1)),
-        },
-        PreviewEntry {
-            component_name: "popout",
-            preview_name: "Hover card",
-            build: crate::popout::preview,
-            surface: Some(PreviewSurface::new(popout_width, popout_height)),
-        },
+        preview!(bar, "Configured bar", |_| {
+            area_preview(LayerKind::Top, |area| {
+                matches!(area.kind, ResolvedAreaKind::Bar { .. })
+            })
+        })
+        .surface(PreviewSurface::new(SCREEN.0, SCREEN.1)),
+        // The one preview that animates: a float fades in from transparent, and a transition that never settles is a window the user cannot see while every other check passes.
+        preview!(float, "Window frame", |_| crate::float::frame_preview())
+            .surface(PreviewSurface::new(360.0, 240.0).animated()),
+        preview!(wallpaper, "Desktop", |_| {
+            area_preview(LayerKind::Background, |area| {
+                matches!(area.kind, ResolvedAreaKind::WallpaperRegion { .. })
+            })
+        })
+        .surface(PreviewSurface::new(SCREEN.0, SCREEN.1)),
+        preview!(popout, "Hover card", |_| crate::popout::preview())
+            .surface(PreviewSurface::new(popout_width, popout_height)),
     ]
 }
 

@@ -171,7 +171,6 @@ mod tests {
 
     use telar::{
         AvailableSpace, ComponentList, Container, DrawCommand, LayoutStyle, compute_layout,
-        new_container,
     };
 
     use services::notifications::{Notification, Urgency};
@@ -245,8 +244,9 @@ mod tests {
                 .width(extent.width)
                 .height(extent.height)
         };
-        let root = new_container(page(), &[item.layout_node()]).expect("a root");
-        let tree = ComponentList::new(Container::new(page(), vec![item]).expect("a page"));
+        let page = Container::new(page(), vec![item]).expect("a page");
+        let root = page.layout_node();
+        let tree = ComponentList::new(page);
         compute_layout(
             root,
             AvailableSpace::Definite(extent.width),

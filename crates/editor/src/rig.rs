@@ -287,6 +287,7 @@ pub(crate) fn tap(key: telar::Key, modifiers: telar::ModifiersState) -> bool {
     let event = telar::Event::KeyPressed {
         key: key.clone(),
         modifiers,
+        unmodified: None,
     };
     telar::observe_keyboard(&event);
     let taken = telar::dispatch_overlays(&event) || keys::press_as(&key, modifiers, Press::First);
@@ -472,6 +473,7 @@ impl Page {
         self.send(telar::Event::KeyPressed {
             key,
             modifiers: NONE,
+            unmodified: None,
         });
     }
 
@@ -599,7 +601,11 @@ impl Card {
     }
 
     pub(crate) fn key(&mut self, key: telar::Key, modifiers: telar::ModifiersState) {
-        self.route(&telar::Event::KeyPressed { key, modifiers });
+        self.route(&telar::Event::KeyPressed {
+            key,
+            modifiers,
+            unmodified: None,
+        });
     }
 
     pub(crate) fn escape(&mut self) {

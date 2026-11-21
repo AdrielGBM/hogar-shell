@@ -545,6 +545,7 @@ mod tests {
         telar::observe_keyboard(&Event::KeyPressed {
             key: key.clone(),
             modifiers,
+            unmodified: None,
         });
         assert!(keys::press_as(&key, modifiers, Press::First), "taken");
         telar::observe_keyboard(&Event::KeyReleased { key, modifiers });
@@ -637,6 +638,7 @@ mod tests {
             screen.send(Event::KeyPressed {
                 key: Key::Named(NamedKey::Escape),
                 modifiers: ModifiersState::default(),
+                unmodified: None,
             });
             screen.button(to, false);
             assert_eq!(session::draft().peek(), before, "{what}: Esc puts it back");

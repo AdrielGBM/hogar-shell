@@ -977,6 +977,7 @@ mod tests {
         route(Event::KeyPressed {
             key: Key::Named(NamedKey::Escape),
             modifiers: NONE,
+            unmodified: None,
         });
         assert_eq!(stored(&rig), before, "Esc called it off");
         route(Event::PointerReleased {
@@ -1160,6 +1161,7 @@ mod tests {
             let event = Event::KeyPressed {
                 key,
                 modifiers: NONE,
+                unmodified: None,
             };
             telar::observe_keyboard(&event);
             card.on_event(&event)
@@ -1267,6 +1269,7 @@ mod tests {
         let event = Event::KeyPressed {
             key,
             modifiers: NONE,
+            unmodified: None,
         };
         telar::observe_keyboard(&event);
         card.on_event(&event);

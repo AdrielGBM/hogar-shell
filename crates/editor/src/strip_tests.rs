@@ -178,6 +178,7 @@ mod tests {
         let event = Event::KeyPressed {
             key: key.clone(),
             modifiers,
+            unmodified: None,
         };
         telar::observe_keyboard(&event);
         if !telar::dispatch_overlays(&event) {

@@ -2,8 +2,8 @@ use layout::{Area, AreaId, AreaKind, InstanceId, LayerKind, Layout, LayoutOp, Re
 use surfaces::panel::Owner;
 use surfaces::reconcile::{self, Desktop};
 use surfaces::rects::{Node, Part};
-use telar::MenuEntry;
 
+use crate::menu_entry::MenuEntry;
 use crate::mode;
 use crate::session::{self, EditError, Selection};
 use crate::written::Work;

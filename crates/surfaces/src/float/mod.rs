@@ -2,11 +2,11 @@ use std::rc::Rc;
 use ui::scale::paint;
 
 use telar::{
-    Color, Container, LayoutError, LayoutItem, LayoutStyle, StyledContainer, SurfaceFrameStyle,
-    box_item, use_theme, window_frame,
+    Color, Container, LayoutError, LayoutItem, LayoutStyle, StyledContainer, box_item, use_theme,
 };
+use telar_components::{SurfaceFrameStyle, window_frame};
 
-use config::theme::{FontRole, NordTheme};
+use config::theme::NordTheme;
 use ui::chrome::{Chrome, content_radius};
 use ui::descriptor::Built;
 use ui::host::{Host, Instance, Representation, Size};
@@ -40,18 +40,18 @@ pub(crate) fn content(instance: &Instance, chrome: &Chrome) -> Built {
 }
 fn frame_style(theme: NordTheme, background: Color, radius: f32) -> SurfaceFrameStyle {
     SurfaceFrameStyle {
-        background,
-        title_bar: theme.overlay,
-        title_text: theme.text,
-        close: theme.muted,
-        radius,
-        font_size: theme.font(FontRole::Title),
+        radius: Some(radius),
         // A layer-shell surface has no top-level window: nothing to minimize, and nothing to drag with the compositor's own move. The frame draws close and, where the backend can renegotiate, a grip.
         controls: Default::default(),
-        body_inset: 12.0,
-        control_hover: Color::TRANSPARENT,
-        close_hover: Color::TRANSPARENT,
+        body_inset: Some(12.0),
+        ..SurfaceFrameStyle::default()
     }
+    .background(background)
+    .title_bar(theme.overlay)
+    .title_text(theme.text)
+    .close(theme.muted)
+    .control_hover(Color::TRANSPARENT)
+    .close_hover(Color::TRANSPARENT)
 }
 
 /// The window chrome a float is presented in — title bar, ✕ and a placeholder body — for [`crate::preview`]. The chrome rather than a module's panel, because *which* panel a float shows is the caller's choice and every one of them already previews on its own.

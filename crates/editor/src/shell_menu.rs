@@ -1,4 +1,4 @@
-use telar::{MenuEntry, Rect};
+use telar::Rect;
 
 use config::Edge;
 use layout::{AreaId, LayerKind, ResolvedAreaKind};
@@ -6,6 +6,7 @@ use surfaces::menu::ShellAsked;
 use surfaces::reconcile::{self, Desktop};
 use surfaces::rects::{self, Node};
 
+use crate::menu_entry::MenuEntry;
 use crate::mode::{self, said};
 use crate::session::{self, EditError, Selection};
 

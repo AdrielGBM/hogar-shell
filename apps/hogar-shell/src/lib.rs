@@ -51,31 +51,19 @@ impl Reach {
     }
 }
 
-/// Every crate's `rsx_modules!` emits its own `telar_all_preview_entries`, so the list is per crate rather than per process and the app is the only place that has all eight.
-///
-/// The second list is the previews written in Rust: a surface's content is built by a function, not by a `.rsx` component, so there is no `[preview]` block to hang one off. They are entries of exactly the same kind — `cargo telar preview`/`test` cannot tell the two apart — and each replaces a `TELAR_VISUAL_*` test that only rendered when an environment variable asked it to.
-fn preview_entries() -> Vec<telar::PreviewEntry> {
-    let mut entries = telar_all_preview_entries();
-    for crate_entries in [
-        config::telar_all_preview_entries,
-        modules::telar_all_preview_entries,
-        services::telar_all_preview_entries,
-        settings::telar_all_preview_entries,
-        surfaces::telar_all_preview_entries,
-        ui::telar_all_preview_entries,
-        util::telar_all_preview_entries,
-    ] {
-        entries.extend(crate_entries());
-    }
-    for hand_written in [
-        modules::preview::entries,
-        settings::preview::entries,
-        surfaces::preview::entries,
-        ui::preview::entries,
-    ] {
-        entries.extend(hand_written());
-    }
-    entries
+/// Every crate lists its own previews in its `telar_all_previews`, the `.rsx` ones and those written in Rust alike, so the list is per crate rather than per process and the app is the only place that has all of them.
+fn previews() -> Vec<telar::preview::Preview> {
+    [
+        telar_all_previews(),
+        config::telar_all_previews(),
+        modules::telar_all_previews(),
+        services::telar_all_previews(),
+        settings::telar_all_previews(),
+        surfaces::telar_all_previews(),
+        ui::telar_all_previews(),
+        util::telar_all_previews(),
+    ]
+    .concat()
 }
 
 /// The page a preview is rendered on. Wider and taller than telar's 800×600 default because half of what this app previews is a whole surface — a 920×680 settings float, a bar the width of a screen — and a preview clipped by the page shows a layout problem that isn't there.
@@ -132,7 +120,12 @@ pub enum Layouts {
 
 pub fn run(layouts: Layouts) {
     // `cargo telar preview`/`test` has to answer while a shell is already up, so this precedes the single-instance check below — it opens no surface and takes no bus name.
-    if telar::dev_entry(preview_entries, preview_window(), seed_preview_world) {
+    if telar::dev_entry(
+        previews,
+        preview_window(),
+        seed_preview_world,
+        telar::preview::host::PreviewApp::new,
+    ) {
         return;
     }
     Reach::of(None).open();

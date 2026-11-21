@@ -13,6 +13,7 @@ platform-wayland = { workspace = true }
 services = { workspace = true }
 image = { workspace = true }
 telar = { workspace = true, features = ["async-assets", "previews", "svg"] }
+telar-components = { workspace = true }
 telar-dynamic = { workspace = true }
 telar-expression = { workspace = true }
 util = { workspace = true }

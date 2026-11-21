@@ -31,21 +31,27 @@ pub fn listed_row(
             picked.set(at);
         }
     });
-    let items = options
-        .iter()
-        .map(|(_, shown)| {
-            telar::item(
-                telar::ItemProps::props().label(shown.clone()).build(),
-                Children::default(),
-            )
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    let mut slots = Slots::new();
-    slots.extend_default(items);
+    let shown = Rc::clone(&options);
+    let rows = Children::new(move || {
+        let items = shown
+            .iter()
+            .map(|(_, label)| {
+                telar_components::item(
+                    telar_components::ItemProps::props()
+                        .label(label.clone())
+                        .build(),
+                    Children::default(),
+                )
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut slots = Slots::new();
+        slots.extend_default(items);
+        Ok(slots)
+    });
     let theme = use_theme::<NordTheme>();
     let choosing = Rc::clone(&options);
-    let select = telar::select(
-        telar::SelectProps::props()
+    let select = telar_components::select(
+        telar_components::SelectProps::props()
             .selected(picked)
             .color(Reactive::of(move || theme.accent))
             .stretch(true)
@@ -57,7 +63,7 @@ pub fn listed_row(
                 }
             }))
             .build(),
-        Children::from(slots),
+        rows,
     )?;
     labelled(label, select)
 }

@@ -94,8 +94,8 @@ pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
     };
 
     let picking = Rc::clone(&tokens);
-    let swatches = telar::swatches(
-        telar::SwatchesProps::props()
+    let swatches = telar_components::swatches(
+        telar_components::SwatchesProps::props()
             .colors(tokens.iter().map(|token| theme.token(token)).collect())
             .names(tokens.iter().map(|token| token.to_string()).collect())
             .selected(selected)
@@ -112,8 +112,8 @@ pub fn swatch_row(props: SwatchRowProps, _children: Children) -> Built {
 
     let mut picker = Vec::new();
     for channel in channels {
-        picker.push(telar::scrub_field(
-            telar::ScrubFieldProps::props()
+        picker.push(telar_components::scrub_field(
+            telar_components::ScrubFieldProps::props()
                 .value(channel)
                 .min(0.0)
                 .max(255.0)

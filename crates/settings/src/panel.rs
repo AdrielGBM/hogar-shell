@@ -444,28 +444,28 @@ mod tests {
     /// The same, in the tree the shell actually mounts: the window chrome around the panel, and the panel reached the way a float reaches it. The plain-panel test above misses whatever the frame contributes.
     #[test]
     fn a_page_switch_still_scrolls_inside_the_window_frame() {
-        use telar::{ComponentList, Event, PointerSource, ScrollDelta, SurfaceFrameStyle};
+        use telar::{ComponentList, Event, PointerSource, ScrollDelta};
+        use telar_components::SurfaceFrameStyle;
 
         telar::Scope::with(|| {
             reset_layout_runtime();
             let theme = NordTheme::new();
             set_theme(theme);
             let body = settings_panel(PANEL).expect("the settings panel builds");
-            let frame = telar::window_frame(
+            let frame = telar_components::window_frame(
                 MODULE.to_string(),
                 None,
                 SurfaceFrameStyle {
-                    background: theme.surface,
-                    title_bar: theme.overlay,
-                    title_text: theme.text,
-                    close: theme.muted,
-                    radius: 12.0,
-                    font_size: theme.font(FontRole::Title),
-                    controls: Default::default(),
-                    body_inset: 12.0,
-                    control_hover: telar::Color::TRANSPARENT,
-                    close_hover: telar::Color::TRANSPARENT,
-                },
+                    radius: Some(12.0),
+                    body_inset: Some(12.0),
+                    ..SurfaceFrameStyle::default()
+                }
+                .background(theme.surface)
+                .title_bar(theme.overlay)
+                .title_text(theme.text)
+                .close(theme.muted)
+                .control_hover(telar::Color::TRANSPARENT)
+                .close_hover(telar::Color::TRANSPARENT),
                 std::rc::Rc::new(|| {}),
                 body,
                 None,

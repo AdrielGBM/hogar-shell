@@ -546,16 +546,17 @@ fn answers(
         let (key, held) = (key.to_string(), held.clone());
         Rc::new(move || held.answer(&key, || decide())) as Rc<dyn Fn()>
     };
-    let declining = telar::button(
-        telar::ButtonProps::props()
+    let declining = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(telar::Reactive::of(decline.0))
-            .outline(telar::Reactive::of(move || theme.muted))
+            .variant(telar_components::ButtonVariant::Outline)
+            .color(telar::Reactive::of(move || theme.muted))
             .on_press(press(Rc::new(decline.1)))
             .build(),
         Children::default(),
     )?;
-    let accepting = telar::button(
-        telar::ButtonProps::props()
+    let accepting = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(telar::Reactive::of(accept.0))
             .on_press(press(Rc::new(accept.1)))
             .build(),
@@ -585,10 +586,10 @@ fn footer(held: &Held, theme: NordTheme) -> Result<Container, LayoutError> {
         LayoutStyle::new().flex_grow(1.0).flex_shrink(1.0),
         move |inherited| theme.text_over(inherited, FontRole::Caption, theme.subtle),
     )?;
-    let later = telar::button(
-        telar::ButtonProps::props()
+    let later = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(telar::Reactive::of(|| telar::t!("trust.later")))
-            .ghost(true)
+            .variant(telar_components::ButtonVariant::Ghost)
             .on_press(Rc::new(close))
             .build(),
         Children::default(),

@@ -1,10 +1,9 @@
-use telar::MenuEntry;
-
 use layout::{AreaId, Arrange, Layout, LayoutOp, ResolvedArea, ResolvedAreaKind, ResolvedGroup};
 use surfaces::reconcile::{self, Desktop};
 use surfaces::rects::{Node, Part};
 
 use crate::keys::Chord;
+use crate::menu_entry::MenuEntry;
 use crate::session::{self, EditError, Selection};
 use crate::written::Work;
 use crate::{context, mode, steps};

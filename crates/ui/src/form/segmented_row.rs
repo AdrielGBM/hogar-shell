@@ -33,8 +33,8 @@ pub fn segmented_row(props: SegmentedRowProps, _children: Children) -> Built {
         }
     });
     let theme = telar::use_theme::<config::theme::NordTheme>();
-    let tabs = telar::tabs(
-        telar::TabsProps::props()
+    let tabs = telar_components::tabs(
+        telar_components::TabsProps::props()
             .items(options.to_vec())
             .selected(picked)
             .color(Reactive::of(move || theme.accent))

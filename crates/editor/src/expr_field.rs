@@ -749,8 +749,8 @@ fn browser(
         .iter()
         .filter(|candidate| candidate.kind.reads())
         .count();
-    let heading = telar::button(
-        telar::ButtonProps::props()
+    let heading = telar_components::button(
+        telar_components::ButtonProps::props()
             .label(telar::Reactive::of(move || {
                 let marker = match browsing.get() {
                     true => "▾",
@@ -761,7 +761,7 @@ fn browser(
                     telar::t!("editor.expr.sources", count = count)
                 )
             }))
-            .ghost(true)
+            .variant(telar_components::ButtonVariant::Ghost)
             .on_press(Rc::new(move || browsing.set(!browsing.peek())))
             .build(),
         Children::default(),

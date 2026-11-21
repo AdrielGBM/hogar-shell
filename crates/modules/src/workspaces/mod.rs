@@ -996,7 +996,7 @@ mod tests {
 
     #[test]
     fn the_indicator_paints_without_a_pointer_event() {
-        use telar::{AvailableSpace, ComponentList, DrawCommand, compute_layout, new_container};
+        use telar::{AvailableSpace, ComponentList, DrawCommand, compute_layout};
 
         telar::reset_layout_runtime();
         let theme = NordTheme::new();
@@ -1042,15 +1042,6 @@ mod tests {
             telar::Children::default(),
         )
         .expect("the grid builds");
-        let root_node = new_container(
-            LayoutStyle::new()
-                .flex_row()
-                .align_items(AlignItems::CENTER)
-                .width(400.0)
-                .height(400.0),
-            &[built.layout_node()],
-        )
-        .expect("root container");
         let root = Container::new(
             LayoutStyle::new()
                 .flex_row()
@@ -1060,6 +1051,7 @@ mod tests {
             vec![built],
         )
         .expect("root");
+        let root_node = root.layout_node();
         let tree = ComponentList::new(root);
 
         let accent = theme.accent;

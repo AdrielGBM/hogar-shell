@@ -3813,6 +3813,7 @@ mod tests {
         tree.on_event(&telar::Event::KeyPressed {
             key: Key::Named(telar::NamedKey::ArrowDown),
             modifiers: Default::default(),
+            unmodified: None,
         });
         assert_eq!(
             last_stacked(),

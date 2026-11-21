@@ -38,7 +38,7 @@ pub fn scrub_row(props: ScrubRowProps, _children: Children) -> Built {
         stepper,
     } = props;
     record_field(&value);
-    let mut field = telar::ScrubFieldProps::props()
+    let mut field = telar_components::ScrubFieldProps::props()
         .value(value)
         .min(min)
         .max(max)
@@ -55,10 +55,13 @@ pub fn scrub_row(props: ScrubRowProps, _children: Children) -> Built {
                     .map(f32::round)
             }));
     }
-    let mut controls = vec![telar::scrub_field(field.build(), Children::default())?];
+    let mut controls = vec![telar_components::scrub_field(
+        field.build(),
+        Children::default(),
+    )?];
     if stepper {
-        controls.push(telar::stepper(
-            telar::StepperProps::props()
+        controls.push(telar_components::stepper(
+            telar_components::StepperProps::props()
                 .value(value)
                 .min(min.max(f32::MIN))
                 .max(max.min(f32::MAX))

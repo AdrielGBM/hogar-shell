@@ -37,6 +37,7 @@ impl FontRole {
 #[derive(Clone, Copy, ThemeTokens)]
 // Whichever of the theme's two foregrounds reads on the accent, rather than always the dark one: a light accent takes `base`, a dark one takes `text`. A component that fills with `primary` and writes with `on_primary` is otherwise unreadable on half the palettes this shell ships.
 #[theme(on_primary = self.accent.most_readable(&[self.text, self.base]))]
+#[theme(on_error = self.error.most_readable(&[self.text, self.base]))]
 // Text size inherits, so the configured base enters the tree at the root and flows down rather than being a question each component asks. A bar that wants another size declares it over this one.
 #[theme(root = Declared::default().with_font_size(self.font_size))]
 pub struct NordTheme {

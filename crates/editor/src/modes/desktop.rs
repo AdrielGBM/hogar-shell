@@ -752,13 +752,13 @@ pub(crate) fn put(
 }
 
 /// A grid's menu rows, in its own mode only since each acts on the mode: adding a widget or a container to it, and making another grid.
-fn grid_rows(_: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
+fn grid_rows(_: &ResolvedArea, node: &Node) -> Vec<crate::menu_entry::MenuEntry> {
     if !crate::mode::editing(node) {
         return Vec::new();
     }
     let (selected, holding) = (node.clone(), node.clone());
     vec![
-        telar::MenuEntry::row(
+        crate::menu_entry::MenuEntry::row(
             telar::t!("editor.desktop.add_widget"),
             keys::spell(&[Chord::char('a')]),
             move || {
@@ -766,7 +766,7 @@ fn grid_rows(_: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
                 said(palette::open());
             },
         ),
-        telar::MenuEntry::row(
+        crate::menu_entry::MenuEntry::row(
             telar::t!("editor.container.new"),
             keys::spell(&container::create_key().keys),
             move || {
@@ -774,7 +774,7 @@ fn grid_rows(_: &ResolvedArea, node: &Node) -> Vec<telar::MenuEntry> {
                 said(container::create());
             },
         ),
-        telar::MenuEntry::row(
+        crate::menu_entry::MenuEntry::row(
             telar::t!("editor.desktop.new_grid"),
             keys::spell(&[grid_key()]),
             || said(create_grid()),
