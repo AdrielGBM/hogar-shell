@@ -15,5 +15,5 @@ let label = props.label;
 
 [view]
 row align:center gap:(crate::scale::space::md()) width:100%
-    text "{label.get()}" width:120 color:$theme.subtle font_size:$theme.font(FontRole::Body)
+    text "{label.get()}" width:120 shrink:0 color:$theme.subtle font_size:$theme.font(FontRole::Body)
     children props.children
