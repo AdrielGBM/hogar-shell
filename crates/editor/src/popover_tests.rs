@@ -24,7 +24,10 @@ mod tests {
 
     use crate::mode::{self};
     use crate::popover::area::{edges, help, parsed, spelled, variants};
-    use crate::popover::handles::{CORNERS, Corner, NEAREST, clamp_name, handle_point};
+    use crate::popover::handles::{
+        APART, CORNERS, Corner, NEAREST, bar_handle_point, bar_room, clamp_name, most_radius_in,
+        stepped_along,
+    };
     use crate::popover::place::{GAP, card_at};
     use crate::popover::value::{Step, get, path_of, set, unset};
     use crate::popover::{self, Provenance};
@@ -99,6 +102,7 @@ mod tests {
         Event::KeyPressed {
             key: Key::Named(named),
             modifiers: ModifiersState::default(),
+            unmodified: None,
         }
     }
 
@@ -126,6 +130,105 @@ mod tests {
         popover::shared::<f32>(name).expect("the bar's popover has its corners")
     }
 
+    fn radii_now() -> [f32; 4] {
+        CORNERS.map(|at| corner(at).peek())
+    }
+
+    /// Where the bar's popover draws the handle of `which` while the four are `radii`.
+    fn drawn_at(which: Corner, radii: [f32; 4]) -> (f32, f32) {
+        bar_handle_point(BAR, Edge::Top, which, radii, NEAREST)
+    }
+
+    /// Where the pointer goes for the handle of `which` to ask `radius`, the four then being `radii`: a handle slid off its arc to clear another is taken hold of where it is drawn.
+    fn asking(which: Corner, radii: [f32; 4], radius: f32) -> (f32, f32) {
+        let drawn = drawn_at(which, radii);
+        let resting = which.point(BAR, radius.max(NEAREST));
+        let aimed = which.point(BAR, radius);
+        (aimed.0 + drawn.0 - resting.0, aimed.1 + drawn.1 - resting.1)
+    }
+
+    /// The centre of every handle a bar at `rect` on `edge` is offered, its corners rounded by `radii`, as its popover draws them at rest.
+    fn bar_handles(rect: Rect, edge: Edge, radii: [f32; 4]) -> Vec<(String, (f32, f32))> {
+        let room = bar_room(rect, edge);
+        let (cx, cy) = (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0);
+        let (right, bottom) = (rect.x + rect.width, rect.y + rect.height);
+        let (offset, length) = match edge.is_vertical() {
+            true => ((cx, rect.y), (cx, bottom)),
+            false => ((rect.x, cy), (right, cy)),
+        };
+        let (outer, inner) = match edge {
+            Edge::Top => ((cx, rect.y), (cx, bottom)),
+            Edge::Bottom => ((cx, bottom), (cx, rect.y)),
+            Edge::Left => ((rect.x, cy), (right, cy)),
+            Edge::Right => ((right, cy), (rect.x, cy)),
+        };
+        let off = |(x, y): (f32, f32), outer: bool| {
+            let (dx, dy) = stepped_along(rect, edge, outer);
+            (x + dx, y + dy)
+        };
+        let mut handles = vec![
+            ("offset".to_string(), offset),
+            ("length".to_string(), length),
+            ("thickness".to_string(), off(inner, false)),
+        ];
+        if room.gap {
+            handles.push(("gap".to_string(), off(outer, true)));
+        }
+        if room.corners {
+            let shown_from = NEAREST.min(most_radius_in(rect));
+            for which in CORNERS {
+                let at = bar_handle_point(rect, edge, which, radii, shown_from);
+                handles.push((format!("{which:?}"), at));
+            }
+        }
+        handles
+    }
+
+    fn handle_at(name: &str, radii: [f32; 4]) -> (f32, f32) {
+        bar_handles(BAR, Edge::Top, radii)
+            .into_iter()
+            .find(|(named, _)| named == name)
+            .map(|(_, at)| at)
+            .unwrap_or_else(|| panic!("the bar is offered its {name} handle"))
+    }
+
+    /// No handle's grab area takes a press meant for another's, on a bar on any edge however long and thick and however its corners are rounded: one without room is left out, and a bar along a whole edge leaves out none.
+    #[test]
+    fn no_two_of_a_bars_handles_lay_their_grab_areas_over_each_other() {
+        for edge in [Edge::Top, Edge::Bottom, Edge::Left, Edge::Right] {
+            for length in [48.0, 72.0, 100.0, 144.0, 200.0, 400.0, 1920.0] {
+                for thickness in [4.0, 12.0, 23.0, 24.0, 34.0, 47.0, 48.0, 64.0, 120.0, 256.0] {
+                    let rect = match edge.is_vertical() {
+                        true => Rect::new(0.0, 0.0, thickness, length),
+                        false => Rect::new(0.0, 0.0, length, thickness),
+                    };
+                    let most = most_radius_in(rect);
+                    let half = most / 2.0;
+                    for radii in [
+                        [0.0; 4],
+                        [half; 4],
+                        [most; 4],
+                        [0.0, most, half, 3.0],
+                        [most, 0.0, 0.0, most],
+                    ] {
+                        let handles = bar_handles(rect, edge, radii);
+                        for (at, (one, a)) in handles.iter().enumerate() {
+                            for (other, b) in &handles[at + 1..] {
+                                let apart = (a.0 - b.0).abs().max((a.1 - b.1).abs());
+                                assert!(
+                                    apart >= APART - 1e-3,
+                                    "{edge:?} {length}x{thickness} at {radii:?}: {one} {a:?} and {other} {b:?} are {apart} apart"
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        let offered = bar_handles(BAR, Edge::Top, [0.0; 4]);
+        assert_eq!(offered.len(), 8, "{offered:?}");
+    }
+
     /// DEC-3: dragging the corner handle rounds the real bar as it moves, stopping at half the bar's short side with the handle saying so, and Esc puts back exactly what was on screen and records nothing.
     #[test]
     fn the_corner_handle_rounds_the_real_bar_live_clamps_and_escape_puts_it_back_exactly() {
@@ -136,7 +239,7 @@ mod tests {
         popover::open_area(bar()).expect("the bar's popover opens");
         let mut tree = laid();
 
-        let start = Corner::TopLeft.point(BAR, corner(Corner::TopLeft).peek().max(NEAREST));
+        let start = drawn_at(Corner::TopLeft, radii_now());
         route(&mut tree, &press(start));
         route(&mut tree, &to((60.0, 60.0)));
         let half = BAR.height / 2.0;
@@ -148,10 +251,11 @@ mod tests {
         let clamped = popover::shared::<bool>(clamp_name(Corner::TopLeft))
             .expect("the handle shares its clamped state");
         assert!(clamped.peek(), "pulled past the bound, the handle says so");
-        route(&mut tree, &to((8.0, 8.0)));
+        let back_in = asking(Corner::TopLeft, [8.0; 4], 8.0);
+        route(&mut tree, &to(back_in));
         assert!(!clamped.peek(), "and back in range, it stops saying so");
         assert_eq!(corners_on_screen(), Some(Corners::all(8.0)));
-        route(&mut tree, &release((8.0, 8.0)));
+        route(&mut tree, &release(back_in));
 
         route(&mut tree, &key(NamedKey::Escape));
         assert!(
@@ -171,31 +275,28 @@ mod tests {
         place_bar();
         popover::open_area(bar()).expect("the bar's popover opens");
         let mut tree = laid();
-        let prior: Vec<f32> = CORNERS.iter().map(|at| corner(*at).peek()).collect();
+        let prior = radii_now();
 
-        let start = Corner::TopRight.point(BAR, prior[1].max(NEAREST));
+        let start = drawn_at(Corner::TopRight, prior);
         route(&mut tree, &press(start));
         route(&mut tree, &holding_alt(true));
-        route(&mut tree, &to((start.0 - 4.0, start.1 + 4.0)));
-        let now: Vec<f32> = CORNERS.iter().map(|at| corner(*at).peek()).collect();
+        let mut alone = prior;
+        alone[1] = prior[1].max(NEAREST) + 4.0;
+        route(&mut tree, &to(asking(Corner::TopRight, alone, alone[1])));
+        let now = radii_now();
         assert_eq!((now[0], now[2], now[3]), (prior[0], prior[2], prior[3]));
-        assert_eq!(
-            now[1],
-            prior[1].max(NEAREST) + 4.0,
-            "only the dragged corner moves"
-        );
+        assert_eq!(now[1], alone[1], "only the dragged corner moves");
 
         route(&mut tree, &holding_alt(false));
-        route(&mut tree, &to((start.0 - 5.0, start.1 + 5.0)));
         let uniform = prior[1].max(NEAREST) + 5.0;
-        assert!(
-            CORNERS.iter().all(|at| corner(*at).peek() == uniform),
-            "without Alt all four follow"
+        route(
+            &mut tree,
+            &to(asking(Corner::TopRight, [uniform; 4], uniform)),
         );
+        assert_eq!(radii_now(), [uniform; 4], "without Alt all four follow");
 
         route(&mut tree, &key(NamedKey::Escape));
-        let back: Vec<f32> = CORNERS.iter().map(|at| corner(*at).peek()).collect();
-        assert_eq!(back, prior, "Esc mid-drag puts all four back");
+        assert_eq!(radii_now(), prior, "Esc mid-drag puts all four back");
         assert!(popover::current().is_some(), "and leaves the popover open");
         route(&mut tree, &key(NamedKey::Escape));
         assert_eq!(popover::current(), None);
@@ -210,10 +311,11 @@ mod tests {
         let before = crate::rig::stored(&rig);
         popover::open_area(bar()).expect("the bar's popover opens");
         let mut tree = laid();
-        let start = Corner::TopRight.point(BAR, corner(Corner::TopRight).peek().max(NEAREST));
+        let start = drawn_at(Corner::TopRight, radii_now());
 
         route(&mut tree, &press(start));
-        route(&mut tree, &to((start.0 - 5.0, start.1 + 5.0)));
+        route(&mut tree, &to(asking(Corner::TopRight, [16.0; 4], 16.0)));
+        assert_eq!(radii_now(), [16.0; 4], "the corner handle takes the press");
         assert_ne!(session::draft().peek(), before, "the drag previews");
         route(&mut tree, &key(NamedKey::Escape));
         route(&mut tree, &release(start));
@@ -230,19 +332,10 @@ mod tests {
         let _scope = Scope::new();
         place_bar();
         let before = crate::rig::stored(&rig);
-        for name in ["corner", "length", "thickness", "offset", "gap"] {
+        for name in ["TopRight", "length", "thickness", "offset", "gap"] {
             popover::open_area(bar()).expect("the bar's popover opens");
             let mut tree = laid();
-            let at = match name {
-                "corner" => {
-                    let radii = CORNERS.map(|at| corner(at).peek());
-                    handle_point(BAR, Corner::TopRight, radii, NEAREST)
-                }
-                "length" => (BAR.width, BAR.height / 2.0),
-                "thickness" => (BAR.width / 2.0, BAR.height),
-                "offset" => (0.0, BAR.height / 2.0),
-                _ => (BAR.width / 2.0, 0.0),
-            };
+            let at = handle_at(name, radii_now());
             let at = (at.0 - 2.0, at.1 + 2.0);
             route(&mut tree, &press(at));
             route(&mut tree, &release(at));
@@ -264,7 +357,7 @@ mod tests {
         let before = crate::rig::stored(&rig);
         popover::open_area(bar()).expect("the bar's popover opens");
         let mut tree = laid();
-        let start = (BAR.width, BAR.height / 2.0);
+        let start = handle_at("length", radii_now());
 
         route(&mut tree, &press(start));
         route(&mut tree, &to((start.0 - 400.0, start.1)));
@@ -286,12 +379,8 @@ mod tests {
         let before = reconcile::desktops();
         popover::open_area(bar()).expect("the bar's popover opens");
         let mut tree = laid();
-        let radii = CORNERS.map(|at| corner(at).peek());
-        let start = handle_point(BAR, Corner::BottomLeft, radii, NEAREST);
-        let resting = Corner::BottomLeft.point(BAR, NEAREST);
-        let slid = (start.0 - resting.0, start.1 - resting.1);
-        let aimed = Corner::BottomLeft.point(BAR, 9.0);
-        let end = (aimed.0 + slid.0, aimed.1 + slid.1);
+        let start = drawn_at(Corner::BottomLeft, radii_now());
+        let end = asking(Corner::BottomLeft, [9.0; 4], 9.0);
         route(&mut tree, &press(start));
         route(&mut tree, &to(end));
         route(&mut tree, &release(end));

@@ -22,8 +22,8 @@ pub const GAP: Range = Range::whole(0.0, 64.0);
 pub const SHORTEST: f32 = 48.0;
 /// How near its corner a corner handle is ever drawn, so one at a radius of 0 is still taken hold of apart from the corner and from the handles beside it.
 pub const NEAREST: f32 = 12.0;
-/// How far apart the centres of two corner handles on one side are kept, so a short side never lays one over the other.
-pub const APART: f32 = 18.0;
+/// How far apart the centres of two corner handles on one side are kept: a whole grab area, so a short side never lays one handle's grab area over the other's.
+pub const APART: f32 = telar_components::metrics::MIN_TARGET;
 /// What share of [`NEAREST`] from its corner a corner handle is pulled within to square the corner off.
 pub const SQUARING: f32 = 0.6;
 /// How much of a box's half short side its padding leaves free, so what it holds always keeps some room.
@@ -168,11 +168,6 @@ pub fn most_padding_in(rect: Rect) -> f32 {
         .max(0.0)
 }
 
-/// The largest radius the area's corners take: half its short side, where two arcs meet.
-pub fn most_radius(draft: &AreaDraft) -> f32 {
-    most_radius_in(draft.rect().unwrap_or_default())
-}
-
 /// The four values a box's corner or side handles drag, clockwise from the top left corner or the top side, and the most any of them may be.
 #[derive(Clone, Copy)]
 pub struct Four {
@@ -214,21 +209,36 @@ pub struct BarValues {
     pub corners: [RwSignal<f32>; 4],
 }
 
-/// Every handle a bar has: its four corners, how thick it is, where it starts and ends along its edge, and how far it floats off that edge.
+/// Every handle a bar has: its four corners, how thick it is, where it starts and ends along its edge, and how far it floats off that edge, the corners and the gap only while the bar has room for them ([`bar_room`]).
 pub fn bar(draft: &AreaDraft, values: BarValues) -> Result<Vec<Box<dyn LayoutItem>>, LayoutError> {
     let at_open = draft.rect().unwrap_or_default();
     let edge = values.edge;
-    let mut handles = corners(draft, values.corners)?;
+    let mut handles = corners(draft, edge, values.corners)?;
     handles.push(thickness(draft, edge, values.thickness)?);
     handles.push(offset(draft, edge, values.offset, at_open)?);
     handles.push(length(draft, edge, values.length)?);
-    handles.push(gap(draft, edge, values.gap, at_open)?);
+    handles.push(crate::host::see_through(telar::ReactiveList::with_style(
+        crate::host::whole(),
+        {
+            let draft = draft.clone();
+            move || match bar_room(draft.rect().unwrap_or_default(), edge).gap {
+                true => vec![()],
+                false => Vec::new(),
+            }
+        },
+        |_: &()| (),
+        {
+            let (draft, value) = (draft.clone(), values.gap);
+            move |()| gap(&draft, edge, value, at_open)
+        },
+    )?)?);
     Ok(handles)
 }
 
-/// The four corner handles, rebuilt whenever the short side they are clamped to changes — a thickness handle dragged, the bar turned to another edge.
+/// The four corner handles, rebuilt whenever the short side they are clamped to changes — a thickness handle dragged, the bar turned to another edge — and left out while the bar has no room for them.
 fn corners(
     draft: &AreaDraft,
+    edge: Edge,
     corners: [RwSignal<f32>; 4],
 ) -> Result<Vec<Box<dyn LayoutItem>>, LayoutError> {
     let built = draft.clone();
@@ -236,7 +246,13 @@ fn corners(
         crate::host::whole(),
         {
             let draft = draft.clone();
-            move || vec![most_radius(&draft) as u32]
+            move || {
+                let rect = draft.rect().unwrap_or_default();
+                match bar_room(rect, edge).corners {
+                    true => vec![most_radius_in(rect) as u32],
+                    false => Vec::new(),
+                }
+            }
         },
         |most: &u32| *most,
         move |most: u32| {
@@ -248,7 +264,14 @@ fn corners(
                 .iter()
                 .map(|corner| {
                     let clamped = built.value(clamp_name(*corner), || false, |_, _| {});
-                    corner_handle(&built.node, *corner, four, clamped, gripped(&built))
+                    placed_corner_handle(
+                        &built.node,
+                        *corner,
+                        four,
+                        clamped,
+                        gripped(&built),
+                        Beside::Bar(edge),
+                    )
                 })
                 .collect::<Result<Vec<_>, _>>()?;
             Ok(Box::new(crate::host::passthrough(crate::host::whole(), handles)?) as _)
@@ -271,6 +294,22 @@ fn gripped(draft: &AreaDraft) -> Ends {
     }
 }
 
+/// What else has handles on the box a corner handle is drawn over, which it keeps clear of.
+#[derive(Clone, Copy)]
+enum Beside {
+    Corners,
+    Bar(Edge),
+}
+
+impl Beside {
+    fn point(self, rect: Rect, corner: Corner, radii: [f32; 4], shown_from: f32) -> (f32, f32) {
+        match self {
+            Beside::Corners => handle_point(rect, corner, radii, shown_from),
+            Beside::Bar(edge) => bar_handle_point(rect, edge, corner, radii, shown_from),
+        }
+    }
+}
+
 /// One corner's handle over the box `node` is drawn at: a drag rounds all four corners to where it is while they are linked, and only its own when they are not or Alt is held, and one pulled near enough the corner squares it off. Letting go keeps it, and Esc or the other button puts all four back as they were.
 pub fn corner_handle(
     node: &Node,
@@ -278,6 +317,17 @@ pub fn corner_handle(
     four: Four,
     clamped: RwSignal<bool>,
     ends: Ends,
+) -> Result<Box<dyn LayoutItem>, LayoutError> {
+    placed_corner_handle(node, corner, four, clamped, ends, Beside::Corners)
+}
+
+fn placed_corner_handle(
+    node: &Node,
+    corner: Corner,
+    four: Four,
+    clamped: RwSignal<bool>,
+    ends: Ends,
+    beside: Beside,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let shown_from = NEAREST.min(four.most);
     let (values, most) = (four.values, four.most);
@@ -295,13 +345,14 @@ pub fn corner_handle(
                     radii,
                     shown_from,
                     together: !isolated(),
+                    beside,
                 };
                 squared(moving.asked(at, most)).round()
             }),
             to_point: Rc::new(move |rect, radius| {
                 let mut radii = values.map(|value| value.get());
                 radii[own] = radius;
-                handle_point(rect, corner, radii, shown_from)
+                beside.point(rect, corner, radii, shown_from)
             }),
             cursor: corner.cursor(),
             limit: |most| telar::t!("editor.tool.radius_most", most = most),
@@ -311,24 +362,123 @@ pub fn corner_handle(
     )
 }
 
-/// Where the handle of `corner` is drawn when the four are rounded by `radii`: over the centre of its arc, but never nearer its corner than `shown_from`, and slid along its own edge where it would lie over the handle at the other end of a short side. Of two that would meet, the bottom one slides in along the bottom edge and the right one down the right edge.
+/// Where the handle of `corner` is drawn when the four are rounded by `radii`: over the centre of its arc, but never nearer its corner than `shown_from`, and slid along its own edge where its grab area would lie over the one of the handle at the other end of a short side. Of two that would meet, the bottom one slides in along the bottom edge and the right one down the right edge.
 pub fn handle_point(rect: Rect, corner: Corner, radii: [f32; 4], shown_from: f32) -> (f32, f32) {
-    let shown = radii.map(|radius| radius.max(shown_from));
-    let (across, along) = match corner {
+    placed(
+        rect,
+        corner,
+        radii.map(|radius| radius.max(shown_from)),
+        EndSides::None,
+    )
+}
+
+/// [`handle_point`] on a bar of the edge `edge`, whose offset and length handles sit at the middles of its ends: each corner handle also slides along the bar until its grab area clears the one of the handle at its end. Never drawn past half the short side, as the bar never rounds past it.
+pub fn bar_handle_point(
+    rect: Rect,
+    edge: Edge,
+    corner: Corner,
+    radii: [f32; 4],
+    shown_from: f32,
+) -> (f32, f32) {
+    let most = most_radius_in(rect);
+    let ends = match edge.is_vertical() {
+        true => EndSides::Level,
+        false => EndSides::Upright,
+    };
+    placed(
+        rect,
+        corner,
+        radii.map(|radius| radius.min(most).max(shown_from)),
+        ends,
+    )
+}
+
+/// Which two opposite sides of a box carry a handle at their middle that its corner handles keep clear of: a bar's ends, its left and right sides when it lies along a horizontal edge.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum EndSides {
+    None,
+    Upright,
+    Level,
+}
+
+/// Where a corner handle `shown` in from its corner is drawn: in along its horizontal edge far enough to clear an end handle at the middle of its upright side and, a bottom one, the top one on that side; and in along its upright edge likewise, a right one clearing the left one on its horizontal side.
+fn placed(rect: Rect, corner: Corner, shown: [f32; 4], ends: EndSides) -> (f32, f32) {
+    let (upright_mate, level_mate) = match corner {
         Corner::TopLeft => (3, 1),
         Corner::TopRight => (2, 0),
         Corner::BottomRight => (1, 3),
         Corner::BottomLeft => (0, 2),
     };
     let own = shown[corner.index()];
-    let (x, y) = corner.point(rect, own);
+    let on_upright = |own: f32| clear_of_end(own, rect.height, ends == EndSides::Upright);
+    let on_level = |own: f32| clear_of_end(own, rect.width, ends == EndSides::Level);
+    let in_x = match corner.is_top() {
+        true => on_upright(own),
+        false => {
+            let mate = shown[upright_mate];
+            on_upright(own).max(beyond(own, on_upright(mate), rect.height - own - mate))
+        }
+    };
+    let in_y = match corner.is_left() {
+        true => on_level(own),
+        false => {
+            let mate = shown[level_mate];
+            on_level(own).max(beyond(own, on_level(mate), rect.width - own - mate))
+        }
+    };
+    let (x, y) = corner.at(rect);
     let (sx, sy) = corner.signs();
-    let down = parted(rect.height, own, shown[across]);
-    let over = parted(rect.width, own, shown[along]);
-    (
-        x + if sy < 0.0 { sx * down } else { 0.0 },
-        y + if sx < 0.0 { sy * over } else { 0.0 },
-    )
+    (x + sx * in_x, y + sy * in_y)
+}
+
+/// How far in a corner handle `own` in from its corner is drawn to clear a handle at the middle of its side, `side` long, which lies at that side's end of its edge.
+fn clear_of_end(own: f32, side: f32, has_end: bool) -> f32 {
+    match has_end {
+        true => beyond(own, 0.0, side / 2.0 - own),
+        false => own,
+    }
+}
+
+/// How far in along an edge a handle that would sit `own` in is drawn to clear another drawn `other` in, `across` away across the edge: a whole grab area past it while they are less than one apart across, where it would sit once they are two apart, and sliding continuously in between, so dragging either never makes it jump.
+fn beyond(own: f32, other: f32, across: f32) -> f32 {
+    let pushed = ((2.0 * APART - across.abs()) / APART).clamp(0.0, 1.0);
+    own + pushed * (other + APART - own).max(0.0)
+}
+
+/// Which of a bar's handles it has room for, each a whole grab area clear of every other, and how far apart along it its gap and thickness handles are stepped to clear each other.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BarRoom {
+    pub corners: bool,
+    pub gap: bool,
+    pub step: f32,
+}
+
+/// The room a bar laid out at `rect` along the edge `edge` has for its handles: its offset and length handles sit at the middles of its ends, its gap and thickness handles at the middles of its outer and inner sides, and its corner handles within a grab area past half its short side of its ends.
+pub fn bar_room(rect: Rect, edge: Edge) -> BarRoom {
+    let (length, thickness) = match edge.is_vertical() {
+        true => (rect.height, rect.width),
+        false => (rect.width, rect.height),
+    };
+    let step = (2.0 * APART - thickness).clamp(0.0, APART);
+    // Too short to hold every handle a grab area apart, a bar drops its corner handles first and then its gap handle, all of them set by rows too, rather than let one grab area take the presses meant for another; the handles that move and size it always stay.
+    let gap = thickness >= 2.0 * APART || length / 2.0 - step / 2.0 >= APART;
+    let step = if gap { step } else { 0.0 };
+    let reach = most_radius_in(rect).max(APART) + APART;
+    BarRoom {
+        corners: length >= 2.0 * reach + 2.0 * APART + step,
+        gap,
+        step,
+    }
+}
+
+/// How far off the middle of its side a bar's gap handle (`outer`) or thickness handle is drawn along the bar, toward its start or its end, to clear the other.
+pub fn stepped_along(rect: Rect, edge: Edge, outer: bool) -> (f32, f32) {
+    let half = bar_room(rect, edge).step / 2.0;
+    let by = if outer { -half } else { half };
+    match edge.is_vertical() {
+        true => (0.0, by),
+        false => (by, 0.0),
+    }
 }
 
 /// A corner handle being dragged on a box: where the pointer must be for the radius it asks, which moves the handle itself where sides are short.
@@ -338,6 +488,7 @@ struct CornerDrag {
     radii: [f32; 4],
     shown_from: f32,
     together: bool,
+    beside: Beside,
 }
 
 impl CornerDrag {
@@ -349,7 +500,9 @@ impl CornerDrag {
             true => radii = [radius; 4],
             false => radii[own] = radius,
         }
-        let (x, y) = handle_point(self.rect, self.corner, radii, self.shown_from);
+        let (x, y) = self
+            .beside
+            .point(self.rect, self.corner, radii, self.shown_from);
         let resting = self.corner.point(self.rect, radius.max(self.shown_from));
         (x - resting.0, y - resting.1)
     }
@@ -380,11 +533,6 @@ impl CornerDrag {
 }
 
 const BISECTIONS: usize = 16;
-
-/// How far two handles `first` and `second` in from the two ends of a side `length` long must slide apart, perpendicular to it, to be [`APART`] from one another.
-fn parted(length: f32, first: f32, second: f32) -> f32 {
-    (APART - (length - first - second).abs()).max(0.0)
-}
 
 /// One side's handle over the box `node` is drawn at, on the inner edge of its padding: a drag pads all four sides to where it is while they are linked, and only its own when they are not or Alt is held.
 pub fn side_handle(
@@ -514,8 +662,8 @@ fn four_handle(
     let placing = node.clone();
     let to_point = geometry.to_point;
     let color = ends.color;
-    telar::handle(
-        telar::HandleProps::props()
+    telar_components::handle(
+        telar_components::HandleProps::props()
             .transaction(transaction)
             .to_value(Rc::new(to_value))
             .to_point(Rc::new(move |value| to_point(rect_of(&placing), value)))
@@ -607,12 +755,14 @@ fn thickness(
     let to_point = Rc::new(move |thickness: f32| {
         let rect = rect_of(&node);
         let (cx, cy) = centre(rect);
-        match edge {
+        let (x, y) = match edge {
             Edge::Top => (cx, rect.y + thickness),
             Edge::Bottom => (cx, rect.y + rect.height - thickness),
             Edge::Left => (rect.x + thickness, cy),
             Edge::Right => (rect.x + rect.width - thickness, cy),
-        }
+        };
+        let (dx, dy) = stepped_along(rect, edge, false);
+        (x + dx, y + dy)
     });
     along_or_across(draft, value, to_value, to_point, THICKNESS, across(edge))
 }
@@ -713,13 +863,16 @@ fn gap(
         Edge::Right => origin - x,
     });
     let to_point = Rc::new(move |gap: f32| {
-        let (cx, cy) = centre(rect_of(&node));
-        match edge {
+        let rect = rect_of(&node);
+        let (cx, cy) = centre(rect);
+        let (x, y) = match edge {
             Edge::Top => (cx, origin + gap),
             Edge::Bottom => (cx, origin - gap),
             Edge::Left => (origin + gap, cy),
             Edge::Right => (origin - gap, cy),
-        }
+        };
+        let (dx, dy) = stepped_along(rect, edge, true);
+        (x + dx, y + dy)
     });
     along_or_across(draft, value, to_value, to_point, GAP, across(edge))
 }
@@ -747,8 +900,8 @@ fn along_or_across(
     cursor: Cursor,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let grip = draft.grip();
-    telar::handle(
-        telar::HandleProps::props()
+    telar_components::handle(
+        telar_components::HandleProps::props()
             .value(value)
             .to_value(to_value)
             .to_point(to_point)
