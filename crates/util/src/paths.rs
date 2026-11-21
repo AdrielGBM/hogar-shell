@@ -1,11 +1,10 @@
 //! Where this shell's files go; until [`install`] runs, every answer here lies under a scratch root private to the process, so a test, a preview or a benchmark never reads or writes the user's files.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use telar::{AppPathsProvider, paths};
-
-pub use telar::paths::ensure_dir;
 
 /// The name every app-scoped directory is nested under, and the one handed to the runner.
 pub const APP: &str = "hogar-shell";
@@ -99,8 +98,24 @@ impl AppPathsProvider for ShellPaths {
 fn xdg(var: &str, fallback: &str) -> PathBuf {
     match isolated_root() {
         Some(root) => root.join("home").join(fallback),
-        None => paths::resolve_base(std::env::var_os(var), std::env::var_os("HOME"), fallback),
+        None => resolve_base(std::env::var_os(var), std::env::var_os("HOME"), fallback),
     }
+}
+
+/// The XDG rule over values rather than the environment: the variable when it names a non-empty path, else `home` joined with `fallback`, else `fallback` relative.
+fn resolve_base(var: Option<OsString>, home: Option<OsString>, fallback: &str) -> PathBuf {
+    var.map(PathBuf::from)
+        .filter(|p| !p.as_os_str().is_empty())
+        .or_else(|| home.map(|h| PathBuf::from(h).join(fallback)))
+        .unwrap_or_else(|| PathBuf::from(fallback))
+}
+
+/// Creates `dir` (and its parents) and returns it, so a caller can chain straight into a file path.
+pub fn ensure_dir(dir: PathBuf) -> PathBuf {
+    if let Err(e) = std::fs::create_dir_all(&dir) {
+        tracing::warn!("could not create {}: {e}", dir.display());
+    }
+    dir
 }
 
 /// The user's home directory, or `None` where `$HOME` names nothing.
@@ -113,19 +128,41 @@ pub fn home_dir() -> Option<PathBuf> {
 
 /// Expands a leading `~` (bare or `~/…`) to the home directory, leaving every other path untouched.
 pub fn expand_tilde(path: &Path) -> PathBuf {
-    match (isolated_root(), path.strip_prefix("~")) {
-        (None, _) => paths::expand_tilde(path),
-        (Some(_), Ok(rest)) => home_dir().unwrap_or_default().join(rest),
-        (Some(_), Err(_)) => path.to_path_buf(),
+    match (path.strip_prefix("~"), home_dir()) {
+        (Ok(rest), Some(home)) => home.join(rest),
+        _ => path.to_path_buf(),
     }
 }
 
 /// A well-known user directory (`XDG_PICTURES_DIR`, `XDG_VIDEOS_DIR`, …), else `<home>/<fallback>`.
+///
+/// Sessions rarely export these: `xdg-user-dirs` writes them to `user-dirs.dirs` for a login script to source, so reading that file is what finds a localised directory such as `Imágenes`.
 pub fn user_dir(name: &str, fallback: &str) -> PathBuf {
-    match isolated_root() {
-        Some(_) => home_dir().unwrap_or_default().join(fallback),
-        None => paths::user_dir(name, fallback),
+    let Some(home) = home_dir() else {
+        return PathBuf::from(fallback);
+    };
+    if isolated_root().is_some() {
+        return home.join(fallback);
     }
+    if let Some(value) = std::env::var_os(name).filter(|v| !v.is_empty()) {
+        return PathBuf::from(value);
+    }
+    std::fs::read_to_string(xdg_config_home().join("user-dirs.dirs"))
+        .ok()
+        .and_then(|text| parse_user_dirs(&text, name))
+        .map(|value| PathBuf::from(value.replace("$HOME", &home.to_string_lossy())))
+        .unwrap_or_else(|| home.join(fallback))
+}
+
+/// Reads one `NAME="value"` assignment out of `user-dirs.dirs`, leaving `$HOME` in the value for the caller to expand.
+fn parse_user_dirs(text: &str, name: &str) -> Option<String> {
+    text.lines()
+        .map(str::trim)
+        .filter(|line| !line.starts_with('#'))
+        .filter_map(|line| line.split_once('='))
+        .find(|(key, _)| key.trim() == name)
+        .map(|(_, value)| value.trim().trim_matches('"').to_string())
+        .filter(|value| !value.is_empty())
 }
 
 /// The base every desktop reads user configuration from — `$XDG_CONFIG_HOME` — for what other programs put there, such as the GTK icon theme.
@@ -226,6 +263,30 @@ mod tests {
             );
         }
         assert_eq!(expand_tilde(Path::new("/etc/x")), Path::new("/etc/x"));
+    }
+
+    #[test]
+    fn a_user_directory_is_read_from_its_assignment_and_comments_are_skipped() {
+        let text = "# XDG_PICTURES_DIR=\"$HOME/Old\"\nXDG_VIDEOS_DIR=\"$HOME/Vídeos\"\n XDG_PICTURES_DIR = \"$HOME/Imágenes\"\nXDG_MUSIC_DIR=\"\"\n";
+        assert_eq!(
+            parse_user_dirs(text, "XDG_PICTURES_DIR").as_deref(),
+            Some("$HOME/Imágenes")
+        );
+        assert_eq!(parse_user_dirs(text, "XDG_MUSIC_DIR"), None);
+        assert_eq!(parse_user_dirs(text, "XDG_DESKTOP_DIR"), None);
+    }
+
+    #[test]
+    fn an_empty_variable_falls_back_to_home_then_to_a_relative_path() {
+        assert_eq!(
+            resolve_base(Some("/x".into()), Some("/h".into()), ".cache"),
+            Path::new("/x")
+        );
+        assert_eq!(
+            resolve_base(Some("".into()), Some("/h".into()), ".cache"),
+            Path::new("/h/.cache")
+        );
+        assert_eq!(resolve_base(None, None, ".cache"), Path::new(".cache"));
     }
 
     /// A scratch root outlives its process, so the next process clears the ones whose process is gone — and only those.
