@@ -1,6 +1,6 @@
-frame 800x600 lang=en
+frame 972x972 lang=en
 element group
-  rect 0,0 800x600 fill=#3b4252ff
+  rect 0,0 972x972 fill=#3b4252ff
   element group
     element group
       element group
