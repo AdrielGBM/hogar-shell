@@ -11,7 +11,7 @@ use config::Align;
 
 /// Declares `chrome` as a box the pointer stops at — but only where it paints something to stop at.
 ///
-/// A window hands the compositor the union of its input-opaque rects, so the region follows what is drawn rather than where a handler happens to sit: a bar's background, the gap between two chips and a card's body all belong to the shell, handler or no handler. `fill` is what the box paints, and a transparent one claims nothing: a rect nobody can see that still catches the press is the bug a faded KLWP layer is famous for.
+/// A window hands the compositor the union of its input-opaque rects, so the region follows what is drawn rather than where a handler happens to sit: a bar's background, the gap between two chips and a card's body all belong to the shell, handler or no handler. `fill` is what the box paints, and a transparent one claims nothing, since a rect nobody can see must not catch a press.
 pub fn painted_chrome(chrome: StyledContainer, fill: Color) -> StyledContainer {
     if fill.a > 0.0 {
         chrome.input_opaque()

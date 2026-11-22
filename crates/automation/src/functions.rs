@@ -2,9 +2,9 @@
 //!
 //! - **`df`** writes a moment as the clock does, with the same `strftime` code (`services::clock::format`): `df("%H:%M", $clock.now)`.
 //! - **`tr`** picks the text for the language the shell is speaking: `tr("Battery", "es", "Batería", "de", "Akku")`.
-//! - **`bytes`** and **`rate`** write a byte count and a byte rate the way the system modules do (KLWP's `si`).
+//! - **`bytes`** and **`rate`** write a byte count and a byte rate the way the system modules do.
 //!
-//! KLWP's `bi`, `mi`, `wi` and `nc` are not here: each would read a value that `$battery`, `$media`, `$weather` and `$notifications` already give (R-7). Nor are color helpers beyond `mix`, `alpha` and `contrast`, which cover what `config::scheme` offers — readable text is `contrast(a, b) >= 4.5`.
+//! Helpers for the battery, the media, the weather and notifications are not here: each would read a value that `$battery`, `$media`, `$weather` and `$notifications` already give (R-7). Nor are color helpers beyond `mix`, `alpha` and `contrast`, which cover what `config::scheme` offers — readable text is `contrast(a, b) >= 4.5`.
 
 use services::clock::Unwritable;
 use telar_expression::{CallError, ErrorCode, Pattern, Registry, Signature, Type, Value};
