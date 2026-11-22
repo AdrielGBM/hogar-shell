@@ -1,0 +1,2 @@
+# A machine that works on telar too points it at its checkout here, in a file git ignores.
+include = [{ path = "config.local.toml", optional = true }]
