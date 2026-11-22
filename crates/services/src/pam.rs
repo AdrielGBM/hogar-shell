@@ -124,6 +124,14 @@ pub fn current_user() -> String {
         .unwrap_or_default()
 }
 
+/// The account the shell draws as signed in: [`current_user`] once the process may reach the user's files, and no one while it is isolated, so a test or a preview never shows whose machine it ran on.
+pub fn signed_in_user() -> String {
+    if util::paths::isolated_root().is_some() {
+        return String::new();
+    }
+    current_user()
+}
+
 fn passwd_name() -> Option<String> {
     // SAFETY: `getpwuid` returns a pointer into libc's own static storage, read immediately and copied out.
     unsafe {

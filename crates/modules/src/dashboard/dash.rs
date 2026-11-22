@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use ui::scale::{paint, space};
 
-use chrono::{Datelike, Days, Local, Months, NaiveDate, Weekday};
+use chrono::{Datelike, Days, Months, NaiveDate, Weekday};
 use telar::{
     AlignItems, Color, Container, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
     ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, Text, box_item, signal,
@@ -43,7 +43,7 @@ pub(super) fn clock_card(config: ClockConfig, theme: NordTheme) -> Card {
 
 fn clock_face(config: ClockConfig, theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let for_tick = config.clone();
-    let now = signal(Local::now());
+    let now = signal(clock::now());
     let sink = now;
     platform_wayland::watch(clock::subscribe, move |t| sink.set(t));
 
@@ -79,7 +79,7 @@ fn clock_face(config: ClockConfig, theme: NordTheme) -> Result<Box<dyn LayoutIte
 /// The grid is a keyed list over the month, so stepping one rebuilds the cells and nothing else: the heading, the weekday row and the card around them are laid out once.
 fn calendar_card(config: &DashboardConfig, theme: NordTheme) -> Card {
     let first_weekday = config.first_weekday();
-    let today = Local::now().date_naive();
+    let today = clock::now().date_naive();
     let anchor = signal(first_of_month(today));
 
     Card::bare()
@@ -290,7 +290,7 @@ fn identity(
     )?;
 
     // Uptime rides the shared clock rather than arming a ticker of its own; it changes once a minute, and the second boundary is already being published to every surface.
-    let now = signal(Local::now());
+    let now = signal(clock::now());
     let sink = now;
     platform_wayland::watch(clock::subscribe, move |t| sink.set(t));
     let uptime = derive(now, |_| match read_uptime() {

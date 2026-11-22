@@ -17,6 +17,21 @@ pub fn subscribe(tx: EventSender<Now>) {
     CLOCK.subscribe(tx);
 }
 
+/// The moment the shared clock reads, for what a surface draws before its first tick arrives: the clock's last reading, else the system's.
+pub fn now() -> Now {
+    CLOCK.current().unwrap_or_else(Local::now)
+}
+
+/// Holds the clock at 10:09 on Thursday, 15 January 2026, local time, without starting its ticker: what a preview draws, so a picture of a clock reads the same on every run and in every time zone.
+pub fn hold_for_previews() {
+    use chrono::TimeZone;
+    let moment = Local
+        .with_ymd_and_hms(2026, 1, 15, 10, 9, 0)
+        .earliest()
+        .expect("no time zone skips 10:09 in mid-January");
+    CLOCK.seed(moment);
+}
+
 /// Why a moment could not be written.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Unwritable {

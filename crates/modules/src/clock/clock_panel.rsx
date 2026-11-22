@@ -3,10 +3,10 @@ use ::config::theme::{FontRole, NordTheme};
 use ::services::clock;
 
 fn now_time() -> String {
-    chrono::Local::now().format("%H:%M:%S").to_string()
+    clock::now().format("%H:%M:%S").to_string()
 }
 fn now_date() -> String {
-    chrono::Local::now().format("%A, %d %B %Y").to_string()
+    clock::now().format("%A, %d %B %Y").to_string()
 }
 
 let time = signal(now_time());

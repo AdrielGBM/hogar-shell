@@ -164,7 +164,7 @@ fn user(mut sink: Sink) {
         .map(|path| path.display().to_string())
         .unwrap_or_default();
     sink(Reading::from([
-        Value::text(services::pam::current_user()),
+        Value::text(services::pam::signed_in_user()),
         Value::text(avatar),
     ]));
 }

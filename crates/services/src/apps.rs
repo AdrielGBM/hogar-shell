@@ -70,13 +70,10 @@ impl App {
 fn application_dirs() -> Vec<PathBuf> {
     let mut dirs = Vec::new();
     dirs.push(util::paths::xdg_data_home().join("applications"));
-    let system = std::env::var("XDG_DATA_DIRS")
-        .unwrap_or_else(|_| "/usr/local/share:/usr/share".to_string());
     dirs.extend(
-        system
-            .split(':')
-            .filter(|s| !s.is_empty())
-            .map(|d| PathBuf::from(d).join("applications")),
+        util::paths::xdg_data_dirs()
+            .into_iter()
+            .map(|dir| dir.join("applications")),
     );
     dirs
 }
@@ -200,6 +197,11 @@ pub fn all() -> Vec<App> {
 pub fn subscribe(tx: EventSender<Vec<App>>) {
     ensure_watching();
     APPS.subscribe(tx);
+}
+
+/// Puts `apps` in place of what the application directories hold: what a preview lists, so it draws the same rows on every machine.
+pub fn seed(apps: Vec<App>) {
+    APPS.update(move |all| *all = apps);
 }
 
 /// Re-scans the application directories — for after installing software, and for the IPC `apps reload`.

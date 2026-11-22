@@ -21,7 +21,7 @@ const ACCOUNTS_ICONS: &str = "/var/lib/AccountsService/icons";
 
 /// The signed-in user's login name, from their passwd entry.
 pub fn name() -> String {
-    let name = services::pam::current_user();
+    let name = services::pam::signed_in_user();
     if name.trim().is_empty() {
         telar::t!("sysinfo.no_reading")
     } else {
@@ -38,7 +38,7 @@ pub fn avatar_path(config: &DashboardConfig) -> Option<PathBuf> {
     }
     let home = paths::home_dir()?;
     let mut candidates = vec![home.join(".face"), home.join(".face.icon")];
-    let user = services::pam::current_user();
+    let user = services::pam::signed_in_user();
     if !user.trim().is_empty() {
         candidates.push(Path::new(ACCOUNTS_ICONS).join(user));
     }

@@ -1,5 +1,5 @@
 [logic]
-use ::ui::chip_label::{chip_label, ChipLabelProps};
+use ::ui::chip_label::{ChipLabelProps, chip_label};
 // No-op under a headless test (the clock shows its initial value there).
 use ::config::ClockConfig;
 use ::config::theme::{FontRole, NordTheme};
@@ -19,7 +19,7 @@ let host = ui::host::Host::current()?;
 let config = host.options::<::config::ClockConfig>();
 let for_tick = config.clone();
 
-let now = signal(render(&chrono::Local::now(), &config));
+let now = signal(render(&clock::now(), &config));
 let now_view = now.read_only();
 // module_shell provides the box, hover/press feedback and drawer-opening click; this module supplies only content, painted with the container-chosen foreground.
 let fg = host.foreground;

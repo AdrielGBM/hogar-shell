@@ -33,7 +33,7 @@ pub fn widget(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
 
     let format = settings.time_format(&chip).to_string();
     let date_format = settings.date_format(&chip).to_string();
-    let started = chrono::Local::now();
+    let started = clock::now();
     let first = clock::draw(&started, &format);
     let glyphs = first.chars().count();
     let now = signal(first);

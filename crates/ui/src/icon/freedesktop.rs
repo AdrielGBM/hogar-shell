@@ -152,10 +152,7 @@ fn icon_base_dirs() -> Vec<PathBuf> {
         dirs.push(home.join(".icons"));
     }
     dirs.push(util::paths::xdg_data_home().join("icons"));
-    let data_dirs = std::env::var_os("XDG_DATA_DIRS")
-        .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| "/usr/local/share:/usr/share".into());
-    for entry in std::env::split_paths(&data_dirs) {
+    for entry in util::paths::xdg_data_dirs() {
         dirs.push(entry.join("icons"));
     }
     dirs
@@ -265,12 +262,16 @@ fn icon_in_dir(dir: &Path, name: &str) -> Option<PathBuf> {
     None
 }
 
-/// A last-resort lookup for icons that live outside any theme: directly under a base directory, or in the legacy `/usr/share/pixmaps`.
+/// A last-resort lookup for icons that live outside any theme: directly under a base directory, or in the legacy `pixmaps` beside the system's icon themes.
 fn fallback_icon(name: &str, bases: &[PathBuf]) -> Option<PathBuf> {
     bases
         .iter()
         .cloned()
-        .chain(std::iter::once(PathBuf::from("/usr/share/pixmaps")))
+        .chain(
+            util::paths::xdg_data_dirs()
+                .into_iter()
+                .map(|dir| dir.join("pixmaps")),
+        )
         .find_map(|dir| icon_in_dir(&dir, name))
 }
 

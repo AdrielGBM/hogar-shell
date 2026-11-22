@@ -19,6 +19,16 @@ pub fn previews() -> Vec<Preview> {
 
 /// The panel opened on the applications page — the shell's one virtualized list, and the only place a preview can show that a window onto thousands of rows still draws the dozen that are on screen.
 fn applications_page() -> Result<Box<dyn LayoutItem>, LayoutError> {
+    services::apps::seed(
+        (1..=200)
+            .map(|n| services::apps::App {
+                id: format!("org.example.app{n:03}"),
+                name: format!("Application {n:03}"),
+                exec: format!("app{n:03}"),
+                ..services::apps::App::default()
+            })
+            .collect(),
+    );
     page("applications")
 }
 

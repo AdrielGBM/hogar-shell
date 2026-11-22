@@ -175,6 +175,19 @@ pub fn xdg_data_home() -> PathBuf {
     xdg("XDG_DATA_HOME", ".local/share")
 }
 
+/// The bases every desktop reads shared data from — `$XDG_DATA_DIRS`, else the spec's `/usr/local/share` and `/usr/share` — for installed applications, icon themes and pixmaps. None while isolated, so a test or a preview sees only what its scratch home holds rather than the machine's software.
+pub fn xdg_data_dirs() -> Vec<PathBuf> {
+    if isolated_root().is_some() {
+        return Vec::new();
+    }
+    let dirs = std::env::var_os("XDG_DATA_DIRS")
+        .filter(|dirs| !dirs.is_empty())
+        .unwrap_or_else(|| OsString::from("/usr/local/share:/usr/share"));
+    std::env::split_paths(&dirs)
+        .filter(|dir| !dir.as_os_str().is_empty())
+        .collect()
+}
+
 /// The config the user owns and edits.
 pub fn config_dir() -> PathBuf {
     xdg_config_home().join(APP)
@@ -315,6 +328,7 @@ mod tests {
             "\"HOME\"",
             "\"XDG_CONFIG_HOME\"",
             "\"XDG_DATA_HOME\"",
+            "\"XDG_DATA_DIRS\"",
             "\"XDG_STATE_HOME\"",
             "\"XDG_CACHE_HOME\"",
             "telar::paths",

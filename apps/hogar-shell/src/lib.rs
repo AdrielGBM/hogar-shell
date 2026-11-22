@@ -104,6 +104,7 @@ pub fn config_schema(section: Option<&str>) -> Result<String, String> {
     match section {
         Some("layout") => layout::schema::render(),
         named => config::schema::render(named),
+    services::clock::hold_for_previews();
     }
 }
 
