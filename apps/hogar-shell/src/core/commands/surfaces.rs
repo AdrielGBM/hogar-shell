@@ -40,7 +40,7 @@ pub(crate) const PANEL: Target = Target {
         Command {
             name: "list",
             args: "",
-            help: "which transients are open right now — a panel, but also the drawer, popout, tray menu, float, launcher, notification centre or region picker",
+            help: "which transients are open right now — a panel, but also the drawer, popout, tray menu, float, launcher, notification center or region picker",
             run: |_| Ok(transient::open_ids().join("\t")),
         },
     ],
@@ -225,7 +225,7 @@ pub(crate) const NOTIFS: Target = Target {
         Command {
             name: "center",
             args: "[open|close|toggle]",
-            help: "the notification centre: history and quick toggles on a full-height surface",
+            help: "the notification center: history and quick toggles on a full-height surface",
             run: |args| {
                 use modules::sidebar;
                 match args.first().copied().unwrap_or("toggle") {

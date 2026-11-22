@@ -155,7 +155,7 @@ fn push_run(
         over = over.with_color(link_color);
     }
     let _ = text_color;
-    // Plain text at the paragraph's own colour is not a span: it is the paragraph.
+    // Plain text at the paragraph's own color is not a span: it is the paragraph.
     if !over.is_empty() {
         spans.push(Span::new(start..text.len() as u32, over));
     }
@@ -491,7 +491,7 @@ fn leading_visual(
     Ok(Box::new(dot))
 }
 
-/// The resolved application icon as a 36px visual — an untinted SVG (keeping the app's own colours) or its raster pixels — or `None` when the reference is empty or can't be resolved.
+/// The resolved application icon as a 36px visual — an untinted SVG (keeping the app's own colors) or its raster pixels — or `None` when the reference is empty or can't be resolved.
 fn app_icon_visual(reference: &str) -> Result<Option<Box<dyn LayoutItem>>, LayoutError> {
     ui::icon::app_icon_view(reference, 36.0)
 }
@@ -629,7 +629,7 @@ pub fn bell_panel(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
     )
 }
 
-/// The history panel's content for `config`, for a surface that is not the bell's own panel — the notification centre hosts exactly this.
+/// The history panel's content for `config`, for a surface that is not the bell's own panel — the notification center hosts exactly this.
 pub fn bell_view(
     cfg: &NotificationsConfig,
     stack: &StackConfig,
@@ -1127,7 +1127,7 @@ mod tests {
         );
         assert_eq!(spans[1].over.font_style, Some(telar::FontStyle::Italic));
 
-        // A link carries the link colour; `<br>` stays within the text as a newline.
+        // A link carries the link color; `<br>` stays within the text as a newline.
         let (linked, link_spans) = body_runs(r#"a <a href="http://x">click</a> b"#, text, link);
         let clicked = link_spans
             .iter()

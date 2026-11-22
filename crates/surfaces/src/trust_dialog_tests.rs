@@ -17,7 +17,7 @@ mod tests {
     use ui::descriptor::{Category, ChipDef, Input, ModuleDescriptor, Representations};
 
     use crate::bundles;
-    use crate::catalogue::Descriptors;
+    use crate::catalog::Descriptors;
     use crate::layer_window::{Demands, Reserved, Screen, WindowKey};
     use crate::transient::{self, Frame};
     use crate::trust_dialog::{self, ID, WIDTH};

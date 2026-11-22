@@ -17,7 +17,7 @@ see_also: [edit-modes, popovers, data-and-rules, bundles, bars, widgets, lock, p
 
 A **layout** is the answer to "what does the shell draw, and where?" — which bars exist and what is on them, what sits on
 the desktop, where notifications land, what the lock screen shows. It is one TOML file, and the shell redraws as soon as
-the file or an edit mode changes it. `config.toml` keeps behaviour, theme and what each module does by default; the
+the file or an edit mode changes it. `config.toml` keeps behavior, theme and what each module does by default; the
 layout keeps placement.
 
 You can write one by hand, build it by pointing at the screen in an [edit mode](edit-modes.md), or both: they are two
@@ -42,7 +42,7 @@ An **area** has a `kind` that says what it is, and the keys of that kind follow 
 | Kind | What it is | Holds modules |
 | --- | --- | --- |
 | `bar` | A strip along one edge, in three zones (`start`, `center`, `end`). Several per edge are fine. | yes |
-| `dock` | A strip that sizes itself to its contents, like the audio visualiser's, or the [windows](../modules/windows.md#in-a-dock) strip as a dock with pinned apps. | yes |
+| `dock` | A strip that sizes itself to its contents, like the audio visualizer's, or the [windows](../modules/windows.md#in-a-dock) strip as a dock with pinned apps. | yes |
 | `grid` | Cells that widgets are placed into by explicit coordinates. | yes |
 | `stack` | A column or a row that notification, toast and volume cards land in, by its `flow`. | yes |
 | `free` | A rectangle placed by hand. | yes |
@@ -137,7 +137,7 @@ opens the same gallery, each template by its name and what it holds.
 
 | Template | What it holds |
 | --- | --- |
-| `showcase` | A desktop grid with the weather, media and a processor gauge in its corner, a clock face in the middle and the visualiser at the foot; a top bar with the workspaces and the windows, the clock, and notes, the tray, network, volume and battery; notifications top right; and a lock screen with the time, the user, what is playing and how many notifications wait, above the prompt. |
+| `showcase` | A desktop grid with the weather, media and a processor gauge in its corner, a clock face in the middle and the visualizer at the foot; a top bar with the workspaces and the windows, the clock, and notes, the tray, network, volume and battery; notifications top right; and a lock screen with the time, the user, what is playing and how many notifications wait, above the prompt. |
 
 ## Building on another layout
 
@@ -268,7 +268,7 @@ module = "visualiser"
 representation = "widget_l"
 ```
 
-Every workspace shows the clock except `music`, which takes it away and places a visualiser in its cells. The rule
+Every workspace shows the clock except `music`, which takes it away and places a visualizer in its cells. The rule
 names the grid by its id and writes only what differs, so the grid's geometry and any other group still come from the
 output rule. `match` takes a workspace name, or `id:<n>` and `special:<name>` where the compositor reports them.
 
@@ -279,7 +279,7 @@ See [Per-monitor setup](../../guides/per-monitor.md) for the same idea from the 
 | Layer | Window | What lives there |
 | --- | --- | --- |
 | `background` | one layer-shell window per screen | wallpaper regions, textures |
-| `desktop` | one per screen | grids of widgets: the clock face, the visualiser |
+| `desktop` | one per screen | grids of widgets: the clock face, the visualizer |
 | `top` | one per screen | bars, and everything that hangs off a chip: drawers, popouts, menus |
 | `overlay` | opened only while something needs it | stacks of cards, the launcher, floats, an area flagged `above_fullscreen` |
 | `lock` | one `ext-session-lock` surface per screen, between lock and unlock | readings, and the prompt |

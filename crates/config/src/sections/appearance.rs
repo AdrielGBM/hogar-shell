@@ -77,7 +77,7 @@ pub struct IconsConfig {
     pub default_set: String,
     /// The freedesktop icon theme applications' own icons are looked up in — on the tray, in the launcher, on notifications and window chips. Empty follows the GTK settings, falling back to `hicolor`.
     pub app_icon_theme: String,
-    /// The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recoloured to the bar's ink are never cut.
+    /// The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recolored to the bar's ink are never cut.
     pub mask: IconMask,
 }
 
@@ -253,7 +253,7 @@ impl FontsConfig {
 ///
 /// `duration_scale` multiplies every duration at once, so "make it all a bit quicker" is one number; `enabled = false` collapses every duration to zero, for a user on a remote desktop who wants no motion at all.
 ///
-/// `reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without travelling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced-motion setting, read from the desktop portal; with no portal, motion is as configured here.
+/// `reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without traveling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced-motion setting, read from the desktop portal; with no portal, motion is as configured here.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct AnimationConfig {
@@ -481,9 +481,9 @@ pub struct ThemeConfig {
     pub accent: String,
     /// `dark`, `light`, or `auto` (the default) to keep whatever the named palette already is. A built-in with a sibling in the asked-for mode switches to it (`gruvbox` ↔ `gruvbox-light`); one without keeps its own.
     pub mode: String,
-    /// How much colour a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built-in palettes, which carry their own.
+    /// How much color a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built-in palettes, which carry their own.
     pub variant: String,
-    /// The palette a `dynamic` theme falls back to before a wallpaper has been quantised — on the very first start, or with no wallpaper set at all.
+    /// The palette a `dynamic` theme falls back to before a wallpaper has been quantized — on the very first start, or with no wallpaper set at all.
     pub fallback: String,
     pub export: SchemeExportConfig,
     pub radius: Option<u32>,
@@ -505,7 +505,7 @@ pub struct ThemeConfig {
 
 /// Where the resolved palette is written for the rest of the desktop to read (`[theme.export]`).
 ///
-/// A wallpaper-driven scheme is only worth having if the applications around the shell follow it, and none of them reads `config.toml`. Each switch writes one flat file of the same tokens into `dir`: `scheme.json`, `scheme.css` (GTK `@define-color`), `scheme.conf` (an ini for Qt/Kvantum themes) and `scheme.sh` plus `sequences` (shell variables and the OSC escapes that recolour a running terminal). Once the files are on disk the shell raises `colors_changed`, which is where a `[[rules]]` entry running `gsettings` or `makoctl reload` belongs.
+/// A wallpaper-driven scheme is only worth having if the applications around the shell follow it, and none of them reads `config.toml`. Each switch writes one flat file of the same tokens into `dir`: `scheme.json`, `scheme.css` (GTK `@define-color`), `scheme.conf` (an ini for Qt/Kvantum themes) and `scheme.sh` plus `sequences` (shell variables and the OSC escapes that recolor a running terminal). Once the files are on disk the shell raises `colors_changed`, which is where a `[[rules]]` entry running `gsettings` or `makoctl reload` belongs.
 #[derive(Deserialize, Serialize, Clone, Debug, PartialEq, Eq)]
 #[serde(default)]
 pub struct SchemeExportConfig {
@@ -593,9 +593,9 @@ impl ThemeConfig {
 
     /// What `[theme]` names that no palette, accent or token answers to, attributed to `file`, for `hogar-shell config check` and the notice the running shell keeps up while a problem lasts. Each one used to fall back without a word — an unknown theme to nord and an unknown accent to the palette's own, an unknown `[theme.colors]` token to nothing at all — so a typo looked exactly like the setting having no effect.
     ///
-    /// A theme or an accent nobody has is a **warning**, because the shell puts one of its own in its place, and that is what a warning is: something done instead of what was asked. A token nobody has is an **error**: nothing takes its place, and the colour is simply not applied.
+    /// A theme or an accent nobody has is a **warning**, because the shell puts one of its own in its place, and that is what a warning is: something done instead of what was asked. A token nobody has is an **error**: nothing takes its place, and the color is simply not applied.
     ///
-    /// Asked of the same lookups [`NordTheme::named`], [`NordTheme::accent_by_name`] and [`NordTheme::with_color`] make, so the report and the palette on screen cannot disagree about which names count. `fallback` is checked whatever `name` is: it is only read for `dynamic`, and a misspelt one would otherwise surface on the first start with no wallpaper, far from the edit that caused it.
+    /// Asked of the same lookups [`NordTheme::named`], [`NordTheme::accent_by_name`] and [`NordTheme::with_color`] make, so the report and the palette on screen cannot disagree about which names count. `fallback` is checked whatever `name` is: it is only read for `dynamic`, and a misspelled one would otherwise surface on the first start with no wallpaper, far from the edit that caused it.
     pub fn check(&self, file: &Path) -> Report {
         let mut report = Report::default();
         for (key, name) in [

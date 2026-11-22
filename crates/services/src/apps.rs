@@ -104,7 +104,7 @@ fn parse_entry(id: &str, text: &str) -> Option<App> {
             continue;
         }
         if let Some((key, value)) = line.split_once('=') {
-            // Localised keys (`Name[es]`) are ignored in favour of the plain one; picking the right locale is the shell's `locale` service's job and not worth a second parse here.
+            // Localized keys (`Name[es]`) are ignored in favor of the plain one; picking the right locale is the shell's `locale` service's job and not worth a second parse here.
             fields.entry(key.trim()).or_insert_with(|| value.trim());
         }
     }

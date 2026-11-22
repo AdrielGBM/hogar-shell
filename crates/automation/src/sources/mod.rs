@@ -1,6 +1,6 @@
 //! Every reading an expression or a rule can name, behind one producer each.
 //!
-//! A [`SourceSpec`] is the normalised identity of a reading — the command, the way its output is read and how often it runs, with the spelling the user chose taken out — so two places that mean the same source share one producer however they wrote it. Command, address and event sources are filed by spec in one [`util::broadcast::Keyed`] registry: the first subscriber starts the producer, every later one is handed its current reading, and the producer retires once nobody listens (TA-6). Service sources are the module descriptors' own `SourceDef`s, fed by their services; `var` sources are machine state ([`crate::vars`]).
+//! A [`SourceSpec`] is the normalized identity of a reading — the command, the way its output is read and how often it runs, with the spelling the user chose taken out — so two places that mean the same source share one producer however they wrote it. Command, address and event sources are filed by spec in one [`util::broadcast::Keyed`] registry: the first subscriber starts the producer, every later one is handed its current reading, and the producer retires once nobody listens (TA-6). Service sources are the module descriptors' own `SourceDef`s, fed by their services; `var` sources are machine state ([`crate::vars`]).
 //!
 //! What each producer may cost is `[automation]`'s: a run is killed at the timeout or when it prints past a cap, one run per source is in flight at a time, and a source that keeps failing waits twice as long before each retry. The schedule and the failure streak belong to the spec rather than to one producer, so a source whose consumers come and go runs no more often than one that is always shown. A failure is a [`crate::failures`] site, reported under the name the layout gave the source.
 
@@ -28,7 +28,7 @@ pub use parse::{
 pub(crate) use run::keep_awake;
 pub use run::{Policy, backoff};
 
-/// The identity of a reading, normalised: what decides whether two subscribers share a producer.
+/// The identity of a reading, normalized: what decides whether two subscribers share a producer.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum SourceSpec {
     /// A module's own reading, by its `SourceDef` id.
@@ -54,7 +54,7 @@ pub enum SourceSpec {
 }
 
 impl SourceSpec {
-    /// A `poll` source, normalised: the command trimmed.
+    /// A `poll` source, normalized: the command trimmed.
     pub fn poll(cmd: &str, every: Duration, parse: Parse) -> Self {
         SourceSpec::Poll {
             cmd: cmd.trim().to_string(),

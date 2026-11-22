@@ -147,7 +147,7 @@ fn rig_across(
     }
 }
 
-/// The card of the popover drawn in `tree`: the largest rectangle painted in the surface colour.
+/// The card of the popover drawn in `tree`: the largest rectangle painted in the surface color.
 pub(crate) fn card_of(tree: &telar::ComponentList) -> telar::Rect {
     let surface = telar::use_theme::<config::theme::NordTheme>().surface;
     let mut found = Vec::new();
@@ -403,7 +403,7 @@ pub(crate) fn cell_group(id: &str, (col, row, cols, rows): (u32, u32, u32, u32))
     }
 }
 
-pub(crate) fn centre(rect: telar::Rect) -> (f32, f32) {
+pub(crate) fn center(rect: telar::Rect) -> (f32, f32) {
     (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
 }
 
@@ -509,7 +509,7 @@ impl Page {
     }
 
     /// [`Page::drag`] with Esc pressed before the release: answers whether the draft showed something other than `before` just before it, so a test can tell a gesture that previewed from one that never began.
-    pub(crate) fn drag_cancelled(
+    pub(crate) fn drag_canceled(
         &mut self,
         before: &Layout,
         from: (f32, f32),
@@ -661,7 +661,7 @@ impl Card {
             .map(|(_, rect)| rect)
             .min_by(|a, b| a.y.total_cmp(&b.y))
             .unwrap_or_else(|| panic!("{wanted:?} is drawn: {:?}", self.said()));
-        for event in move_and_click(centre(at)) {
+        for event in move_and_click(center(at)) {
             self.route(&event);
         }
     }
@@ -669,7 +669,7 @@ impl Card {
     /// Turns the wheel over the card until `wanted` is among the rows it shows, then clicks it.
     pub(crate) fn press(&mut self, wanted: &str) {
         let frame = card_of(&self.tree);
-        let over = centre(frame);
+        let over = center(frame);
         let find = |card: &Card| {
             card.texts()
                 .into_iter()
@@ -683,7 +683,7 @@ impl Card {
             };
             self.route(&wheel_at(over, pixels));
         }
-        for event in click_at(centre(find(self))) {
+        for event in click_at(center(find(self))) {
             self.route(&event);
         }
     }

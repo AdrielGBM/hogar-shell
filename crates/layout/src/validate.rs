@@ -7,7 +7,7 @@
 //! - **A workspace rule may not touch reservation.** Reservation is what keeps windows out of a bar's strip, and the compositor re-tiles every window when it changes. If switching workspaces could change it, every workspace switch would shuffle the user's windows. So a workspace rule that adds, removes or resizes a reserving area is rejected with its path, and the output-level arrangement stands.
 //! - **The lock layer holds readings, never controls.** Anything placed there is on a screen that anyone walking past can see and touch, so only representations a module declares `ReadOnly` may go there, actions are refused outright, and a command source has to opt in. A layout that breaks any of it is not silently fixed: the lock falls back to the built-in minimal lock, because a half-corrected lock screen is worse than a plain one.
 //!
-//! What this crate cannot know on its own — whether a module exists, whether it has a representation, whether that representation is read-only, whether a command line resolves, and what an expression's names read — is asked of a [`Catalogue`]. That keeps the layout model free of the module registry, the IPC table and the shell's readings, and lets a test state exactly which modules and names it is talking about.
+//! What this crate cannot know on its own — whether a module exists, whether it has a representation, whether that representation is read-only, whether a command line resolves, and what an expression's names read — is asked of a [`Catalog`]. That keeps the layout model free of the module registry, the IPC table and the shell's readings, and lets a test state exactly which modules and names it is talking about.
 //!
 //! **Expressions are checked where they are written.** Every `visible` and every binding is compiled against the names it may read on its layer and typed against what it drives: a `visible` gives a bool, a binding what its option takes. A finding is located at the expression's key, with the span inside the expression it is about; [`locate_expressions`] moves that span into the file for a caller that has the file's text. A binding that fails is left out where it is drawn and its instance keeps its written options, so one bad expression costs only itself.
 
@@ -25,7 +25,7 @@ use crate::model::*;
 use crate::resolve::{Resolved, ResolvedArea, ResolvedAreaKind};
 
 /// What validation has to ask someone else.
-pub trait Catalogue {
+pub trait Catalog {
     fn knows_module(&self, module: &str) -> bool;
     /// Whether the module can be drawn at this size at all.
     fn has_representation(&self, module: &str, representation: Representation) -> bool;
@@ -41,20 +41,20 @@ pub trait Catalogue {
     fn compile(&self, source: &str, on_lock: bool) -> Result<Compiled, Errors> {
         self.compile_with(source, on_lock, &Locals::default())
     }
-    /// [`Catalogue::compile`] for an expression that also reads `locals`: `$item` and `$index` in a copy of a repeated group's children. A local is read before any name of the shell's, inside the copy alone.
+    /// [`Catalog::compile`] for an expression that also reads `locals`: `$item` and `$index` in a copy of a repeated group's children. A local is read before any name of the shell's, inside the copy alone.
     fn compile_with(
         &self,
         source: &str,
         on_lock: bool,
         locals: &Locals,
     ) -> Result<Compiled, Errors>;
-    /// Whether `error`, from compiling `source`, is only that a `$name` it reads names nothing yet: a variable, which the shell sets while it runs, so the expression is warned of rather than refused and comes alive once the variable is set. A catalogue that knows no variables waits for none.
+    /// Whether `error`, from compiling `source`, is only that a `$name` it reads names nothing yet: a variable, which the shell sets while it runs, so the expression is warned of rather than refused and comes alive once the variable is set. A catalog that knows no variables waits for none.
     fn awaits_variable(&self, _source: &str, _error: &telar_expression::Error) -> bool {
         false
     }
     /// The type a binding at `path` on an instance of `module` has to give — an option `module` declares, or `accent` — or why nothing can be bound there.
     fn binding_type(&self, module: &str, path: &str) -> Result<Type, Message>;
-    /// What an expression's failure says. A failure of a name this catalogue answers for is in the words of whoever answers for it; a catalogue that knows no such words says the expression language's own.
+    /// What an expression's failure says. A failure of a name this catalog answers for is in the words of whoever answers for it; a catalog that knows no such words says the expression language's own.
     fn describe(&self, code: &ErrorCode) -> Message {
         Message::expression(code)
     }
@@ -69,12 +69,12 @@ pub struct Mistake {
 }
 
 impl Mistake {
-    /// What `error` is, in the words `catalogue` has for it.
-    pub fn of(catalogue: &dyn Catalogue, error: &telar_expression::Error) -> Self {
+    /// What `error` is, in the words `catalog` has for it.
+    pub fn of(catalog: &dyn Catalog, error: &telar_expression::Error) -> Self {
         Self {
             kind: error.kind,
             span: error.span,
-            message: catalogue.describe(&error.code),
+            message: catalog.describe(&error.code),
         }
     }
 
@@ -95,7 +95,7 @@ impl Mistake {
 }
 
 /// Everything wrong with `layout` that does not depend on which output it is shown on.
-pub fn validate(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
+pub fn validate(layout: &Layout, catalog: &dyn Catalog) -> Report {
     let mut report = Report::default();
     let file = format!("layouts/{}.toml", layout.id);
     crate::names::unreadable_in_layout(layout, &file, &mut report);
@@ -104,9 +104,9 @@ pub fn validate(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
     for rule in &layout.outputs {
         let at = format!("outputs.{}", rule.matches.0);
         check_layer_ids(&rule.layers, &at, &file, &mut instances, &mut report);
-        check_lock_layer(&rule.layers.lock, &at, &file, catalogue, &mut report);
-        check_modules(&rule.layers, &at, &file, catalogue, &mut report);
-        check_actions(&rule.layers, &at, &file, catalogue, &mut report);
+        check_lock_layer(&rule.layers.lock, &at, &file, catalog, &mut report);
+        check_modules(&rule.layers, &at, &file, catalog, &mut report);
+        check_actions(&rule.layers, &at, &file, catalog, &mut report);
         let scope = output_level(layout, &rule.matches);
         let level = Level {
             layers: &rule.layers,
@@ -115,8 +115,8 @@ pub fn validate(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
             at: &at,
             file: &file,
         };
-        check_expressions(level, catalogue, Severity::Error, &mut report);
-        check_unsets(level, catalogue, Severity::Error, &mut report);
+        check_expressions(level, catalog, Severity::Error, &mut report);
+        check_unsets(level, catalog, Severity::Error, &mut report);
         check_containers(level, &mut report);
         check_panels(level, &mut report);
         check_panel_reserve(&rule.layers, &scope, &at, &file, &mut report);
@@ -126,14 +126,14 @@ pub fn validate(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
         check_cell_areas(&rule.layers, &at, &file, &mut report);
         check_styles(&rule.layers, &at, &file, &mut report);
         check_stripless_bars(&rule.layers, &scope, &at, &file, &mut report);
-        check_workspace_rules(layout, rule, &at, &file, catalogue, &mut report);
+        check_workspace_rules(layout, rule, &at, &file, catalog, &mut report);
     }
-    check_sources(layout, &file, catalogue, &mut report);
+    check_sources(layout, &file, catalog, &mut report);
     report
 }
 
 /// What a level calls its sources. What each one says is checked once every level of the chain is laid over the others, where the shell reads them to run (`automation::sources::UserSources::of`): a key a level leaves out may come from the layout it extends.
-fn check_sources(layout: &Layout, file: &str, catalogue: &dyn Catalogue, report: &mut Report) {
+fn check_sources(layout: &Layout, file: &str, catalog: &dyn Catalog, report: &mut Report) {
     for name in layout.sources.keys() {
         let at = format!("sources.{name}");
         if !is_identifier(name) {
@@ -143,7 +143,7 @@ fn check_sources(layout: &Layout, file: &str, catalogue: &dyn Catalogue, report:
                 util::message!("finding.source_name", name = name),
             ));
         }
-        if catalogue.is_service_source(name) {
+        if catalog.is_service_source(name) {
             report.error(Finding::new(
                 file,
                 at,
@@ -156,7 +156,7 @@ fn check_sources(layout: &Layout, file: &str, catalogue: &dyn Catalogue, report:
 /// Everything wrong with a layout's **lock layer alone**.
 ///
 /// For the one caller that must not hear about a bar: the session opener decides between the layout's lock screen and the built-in minimal one, and a mistyped desktop widget is no reason to take away a lock screen the user configured. Every check it runs is one [`validate`] runs too — this is the same set narrowed to one layer, not a second opinion about it. One thing is said differently: an expression that does not check is a warning here, since it is left out where it is drawn, and a binding the lock cannot read is no reason to take the lock screen away.
-pub fn validate_lock(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
+pub fn validate_lock(layout: &Layout, catalog: &dyn Catalog) -> Report {
     let mut report = Report::default();
     let file = format!("layouts/{}.toml", layout.id);
     for rule in &layout.outputs {
@@ -165,9 +165,9 @@ pub fn validate_lock(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
             lock: rule.layers.lock.clone(),
             ..Layers::default()
         };
-        check_lock_layer(&rule.layers.lock, &at, &file, catalogue, &mut report);
-        check_modules(&alone, &at, &file, catalogue, &mut report);
-        check_actions(&alone, &at, &file, catalogue, &mut report);
+        check_lock_layer(&rule.layers.lock, &at, &file, catalog, &mut report);
+        check_modules(&alone, &at, &file, catalog, &mut report);
+        check_actions(&alone, &at, &file, catalog, &mut report);
         let scope = output_level(layout, &rule.matches);
         let level = Level {
             layers: &alone,
@@ -176,8 +176,8 @@ pub fn validate_lock(layout: &Layout, catalogue: &dyn Catalogue) -> Report {
             at: &at,
             file: &file,
         };
-        check_expressions(level, catalogue, Severity::Warning, &mut report);
-        check_unsets(level, catalogue, Severity::Warning, &mut report);
+        check_expressions(level, catalog, Severity::Warning, &mut report);
+        check_unsets(level, catalog, Severity::Warning, &mut report);
         check_containers(level, &mut report);
         check_gradients(&alone, &at, &file, &mut report);
         check_styles(&alone, &at, &file, &mut report);
@@ -572,7 +572,7 @@ pub fn retired_in_komponent(text: &str, file: impl Into<std::path::PathBuf>) -> 
     Some(finding)
 }
 
-/// How many colour stops a gradient may have. The renderer holds them in a fixed array of this length, so a ninth is not a subtlety that gets lost — it is a stop the user wrote and will never see.
+/// How many color stops a gradient may have. The renderer holds them in a fixed array of this length, so a ninth is not a subtlety that gets lost — it is a stop the user wrote and will never see.
 const MOST_STOPS: usize = 8;
 
 fn check_gradients(layers: &Layers, at: &str, file: &str, report: &mut Report) {
@@ -1306,7 +1306,7 @@ fn check_modules(
     layers: &Layers,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     for (kind, layer) in layers.each() {
@@ -1318,7 +1318,7 @@ fn check_modules(
                 "{at}.layers.{kind}.areas.{}.groups.{}.children.{}",
                 area.id, group.id, instance.id
             );
-            if !catalogue.knows_module(module) {
+            if !catalog.knows_module(module) {
                 report.error(Finding::new(
                     file,
                     format!("{path}.module"),
@@ -1327,7 +1327,7 @@ fn check_modules(
                 continue;
             }
             let representation = instance.representation.unwrap_or(Representation::Chip);
-            if !catalogue.has_representation(module, representation) {
+            if !catalog.has_representation(module, representation) {
                 report.error(Finding::new(
                     file,
                     format!("{path}.representation"),
@@ -1338,7 +1338,7 @@ fn check_modules(
                     ),
                 ));
             }
-            for (key, why) in catalogue.option_problems(module, &instance.options) {
+            for (key, why) in catalog.option_problems(module, &instance.options) {
                 report.error(Finding::new(
                     file,
                     format!("{path}.options.{key}"),
@@ -1353,20 +1353,20 @@ fn check_actions(
     layers: &Layers,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     for (kind, layer) in layers.each() {
         for area in &layer.areas {
             let path = format!("{at}.layers.{kind}.areas.{}", area.id);
-            check_chains(&area.actions, &path, file, catalogue, report);
+            check_chains(&area.actions, &path, file, catalog, report);
         }
         for (area, group, instance) in instances_of(layer) {
             let path = format!(
                 "{at}.layers.{kind}.areas.{}.groups.{}.children.{}",
                 area.id, group.id, instance.id
             );
-            check_chains(&instance.actions, &path, file, catalogue, report);
+            check_chains(&instance.actions, &path, file, catalog, report);
         }
     }
 }
@@ -1375,13 +1375,13 @@ fn check_chains(
     actions: &BTreeMap<Trigger, Action>,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     for (trigger, action) in actions {
         for line in &action.0 {
             let key = || format!("{at}.actions.{}", trigger.as_str());
-            if !catalogue.command_resolves(line) {
+            if !catalog.command_resolves(line) {
                 report.error(Finding::new(
                     file,
                     key(),
@@ -1449,39 +1449,39 @@ impl Locals {
     }
 }
 
-/// Everything wrong with `expr` as the binding `path` of an instance of `module`, on the lock layer when `on_lock`: what keeps it from compiling, and a type that does not fit what it drives. `module` is `None` where the level being checked does not say which module the instance shows, and then only the expression's own mistakes can be found. A variable it reads that is not set yet is not wrong ([`Catalogue::awaits_variable`]).
+/// Everything wrong with `expr` as the binding `path` of an instance of `module`, on the lock layer when `on_lock`: what keeps it from compiling, and a type that does not fit what it drives. `module` is `None` where the level being checked does not say which module the instance shows, and then only the expression's own mistakes can be found. A variable it reads that is not set yet is not wrong ([`Catalog::awaits_variable`]).
 pub fn binding_errors(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     module: Option<&str>,
     path: &str,
     expr: &Expr,
     on_lock: bool,
 ) -> Vec<Mistake> {
-    binding_errors_with(catalogue, module, path, expr, on_lock, &Locals::default())
+    binding_errors_with(catalog, module, path, expr, on_lock, &Locals::default())
 }
 
 /// [`binding_errors`] for an instance that also reads `locals` — a child of a repeated group, whose locals [`repeat_locals`] answers.
 pub fn binding_errors_with(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     module: Option<&str>,
     path: &str,
     expr: &Expr,
     on_lock: bool,
     locals: &Locals,
 ) -> Vec<Mistake> {
-    binding_problems(catalogue, module, path, expr, on_lock, locals).errors
+    binding_problems(catalog, module, path, expr, on_lock, locals).errors
 }
 
 fn binding_problems(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     module: Option<&str>,
     path: &str,
     expr: &Expr,
     on_lock: bool,
     locals: &Locals,
 ) -> Problems {
-    let expected = match module.filter(|module| catalogue.knows_module(module)) {
-        Some(module) => match catalogue.binding_type(module, path) {
+    let expected = match module.filter(|module| catalog.knows_module(module)) {
+        Some(module) => match catalog.binding_type(module, path) {
             Ok(ty) => Some(ty),
             Err(why) => {
                 return Problems {
@@ -1492,17 +1492,17 @@ fn binding_problems(
         },
         None => None,
     };
-    typed_problems(catalogue, expr, expected.as_ref(), on_lock, locals)
+    typed_problems(catalog, expr, expected.as_ref(), on_lock, locals)
 }
 
 /// Everything wrong with `expr` as an area's `visible`, which has to give a bool.
-pub fn visible_errors(catalogue: &dyn Catalogue, expr: &Expr, on_lock: bool) -> Vec<Mistake> {
-    visible_problems(catalogue, expr, on_lock).errors
+pub fn visible_errors(catalog: &dyn Catalog, expr: &Expr, on_lock: bool) -> Vec<Mistake> {
+    visible_problems(catalog, expr, on_lock).errors
 }
 
-fn visible_problems(catalogue: &dyn Catalogue, expr: &Expr, on_lock: bool) -> Problems {
+fn visible_problems(catalog: &dyn Catalog, expr: &Expr, on_lock: bool) -> Problems {
     typed_problems(
-        catalogue,
+        catalog,
         expr,
         Some(&Type::Bool),
         on_lock,
@@ -1511,45 +1511,45 @@ fn visible_problems(catalogue: &dyn Catalogue, expr: &Expr, on_lock: bool) -> Pr
 }
 
 fn typed_problems(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     expr: &Expr,
     expected: Option<&Type>,
     on_lock: bool,
     locals: &Locals,
 ) -> Problems {
     Problems::of(
-        catalogue,
+        catalog,
         expr,
-        catalogue.compile_with(&expr.0, on_lock, locals),
+        catalog.compile_with(&expr.0, on_lock, locals),
         |compiled| match expected {
             Some(expected) => compiled
                 .require(expected)
                 .map(drop)
-                .map_err(|error| Mistake::of(catalogue, &error)),
+                .map_err(|error| Mistake::of(catalog, &error)),
             None => Ok(()),
         },
     )
 }
 
 /// Everything wrong with `expr` as a group's `repeat`, which has to give a list.
-pub fn repeat_errors(catalogue: &dyn Catalogue, expr: &Expr, on_lock: bool) -> Vec<Mistake> {
-    repeat_problems(catalogue, expr, on_lock).errors
+pub fn repeat_errors(catalog: &dyn Catalog, expr: &Expr, on_lock: bool) -> Vec<Mistake> {
+    repeat_problems(catalog, expr, on_lock).errors
 }
 
-fn repeat_problems(catalogue: &dyn Catalogue, expr: &Expr, on_lock: bool) -> Problems {
-    repeat_problems_with(catalogue, expr, on_lock, &Locals::default())
+fn repeat_problems(catalog: &dyn Catalog, expr: &Expr, on_lock: bool) -> Problems {
+    repeat_problems_with(catalog, expr, on_lock, &Locals::default())
 }
 
 fn repeat_problems_with(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     expr: &Expr,
     on_lock: bool,
     locals: &Locals,
 ) -> Problems {
     Problems::of(
-        catalogue,
+        catalog,
         expr,
-        catalogue.compile_with(&expr.0, on_lock, locals),
+        catalog.compile_with(&expr.0, on_lock, locals),
         |compiled| {
             repeat_item(compiled.ty())
                 .map(drop)
@@ -1571,19 +1571,19 @@ pub fn repeat_item(ty: &Type) -> Result<Type, Message> {
 }
 
 /// What the copies of a group repeated over `repeat` read: `$item` of the type of the list's elements. A `repeat` that gives no list leaves `$item` fitting anything, so its mistake is reported once, at `repeat`, rather than again by every binding that reads an item.
-pub fn repeat_locals(catalogue: &dyn Catalogue, repeat: &Expr, on_lock: bool) -> Locals {
-    repeat_locals_with(catalogue, repeat, on_lock, &Locals::default())
+pub fn repeat_locals(catalog: &dyn Catalog, repeat: &Expr, on_lock: bool) -> Locals {
+    repeat_locals_with(catalog, repeat, on_lock, &Locals::default())
 }
 
 /// [`repeat_locals`] for a `repeat` that reads `locals` itself: a komponent's, which reads its parameters.
 fn repeat_locals_with(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     repeat: &Expr,
     on_lock: bool,
     locals: &Locals,
 ) -> Locals {
     Locals::of_copy(
-        catalogue
+        catalog
             .compile_with(&repeat.0, on_lock, locals)
             .ok()
             .and_then(|compiled| repeat_item(compiled.ty()).ok())
@@ -1600,7 +1600,7 @@ struct Problems {
 impl Problems {
     /// What `compiled`, `expr` compiled, gets wrong, where a compiled expression has to pass `fits` as well.
     fn of(
-        catalogue: &dyn Catalogue,
+        catalog: &dyn Catalog,
         expr: &Expr,
         compiled: Result<Compiled, Errors>,
         fits: impl FnOnce(Compiled) -> Result<(), Mistake>,
@@ -1613,11 +1613,11 @@ impl Problems {
             Err(errors) => {
                 let (awaiting, errors): (Vec<_>, Vec<_>) = errors
                     .into_iter()
-                    .partition(|error| catalogue.awaits_variable(&expr.0, error));
+                    .partition(|error| catalog.awaits_variable(&expr.0, error));
                 let said = |errors: Vec<telar_expression::Error>| {
                     errors
                         .iter()
-                        .map(|error| Mistake::of(catalogue, error))
+                        .map(|error| Mistake::of(catalog, error))
                         .collect()
                 };
                 Self {
@@ -1657,7 +1657,7 @@ struct Level<'a> {
 
 fn check_expressions(
     level: Level<'_>,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     severity: Severity,
     report: &mut Report,
 ) {
@@ -1680,7 +1680,7 @@ fn check_expressions(
                     report,
                     format!("{at}.visible"),
                     visible,
-                    visible_problems(catalogue, visible, on_lock),
+                    visible_problems(catalog, visible, on_lock),
                 );
             }
             for group in &area.groups {
@@ -1695,7 +1695,7 @@ fn check_expressions(
                         report,
                         format!("{at}.repeat"),
                         written,
-                        repeat_problems(catalogue, written, on_lock),
+                        repeat_problems(catalog, written, on_lock),
                     );
                 }
                 let on_cell = matches!(placed, Some(GroupKind::Cell { .. }));
@@ -1707,11 +1707,11 @@ fn check_expressions(
                     let finding = Finding::new(file, key, util::message!("finding.cell_repeats"));
                     severity.say(report, finding);
                 }
-                let locals = copy_locals(catalogue, placed, repeat, inherits, on_lock);
+                let locals = copy_locals(catalog, placed, repeat, inherits, on_lock);
                 for instance in &group.children {
                     for (path, expr) in &instance.bindings {
                         let problems = binding_problems(
-                            catalogue,
+                            catalog,
                             instance.module.as_deref(),
                             path,
                             expr,
@@ -1759,14 +1759,14 @@ fn merged_group<'a>(
 
 /// What the children of a group `placed` and repeated over `repeat`, as far as one file says, read besides the shell's names. A group this file never places is one it inherits when it `inherits`: its parent may repeat it, so its children may read `$item` and `$index` as anything rather than be refused for it.
 fn copy_locals(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     placed: Option<GroupKind>,
     repeat: Option<&Expr>,
     inherits: bool,
     on_lock: bool,
 ) -> Locals {
     match repeat {
-        Some(repeat) => repeat_locals(catalogue, repeat, on_lock),
+        Some(repeat) => repeat_locals(catalog, repeat, on_lock),
         None if placed.is_none() && inherits => Locals::of_copy(Type::Never),
         None => Locals::default(),
     }
@@ -1775,7 +1775,7 @@ fn copy_locals(
 /// What a child of `group` in `area`, where `site` writes it, reads besides the shell's names: `$item` and `$index` when the group repeats, as `layout` and the broader rules under `site` say — what validation checks that child's bindings against, for a caller writing one.
 pub fn child_locals(
     layout: &Layout,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     site: &crate::ops::Site,
     area: &AreaId,
     group: &GroupId,
@@ -1794,7 +1794,7 @@ pub fn child_locals(
     }
     let merged = merged_group(&scope, site.layer, area, group);
     copy_locals(
-        catalogue,
+        catalog,
         merged.and_then(|merged| merged.kind),
         merged.and_then(|merged| merged.repeat.as_ref()),
         layout.extends.is_some(),
@@ -1833,12 +1833,7 @@ impl Holder {
 }
 
 /// Everything wrong with what each `unset` of one level names: a path its holder has no expression at, a binding its module cannot have, and a key the same level writes as well, which would leave which of the two it meant to chance.
-fn check_unsets(
-    level: Level<'_>,
-    catalogue: &dyn Catalogue,
-    severity: Severity,
-    report: &mut Report,
-) {
+fn check_unsets(level: Level<'_>, catalog: &dyn Catalog, severity: Severity, report: &mut Report) {
     let Level {
         layers,
         scope,
@@ -1893,8 +1888,8 @@ fn check_unsets(
                             say(key, both(unset));
                             continue;
                         }
-                        if let Some(module) = module.filter(|module| catalogue.knows_module(module))
-                            && let Err(why) = catalogue.binding_type(module, path)
+                        if let Some(module) = module.filter(|module| catalog.knows_module(module))
+                            && let Err(why) = catalog.binding_type(module, path)
                         {
                             say(
                                 key,
@@ -2242,12 +2237,12 @@ fn holders_of(
 
 /// Everything wrong with `expr` as a value of a komponent parameter of type `ty`, read where the group using it is drawn — on the lock layer when `on_lock`.
 pub fn parameter_errors(
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     ty: &Type,
     expr: &Expr,
     on_lock: bool,
 ) -> Vec<Mistake> {
-    typed_problems(catalogue, expr, Some(ty), on_lock, &Locals::default()).errors
+    typed_problems(catalog, expr, Some(ty), on_lock, &Locals::default()).errors
 }
 
 /// Reports what `problems` finds in `expr`, written at `key` of `file`: what keeps it from being drawn as `severity` says, and a variable not set yet as a warning.
@@ -2279,7 +2274,7 @@ fn say_problems(
 pub fn validate_komponent(
     id: &KomponentId,
     komponent: &Komponent,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
 ) -> Report {
     let mut report = Report::default();
     let file = komponent_path(id);
@@ -2298,7 +2293,7 @@ pub fn validate_komponent(
                 at.clone(),
                 util::message!("finding.parameter_local", name = name),
             ));
-        } else if catalogue.is_service_source(name) {
+        } else if catalog.is_service_source(name) {
             report.error(Finding::new(
                 &file,
                 at.clone(),
@@ -2306,7 +2301,7 @@ pub fn validate_komponent(
             ));
         }
         let problems = typed_problems(
-            catalogue,
+            catalog,
             &parameter.default,
             Some(&parameter.ty.0),
             false,
@@ -2349,7 +2344,7 @@ pub fn validate_komponent(
     let parameters = Locals::of_parameters(komponent);
     let locals = match &komponent.repeat {
         Some(repeat) => {
-            let problems = repeat_problems_with(catalogue, repeat, false, &parameters);
+            let problems = repeat_problems_with(catalog, repeat, false, &parameters);
             say_problems(
                 &mut report,
                 (&file, "repeat".to_string()),
@@ -2359,7 +2354,7 @@ pub fn validate_komponent(
             );
             parameters
                 .clone()
-                .and(repeat_locals_with(catalogue, repeat, false, &parameters))
+                .and(repeat_locals_with(catalog, repeat, false, &parameters))
         }
         None => parameters,
     };
@@ -2373,7 +2368,7 @@ pub fn validate_komponent(
                 util::message!("finding.shared_child_id"),
             ));
         }
-        check_instance(child, &at, &file, catalogue, &mut report);
+        check_instance(child, &at, &file, catalog, &mut report);
         check_child_place(
             (child, Some(child)),
             (komponent.arrange, true),
@@ -2382,16 +2377,10 @@ pub fn validate_komponent(
             &mut report,
         );
         check_style(&child.style, Styled::Instance, &at, &file, &mut report);
-        check_chains(&child.actions, &at, &file, catalogue, &mut report);
+        check_chains(&child.actions, &at, &file, catalog, &mut report);
         for (path, expr) in &child.bindings {
-            let problems = binding_problems(
-                catalogue,
-                child.module.as_deref(),
-                path,
-                expr,
-                false,
-                &locals,
-            );
+            let problems =
+                binding_problems(catalog, child.module.as_deref(), path, expr, false, &locals);
             say_problems(
                 &mut report,
                 (&file, format!("{at}.bindings.{path}")),
@@ -2409,13 +2398,13 @@ fn check_instance(
     instance: &Instance,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     let Some(module) = &instance.module else {
         return;
     };
-    if !catalogue.knows_module(module) {
+    if !catalog.knows_module(module) {
         report.error(Finding::new(
             file,
             format!("{at}.module"),
@@ -2424,7 +2413,7 @@ fn check_instance(
         return;
     }
     let representation = instance.representation.unwrap_or(Representation::Chip);
-    if !catalogue.has_representation(module, representation) {
+    if !catalog.has_representation(module, representation) {
         report.error(Finding::new(
             file,
             format!("{at}.representation"),
@@ -2435,7 +2424,7 @@ fn check_instance(
             ),
         ));
     }
-    for (key, why) in catalogue.option_problems(module, &instance.options) {
+    for (key, why) in catalog.option_problems(module, &instance.options) {
         report.error(Finding::new(
             file,
             format!("{at}.options.{key}"),
@@ -2445,12 +2434,8 @@ fn check_instance(
 }
 
 /// Everything wrong with how `layout` uses komponents that only the komponents in `library` can say: a parameter a use sets, checked as the type the komponent declares; a panel owned by a child of a use that the komponent does not hold; and on the lock layer, a komponent holding a control or an action, or an expression the lock screen cannot read (TA-8). A komponent the library does not hold, and a parameter it does not declare, are resolution's to report, where they are drawn as placeholders.
-pub fn validate_komponents(
-    layout: &Layout,
-    library: &Library,
-    catalogue: &dyn Catalogue,
-) -> Report {
-    let mut report = komponent_uses(layout, library, catalogue, LayerKind::ALL.as_slice());
+pub fn validate_komponents(layout: &Layout, library: &Library, catalog: &dyn Catalog) -> Report {
+    let mut report = komponent_uses(layout, library, catalog, LayerKind::ALL.as_slice());
     check_komponent_owners(layout, library, &mut report);
     report
 }
@@ -2526,15 +2511,15 @@ fn check_komponent_owners(layout: &Layout, library: &Library, report: &mut Repor
 pub fn validate_komponents_lock(
     layout: &Layout,
     library: &Library,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
 ) -> Report {
-    komponent_uses(layout, library, catalogue, &[LayerKind::Lock])
+    komponent_uses(layout, library, catalog, &[LayerKind::Lock])
 }
 
 fn komponent_uses(
     layout: &Layout,
     library: &Library,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     layers: &[LayerKind],
 ) -> Report {
     let mut report = Report::default();
@@ -2612,7 +2597,7 @@ fn komponent_uses(
                                 continue;
                             };
                             let problems = typed_problems(
-                                catalogue,
+                                catalog,
                                 expr,
                                 Some(&declared.ty.0),
                                 on_lock,
@@ -2631,7 +2616,7 @@ fn komponent_uses(
                             lock_komponent(
                                 (id, komponent),
                                 (&file, &format!("{at}.komponent")),
-                                catalogue,
+                                catalog,
                                 severity,
                                 &mut report,
                             );
@@ -2648,13 +2633,13 @@ fn komponent_uses(
 pub(crate) fn lock_problems(
     id: &KomponentId,
     komponent: &Komponent,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
 ) -> Report {
     let mut report = Report::default();
     lock_komponent(
         (id, komponent),
         ("", ""),
-        catalogue,
+        catalog,
         Severity::Error,
         &mut report,
     );
@@ -2665,7 +2650,7 @@ pub(crate) fn lock_problems(
 fn lock_komponent(
     (id, komponent): (&KomponentId, &Komponent),
     (file, at): (&str, &str),
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     severity: Severity,
     report: &mut Report,
 ) {
@@ -2674,7 +2659,7 @@ fn lock_komponent(
         Some(repeat) => {
             parameters
                 .clone()
-                .and(repeat_locals_with(catalogue, repeat, true, &parameters))
+                .and(repeat_locals_with(catalog, repeat, true, &parameters))
         }
         None => parameters.clone(),
     };
@@ -2691,7 +2676,7 @@ fn lock_komponent(
     };
     for (name, parameter) in &komponent.parameters {
         let problems = typed_problems(
-            catalogue,
+            catalog,
             &parameter.default,
             Some(&parameter.ty.0),
             true,
@@ -2700,7 +2685,7 @@ fn lock_komponent(
         unreadable(format!("parameters.{name}.default"), problems, report);
     }
     if let Some(repeat) = &komponent.repeat {
-        let problems = repeat_problems_with(catalogue, repeat, true, &parameters);
+        let problems = repeat_problems_with(catalog, repeat, true, &parameters);
         unreadable("repeat".to_string(), problems, report);
     }
     for child in &komponent.children {
@@ -2717,7 +2702,7 @@ fn lock_komponent(
         }
         if let Some(module) = &child.module {
             let representation = child.representation.unwrap_or(Representation::Chip);
-            if catalogue.knows_module(module) && !catalogue.is_read_only(module, representation) {
+            if catalog.knows_module(module) && !catalog.is_read_only(module, representation) {
                 report.error(Finding::new(
                     file,
                     at,
@@ -2732,14 +2717,8 @@ fn lock_komponent(
             }
         }
         for (path, expr) in &child.bindings {
-            let problems = binding_problems(
-                catalogue,
-                child.module.as_deref(),
-                path,
-                expr,
-                true,
-                &locals,
-            );
+            let problems =
+                binding_problems(catalog, child.module.as_deref(), path, expr, true, &locals);
             unreadable(
                 format!("children.{}.bindings.{path}", child.id),
                 problems,
@@ -2796,7 +2775,7 @@ fn check_lock_layer(
     lock: &Layer,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     let refuse = |path: String, report: &mut Report| {
@@ -2830,7 +2809,7 @@ fn check_lock_layer(
             continue;
         };
         let representation = instance.representation.unwrap_or(Representation::Chip);
-        if catalogue.knows_module(module) && !catalogue.is_read_only(module, representation) {
+        if catalog.knows_module(module) && !catalog.is_read_only(module, representation) {
             report.error(Finding::new(
                 file,
                 format!("{path}.module"),
@@ -2849,7 +2828,7 @@ fn check_workspace_rules(
     rule: &OutputRule,
     at: &str,
     file: &str,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     report: &mut Report,
 ) {
     let reserving = reserving_under(layout, &rule.matches);
@@ -2893,8 +2872,8 @@ fn check_workspace_rules(
             }
         }
 
-        check_actions(&layers, &at, file, catalogue, report);
-        check_modules(&layers, &at, file, catalogue, report);
+        check_actions(&layers, &at, file, catalog, report);
+        check_modules(&layers, &at, file, catalog, report);
         check_styles(&layers, &at, file, report);
         let mut scope = output_level(layout, &rule.matches);
         merge_session_layers(&mut scope, &workspace.layers);
@@ -2905,8 +2884,8 @@ fn check_workspace_rules(
             at: &at,
             file,
         };
-        check_expressions(level, catalogue, Severity::Error, report);
-        check_unsets(level, catalogue, Severity::Error, report);
+        check_expressions(level, catalog, Severity::Error, report);
+        check_unsets(level, catalog, Severity::Error, report);
         check_containers(level, report);
         check_panels(level, report);
     }

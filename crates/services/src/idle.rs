@@ -210,7 +210,7 @@ mod tests {
         );
         assert!(
             config.respect_inhibitors,
-            "another app's inhibitor is honoured by default"
+            "another app's inhibitor is honored by default"
         );
     }
 

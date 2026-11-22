@@ -13,7 +13,7 @@ impl Lens {
     };
 }
 
-/// How the entries spanning `spans` along a strip, in order, grow towards `peak` around `pointer`: each by how near its centre is to the pointer, falling to nothing at `reach`, and moved apart so they keep the gaps they had while the point under the pointer stays where it is.
+/// How the entries spanning `spans` along a strip, in order, grow toward `peak` around `pointer`: each by how near its center is to the pointer, falling to nothing at `reach`, and moved apart so they keep the gaps they had while the point under the pointer stays where it is.
 pub fn lenses(spans: &[(f32, f32)], pointer: Option<f32>, peak: f32, reach: f32) -> Vec<Lens> {
     let Some(pointer) = pointer.filter(|_| peak > 1.0 && reach > 0.0) else {
         return vec![Lens::REST; spans.len()];
@@ -80,7 +80,7 @@ mod tests {
             .collect()
     }
 
-    fn centre(span: (f32, f32)) -> f32 {
+    fn center(span: (f32, f32)) -> f32 {
         (span.0 + span.1) / 2.0
     }
 
@@ -90,7 +90,7 @@ mod tests {
             .zip(lenses)
             .map(|(&(start, end), lens)| {
                 let half = (end - start) * lens.scale / 2.0;
-                let middle = centre((start, end)) + lens.shift;
+                let middle = center((start, end)) + lens.shift;
                 (middle - half, middle + half)
             })
             .collect()
@@ -115,7 +115,7 @@ mod tests {
     #[test]
     fn the_entry_under_the_pointer_grows_to_the_peak_and_the_rest_fall_off_with_distance() {
         let spans = row(7);
-        let under = centre(spans[3]);
+        let under = center(spans[3]);
         let grown = lenses(&spans, Some(under), 1.6, 3.0 * PITCH);
         assert!((grown[3].scale - 1.6).abs() < 1e-4, "{grown:?}");
         assert!(grown[2].scale < grown[3].scale && grown[1].scale < grown[2].scale);
@@ -130,7 +130,7 @@ mod tests {
         );
         assert!(
             grown[2].shift < 0.0 && grown[4].shift > 0.0,
-            "its neighbours make room"
+            "its neighbors make room"
         );
     }
 
@@ -160,7 +160,7 @@ mod tests {
             let (start, end) = spans[index];
             let lens = lenses[index];
             let moved =
-                centre((start, end)) + lens.shift + (pointer - centre((start, end))) * lens.scale;
+                center((start, end)) + lens.shift + (pointer - center((start, end))) * lens.scale;
             assert!((moved - pointer).abs() < 1e-3, "{pointer} drew at {moved}");
         }
     }

@@ -355,7 +355,7 @@ pub(crate) fn card(output: &str, controls: Controls) -> Built {
             documented("theme", "name"),
             theme_tiles(controls.name, mode_of.read_only(), Arc::clone(&config))?,
         )?,
-        rows::colour(
+        rows::color(
             label!("editor.theme.accent"),
             documented("theme", "accent"),
             controls.accent,

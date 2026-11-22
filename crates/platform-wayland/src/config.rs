@@ -137,7 +137,7 @@ mod tests {
 
     /// What a live surface is told, folded back into what it knows it asked for, is exactly the configuration it was reconciled to — the state a re-armed surface must ask for again.
     #[test]
-    fn a_delta_absorbed_is_the_configuration_it_was_taken_towards() {
+    fn a_delta_absorbed_is_the_configuration_it_was_taken_toward() {
         let before = bar();
         let after = LayerConfig {
             layer: Layer::Overlay,

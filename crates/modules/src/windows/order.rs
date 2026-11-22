@@ -290,8 +290,7 @@ mod tests {
     }
 
     #[test]
-    fn what_is_remembered_follows_the_strip_and_keeps_closed_applications_beside_their_neighbours()
-    {
+    fn what_is_remembered_follows_the_strip_and_keeps_closed_applications_beside_their_neighbors() {
         let shown = [window(3, "code"), window(1, "kitty"), window(4, "kitty")];
         assert_eq!(
             remembered_after(&shown, &apps(&["kitty", "gimp", "code", "mpv"])),

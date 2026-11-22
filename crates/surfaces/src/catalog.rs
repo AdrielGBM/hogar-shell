@@ -1,6 +1,6 @@
 //! What the layout model has to ask the module table: whether a module exists, what it can be drawn as, whether that only reads, whether a command line resolves, and what an expression's names read.
 //!
-//! It lives here rather than in `crates/layout` because that crate deliberately knows nothing about modules or the IPC table — the whole point of [`layout::Catalogue`] is that the model can be validated by a test that states its own modules.
+//! It lives here rather than in `crates/layout` because that crate deliberately knows nothing about modules or the IPC table — the whole point of [`layout::Catalog`] is that the model can be validated by a test that states its own modules.
 
 use std::cell::OnceCell;
 use std::sync::Arc;
@@ -137,7 +137,7 @@ impl Descriptors {
     }
 }
 
-impl layout::Catalogue for Descriptors {
+impl layout::Catalog for Descriptors {
     fn knows_module(&self, module: &str) -> bool {
         self.find(module).is_some()
     }
@@ -201,7 +201,7 @@ impl layout::Catalogue for Descriptors {
 
 #[cfg(test)]
 mod tests {
-    use layout::Catalogue;
+    use layout::Catalog;
     use ui::descriptor::{
         Category, ChipDef, FieldDef, FieldType, OptionsType, Privacy, Representations, Sink,
         SourceDef,
@@ -260,8 +260,8 @@ mod tests {
         Descriptors::new(TABLE, |_| true).with_sources(sources)
     }
 
-    fn ty(catalogue: &Descriptors, source: &str, on_lock: bool) -> Result<Type, Errors> {
-        catalogue
+    fn ty(catalog: &Descriptors, source: &str, on_lock: bool) -> Result<Type, Errors> {
+        catalog
             .compile(source, on_lock)
             .map(|compiled| compiled.ty().clone())
     }
@@ -269,55 +269,52 @@ mod tests {
     /// A variable is machine state the shell sets as it runs, so naming one not set yet waits for it, and checks as its type once it is; a name that could never be a variable does not wait.
     #[test]
     fn a_variable_not_set_yet_is_waited_for_and_checks_once_it_is_set() {
-        automation::vars::remove("catalogue_test_later");
-        let catalogue = descriptors();
-        let source = "$catalogue_test_later && true";
-        let errors = catalogue.compile(source, false).expect_err("not set yet");
+        automation::vars::remove("catalog_test_later");
+        let catalog = descriptors();
+        let source = "$catalog_test_later && true";
+        let errors = catalog.compile(source, false).expect_err("not set yet");
         assert!(
             errors
                 .iter()
-                .all(|error| catalogue.awaits_variable(source, error)),
+                .all(|error| catalog.awaits_variable(source, error)),
             "{errors}"
         );
         let typo = "$notes.cuont";
-        let errors = catalogue.compile(typo, false).expect_err("no such field");
+        let errors = catalog.compile(typo, false).expect_err("no such field");
         assert!(
             !errors
                 .iter()
-                .any(|error| catalogue.awaits_variable(typo, error))
+                .any(|error| catalog.awaits_variable(typo, error))
         );
 
-        automation::vars::set("catalogue_test_later", services::state::Var::Bool(true)).unwrap();
-        assert_eq!(ty(&catalogue, source, false), Ok(Type::Bool));
-        automation::vars::remove("catalogue_test_later");
+        automation::vars::set("catalog_test_later", services::state::Var::Bool(true)).unwrap();
+        assert_eq!(ty(&catalog, source, false), Ok(Type::Bool));
+        automation::vars::remove("catalog_test_later");
     }
 
     /// TA-8 at load: on the lock layer a private field still checks — it reads as its type's empty value — while a command source that is not `lock_safe` is refused there and only there.
     #[test]
     fn the_lock_layer_reads_private_fields_as_empty_and_refuses_a_command_that_is_not_lock_safe() {
-        let catalogue = descriptors();
-        assert_eq!(ty(&catalogue, "$notes.summary", true), Ok(Type::Text));
-        assert_eq!(ty(&catalogue, "$uptime", false), Ok(Type::Text));
-        let refused = catalogue
+        let catalog = descriptors();
+        assert_eq!(ty(&catalog, "$notes.summary", true), Ok(Type::Text));
+        assert_eq!(ty(&catalog, "$uptime", false), Ok(Type::Text));
+        let refused = catalog
             .compile("$uptime", true)
             .expect_err("the lock screen refuses it");
         assert!(refused.to_string().contains("lock_safe"), "{refused}");
-        assert_eq!(ty(&catalogue, "$load", true), Ok(Type::Text));
-        assert_eq!(ty(&catalogue, "$theme.accent", true), Ok(Type::Color));
+        assert_eq!(ty(&catalog, "$load", true), Ok(Type::Text));
+        assert_eq!(ty(&catalog, "$theme.accent", true), Ok(Type::Color));
     }
 
     #[test]
-    fn a_binding_takes_the_type_of_the_option_it_drives_or_a_colour_for_accent() {
-        let catalogue = descriptors();
-        assert_eq!(catalogue.binding_type("clock", "show_date"), Ok(Type::Bool));
-        assert_eq!(
-            catalogue.binding_type("clock", "date_format"),
-            Ok(Type::Text)
-        );
-        assert_eq!(catalogue.binding_type("clock", "accent"), Ok(Type::Color));
-        assert!(catalogue.binding_type("clock", "colour").is_err());
-        assert!(catalogue.is_service_source("theme"));
-        assert!(catalogue.is_service_source("notes"));
+    fn a_binding_takes_the_type_of_the_option_it_drives_or_a_color_for_accent() {
+        let catalog = descriptors();
+        assert_eq!(catalog.binding_type("clock", "show_date"), Ok(Type::Bool));
+        assert_eq!(catalog.binding_type("clock", "date_format"), Ok(Type::Text));
+        assert_eq!(catalog.binding_type("clock", "accent"), Ok(Type::Color));
+        assert!(catalog.binding_type("clock", "colour").is_err());
+        assert!(catalog.is_service_source("theme"));
+        assert!(catalog.is_service_source("notes"));
     }
 
     #[test]

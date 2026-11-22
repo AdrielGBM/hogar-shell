@@ -22,7 +22,7 @@ use layout::{
 };
 use modules::lock::LockLayout;
 use platform_wayland::KeyboardMode;
-use surfaces::catalogue::Descriptors;
+use surfaces::catalog::Descriptors;
 use surfaces::reconcile::{self, Desktop};
 use surfaces::rects::{self, Node};
 use surfaces::transient::{self, Place, Spec};

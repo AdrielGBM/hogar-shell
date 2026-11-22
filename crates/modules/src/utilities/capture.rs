@@ -427,7 +427,7 @@ fn card(
     )?))
 }
 
-/// A labelled action button.
+/// A labeled action button.
 fn pill(
     label: impl Fn() -> String + 'static,
     icon: &'static str,

@@ -200,7 +200,7 @@ fn choose(command: &Entry, layer: LayerKind) {
     command.run(layer);
 }
 
-/// The palette's card: a title, the search field and the entries `query` finds, centred at the top of what the reserving areas leave, the entry the arrows point at kept in view.
+/// The palette's card: a title, the search field and the entries `query` finds, centered at the top of what the reserving areas leave, the entry the arrows point at kept in view.
 pub(crate) fn tree(output: &str, layer: LayerKind) -> Built {
     let listed = Rc::new(commands(layer));
     let query = signal(String::new());
@@ -213,7 +213,7 @@ pub(crate) fn tree(output: &str, layer: LayerKind) -> Built {
         Search {
             output,
             width: WIDTH,
-            inset: Inset::Centre,
+            inset: Inset::Center,
             title: Box::new(|| telar::t!("editor.command.title")),
             query,
         },

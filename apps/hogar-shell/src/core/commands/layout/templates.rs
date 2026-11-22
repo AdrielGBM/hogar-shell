@@ -66,7 +66,7 @@ mod tests {
         let listed = run("layout template list").expect("it lists");
         assert_eq!(
             listed,
-            "showcase\tA desktop of weather, media, processor, clock and visualiser widgets, and a full top bar"
+            "showcase\tA desktop of weather, media, processor, clock and visualizer widgets, and a full top bar"
         );
         assert!(run("layout template list extra").is_err());
         assert!(run("layout template").is_err());

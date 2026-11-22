@@ -54,7 +54,7 @@ The pages themselves read their own sections: `[weather]`, `[gpu]`, `[temperatur
 
 Nothing for the calendar or the overview.
 
-- **Performance** reads `/proc` and sysfs directly — no `lm-sensors`, nothing to install. GPU utilisation and
+- **Performance** reads `/proc` and sysfs directly — no `lm-sensors`, nothing to install. GPU utilization and
   VRAM come from `/sys/class/drm` on AMD and Intel; on NVIDIA they come from NVML, which the shell loads at
   runtime rather than linking. A card that cannot answer a field reports unknown, never zero.
 - **Weather** needs network access and no API key — see [Weather](../system/weather.md).

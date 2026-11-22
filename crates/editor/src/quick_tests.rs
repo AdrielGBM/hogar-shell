@@ -77,7 +77,7 @@ mod tests {
         }
 
         fn press(&mut self, button: Button) {
-            let at = quick::centre_of(button)
+            let at = quick::center_of(button)
                 .unwrap_or_else(|| panic!("the quick bar shows {button:?}: {:?}", shown()));
             self.0.click(at);
             self.settle();
@@ -482,7 +482,7 @@ mod tests {
         let _mode = enter(LayerKind::Top);
         let mut screen = selecting(LayerKind::Top, clock());
         let before = quick::drawn_box().expect("shown");
-        let grip = quick::grip_centre().expect("a grip");
+        let grip = quick::grip_center().expect("a grip");
         screen.drag(grip, (grip.0 - 300.0, grip.1 + 200.0));
         let moved = quick::drawn_box().expect("shown");
         assert_eq!((moved.x, moved.y), (before.x - 300.0, before.y + 200.0));
@@ -590,7 +590,7 @@ mod tests {
         let first = enter(LayerKind::Top);
         let mut screen = selecting(LayerKind::Top, clock());
         let before = quick::drawn_box().expect("shown");
-        let grip = quick::grip_centre().expect("a grip");
+        let grip = quick::grip_center().expect("a grip");
         screen.drag(grip, (grip.0 - 300.0, grip.1 + 200.0));
         assert_ne!(quick::drawn_box(), Some(before), "the grip moved it");
         drop(screen);

@@ -340,7 +340,7 @@ fn dot(draft: &AreaDraft, focus: RwSignal<Focus>) -> Built {
         Vec::new(),
     )?;
     let placed = where_now.clone();
-    let handle = crate::host::centred(face, DOT, placed)
+    let handle = crate::host::centered(face, DOT, placed)
         .control(Role::Slider)
         .cursor(Cursor::Grab)
         .on_focused_key(move |key: &Key| -> bool {

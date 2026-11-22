@@ -483,7 +483,7 @@ pub fn forget(path: &str) {
     });
 }
 
-/// Trusting a device is what lets it reconnect on its own — a keyboard that has to be re-authorised at every boot is a keyboard you cannot log in with.
+/// Trusting a device is what lets it reconnect on its own — a keyboard that has to be re-authorized at every boot is a keyboard you cannot log in with.
 pub fn set_trusted(path: &str, trusted: bool) {
     let path = path.to_string();
     act("trust the device", move |conn| {

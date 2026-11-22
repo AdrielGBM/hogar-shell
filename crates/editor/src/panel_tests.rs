@@ -223,7 +223,7 @@ mod tests {
         assert_eq!(
             cells(&rig),
             (Some(8), Some(4)),
-            "centred on its owner, a pitch across is a column each side, and a pitch down a row"
+            "centered on its owner, a pitch across is a column each side, and a pitch down a row"
         );
         assert_eq!(session::undo().as_deref(), Ok("Customize clock-panel"));
         assert_eq!(cells(&rig), (Some(6), None), "one undo takes back the drag");
@@ -403,7 +403,7 @@ mod tests {
     }
 
     #[test]
-    fn a_handle_drag_cancelled_with_esc_leaves_both_dimensions_as_written() {
+    fn a_handle_drag_canceled_with_esc_leaves_both_dimensions_as_written() {
         let pitch = AreaKind::CELL + AreaKind::GAP;
         for (shape, drawn) in [
             (
@@ -415,7 +415,7 @@ mod tests {
                 Rect::new(800.0, 50.0, 368.0, 288.0),
             ),
         ] {
-            let rig = rig("panel-handle-cancelled");
+            let rig = rig("panel-handle-canceled");
             let _scope = scope();
             let _mode = enter(LayerKind::Top);
             crate::panel::give(&clock(), shape).expect("the panel is given");

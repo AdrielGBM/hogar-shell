@@ -886,7 +886,7 @@ pub(crate) fn tool(mode: &Mode) -> Built {
 
 /// The sample cards and launcher of the screen `output`, under the stacks' boxes: each stack's lane holds the samples [`layout::route_card`] sends it, and the launcher is in the middle of the screen where no stack opens it.
 fn sample_cards(output: String) -> Built {
-    let (listing, building, centring) = (output.clone(), output.clone(), output);
+    let (listing, building, centering) = (output.clone(), output.clone(), output);
     let lanes = ReactiveList::with_style(
         whole(),
         move || {
@@ -907,7 +907,7 @@ fn sample_cards(output: String) -> Built {
     let launcher = ReactiveList::with_style(
         whole(),
         {
-            let output = centring.clone();
+            let output = centering.clone();
             move || {
                 let opened_by_a_stack = reconcile::desktop(Some(&output)).is_some_and(|desktop| {
                     stacks_of(&desktop).iter().any(|placed| placed.launcher)
@@ -920,11 +920,11 @@ fn sample_cards(output: String) -> Built {
         },
         |_: &Launcher| (),
         move |launcher: Launcher| {
-            let output = centring.clone();
-            card_samples::centred_launcher(
+            let output = centering.clone();
+            card_samples::centered_launcher(
                 launcher,
                 move || usable(Some(&output)),
-                modules::launcher::preview_on(&centring),
+                modules::launcher::preview_on(&centering),
             )
         },
     )?;

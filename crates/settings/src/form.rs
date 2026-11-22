@@ -113,7 +113,7 @@ pub(crate) fn set_viewport(viewport: telar::ScrollViewport) {
     });
 }
 
-/// The scroll window, or `None` for a form built outside a page — a preview or a test, where there is nothing to virtualise against and a plain list is the right answer.
+/// The scroll window, or `None` for a form built outside a page — a preview or a test, where there is nothing to virtualize against and a plain list is the right answer.
 pub(crate) fn viewport() -> Option<telar::ScrollViewport> {
     VIEWPORT.with(|slot| slot.borrow().as_ref().map(|(_, viewport)| viewport.clone()))
 }
@@ -202,7 +202,7 @@ fn vouch_for(path: &Path, saved: &Saved) {
 
 /// [`persist`] for a form that owns only *part* of a `[toml]` section.
 ///
-/// `save_section` replaces the whole table, so every form has to hand it the keys it does not edit as well — and taking those from the snapshot the form was built with is what makes two forms over one section destructive: the applications page marks a favourite, the launcher form saves a width ten seconds later, and the favourite is gone. Reading the file at save time is also what makes a hand-edit made while the settings window was open survive it.
+/// `save_section` replaces the whole table, so every form has to hand it the keys it does not edit as well — and taking those from the snapshot the form was built with is what makes two forms over one section destructive: the applications page marks a favorite, the launcher form saves a width ten seconds later, and the favorite is gone. Reading the file at save time is also what makes a hand-edit made while the settings window was open survive it.
 pub(crate) fn persist_with<T: Serialize>(
     path: &Path,
     name: &str,
@@ -267,7 +267,7 @@ pub(crate) fn save_button(props: SaveButtonProps) -> Result<Box<dyn LayoutItem>,
     let SaveButtonProps { label, on_press } = props;
     live_apply(Rc::clone(&on_press));
 
-    // The catalogue's button with no `fill` of its own: unset means "the theme's `primary`", which is this theme's accent, darkened on hover — the three states this form used to spell out by hand.
+    // The catalog's button with no `fill` of its own: unset means "the theme's `primary`", which is this theme's accent, darkened on hover — the three states this form used to spell out by hand.
     let button = telar_components::button(
         telar_components::ButtonProps::props()
             .label(label)
@@ -499,7 +499,7 @@ mod tests {
         surfaces::transient::close_all();
         surfaces::transient::open(surfaces::transient::Spec::new(
             MODULE,
-            surfaces::transient::Place::Centred,
+            surfaces::transient::Place::Centered,
             Rc::new(|_: &ui::chrome::Chrome| {
                 Ok(Box::new(telar::Container::new(LayoutStyle::new(), vec![])?) as _)
             }),

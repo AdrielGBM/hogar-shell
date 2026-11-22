@@ -854,7 +854,7 @@ mod tests {
                 .collect()
         }
 
-        fn centre(&self, index: usize) -> (f32, f32) {
+        fn center(&self, index: usize) -> (f32, f32) {
             let rect = self.entries()[index];
             (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
         }
@@ -916,9 +916,9 @@ mod tests {
             pin_path("launch"),
         );
         assert_eq!(rig.entries().len(), 2);
-        rig.click(rig.centre(0), PointerButton::Primary);
+        rig.click(rig.center(0), PointerButton::Primary);
         assert_eq!(*rig.record.launched.borrow(), ["firefox"]);
-        rig.click(rig.centre(1), PointerButton::Primary);
+        rig.click(rig.center(1), PointerButton::Primary);
         assert_eq!(*rig.record.activated.borrow(), [7]);
         assert_eq!(
             *rig.record.launched.borrow(),
@@ -936,7 +936,7 @@ mod tests {
             pin_path("unlisted"),
         );
         assert_eq!(rig.entries().len(), 1);
-        rig.click(rig.centre(0), PointerButton::Primary);
+        rig.click(rig.center(0), PointerButton::Primary);
         assert_eq!(*rig.record.launched.borrow(), ["code"]);
     }
 
@@ -973,11 +973,11 @@ mod tests {
             vec![app("firefox"), app("kitty")],
             pin_path("secondary"),
         );
-        rig.hover(rig.centre(1));
+        rig.hover(rig.center(1));
         assert!(rig.own.answer(), "the entry under the pointer answers");
         assert_eq!(rig.saved(), ["firefox", "kitty"]);
         rig.lay_out();
-        rig.hover(rig.centre(0));
+        rig.hover(rig.center(0));
         assert!(rig.own.answer());
         assert_eq!(rig.saved(), ["kitty"]);
         rig.lay_out();
@@ -1002,7 +1002,7 @@ mod tests {
             vec![app("firefox"), app("kitty")],
             pin_path("touch"),
         );
-        let (pinned, running) = (rig.centre(0), rig.centre(1));
+        let (pinned, running) = (rig.center(0), rig.center(1));
         let gap = ((pinned.0 + running.0) / 2.0, pinned.1);
         let touch = |at: (f32, f32)| Event::PointerMoved {
             x: f64::from(at.0),
@@ -1037,7 +1037,7 @@ mod tests {
             vec![app("pinned")],
             pin_path("running-order"),
         );
-        let (from, to) = (rig.centre(1), rig.centre(3));
+        let (from, to) = (rig.center(1), rig.center(3));
         rig.drag(from, to);
         assert_eq!(
             services::state::get()
@@ -1050,7 +1050,7 @@ mod tests {
                 "kitty".to_string()
             ])
         );
-        let (from, to) = (rig.centre(3), rig.centre(0));
+        let (from, to) = (rig.center(3), rig.center(0));
         rig.drag(from, to);
         assert!(
             !rig.pins_written(),
@@ -1068,10 +1068,10 @@ mod tests {
                 vec![app("a"), app("b"), app("c")],
                 pin_path(&name),
             );
-            let (from, to) = (rig.centre(0), rig.centre(2));
+            let (from, to) = (rig.center(0), rig.center(2));
             rig.drag(from, to);
             assert_eq!(rig.saved(), ["b", "c", "a"], "{edge:?}");
-            rig.click(rig.centre(0), PointerButton::Primary);
+            rig.click(rig.center(0), PointerButton::Primary);
             assert_eq!(*rig.record.launched.borrow(), ["b"], "{edge:?}");
         }
     }
@@ -1090,7 +1090,7 @@ mod tests {
             let extent = rig.extent.get();
             assert!(rig.matrices().is_empty(), "{edge:?}: nothing grows at rest");
 
-            rig.hover(rig.centre(2));
+            rig.hover(rig.center(2));
             let grown = rig.matrices();
             assert!(
                 !grown.is_empty(),
@@ -1129,7 +1129,7 @@ mod tests {
             animation.reduced = config::ReducedMotion::Off;
         });
         let mut slow = rig(&eased, Vec::new(), apps(), pin_path("eased"));
-        slow.hover(slow.centre(1));
+        slow.hover(slow.center(1));
         assert!(
             largest(&slow) < 2.0 - 1e-3,
             "not at once: {}",
@@ -1152,7 +1152,7 @@ mod tests {
             animation.reduced = config::ReducedMotion::On;
         });
         let mut snapped = rig(&reduced, Vec::new(), apps(), pin_path("reduced"));
-        snapped.hover(snapped.centre(1));
+        snapped.hover(snapped.center(1));
         assert!(
             (largest(&snapped) - 2.0).abs() < 1e-3,
             "at once: {}",

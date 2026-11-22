@@ -275,14 +275,14 @@ fn local_lyrics(track: &Track, library: &Path) -> Option<PathBuf> {
 fn candidate_names(track: &Track) -> Vec<String> {
     let mut names = Vec::new();
     if !track.artist.is_empty() {
-        names.push(sanitise(&format!("{} - {}", track.artist, track.title)));
+        names.push(sanitize(&format!("{} - {}", track.artist, track.title)));
     }
-    names.push(sanitise(&track.title));
+    names.push(sanitize(&track.title));
     names
 }
 
 /// A file name cannot hold a separator, and a track title can.
-fn sanitise(name: &str) -> String {
+fn sanitize(name: &str) -> String {
     name.replace(['/', '\\'], "_").trim().to_string()
 }
 

@@ -239,9 +239,9 @@ mod tests {
         );
     }
 
-    /// Standing rules: on every edge a bar grows and shrinks along it by a step and never into the bar beside it, and slides along it only as far as its neighbour.
+    /// Standing rules: on every edge a bar grows and shrinks along it by a step and never into the bar beside it, and slides along it only as far as its neighbor.
     #[test]
-    fn a_bar_resizes_and_slides_along_every_edge_up_to_its_neighbour() {
+    fn a_bar_resizes_and_slides_along_every_edge_up_to_its_neighbor() {
         for edge in Edge::ALL {
             let _owner = owner();
             let _rig = rig_with("top-resize", without_bars);
@@ -299,7 +299,7 @@ mod tests {
             );
             assert!(
                 slid.is_err(),
-                "{edge:?}: nor can its neighbour slide into it"
+                "{edge:?}: nor can its neighbor slide into it"
             );
         }
     }
@@ -829,7 +829,7 @@ mod tests {
         }
     }
 
-    /// Whichever row or handle moves it, a bar's popover keeps it clear of the bar beside it: slid or stretched towards its neighbour it stops at the seam, and asked to run the whole edge it runs what is free of it.
+    /// Whichever row or handle moves it, a bar's popover keeps it clear of the bar beside it: slid or stretched toward its neighbor it stops at the seam, and asked to run the whole edge it runs what is free of it.
     #[test]
     fn a_bars_popover_keeps_it_clear_of_the_bar_beside_it() {
         let _owner = owner();
@@ -860,7 +860,7 @@ mod tests {
         fills.set(true);
         assert!(
             !fills.peek(),
-            "running the whole edge would run over its neighbour"
+            "running the whole edge would run over its neighbor"
         );
         assert_eq!(
             (offset.peek(), length.peek()),

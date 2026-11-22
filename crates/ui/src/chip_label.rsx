@@ -1,7 +1,7 @@
 [logic]
 use ::config::theme::{FontRole, NordTheme};
 
-// Inline defaults rather than `#[derive(Default)]`: a boxed closure has no `Default`, and this sugar synthesizes the impl the catalogue writes by hand.
+// Inline defaults rather than `#[derive(Default)]`: a boxed closure has no `Default`, and this sugar synthesizes the impl the catalog writes by hand.
 pub struct Props {
     #[props(into)]
     pub text: Reactive<String> = Reactive::of(String::new),

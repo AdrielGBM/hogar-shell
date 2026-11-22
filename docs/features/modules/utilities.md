@@ -9,7 +9,7 @@ config: [utilities]
 commands: [panel, screenshot, record]
 deps: [gamemode, networkmanager, bluez, pw-dump]
 panel: true
-see_also: [notification-centre, screenshot, recording]
+see_also: [notification-center, screenshot, recording]
 ---
 
 # Utilities
@@ -53,7 +53,7 @@ the panel; pressing it opens the settings window, and `hogar-shell config check`
 ## What it needs
 
 Whatever each toggle needs — NetworkManager for Wi-Fi, BlueZ for Bluetooth, PipeWire for the microphone,
-`gamemoded` for game mode. A toggle whose service is missing is greyed out rather than absent, so the grid does
+`gamemoded` for game mode. A toggle whose service is missing is grayed out rather than absent, so the grid does
 not reflow depending on what is installed.
 
 `game_mode` is worth one note: GameMode is a **reference count**, not a flag. Games register themselves while
@@ -62,6 +62,6 @@ a game that is already running keeps game mode on whatever the shell does.
 
 ## Related
 
-- [Notification centre](../surfaces/notification-centre.md) — hosts *these* toggles rather than a second set,
+- [Notification center](../surfaces/notification-center.md) — hosts *these* toggles rather than a second set,
   which is the whole reason the two were built together.
 - [Screenshot](../system/screenshot.md), [Recording](../system/recording.md).

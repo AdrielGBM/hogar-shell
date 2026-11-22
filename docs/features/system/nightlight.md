@@ -35,7 +35,7 @@ protocol keeping a crashed client from leaving a screen orange for ever, and it 
 knowing:
 
 - **Turning the night light off is dropping the control**, not sending a neutral ramp. So does the shell
-  exiting — quitting hogar-shell gives every screen its own colour back.
+  exiting — quitting hogar-shell gives every screen its own color back.
 - **The shell holds one control per output for as long as the tint lasts.** A monitor plugged in while the
   night light is on is warmed to match the others rather than staying blue.
 

@@ -20,10 +20,10 @@ pub enum ShellEvent {
     WallpaperChanged {
         /// The screen it was set for, or `None` for every screen.
         output: Option<String>,
-        /// The image that screen now shows, or `None` for the theme's base colour.
+        /// The image that screen now shows, or `None` for the theme's base color.
         path: Option<PathBuf>,
     },
-    /// The palette the shell paints with changed, whatever changed it (DEC-24): a built-in theme switched, colours edited, or a wallpaper-derived palette published — in which case the files `[theme.export]` writes for it are on disk by now.
+    /// The palette the shell paints with changed, whatever changed it (DEC-24): a built-in theme switched, colors edited, or a wallpaper-derived palette published — in which case the files `[theme.export]` writes for it are on disk by now.
     ColorsChanged,
     /// The palette the shell paints with switched between dark and light.
     ThemeModeChanged {

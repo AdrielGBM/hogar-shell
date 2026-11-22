@@ -183,7 +183,7 @@ fn fingerprint(root: &Path, config: &WallpaperConfig) -> u64 {
     total
 }
 
-/// The image `output` should be painting, or `None` for the theme's base colour.
+/// The image `output` should be painting, or `None` for the theme's base color.
 ///
 /// The one resolution order, so the surface, the scheme extractor and `hogar-shell wallpaper get` cannot disagree about which image is showing.
 pub fn current_image(config: &Config, output: Option<&str>) -> Option<PathBuf> {

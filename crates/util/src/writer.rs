@@ -90,7 +90,7 @@ struct Queue {
 
 struct Writer {
     queue: Mutex<Queue>,
-    /// Signalled when a job arrives and again when one is finished: the first wakes the writer, the second wakes [`flush`].
+    /// Signaled when a job arrives and again when one is finished: the first wakes the writer, the second wakes [`flush`].
     turn: Condvar,
     /// Whether there is a thread behind the queue at all. False only if the process could not spawn one, which would otherwise leave a waiting caller blocked on a queue nobody serves.
     threaded: bool,

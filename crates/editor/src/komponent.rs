@@ -17,7 +17,7 @@ use config::Edge;
 use config::theme::{FontRole, NordTheme};
 use layout::components::{self, Candidate};
 use layout::{
-    AreaId, Catalogue, Expr, Group, GroupId, GroupKind, KomponentId, LayerKind, Layout, LayoutOp,
+    AreaId, Catalog, Expr, Group, GroupId, GroupKind, KomponentId, LayerKind, Layout, LayoutOp,
     Library, Resolved, ResolvedArea, ResolvedAreaKind, ResolvedGroup, UseError, WorkspaceMatch,
     Zone,
 };
@@ -157,9 +157,9 @@ pub fn open_save(area: &Node, group: &GroupId) -> Result<(), EditError> {
             komponent = used.id.to_string()
         )));
     }
-    let catalogue = surfaces::catalogue::Descriptors::installed();
+    let catalog = surfaces::catalog::Descriptors::installed();
     let offered = components::candidates(&drawn, &|module, key| {
-        catalogue.binding_type(module, key).ok()
+        catalog.binding_type(module, key).ok()
     });
     let owner = telar::detached(|| telar::owner_scope().id());
     let saving = telar::with_owner(Some(owner), || Saving {
@@ -502,7 +502,7 @@ pub(crate) fn footprint(komponent: &layout::Komponent) -> Cells {
 pub fn plan_use(
     layout: &Layout,
     library: &Library,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     screen: (&Resolved, Option<&Desktop>),
     place: &Placing,
     request: &Use,
@@ -549,7 +549,7 @@ pub fn plan_use(
     };
     let komponent = layout::check_use(
         library,
-        catalogue,
+        catalog,
         (&request.komponent, &request.parameters),
         place.layer,
         in_cell,
@@ -624,7 +624,7 @@ pub struct Offered {
 /// The komponents of `library` a new group on `layer` may draw as they are — in a grid cell where `in_cell`, else in a bar's zone, a dock or a free area: those [`layout::check_use`] accepts there with every parameter at its default. On the lock layer that leaves out any with a child that answers the pointer or has actions, and a grid cell leaves out any that repeats.
 pub fn offered(
     library: &Library,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     layer: LayerKind,
     in_cell: bool,
 ) -> Vec<Offered> {
@@ -632,7 +632,7 @@ pub fn offered(
         .komponents
         .iter()
         .filter(|(id, _)| {
-            layout::check_use(library, catalogue, (id, &BTreeMap::new()), layer, in_cell).is_ok()
+            layout::check_use(library, catalog, (id, &BTreeMap::new()), layer, in_cell).is_ok()
         })
         .map(|(id, komponent)| Offered {
             id: id.clone(),
@@ -645,7 +645,7 @@ pub fn offered(
 pub(crate) fn bar_entry(node: &Node) -> Option<MenuEntry> {
     let offered = offered(
         &known(),
-        &surfaces::catalogue::Descriptors::installed(),
+        &surfaces::catalog::Descriptors::installed(),
         node.layer,
         false,
     );
@@ -713,7 +713,7 @@ pub(crate) fn planned(
     plan_use(
         layout,
         &library,
-        &surfaces::catalogue::Descriptors::installed(),
+        &surfaces::catalog::Descriptors::installed(),
         (&screen.resolved, Some(desktop)),
         &Placing {
             layer,

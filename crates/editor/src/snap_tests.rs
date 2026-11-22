@@ -38,9 +38,9 @@ mod tests {
 
     const BOX: (f32, f32) = (1000.0, 1000.0);
 
-    /// A body carried near a sibling's start lands its end on it; carried near the box's middle, its centre lands there; each way on its own, and each line it landed on is a guide.
+    /// A body carried near a sibling's start lands its end on it; carried near the box's middle, its center lands there; each way on its own, and each line it landed on is a guide.
     #[test]
-    fn a_carried_rectangle_snaps_its_edges_and_centre_to_siblings_and_the_box() {
+    fn a_carried_rectangle_snaps_its_edges_and_center_to_siblings_and_the_box() {
         let sibling = rect(0.55, 0.6, 0.2, 0.2);
         let to_sibling = snap::snap(
             rect(0.303, 0.2, 0.2, 0.1),
@@ -61,7 +61,7 @@ mod tests {
             }]
         );
 
-        let centred = snap::snap(
+        let centered = snap::snap(
             rect(0.402, 0.648, 0.2, 0.1),
             &[sibling],
             BOX,
@@ -69,11 +69,11 @@ mod tests {
             false,
         );
         assert!(
-            close_rect(centred.rect, rect(0.4, 0.65, 0.2, 0.1)),
-            "its centre on the box's middle, its top on the sibling's middle: {centred:?}"
+            close_rect(centered.rect, rect(0.4, 0.65, 0.2, 0.1)),
+            "its center on the box's middle, its top on the sibling's middle: {centered:?}"
         );
-        assert_eq!(centred.guides.len(), 2);
-        assert!(close(centred.guides[1].at, 0.7) && centred.guides[1].axis == Axis::Y);
+        assert_eq!(centered.guides.len(), 2);
+        assert!(close(centered.guides[1].at, 0.7) && centered.guides[1].axis == Axis::Y);
     }
 
     /// The tolerance is six logical pixels of the box: the same fraction snaps on a small box and not on a large one, and the nearest line wins.
@@ -610,7 +610,7 @@ mod tests {
         (screen, at, middle)
     }
 
-    /// The shipped prompt is centred across; nudged a few pixels off, its centre snaps back onto the screen's middle with a guide there, and with Alt held it stays where it was put.
+    /// The shipped prompt is centered across; nudged a few pixels off, its center snaps back onto the screen's middle with a guide there, and with Alt held it stays where it was put.
     #[test]
     fn the_prompt_snaps_to_the_middle_of_the_screen() {
         prompt_nudged(false);

@@ -16,7 +16,7 @@ use crate::popover::rows::{self, label};
 #[derive(Clone, Copy)]
 pub(crate) enum Inset {
     Left,
-    Centre,
+    Center,
 }
 
 pub(crate) struct Search<'a> {
@@ -79,7 +79,7 @@ pub(crate) fn search_card<K: Hash + Clone + 'static>(
         let usable = usable(Some(&placed));
         let start = match inset {
             Inset::Left => pad,
-            Inset::Centre => ((usable.width - width) / 2.0).max(0.0),
+            Inset::Center => ((usable.width - width) / 2.0).max(0.0),
         };
         LayoutStyle::new()
             .absolute()

@@ -1,6 +1,6 @@
 //! NVIDIA's own management library, for the readings the kernel does not publish.
 //!
-//! AMD and Intel put utilisation and VRAM in `/sys/class/drm`, so the shell reads them for free. NVIDIA publishes nothing there — the driver keeps its counters behind NVML — which is why the GPU card used to fork `nvidia-smi` **once per reading**, on the dashboard's poll interval. That is the expensive pattern this shell avoids everywhere else: a process start to answer a number.
+//! AMD and Intel put utilization and VRAM in `/sys/class/drm`, so the shell reads them for free. NVIDIA publishes nothing there — the driver keeps its counters behind NVML — which is why the GPU card used to fork `nvidia-smi` **once per reading**, on the dashboard's poll interval. That is the expensive pattern this shell avoids everywhere else: a process start to answer a number.
 //!
 //! **Loaded at runtime, not linked**, for the same reason as [`pam`](super::pam): linking `libnvidia-ml` would make an NVIDIA driver a build dependency of a shell that has to run on machines with an AMD card and no NVIDIA anything. `dlopen` turns "no NVIDIA here" into a question answered once, at startup, by a library that simply is not there.
 //!
@@ -55,7 +55,7 @@ unsafe impl Sync for Nvml {}
 static NVML: OnceLock<Option<Nvml>> = OnceLock::new();
 
 fn load() -> Option<Nvml> {
-    // SAFETY: loading a shared object runs its initialisers, and the six symbols are looked up by the signatures NVML documents for them.
+    // SAFETY: loading a shared object runs its initializers, and the six symbols are looked up by the signatures NVML documents for them.
     unsafe {
         deps::open_library(Dep::Nvml, None, |library| {
             let init = *library.get::<unsafe extern "C" fn() -> c_int>(b"nvmlInit_v2\0")?;
@@ -77,7 +77,7 @@ fn load() -> Option<Nvml> {
             let memory = *library.get::<unsafe extern "C" fn(Device, *mut Memory) -> c_int>(
                 b"nvmlDeviceGetMemoryInfo\0",
             )?;
-            // Initialised once, here, and never shut down: the library outlives the shell's interest in it, and `nvmlShutdown` on a process that is exiting anyway buys nothing.
+            // Initialized once, here, and never shut down: the library outlives the shell's interest in it, and `nvmlShutdown` on a process that is exiting anyway buys nothing.
             if init() != NVML_SUCCESS {
                 return Err(libloading::Error::DlOpenUnknown);
             }

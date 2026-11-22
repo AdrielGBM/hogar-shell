@@ -1,6 +1,6 @@
 //! What a binding in the layout drives: the type an instance's option takes as an expression, and how an evaluated value is written back as that option.
 //!
-//! **Targets.** A binding's path is an option its module declares (`config::fields`, through `ModuleDescriptor::option_fields`), `accent`, or one of the instance's own style keys (`style.fill`, `style.opacity`, `style.border.color`). An option takes the type its control does — a bool, a number, a text, a list of one of those; one of a fixed set of words is a text, checked against the set when it is written. `accent` takes a colour and paints the instance itself, rather than naming one of the theme's accents as the written option does; a style key paints the instance's box the way its `style` does.
+//! **Targets.** A binding's path is an option its module declares (`config::fields`, through `ModuleDescriptor::option_fields`), `accent`, or one of the instance's own style keys (`style.fill`, `style.opacity`, `style.border.color`). An option takes the type its control does — a bool, a number, a text, a list of one of those; one of a fixed set of words is a text, checked against the set when it is written. `accent` takes a color and paints the instance itself, rather than naming one of the theme's accents as the written option does; a style key paints the instance's box the way its `style` does.
 //!
 //! **Writing.** A value is written in the control's own spelling — a whole number for an integer, a word for one of a set — and then checked as a written value would be, so a binding can never put an option somewhere `layout set` could not.
 
@@ -10,13 +10,13 @@ use telar::Color;
 use telar_expression::{Type, Value};
 use util::report::Message;
 
-/// The path that binds the colour an instance is painted with.
+/// The path that binds the color an instance is painted with.
 pub const ACCENT: &str = "accent";
 
 /// What one binding drives.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Target {
-    /// The colour the instance is painted with, in place of the accent its options name.
+    /// The color the instance is painted with, in place of the accent its options name.
     Accent,
     /// A key of the instance's own `style`.
     Style(StyleBinding),
@@ -66,7 +66,7 @@ impl Target {
         match (self, value) {
             (Target::Accent, Value::Color(color)) => Ok(Written::Accent(*color)),
             (Target::Accent, other) => Err(util::message!(
-                "finding.accent_takes_colour",
+                "finding.accent_takes_color",
                 found = Message::type_name(&other.type_of())
             )),
             (Target::Style(StyleBinding::Fill), Value::Color(color)) => Ok(Written::Fill(*color)),
@@ -97,7 +97,7 @@ fn type_of(control: &Control) -> Result<Type, Message> {
     Ok(match control {
         Control::Bool => Type::Bool,
         Control::Number(_) => Type::Number,
-        Control::Text | Control::Enum(_) | Control::Colour => Type::Text,
+        Control::Text | Control::Enum(_) | Control::Color => Type::Text,
         Control::List(element) => Type::list(type_of(element)?),
         Control::Map(_) | Control::Table(_) => {
             return Err(util::message!("finding.gives_no_table"));
@@ -118,7 +118,7 @@ fn option_value(control: &Control, value: &Value) -> Result<toml::Value, Message
             toml::Value::Integer(n.round() as i64)
         }
         (Control::Number(_), Value::Number(n)) => toml::Value::Float(*n),
-        (Control::Text | Control::Enum(_) | Control::Colour, Value::Text(text)) => {
+        (Control::Text | Control::Enum(_) | Control::Color, Value::Text(text)) => {
             toml::Value::String(text.to_string())
         }
         (Control::List(element), Value::List(items)) => toml::Value::Array(
@@ -168,7 +168,7 @@ mod tests {
     }
 
     #[test]
-    fn an_option_takes_the_type_its_control_does_and_accent_takes_a_colour() {
+    fn an_option_takes_the_type_its_control_does_and_accent_takes_a_color() {
         let fields = clock();
         let ty = |path: &str| Target::of(&fields, path).map(|target| target.ty());
         assert_eq!(ty("show_date"), Ok(Type::Bool));
@@ -201,7 +201,7 @@ mod tests {
         assert_eq!(ty("style.opacity"), Ok(Type::Number));
         assert!(
             ty("style.radius").is_err(),
-            "only a colour or a number binds"
+            "only a color or a number binds"
         );
 
         let red = Color::from_hex("#ff0000").unwrap();

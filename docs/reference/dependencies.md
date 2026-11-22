@@ -30,7 +30,7 @@ table *for this machine*, and `hogar-shell deps missing` narrows it to what is a
 | `wlr-screencopy` | Wayland protocol — `zwlr_screencopy_manager_v1` | the same captures on a compositor too old for ext-image-copy-capture | nothing, as long as the compositor implements ext-image-copy-capture |
 | `pw-dump` | program `pw-dump` | the audio graph: devices, streams, levels and mutes | every audio module stays empty — volume, mic, the mixer and the per-application sliders |
 | `wpctl` | program `wpctl` | changing a volume or a mute | audio can be read but not adjusted |
-| `libpipewire` | library `libpipewire-0.3.so.0`, loaded at runtime | capturing what the speakers are playing, for the visualiser | the visualiser bars stay silent |
+| `libpipewire` | library `libpipewire-0.3.so.0`, loaded at runtime | capturing what the speakers are playing, for the visualizer | the visualizer bars stay silent |
 | `networkmanager` | system bus name `org.freedesktop.NetworkManager` | the network state, the Wi-Fi list and the VPN connections | the network module reports no connection and the VPN list is empty |
 | `bluez` | system bus name `org.bluez` | Bluetooth adapters and devices | the Bluetooth module is hidden entirely |
 | `upower` | system bus name `org.freedesktop.UPower` | battery charge, health and time remaining | the battery falls back to sysfs, and is hidden if that is absent too |
@@ -40,11 +40,11 @@ table *for this machine*, and `hogar-shell deps missing` narrows it to what is a
 | `backlight` | kernel interface `/sys/class/backlight` | the internal panel's brightness | internal brightness is unavailable; external monitors still work through ddcutil |
 | `ddcutil` | program `ddcutil` | the brightness of external monitors, over DDC/CI | only internal panels are dimmable |
 | `leds` | kernel interface `/sys/class/leds` | keyboard backlight and the state of the lock keys | no keyboard backlight control |
-| `drm` | kernel interface `/sys/class/drm` | GPU utilisation and VRAM on AMD and Intel, straight from the kernel | GPU fields read unknown on an AMD or Intel card; an NVIDIA one answers through NVML instead |
-| `libnvidia-ml` | library `libnvidia-ml.so.1`, loaded at runtime | utilisation, temperature and VRAM on an NVIDIA card, which publishes none of it to the kernel | an NVIDIA GPU reports its name and nothing else |
+| `drm` | kernel interface `/sys/class/drm` | GPU utilization and VRAM on AMD and Intel, straight from the kernel | GPU fields read unknown on an AMD or Intel card; an NVIDIA one answers through NVML instead |
+| `libnvidia-ml` | library `libnvidia-ml.so.1`, loaded at runtime | utilization, temperature and VRAM on an NVIDIA card, which publishes none of it to the kernel | an NVIDIA GPU reports its name and nothing else |
 | `wf-recorder` | program `wf-recorder` | screen recording, encoded on the CPU | nothing, if gpu-screen-recorder is installed instead |
 | `gpu-screen-recorder` | program `gpu-screen-recorder` | screen recording encoded on the GPU, and the only backend that can pause | recording still works through wf-recorder, but cannot be paused |
-| `gamemode` | session bus name `com.feralinteractive.GameMode` | the game-mode toggle | the toggle is greyed out |
+| `gamemode` | session bus name `com.feralinteractive.GameMode` | the game-mode toggle | the toggle is grayed out |
 | `fprintd` | system bus name `net.reactivated.Fprint` | unlocking with a fingerprint | the lock screen takes a password only |
 | `xdg-desktop-portal` | session bus name `org.freedesktop.portal.Desktop` | registering the shell's actions as global shortcuts, and reading the desktop's reduced-motion setting | bind the IPC commands in the compositor's own config instead, and set `[animation] reduced` to reduce motion |
 | `qalc` | program `qalc` | currencies, constants and dates in the launcher's `=` mode | a built-in evaluator handles the ordinary arithmetic |

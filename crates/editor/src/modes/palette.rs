@@ -274,7 +274,7 @@ fn komponents(layer: LayerKind, query: &str) -> Vec<Line> {
     let library = crate::written::known();
     let offered = crate::komponent::offered(
         &library,
-        &surfaces::catalogue::Descriptors::installed(),
+        &surfaces::catalog::Descriptors::installed(),
         layer,
         layer != LayerKind::Top,
     );

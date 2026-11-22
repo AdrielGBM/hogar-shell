@@ -5,8 +5,8 @@ mod tests {
     use std::sync::Arc;
 
     use telar::{
-        AvailableSpace, ComponentList, Container, DrawCommand, LayoutStyle, Text, box_item,
-        compute_layout, use_theme, LayoutItem,
+        AvailableSpace, ComponentList, Container, DrawCommand, LayoutItem, LayoutStyle, Text,
+        box_item, compute_layout, use_theme,
     };
 
     use config::Config;

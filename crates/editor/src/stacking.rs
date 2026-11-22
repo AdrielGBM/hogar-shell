@@ -204,7 +204,7 @@ fn areas(
     }
 }
 
-/// "Order ▸" for what `node` names, where it is drawn over or under anything: a row for each way, those it cannot go any further greyed.
+/// "Order ▸" for what `node` names, where it is drawn over or under anything: a row for each way, those it cannot go any further grayed.
 pub(crate) fn menu(node: &Node) -> Option<MenuEntry> {
     let desktop = reconcile::desktop_now(node.output.as_deref())?;
     let (_, at, len) = Stack::of(&desktop, node)?;

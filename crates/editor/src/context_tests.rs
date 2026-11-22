@@ -327,7 +327,7 @@ mod tests {
         )
     }
 
-    fn centre(rect: Rect) -> (f32, f32) {
+    fn middle_of(rect: Rect) -> (f32, f32) {
         (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
     }
 
@@ -481,7 +481,7 @@ mod tests {
                 let own = telar::owner_scope();
                 let mut tree = built(&area, Audience::Owner);
                 let chip = rects::rect(&clock()).expect("the clock chip is registered");
-                click(&mut tree, centre(chip), PointerButton::Secondary);
+                click(&mut tree, middle_of(chip), PointerButton::Secondary);
                 assert!(
                     transient::is_open(context::ID),
                     "{edge:?} {mode:?}: the clock's menu opened"
@@ -687,7 +687,7 @@ mod tests {
 
         let mut top_as_lock = built(&resolved(LayerKind::Top, "bar-top"), Audience::Anyone);
         let chip = rects::rect(&clock()).expect("the chip is registered");
-        click(&mut top_as_lock, centre(chip), PointerButton::Secondary);
+        click(&mut top_as_lock, middle_of(chip), PointerButton::Secondary);
         assert!(
             !transient::is_open(context::ID),
             "nothing built for anyone offers one"
@@ -862,7 +862,7 @@ mod tests {
             .groups
             .into_iter()
             .find(|group| group.id.as_str() == "center")
-            .expect("the centre group is drawn")
+            .expect("the center group is drawn")
     }
 
     /// Through the pointer, a secondary press on a chip offers to save its group as a komponent; the card takes a name and which values become parameters, and Save writes the komponent and makes the group draw it, as one undo entry. The komponent's child's menu then offers its parameters — rows in its area's popover — and Detach, which draws it as plain instances again, as one undo entry too.
@@ -881,7 +881,7 @@ mod tests {
         let window = Window::new();
         let mut bar_tree = built(&resolved(LayerKind::Top, "bar-top"), Audience::Owner);
         let chip = rects::rect(&clock()).expect("the clock is laid out");
-        click(&mut bar_tree, centre(chip), PointerButton::Secondary);
+        click(&mut bar_tree, middle_of(chip), PointerButton::Secondary);
         let mut menu = window.menu();
         picked(&mut menu, "Save group as komponent…");
         drop(menu);
@@ -911,7 +911,7 @@ mod tests {
             .into_iter()
             .find(|(text, _)| text == "accent — clock.accent")
             .map(|(_, rect)| rect)
-            .expect("the switch is labelled");
+            .expect("the switch is labeled");
         let switch = (label.x + label.width + 32.0, label.y + label.height / 2.0);
         click(&mut card, switch, PointerButton::Primary);
         let mut card = save_card();
@@ -958,7 +958,7 @@ mod tests {
             &InstanceId::new("bar-top.center/clock"),
         );
         let chip = rects::rect(&used).expect("the komponent's clock is laid out");
-        click(&mut bar_tree, centre(chip), PointerButton::Secondary);
+        click(&mut bar_tree, middle_of(chip), PointerButton::Secondary);
         assert_eq!(
             context::rows(),
             [
@@ -989,7 +989,7 @@ mod tests {
         assert!(shown.iter().any(|text| text == "accent"), "{shown:?}");
         popover::close();
 
-        click(&mut bar_tree, centre(chip), PointerButton::Secondary);
+        click(&mut bar_tree, middle_of(chip), PointerButton::Secondary);
         let mut menu = window.menu();
         picked(&mut menu, "Detach clock-pill");
         drop(menu);
@@ -1172,7 +1172,7 @@ mod tests {
                     .groups
                     .iter_mut()
                     .find(|group| group.id.as_str() == "center")
-                    .expect("the centre group");
+                    .expect("the center group");
                 center.children.clear();
                 center.komponent = Some(layout::KomponentId::new("pill"));
             },
@@ -1195,7 +1195,7 @@ mod tests {
         let detach = |window: &Window| {
             let mut bar_tree = built(&resolved(LayerKind::Top, "bar-top"), Audience::Owner);
             let chip = rects::rect(&face).expect("the komponent's chip is laid out");
-            click(&mut bar_tree, centre(chip), PointerButton::Secondary);
+            click(&mut bar_tree, middle_of(chip), PointerButton::Secondary);
             let mut menu = window.menu();
             picked(&mut menu, "Detach pill");
         };
@@ -1336,7 +1336,7 @@ mod tests {
         let before = rig.store.borrow().active().clone();
         let mut bar_tree = built(&resolved(LayerKind::Top, "bar-top"), Audience::Owner);
         let chip = rects::rect(&clock()).expect("the clock is laid out");
-        click(&mut bar_tree, centre(chip), PointerButton::Secondary);
+        click(&mut bar_tree, middle_of(chip), PointerButton::Secondary);
         let mut menu = window.menu();
         picked(&mut menu, "Save group as komponent…");
         drop(menu);

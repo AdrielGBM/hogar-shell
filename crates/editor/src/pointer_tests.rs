@@ -55,8 +55,8 @@ mod tests {
     fn rig(test: &str) -> Rig {
         crate::rig::rig_with(test, |layout| {
             let areas = &mut layout.outputs[0].layers.desktop.areas;
-            let centre: Area = areas.pop().expect("the clock's own area");
-            let mut clock = centre.groups.into_iter().next().expect("its group");
+            let center: Area = areas.pop().expect("the clock's own area");
+            let mut clock = center.groups.into_iter().next().expect("its group");
             clock.kind = Some(GroupKind::Cell {
                 col: 0,
                 row: 0,
@@ -409,7 +409,7 @@ mod tests {
             .unwrap_or_else(|| panic!("{expected:?} under the clock: {:?}", screen.texts()));
         assert!(
             tag.y > rect.y + rect.height && (middle(tag).0 - middle(rect).0).abs() < 1.0,
-            "centred under it: {tag:?} {rect:?}"
+            "centered under it: {tag:?} {rect:?}"
         );
 
         assert!(session::select(Selection::Group(

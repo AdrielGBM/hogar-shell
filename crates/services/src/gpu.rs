@@ -1,6 +1,6 @@
 //! The graphics processor: how busy it is, how hot, and how much of its memory is in use.
 //!
-//! Two backends, because the kernel only tells half the story. AMD's `amdgpu` publishes utilisation and VRAM straight into sysfs, so reading it costs four file reads and no process; NVIDIA's driver publishes none of that and answers only NVML, which this shell `dlopen`s rather than paying a `nvidia-smi` fork per reading. Intel sits in between — a temperature from hwmon, and no utilisation counter outside the perf interface — and reports what it has rather than inventing the rest.
+//! Two backends, because the kernel only tells half the story. AMD's `amdgpu` publishes utilization and VRAM straight into sysfs, so reading it costs four file reads and no process; NVIDIA's driver publishes none of that and answers only NVML, which this shell `dlopen`s rather than paying a `nvidia-smi` fork per reading. Intel sits in between — a temperature from hwmon, and no utilization counter outside the perf interface — and reports what it has rather than inventing the rest.
 //!
 //! Which is why every field is an `Option`: a card that cannot answer says so, and a card reads as absent only when there is genuinely no GPU to read.
 
@@ -65,7 +65,7 @@ pub struct Gpu {
     pub vendor: Vendor,
     /// The card's name where the backend knows one (NVML does), else the vendor.
     pub name: String,
-    /// Utilisation 0–100.
+    /// Utilization 0–100.
     pub usage: Option<f32>,
     pub usage_history: History,
     /// Degrees Celsius.
@@ -204,7 +204,7 @@ pub fn read(config: &GpuConfig) -> Option<Gpu> {
         Some(forced) => forced,
         None => card.as_ref().map(|c| c.vendor).unwrap_or_default(),
     };
-    // NVIDIA's card *is* in sysfs, and reading it there yields nothing but a directory: the driver publishes no utilisation, no temperature and no memory outside its own tool.
+    // NVIDIA's card *is* in sysfs, and reading it there yields nothing but a directory: the driver publishes no utilization, no temperature and no memory outside its own tool.
     if vendor == Vendor::Nvidia {
         return read_nvidia();
     }

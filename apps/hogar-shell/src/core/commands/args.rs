@@ -295,7 +295,7 @@ pub(crate) fn refresh_scheme() {
     config::scheme::refresh_current();
 }
 
-/// The palette as one `name<TAB>#rrggbb` row per token, which is what a script recolouring something else needs.
+/// The palette as one `name<TAB>#rrggbb` row per token, which is what a script recoloring something else needs.
 pub(crate) fn palette_rows(theme: &config::theme::NordTheme) -> String {
     config::theme::THEME_TOKENS
         .iter()

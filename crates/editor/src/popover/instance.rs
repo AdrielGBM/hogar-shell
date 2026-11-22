@@ -1,6 +1,6 @@
 //! An instance's inspector, generated from what its module declares it takes: one row per option, its control chosen by the option's type and its help the option's doc comment.
 //!
-//! A toggle for a switch, the options side by side for an enum with a few of them and a dropdown for more, a scrub for a number (with − and + for a short run of whole ones), the accents for a colour, a field for text, and a list, a table of names or a table of options as rows of their own under a heading that folds them away.
+//! A toggle for a switch, the options side by side for an enum with a few of them and a dropdown for more, a scrub for a number (with − and + for a short run of whole ones), the accents for a color, a field for text, and a list, a table of names or a table of options as rows of their own under a heading that folds them away.
 
 use std::rc::Rc;
 
@@ -252,14 +252,14 @@ fn scalar(
             });
             rows::number(label, help, value, range_of(number))
         }
-        Control::Colour => {
+        Control::Color => {
             let value = text_of(draft, path, shown);
-            rows::colour(
+            rows::color(
                 label,
                 help,
                 value,
                 Rc::from(config::theme::ACCENTS),
-                Rc::new(ui::form::swatch_row::is_colour),
+                Rc::new(ui::form::swatch_row::is_color),
             )
         }
         Control::Unknown(declared) => {
@@ -524,7 +524,7 @@ fn blank(control: &Control) -> Value {
             Value::Integer(number.min.unwrap_or(0.0) as i64)
         }
         Control::Number(number) => Value::Float(number.min.unwrap_or(0.0)),
-        Control::Colour | Control::Text | Control::Unknown(_) => Value::String(String::new()),
+        Control::Color | Control::Text | Control::Unknown(_) => Value::String(String::new()),
         Control::List(_) => Value::Array(Vec::new()),
         Control::Map(_) => Value::Table(toml::Table::new()),
         Control::Table(fields) => {

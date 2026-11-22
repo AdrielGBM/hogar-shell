@@ -206,7 +206,7 @@ impl<T: Clone + Send + 'static> Service<T> {
     ///
     /// **[`current`](Self::current) starts the producer and reads in the same breath**, which is right for a UI handler — it either has a reading to step from or has nothing to draw — and wrong for a caller that is itself the reason the service started. An IPC `volume get` on a shell whose bar carries no volume chip asked a listener that had not had a turn yet, got `None`, and answered "no audio sink available" about a machine with one; `volume up` did nothing at all and said it had.
     ///
-    /// Polled rather than signalled because the wait only ever happens once, on the first read of a service nothing had subscribed to, and a condvar per broadcast is a lot of machinery for that.
+    /// Polled rather than signaled because the wait only ever happens once, on the first read of a service nothing had subscribed to, and a condvar per broadcast is a lot of machinery for that.
     pub fn awaited(&'static self, patience: Duration) -> Option<T> {
         let service = self.started();
         let deadline = Instant::now() + patience;

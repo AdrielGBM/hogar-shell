@@ -848,7 +848,7 @@ pub(crate) struct Scaling {
     viewporter: WpViewporter,
 }
 
-/// What the shell can ask about this compositor before it commits to a feature, and what the compositor says about the session. Read from any thread that has gone through the driver, so a UI handler can grey out "lock" rather than fail on the attempt.
+/// What the shell can ask about this compositor before it commits to a feature, and what the compositor says about the session. Read from any thread that has gone through the driver, so a UI handler can gray out "lock" rather than fail on the attempt.
 #[derive(Clone, Copy, Default)]
 pub(crate) struct DriverFacts {
     pub(crate) lock_supported: bool,
@@ -1416,7 +1416,7 @@ fn merge_timeout(a: Option<Duration>, b: Option<Duration>) -> Option<Duration> {
     }
 }
 
-/// Maps a reservation strip with a fully transparent buffer so the compositor honours the exclusive zone the strip was created to hold, and re-commits only when the strip's size moved.
+/// Maps a reservation strip with a fully transparent buffer so the compositor honors the exclusive zone the strip was created to hold, and re-commits only when the strip's size moved.
 ///
 /// A strip paints nothing, and the only reason it needs a buffer is that **an unmapped layer surface reserves nothing and a `wl_surface` with no buffer is never mapped**. `wp-single-pixel-buffer-v1` is the route that says exactly that and no more; the shm route below it is what a compositor missing either half of the pair still maps a strip with, which is a fallback rather than dead code.
 fn commit_reservation(
@@ -1445,7 +1445,7 @@ fn commit_single_pixel_reservation(
         return;
     }
     if entry.reservation.is_none() {
-        // The protocol's values are premultiplied, so every channel of an invisible pixel has to be zero — a colour above zero at zero alpha is not a premultiplied pixel at all.
+        // The protocol's values are premultiplied, so every channel of an invisible pixel has to be zero — a color above zero at zero alpha is not a premultiplied pixel at all.
         let buffer = manager.create_u32_rgba_buffer(0, 0, 0, 0, qh, ());
         let surface = entry.shell.wl_surface();
         surface.attach(Some(&buffer), 0, 0);

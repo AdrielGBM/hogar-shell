@@ -103,12 +103,12 @@ that takes the key:
 | a group | `parameters.<name>`, `unset parameters.<name>` | what a [komponent](../features/customization/bundles.md#komponents) parameter reads |
 
 An expression is checked the way the editor checks it, so a typo is refused with a caret under it rather than written.
-Any other value is refused where `layout check` would report it at that key — a colour that is neither `#rrggbb`,
+Any other value is refused where `layout check` would report it at that key — a color that is neither `#rrggbb`,
 `#rrggbbaa` nor a theme token, a `weight` in a group that is not a `row` or a `column`, an arrangement a bar's zone
 does not take — and so is anything that would make a locked screen fall back to the minimal lock, as the lock's edit mode refuses it. An
 action is checked as the editor's Actions rows check it, in the same order: the lock layer and the pictures behind
 the desktop take none, the gesture has to be one of those above, and each line has to be a command the shell has
-and never `layout trust`. A colour is written lowercased, as the editor's colour rows write it.
+and never `layout trust`. A color is written lowercased, as the editor's color rows write it.
 `unset` is written where it takes back what every screen draws; where a level it cannot be laid over still writes
 the key, it is refused naming that level.
 
@@ -162,7 +162,7 @@ A variable is a typed value that layouts and rules read as `$name`. It is kept a
 changes every binding that reads it at once, with no reload.
 
 ```sh
-hogar-shell var set accent_override '#ff8800' --type colour  # the first set fixes the type
+hogar-shell var set accent_override '#ff8800' --type color  # the first set fixes the type
 hogar-shell var set accent_override '#88c0d0'                # later sets are read as that type
 hogar-shell var get accent_override
 hogar-shell var list                                         # name, type and value, tab-separated
@@ -175,7 +175,7 @@ has is refused: `var remove` it first to change its type. The value is the rest 
 its spacing.
 
 A name is letters, digits and `_`, and does not start with a digit, which is what `$name` can spell. A number has to
-be finite, a colour is written `#rrggbb`, and a list cannot hold a list. In an expression an `image` is a text (a path)
+be finite, a color is written `#rrggbb`, and a list cannot hold a list. In an expression an `image` is a text (a path)
 and a `font` is a text (a family), so they compare and join like any other.
 
 `var set` writes one, from a script, a rule's `run` or a layout's [actions](../features/customization/data-and-rules.md#actions), and so does a
@@ -331,7 +331,7 @@ owns it:
 | --- | --- |
 | `started` | the shell has finished starting |
 | `wallpaper_changed` | a wallpaper was set or cleared, and the picture actually changed |
-| `colors_changed` | the colours the shell paints with changed — an edited theme, a switch of palette, or a wallpaper-derived palette once its `[theme.export]` files are on disk |
+| `colors_changed` | the colors the shell paints with changed — an edited theme, a switch of palette, or a wallpaper-derived palette once its `[theme.export]` files are on disk |
 | `theme_mode_changed` | the palette switched between dark and light |
 | `session_locked`, `session_unlocked` | a lock **this shell** took was confirmed by the compositor, or ended; another locker's lock raises neither |
 | `logging_out`, `rebooting`, `shutting_down` | just before the session action is asked of logind, which [waits for the rules they trigger](#rules) |

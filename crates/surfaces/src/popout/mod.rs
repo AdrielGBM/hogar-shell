@@ -21,7 +21,7 @@ thread_local! {
 
 struct Popout {
     target: Option<String>,
-    /// Bumped on every hover transition, on the chip and on the card alike. A delay that fires after the pointer has moved on reads a generation that no longer matches and does nothing — cheaper and more reliable than cancelling a timer, and it is the whole of the arbitration: entering the card voids the close the chip scheduled on the way out, without either side tracking where the pointer is.
+    /// Bumped on every hover transition, on the chip and on the card alike. A delay that fires after the pointer has moved on reads a generation that no longer matches and does nothing — cheaper and more reliable than canceling a timer, and it is the whole of the arbitration: entering the card voids the close the chip scheduled on the way out, without either side tracking where the pointer is.
     generation: u64,
 }
 
@@ -55,7 +55,7 @@ pub fn close() {
     transient::close(ID);
 }
 
-/// Both directions are scheduled rather than acted on: an instant open would fire on a bar the pointer is only crossing, and an instant close while it crosses towards the card. The card is the hovered chip's instance's, sized by its options.
+/// Both directions are scheduled rather than acted on: an instant open would fire on a bar the pointer is only crossing, and an instant close while it crosses toward the card. The card is the hovered chip's instance's, sized by its options.
 pub fn hover(instance: &Instance, place: Place, entered: bool) {
     let config = config::config_for(place.output().as_deref());
     if !config.popouts.enabled {
@@ -186,7 +186,7 @@ mod tests {
         );
         assert!(
             config.popouts.close_after().as_millis() >= 60,
-            "an instant close would fire while the pointer crosses towards the card"
+            "an instant close would fire while the pointer crosses toward the card"
         );
     }
 

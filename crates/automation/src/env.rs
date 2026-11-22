@@ -91,7 +91,7 @@ pub enum ReferenceKind {
     Source,
     /// A module's reading.
     Field,
-    /// One of the colours the shell paints with.
+    /// One of the colors the shell paints with.
     Theme,
     Var,
     Event,
@@ -125,7 +125,7 @@ impl Target<'_> {
 }
 
 impl Environment {
-    /// The module readings `services`, the theme's colours and the layout's own `user` sources, for the signed-in user, with the shell's functions.
+    /// The module readings `services`, the theme's colors and the layout's own `user` sources, for the signed-in user, with the shell's functions.
     pub fn new(
         services: impl IntoIterator<Item = &'static SourceDef>,
         user: impl Into<Arc<UserSources>>,
@@ -431,7 +431,7 @@ fn declared(name: &str) -> bool {
     vars::declared(name).is_some()
 }
 
-/// A failure of a name as `telar-expression` carries it: the entry of this crate's catalogue that says it, which [`describe`] reads back.
+/// A failure of a name as `telar-expression` carries it: the entry of this crate's catalog that says it, which [`describe`] reads back.
 fn refusal(message: Message) -> HostError {
     message.host_error()
 }
@@ -936,7 +936,7 @@ mod tests {
     }
 
     #[test]
-    fn a_bound_colour_changes_when_var_set_runs_with_no_reload() {
+    fn a_bound_color_changes_when_var_set_runs_with_no_reload() {
         vars::set_text(
             "env_test_tint",
             "#112233",
@@ -1144,7 +1144,7 @@ mod tests {
 
     /// `$theme.*` is a public reading every expression may name, on the lock screen too, so an accent can be mixed from the theme's own.
     #[test]
-    fn the_theme_s_colours_are_a_reading_anyone_may_see() {
+    fn the_theme_s_colors_are_a_reading_anyone_may_see() {
         let _scope = telar::owner_scope();
         let theme = config::theme::NordTheme::default();
         for env in [
@@ -1328,7 +1328,7 @@ mod tests {
         assert_eq!(
             error.message(),
             said.english(),
-            "the language's own English is the catalogue's"
+            "the language's own English is the catalog's"
         );
         let typed = env.compile("$probe.level + 'a'").unwrap_err().into_first();
         assert_eq!(

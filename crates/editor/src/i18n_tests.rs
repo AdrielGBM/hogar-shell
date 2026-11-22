@@ -1,4 +1,4 @@
-//! That the editor's catalogue resolves, that switching the locale changes what it answers, and that it holds exactly the messages the editor asks for, in every language.
+//! That the editor's catalog resolves, that switching the locale changes what it answers, and that it holds exactly the messages the editor asks for, in every language.
 
 #[cfg(test)]
 mod tests {
@@ -50,9 +50,9 @@ mod tests {
         }
     }
 
-    /// Every message is in every language, and every one is asked for by name — but an action's, which is asked for by the action's id ([`crate::context::action_label`]): a message nothing reads is a label left behind by a row that went. The messages are the catalogue as telar bakes it, where a plural (`one`, `other`, … under one key) is one message asked for by that key, its categories each language's own.
+    /// Every message is in every language, and every one is asked for by name — but an action's, which is asked for by the action's id ([`crate::context::action_label`]): a message nothing reads is a label left behind by a row that went. The messages are the catalog as telar bakes it, where a plural (`one`, `other`, … under one key) is one message asked for by that key, its categories each language's own.
     #[test]
-    fn the_catalogue_holds_what_the_editor_asks_for_in_every_language() {
+    fn the_catalog_holds_what_the_editor_asks_for_in_every_language() {
         let catalog = &crate::__rsx_i18n::CATALOG;
         let untranslated: Vec<(&str, &telar::LocaleTag)> = catalog
             .entries

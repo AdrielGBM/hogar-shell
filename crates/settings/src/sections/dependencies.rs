@@ -62,7 +62,7 @@ fn row(status: Status) -> Result<Box<dyn LayoutItem>, LayoutError> {
     )
 }
 
-/// The glyphless mark in front of the name. Deliberately words rather than colour alone: this page is read by someone trying to find out why something does not work, and a colour is not an answer.
+/// The glyphless mark in front of the name. Deliberately words rather than color alone: this page is read by someone trying to find out why something does not work, and a color is not an answer.
 fn mark_for(status: Status) -> &'static str {
     match (status.presence, deps::entry(status.dep).need) {
         (Presence::Present, _) => "ok",

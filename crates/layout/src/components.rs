@@ -16,7 +16,7 @@ use crate::ops::{
     LayoutOp, Site, apply_all, areas_at, free_id, reowned, sites, taken_instance_ids,
 };
 use crate::resolve::{ActiveWorkspace, KomponentUse, ResolvedGroup, resolve};
-use crate::validate::{Catalogue, Mistake, lock_problems, parameter_errors};
+use crate::validate::{Catalog, Mistake, lock_problems, parameter_errors};
 
 /// The komponents `layout` uses, written at any level of it or of a layout it extends: what has to travel with it for it to draw as it does.
 pub fn komponents_of(layout: &Layout, library: &Library) -> BTreeSet<KomponentId> {
@@ -38,13 +38,13 @@ pub struct Candidate {
     /// The option's key, or the path a binding drives it by (`style.fill` for a style key).
     pub key: String,
     pub ty: Type,
-    /// The value as an expression of `ty`: the option's value spelt as one, or the binding's own.
+    /// The value as an expression of `ty`: the option's value spelled as one, or the binding's own.
     pub default: Expr,
     /// Whether it is a binding rather than an option.
     pub bound: bool,
 }
 
-/// What of `group` a save can turn into parameters: each binding, and each option or bindable style key (`style.fill`, `style.opacity`, `style.border.color`) whose value an expression can spell as the type a binding of that key would give — what `binding_type` answers for a module and a key. A style colour named by a theme token is spelled as the reading of that token, `$theme.<token>`.
+/// What of `group` a save can turn into parameters: each binding, and each option or bindable style key (`style.fill`, `style.opacity`, `style.border.color`) whose value an expression can spell as the type a binding of that key would give — what `binding_type` answers for a module and a key. A style color named by a theme token is spelled as the reading of that token, `$theme.<token>`.
 pub fn candidates(
     group: &ResolvedGroup,
     binding_type: &dyn Fn(&str, &str) -> Option<Type>,
@@ -153,7 +153,7 @@ fn spelled(value: &toml::Value, ty: &Type) -> Option<String> {
     })
 }
 
-/// A style colour written as a theme token, as the expression that reads the same colour from the palette being painted.
+/// A style color written as a theme token, as the expression that reads the same color from the palette being painted.
 fn theme_token(value: &toml::Value, ty: &Type) -> Option<String> {
     let toml::Value::String(token) = value else {
         return None;
@@ -378,7 +378,7 @@ impl UseError {
 /// The komponent `id` as a group that draws it with `parameters` set may use it on `layer`, `in_cell` where the group is a grid cell: what the library holds under that name, with every parameter declared and given an expression of its type, no `repeat` in a cell, nothing but `pages` in a zone, and on the lock layer nothing that answers the pointer or does an action. It is what [`validate_komponents`] reports for the same use once written.
 pub fn check_use<'a>(
     library: &'a Library,
-    catalogue: &dyn Catalogue,
+    catalog: &dyn Catalog,
     (id, parameters): (&KomponentId, &BTreeMap<String, Expr>),
     layer: LayerKind,
     in_cell: bool,
@@ -398,7 +398,7 @@ pub fn check_use<'a>(
     let on_lock = layer == LayerKind::Lock;
     for (name, expr) in parameters {
         let declared = &komponent.parameters[name];
-        let mistakes = parameter_errors(catalogue, &declared.ty.0, expr, on_lock);
+        let mistakes = parameter_errors(catalog, &declared.ty.0, expr, on_lock);
         if !mistakes.is_empty() {
             return Err(UseError::Parameter {
                 name: name.clone(),
@@ -417,7 +417,7 @@ pub fn check_use<'a>(
         return Err(UseError::ZoneArrange(arrange));
     }
     if on_lock {
-        let refused = lock_problems(id, komponent, catalogue);
+        let refused = lock_problems(id, komponent, catalog);
         if !refused.errors.is_empty() {
             return Err(UseError::Lock(id.clone(), refused));
         }

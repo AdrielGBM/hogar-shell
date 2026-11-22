@@ -38,7 +38,7 @@ Two curve families rather than one, because rsx has two motion models and they a
 .sp
 `duration_scale` multiplies every duration at once, so "make it all a bit quicker" is one number; `enabled = false` collapses every duration to zero, for a user on a remote desktop who wants no motion at all.
 .sp
-`reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without travelling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced\-motion setting, read from the desktop portal; with no portal, motion is as configured here.
+`reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without traveling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced\-motion setting, read from the desktop portal; with no portal, motion is as configured here.
 .TP
 .B autohide_duration_ms
 How long a bar that hides itself takes to slide away or back, before `duration_scale`.
@@ -146,7 +146,7 @@ Default: \fB600\fR
 Unset by default.
 .SS [background.monitors]
 .SS [battery]
-Low\-battery behaviour (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
+Low\-battery behavior (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
 .TP
 .B critical_action
 A `session` action id \(em `suspend`, `hibernate`, `shutdown`; empty runs nothing.
@@ -245,7 +245,7 @@ How opaque that plate is, `0`\(en`1`.
 Default: \fB0.35\fR
 .TP
 .B invert
-Draw the face in the theme's base colour instead of its text colour \(em for a pale wallpaper, where light text disappears.
+Draw the face in the theme's base color instead of its text color \(em for a pale wallpaper, where light text disappears.
 .sp
 Default: \fBfalse\fR
 .TP
@@ -369,14 +369,14 @@ Default: \fB""\fR
 Default: \fB"lucide"\fR
 .TP
 .B mask
-The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recoloured to the bar's ink are never cut.
+The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recolored to the bar's ink are never cut.
 .sp
 Default: \fB"none"\fR
 .TP
 .B provider
 Default: \fB"https://api.iconify.design"\fR
 .SS [idle]
-Idle behaviour (`[idle]`): the timeouts, and what keeps them from firing.
+Idle behavior (`[idle]`): the timeouts, and what keeps them from firing.
 .sp
 `respect_inhibitors` is not a condition the shell evaluates \(em it selects which question is asked of the compositor. `ext\-idle\-notify\-v1` has one request that stays quiet while any client holds an idle inhibitor and another that reports raw input idleness, and the compositor is the only thing that can tell them apart.
 .TP
@@ -394,7 +394,7 @@ Hold every stage while the machine is on mains power.
 Default: \fBfalse\fR
 .TP
 .B respect_inhibitors
-Honour idle inhibitors taken out by other applications.
+Honor idle inhibitors taken out by other applications.
 .sp
 Default: \fBtrue\fR
 .SS [[idle.stages]]
@@ -546,7 +546,7 @@ Look the words up on LRCLIB when there is no local file. Sends the track's tags 
 .sp
 Default: \fBtrue\fR
 .SS [media]
-The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favour when several players are running \(em it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` \(-> `YT Music`) to be worth a config key.
+The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favor when several players are running \(em it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` \(-> `YT Music`) to be worth a config key.
 .TP
 .B marquee
 Scroll a title longer than `max_chars` instead of cutting it. Off by default: a bar that never moves is easier to read past, and a marquee costs a repaint per step for as long as the track is playing.
@@ -577,7 +577,7 @@ Seconds the wheel moves the playhead per notch, when `scroll = "seek"`.
 Default: \fB5\fR
 .TP
 .B visualiser
-Ring the dashboard's cover art with the audio visualiser. Costs an audio capture for as long as the media page is open \(em see `[visualiser]` for what the bars are made of.
+Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open \(em see `[visualiser]` for what the bars are made of.
 .sp
 Default: \fBfalse\fR
 .SS [media.aliases]
@@ -659,7 +659,7 @@ Default: \fBfalse\fR
 .SS [notifications]
 Notification popups: what a card shows and how it behaves. Where the column sits, how wide it is, how many cards it holds and how long each stays are the column's \(em see [`StackConfig`].
 .sp
-The history panel's own behaviour lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
+The history panel's own behavior lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
 .sp
 `sound` is a command run \(em detached, through `sh \-c` \(em each time a notification actually pops. Empty is silent, which is the default: a shell that started making noise on upgrade would be a bug, and the right command is per\-machine (`canberra\-gtk\-play \-i message`, `paplay /usr/share/sounds/...`).
 .TP
@@ -696,7 +696,7 @@ Default: \fB3\fR
 Default: \fBfalse\fR
 .TP
 .B sidebar_size
-How deep the notification centre is across its edge \(em the width of a left or right one, the height of a top or bottom one \(em in px.
+How deep the notification center is across its edge \(em the width of a left or right one, the height of a top or bottom one \(em in px.
 Range: 240 to 1200.
 .sp
 Default: \fB400\fR
@@ -704,7 +704,7 @@ Default: \fB400\fR
 .B sound
 Default: \fB""\fR
 .SS [panels]
-Panel behaviour shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, ... under `[modules.<id>]` or on its instance).
+Panel behavior shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, ... under `[modules.<id>]` or on its instance).
 .sp
 **What is deliberately not here.** The gap a panel keeps from the bar is derived, never set: the bar's own outer gap when it floats, else a default so a hugging bar's panels still breathe. And its opacity is `[theme] opacity`, for every surface at once. Both used to be overridable per\-panel, and neither key bought anything but the chance for a drawer to sit at a distance, or at an opacity, that nothing else on the screen shares.
 .TP
@@ -755,7 +755,7 @@ Default: \fB280\fR
 .SS [recorder]
 Screen recording (`[recorder]`).
 .sp
-`backend` is `auto`, `wf\-recorder` or `gpu\-screen\-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell \(em with no recorder present the controls grey out rather than failing on the press.
+`backend` is `auto`, `wf\-recorder` or `gpu\-screen\-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell \(em with no recorder present the controls gray out rather than failing on the press.
 .TP
 .B audio
 Default: \fBfalse\fR
@@ -841,7 +841,7 @@ Unset by default.
 .SS [screenshot]
 Screenshots (`[screenshot]`).
 .sp
-`backend` names the protocol to capture through: `auto` (the default), `image\-copy\-capture` or `screencopy`. `auto` prefers `ext\-image\-copy\-capture`, the standardised one, and falls back to `wlr\-screencopy` on a compositor too old for it. Naming one means "this route or none" \(em a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
+`backend` names the protocol to capture through: `auto` (the default), `image\-copy\-capture` or `screencopy`. `auto` prefers `ext\-image\-copy\-capture`, the standardized one, and falls back to `wlr\-screencopy` on a compositor too old for it. Naming one means "this route or none" \(em a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
 .sp
 `annotator` is the command a saved capture is handed to, with `{file}` where the path goes (appended when the command does not name it): `satty \-\-filename {file}`, `swappy \-f`. Empty means the capture is simply saved.
 .TP
@@ -884,7 +884,7 @@ Draw the bars as one ring around the screen: each bar fills its strip flat and s
 .sp
 Default: \fBfalse\fR
 .SS [sidebar]
-The notification centre (`[sidebar]`): a full\-height surface that is the home for the notification history and the quick toggles.
+The notification center (`[sidebar]`): a full\-height surface that is the home for the notification history and the quick toggles.
 .sp
 Distinct from the bell drawer, which is a glance: this is where a user goes to *deal with* what has arrived, so it takes the whole edge, scrolls, and hosts the utilities panel's own toggles rather than a second set. How deep it is belongs to the notifications module that opens it (`sidebar_size`).
 .TP
@@ -952,7 +952,7 @@ One of the palette's hues by name (`blue`, `cyan`, `teal`, `red`, `orange`, `yel
 Default: \fB"cyan"\fR
 .TP
 .B fallback
-The palette a `dynamic` theme falls back to before a wallpaper has been quantised \(em on the very first start, or with no wallpaper set at all.
+The palette a `dynamic` theme falls back to before a wallpaper has been quantized \(em on the very first start, or with no wallpaper set at all.
 .sp
 Default: \fB"nord"\fR
 .TP
@@ -972,7 +972,7 @@ How opaque every surface the shell paints is, from `0.2` to `1.0` \(em bars, pan
 Default: \fB1.0\fR
 .TP
 .B variant
-How much colour a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built\-in palettes, which carry their own.
+How much color a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built\-in palettes, which carry their own.
 .sp
 Default: \fB"vibrant"\fR
 .TP
@@ -1139,7 +1139,7 @@ The system tray (`[tray]`).
 .sp
 `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 .sp
-`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses colour to report state \(em a sync client going red \(em so it stays off unless asked for.
+`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state \(em a sync client going red \(em so it stays off unless asked for.
 .TP
 .B background
 Give every icon its own chip background instead of one shared strip.
@@ -1190,9 +1190,9 @@ How often the window info panel re\-captures its preview, in ms. `0` takes one s
 .sp
 Default: \fB1000\fR
 .SS [visualiser]
-The audio visualiser's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it \(em the desktop background, the media card \(em so the analysis is described once and the look belongs to each consumer's own section.
+The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it \(em the desktop background, the media card \(em so the analysis is described once and the look belongs to each consumer's own section.
 .sp
-Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualiser switched on never opens a stream.
+Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 .TP
 .B bars
 How many bands the spectrum is folded into \(em the number of bars every consumer draws.
@@ -1205,17 +1205,17 @@ How far above its recent average the bass has to jump to count as a beat. Around
 Default: \fB1.35\fR
 .TP
 .B floor_db
-How quiet a band has to be to read as nothing, in decibels below full scale. Raise it towards `\-40` to make quiet passages flatter, lower it towards `\-80` to give them more life.
+How quiet a band has to be to read as nothing, in decibels below full scale. Raise it toward `\-40` to make quiet passages flatter, lower it toward `\-80` to give them more life.
 .sp
 Default: \fB\-60.0\fR
 .TP
 .B frame_rate
-Transforms per second. The upper bound on how often a visualiser surface repaints, so it is also the cost.
+Transforms per second. The upper bound on how often a visualizer surface repaints, so it is also the cost.
 .sp
 Default: \fB60\fR
 .TP
 .B gain
-A multiplier applied before the bars are normalised. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
+A multiplier applied before the bars are normalized. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
 .sp
 Default: \fB1.0\fR
 .TP
@@ -1227,7 +1227,7 @@ Default: \fB0.6\fR
 How a row of these bars placed on the desktop is drawn.
 .TP
 .B accent
-Draw the bars in the theme's accent colour rather than its text colour.
+Draw the bars in the theme's accent color rather than its text color.
 .sp
 Default: \fBtrue\fR
 .TP
@@ -1322,7 +1322,7 @@ Default: \fB""\fR
 Default: \fB"none"\fR
 .TP
 .B indicator
-Mark the active workspace with one box that slides between pills instead of recolouring each pill in place. Off restores the older look exactly \(em the pill paints its own accent and nothing moves.
+Mark the active workspace with one box that slides between pills instead of recoloring each pill in place. Off restores the older look exactly \(em the pill paints its own accent and nothing moves.
 .sp
 Default: \fBtrue\fR
 .TP
@@ -1338,7 +1338,7 @@ Default: \fB"{id}"\fR
 Default: \fB4\fR
 .TP
 .B occupied_background
-Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label colour carries occupancy there.
+Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label color carries occupancy there.
 .sp
 Default: \fBtrue\fR
 .TP
@@ -1627,7 +1627,7 @@ How the picture is fitted to the region.
 How a wallpaper changes to the next one.
 .TP
 .B focus
-The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centred on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set.
+The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centered on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set.
 .TP
 .B dim
 How dark the picture goes while an application window covers the screen, from 0 (not at all) to 1 (black). A window covers the screen when the workspace up on it holds one, where the compositor says how many windows a workspace holds, and otherwise when a maximized or fullscreen window is on it. 0 unless set.
@@ -1658,7 +1658,7 @@ How a texture combines with what is behind it.
 .B opacity
 How opaque the paint is, from 0 to 1.
 .SS AreaKind::Dock
-A strip that hugs an edge and sizes itself to its contents, like today's visualiser.
+A strip that hugs an edge and sizes itself to its contents, like today's visualizer.
 .TP
 .B edge
 Which edge of the output the strip hugs.
@@ -1672,7 +1672,7 @@ A rectangle placed by hand.
 A rectangle in fractions of the box it is measured in, so one layout describes every monitor: an area's of its output, a child's of its `free` group. `0,0` is the top left corner and `1,1` the bottom right.
 .TP
 .B anchor
-Where what it holds sits inside `rect`: a corner, the middle of an edge, or the centre.
+Where what it holds sits inside `rect`: a corner, the middle of an edge, or the center.
 .SS AreaKind::Panel
 A box one instance, its `owner`, opens and closes: the panel that instance opens, arranged by the user, beside the owner or, for an owner in a bar, along the bar's whole length. It holds cell groups like a grid and is sized in cells, so a widget fits it exactly. It reserves nothing, so a workspace rule may add one, and the lock layer has none, since it opens nothing. A press on the owner opens it where nothing is bound to the press, and it closes as a drawer does: the owner pressed again, Esc, a press outside it, or any window opening.
 .TP
@@ -1702,7 +1702,7 @@ A rectangle in fractions of the box it is measured in, so one layout describes e
 How an area, a group or a placed instance is painted. Every field is optional: the theme, and the kind of what holds it, answer whatever it leaves out. A key that means nothing on what holds it \(em `backdrop` off an area, `padding` on an instance \(em is reported.
 .TP
 .B fill
-A theme token name or a hex colour, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on \(em below WCAG AA, 4.5:1 \(em is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt.
+A theme token name or a hex color, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on \(em below WCAG AA, 4.5:1 \(em is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt.
 .TP
 .B radius
 How far the corners are rounded, in logical pixels: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]`. A wallpaper region or a texture is cut to it. A bar is rounded by its own `shape.radius`, so one written here on a bar is reported and not drawn.
@@ -1728,7 +1728,7 @@ A line around a box. Either key may be left out.
 How thick the line is, in logical pixels. Left out, it is 1; `0` is no line.
 .TP
 .B color
-A theme token name or a hex colour. Left out, it is the theme's `highlight_low`.
+A theme token name or a hex color. Left out, it is the theme's `highlight_low`.
 .SS Corners
 How far each corner of a box is rounded, in logical pixels, clockwise from the top left.
 .sp
@@ -1753,7 +1753,7 @@ The space between two modules on it.
 How far its corners are rounded: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]` so a bar that meets another at a corner can square that corner alone.
 .TP
 .B fillet
-The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its colour; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input.
+The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its color; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input.
 .SS AutoHide
 A bar that hides itself off its edge and comes back when the pointer reaches the strip it leaves behind.
 .TP
@@ -1783,15 +1783,15 @@ A gradient with its stops in order along `angle`.
 Degrees clockwise from a left\-to\-right sweep.
 .TP
 .B stops
-One colour of a gradient, and where along it that colour sits.
+One color of a gradient, and where along it that color sits.
 .SS GradientStop
-One colour of a gradient, and where along it that colour sits.
+One color of a gradient, and where along it that color sits.
 .TP
 .B at
 Where along the gradient this stop sits, from 0 to 1.
 .TP
 .B color
-A theme token name or a hex colour, the same vocabulary `[theme.colors]` uses.
+A theme token name or a hex color, the same vocabulary `[theme.colors]` uses.
 .SS Tile::NineSlice
 Stretch the middle and keep the corners, for a border or a frame image. The four insets are in the image's own pixels and say where its corners end, which is what the renderer needs and what a slice cannot be drawn without.
 .TP
@@ -1909,7 +1909,7 @@ How big it is drawn: `chip`, `widget_s`, `widget_m`, `widget_l` or `card`. Defau
 Option overrides for this instance alone, over its module's defaults: any key of the module's own section (`[clock]` for a clock), and any of `[modules.<id>]` \(em `accent`, `variant`, `open` and the sizes of what it opens. A key the module does not have is an error.
 .TP
 .B bindings
-Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a colour (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colours, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value.
+Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a color (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colors, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value.
 .TP
 .B style
 How the instance's own box is painted, over what its kind of chip or widget draws. Its `fill`, `opacity` and `border.color` can be bound like an option, as `style.fill`, `style.opacity` and `style.border.color`. Written, it replaces the plate a widget draws itself: a `fill` or `opacity` it leaves out is the theme's `surface` at `[theme] opacity`, and a `radius` `[theme] radius`; a chip keeps what it rests on in its bar's mode until the style names a fill.

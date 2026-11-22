@@ -226,15 +226,15 @@ mod tests {
         let bottom = column(SCREEN, Anchor::Bottom, 400.0, Offset { x: 0.0, y: -60.0 });
         assert_eq!(bottom, Rect::new(760.0, 8.0, 400.0, 1004.0));
 
-        let centre = column(SCREEN, Anchor::Center, 480.0, Offset { x: 0.0, y: 100.0 });
-        assert_eq!(centre.x, 720.0);
+        let center = column(SCREEN, Anchor::Center, 480.0, Offset { x: 0.0, y: 100.0 });
+        assert_eq!(center.x, 720.0);
         assert_eq!(
-            centre.y + centre.height / 2.0,
+            center.y + center.height / 2.0,
             640.0,
             "its middle moved by the offset"
         );
         assert_eq!(
-            centre.y + centre.height,
+            center.y + center.height,
             1072.0,
             "as tall as the gap at the bottom allows"
         );
@@ -252,7 +252,7 @@ mod tests {
         }
     }
 
-    /// A row starts a gap in from the edge it grows from and runs the rest of the way, from the middle it is a run centred on where it is moved to, and an offset moves it without taking it past the screen.
+    /// A row starts a gap in from the edge it grows from and runs the rest of the way, from the middle it is a run centered on where it is moved to, and an offset moves it without taking it past the screen.
     #[test]
     fn a_row_runs_from_its_anchors_side_and_is_kept_inside_the_screen() {
         let left = row(SCREEN, Anchor::BottomLeft, Offset::ZERO);
@@ -278,11 +278,11 @@ mod tests {
             "kept on screen"
         );
 
-        let centre = row(SCREEN, Anchor::Bottom, Offset { x: 100.0, y: 0.0 });
+        let center = row(SCREEN, Anchor::Bottom, Offset { x: 100.0, y: 0.0 });
         assert_eq!(
-            centre.x + centre.width / 2.0,
+            center.x + center.width / 2.0,
             1060.0,
-            "centred on where it was moved"
+            "centered on where it was moved"
         );
         assert_eq!(
             stack(SCREEN, Anchor::Top, 380.0, StackFlow::Row, Offset::ZERO),
@@ -298,13 +298,13 @@ mod tests {
     fn a_pinned_box_stays_inside_what_it_is_pinned_in() {
         let corner = pinned(SCREEN, Anchor::BottomLeft, (600.0, 400.0), Offset::ZERO);
         assert_eq!(corner, Rect::new(8.0, 672.0, 600.0, 400.0));
-        let centred = pinned(
+        let centered = pinned(
             SCREEN,
             Anchor::Center,
             (600.0, 400.0),
             Offset { x: 0.0, y: -40.0 },
         );
-        assert_eq!(centred, Rect::new(660.0, 300.0, 600.0, 400.0));
+        assert_eq!(centered, Rect::new(660.0, 300.0, 600.0, 400.0));
         let past = pinned(
             SCREEN,
             Anchor::BottomLeft,

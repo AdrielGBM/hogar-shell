@@ -1,4 +1,4 @@
-//! Wallpaper regions as tiles of their screen: one split in two, two that share a whole edge joined back into one, and the edges they share moved so that neighbours stay flush — no gap opens and nothing overlaps (TA-5, F-7).
+//! Wallpaper regions as tiles of their screen: one split in two, two that share a whole edge joined back into one, and the edges they share moved so that neighbors stay flush — no gap opens and nothing overlaps (TA-5, F-7).
 //!
 //! **Exact.** Every position these tools choose is snapped to a grid of 1/4096 of the screen, a fraction `f32` holds exactly, so for regions on that grid — the whole screen, and every region these tools make or move — the sums a split and a join make are exact too: joining the two halves of a split gives back the very rectangle that was split, not one a rounding away from it.
 //!
@@ -392,9 +392,9 @@ impl<'a> Plan<'a> {
         let (first, second) = match (at(a), at(b)) {
             (Some(one), Some(other)) if one < other => (&tiles[one], &tiles[other]),
             (Some(one), Some(other)) => (&tiles[other], &tiles[one]),
-            _ => return Err(no_neighbour(a)),
+            _ => return Err(no_neighbor(a)),
         };
-        let whole = join(first.rect, second.rect).ok_or_else(|| no_neighbour(a))?;
+        let whole = join(first.rect, second.rect).ok_or_else(|| no_neighbor(a))?;
         let mut work = self.work();
         placed_at(&mut work, &first.id, whole)?;
         work.remove(self.layer, &second.id)?;
@@ -408,7 +408,7 @@ impl<'a> Plan<'a> {
         direction: Direction,
     ) -> Result<Vec<LayoutOp>, EditError> {
         let tiles = self.tiles(id)?;
-        let other = beside(&tiles, tile(&tiles, id)?, direction).ok_or_else(|| no_neighbour(id))?;
+        let other = beside(&tiles, tile(&tiles, id)?, direction).ok_or_else(|| no_neighbor(id))?;
         self.join(id, &other.id)
     }
 
@@ -447,7 +447,7 @@ impl<'a> Plan<'a> {
         self.step_lines(&tiles, id, &[line], direction)
     }
 
-    /// One key press of a move: both edges of `id` across `direction` shifted one [`STEP`] that way, its neighbours taking up and giving back what it left and took. A region whose edge is the screen's cannot move off it.
+    /// One key press of a move: both edges of `id` across `direction` shifted one [`STEP`] that way, its neighbors taking up and giving back what it left and took. A region whose edge is the screen's cannot move off it.
     pub fn move_step(&self, id: &AreaId, direction: Direction) -> Result<Vec<LayoutOp>, EditError> {
         let tiles = self.tiles(id)?;
         let tile = tile(&tiles, id)?;
@@ -549,9 +549,9 @@ pub fn tiles_of(resolved: &layout::Resolved, layer: LayerKind) -> Vec<Tile> {
         .unwrap_or_default()
 }
 
-fn no_neighbour(id: &AreaId) -> EditError {
+fn no_neighbor(id: &AreaId) -> EditError {
     EditError::refused(util::message!(
-        "editor.region.no_neighbour",
+        "editor.region.no_neighbor",
         name = id.to_string()
     ))
 }

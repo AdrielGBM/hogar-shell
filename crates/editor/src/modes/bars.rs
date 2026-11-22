@@ -606,7 +606,7 @@ fn buttons_of(output: &str, layer: LayerKind) -> Vec<Button> {
     buttons
 }
 
-/// Where a button over the inner side of the bar `node` names sits, centred at `along` on it: just off the bar, towards the middle of the screen, so it covers none of its chips.
+/// Where a button over the inner side of the bar `node` names sits, centered at `along` on it: just off the bar, toward the middle of the screen, so it covers none of its chips.
 fn inner_side(node: &Node, along: impl Fn(Rect) -> f32) -> Option<(f32, f32)> {
     let rect = rects::rect(node)?;
     let at = along(rect);

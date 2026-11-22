@@ -212,4 +212,4 @@ no_command = "`{line}` is not a command this shell has"
 
 [template.showcase]
 title = "Showcase"
-description = "A desktop of weather, media, processor, clock and visualiser widgets, and a full top bar"
+description = "A desktop of weather, media, processor, clock and visualizer widgets, and a full top bar"

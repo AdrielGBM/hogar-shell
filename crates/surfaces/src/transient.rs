@@ -42,7 +42,7 @@ pub enum Place {
     Hanging(Anchor),
     /// The whole window its anchor is drawn in, for content that works on the anchored thing itself as well as beside it: a popover and the handles it puts on the item it customizes.
     Over(Anchor),
-    Centred,
+    Centered,
     /// Pinned to `anchor` of the box `within` names, moved by `offset` and kept inside it: the launcher where a stack says it opens.
     Pinned {
         within: layout::Within,
@@ -1108,7 +1108,7 @@ fn position(place: &Place, content: Box<dyn LayoutItem>, screen: ReadSignal<Scre
             )?
             .with_transform(moved(place.clone())),
         )),
-        Place::Centred => Ok(Box::new(
+        Place::Centered => Ok(Box::new(
             passthrough(LayoutStyle::new(), vec![content])?.styled_by(move || {
                 at(usable())
                     .flex_column()
@@ -1149,12 +1149,12 @@ fn at(rect: Rect) -> LayoutStyle {
         .height(rect.height)
 }
 
-/// A vertical anchor lines up by its top rather than its centre because a transient beside a vertical bar is as tall as its content, and what the eye follows from a chip in a column is the row it is on.
+/// A vertical anchor lines up by its top rather than its center because a transient beside a vertical bar is as tall as its content, and what the eye follows from a chip in a column is the row it is on.
 pub fn beside(anchor: &Anchor, panel: (f32, f32), usable: Rect) -> (f32, f32) {
     beside_chip(anchor.edge, anchor.gap, anchor.rect, panel, usable)
 }
 
-/// Where something `panel` big opened from `owner` on no edge sits: on the side [`hanging`] picks, centred on it, and kept `gap` inside `usable` both ways.
+/// Where something `panel` big opened from `owner` on no edge sits: on the side [`hanging`] picks, centered on it, and kept `gap` inside `usable` both ways.
 pub(crate) fn hung_off(owner: Rect, gap: f32, panel: (f32, f32), usable: Rect) -> (f32, f32) {
     let (width, height) = panel;
     let y = match hanging(owner, usable, height) {
@@ -1392,7 +1392,7 @@ mod tests {
     }
 
     fn spec(id: &str, slot: Slot) -> Spec {
-        Spec::new(id, Place::Centred, content()).slot(slot)
+        Spec::new(id, Place::Centered, content()).slot(slot)
     }
 
     const SCREEN: Rect = Rect {
@@ -1650,7 +1650,7 @@ mod tests {
         let extent = signal(None);
         follow_extent(
             gone,
-            Place::Centred,
+            Place::Centered,
             signal(Screen::default()).read_only(),
             extent,
         );

@@ -153,8 +153,8 @@ pub fn action(label: impl Fn() -> String + 'static, act: impl Fn() + 'static) ->
     )
 }
 
-/// A theme token or a hex colour, typed, picked from the swatches or mixed from its channels.
-pub fn colour(
+/// A theme token or a hex color, typed, picked from the swatches or mixed from its channels.
+pub fn color(
     label: Reactive<String>,
     help: Option<String>,
     value: RwSignal<String>,
@@ -167,7 +167,7 @@ pub fn colour(
             .value(value)
             .tokens(tokens)
             .accepts(accepts)
-            .placeholder(Reactive::of(|| telar::t!("editor.popover.colour_hint")))
+            .placeholder(Reactive::of(|| telar::t!("editor.popover.color_hint")))
             .build(),
     )?;
     explained(label, help, row)
@@ -241,7 +241,7 @@ pub fn heading(said: impl Fn() -> String + 'static) -> Built {
     )?))
 }
 
-/// A row's label: the catalogue's `$key`, in whatever locale is active as it is drawn.
+/// A row's label: the catalog's `$key`, in whatever locale is active as it is drawn.
 macro_rules! label {
     ($key:literal) => {
         ::telar::Reactive::of(|| ::telar::t!($key))

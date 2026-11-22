@@ -32,7 +32,7 @@ pub fn memory() -> Vec<(String, u64)> {
         .collect()
 }
 
-/// CPU time this process has used so far, user and system, every thread included — the UI thread that builds frames and the render threads that rasterise them.
+/// CPU time this process has used so far, user and system, every thread included — the UI thread that builds frames and the render threads that rasterize them.
 pub fn process_cpu_us() -> u64 {
     let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
     // SAFETY: `usage` is a valid, writable `rusage` for the kernel to fill.
@@ -94,7 +94,7 @@ pub fn task_cpu_us(pid: u32) -> Option<u64> {
     };
     from_schedstat().or_else(|| {
         let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
-        // The command name is parenthesised and may itself hold spaces, so fields are counted from its closing parenthesis.
+        // The command name is parenthesized and may itself hold spaces, so fields are counted from its closing parenthesis.
         let fields: Vec<&str> = stat.rsplit_once(')')?.1.split_whitespace().collect();
         let ticks: u64 =
             fields.get(11)?.parse::<u64>().ok()? + fields.get(12)?.parse::<u64>().ok()?;

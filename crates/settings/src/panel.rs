@@ -18,7 +18,7 @@ use util::state::kept;
 /// This application's module id, which is also the id its surface is registered under — the entry its own writes stamp, so the reload each one causes passes the window by (see [`surfaces::transient::stamp`]).
 pub(crate) const MODULE: &str = "settings";
 
-/// The nav pane's width, the gap to the forms beside it, and how wide the search box is. Wide enough for the longest page label in either catalogue without wrapping, which is what stops the nav reflowing as the language changes under it.
+/// The nav pane's width, the gap to the forms beside it, and how wide the search box is. Wide enough for the longest page label in either catalog without wrapping, which is what stops the nav reflowing as the language changes under it.
 const NAV_WIDTH: f32 = 190.0;
 const NAV_GAP: f32 = 24.0;
 const SEARCH_WIDTH: f32 = 220.0;
@@ -181,7 +181,7 @@ fn nav_row(
     theme: NordTheme,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let on_fg = theme.accent.most_readable(&[theme.text, theme.base]);
-    // Read out of the two signals in one place: a row's colour depends on both, and the ink has to match whatever fill the same frame drew.
+    // Read out of the two signals in one place: a row's color depends on both, and the ink has to match whatever fill the same frame drew.
     let ink = {
         let (selected, query) = (selected.read_only(), query);
         move || {

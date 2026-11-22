@@ -65,7 +65,7 @@ fn open_module_panel(module_id: &str, opening: Opening) {
     let module = module_id.to_string();
     let spec = match instance.presentation(&config).open_mode(module_id) {
         OpenMode::Drawer => {
-            let place = place.unwrap_or(Place::Centred);
+            let place = place.unwrap_or(Place::Centered);
             let motion = place.motion();
             Spec::new(
                 module_id,
@@ -78,7 +78,7 @@ fn open_module_panel(module_id: &str, opening: Opening) {
         }
         OpenMode::Float => Spec::new(
             module_id,
-            Place::Centred,
+            Place::Centered,
             Rc::new(move |chrome: &Chrome| float::content(&instance, chrome)),
         )
         .slot(Slot::Standing)

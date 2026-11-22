@@ -104,7 +104,7 @@ module_options! {
     temperature: TemperatureConfig,
     tray: TrayConfig,
     utilities: UtilitiesConfig,
-    visualiser: VisualiserConfig,
+    visualiser: VisualizerConfig,
     weather: WeatherConfig,
     windows: WindowsConfig,
     workspaces: WorkspacesConfig,

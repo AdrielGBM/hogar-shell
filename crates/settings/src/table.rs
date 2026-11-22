@@ -193,7 +193,7 @@ pub(crate) fn toggle_membership(list: RwSignal<Vec<String>>, id: String) -> impl
     }
 }
 
-/// A square icon button that reads as on or off — the row-sized form of [`toggle_row`], which is a labelled row and far too wide to put two of on every application.
+/// A square icon button that reads as on or off — the row-sized form of [`toggle_row`], which is a labeled row and far too wide to put two of on every application.
 pub(crate) fn toggle_pill(
     glyph: &'static str,
     on: bool,

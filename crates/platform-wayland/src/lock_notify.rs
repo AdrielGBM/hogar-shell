@@ -2,7 +2,7 @@
 //!
 //! `ext-session-lock-v1` has no read side. A client learns that the session is locked by locking it, so "is the session locked right now?" is a question a starting shell cannot put to it — on an unlocked session, asking *is* locking. This protocol answers it. `get_lock_notification` sends `locked` at once when the session already is, and `locked` / `unlocked` at every transition after, and its `locked` is specified to correspond to ext-session-lock's own. So one roundtrip settles the current state — a `locked` before the sync means locked, nothing by the sync means unlocked — and the same kind of object keeps it current from then on.
 //!
-//! Hyprland's own protocol, which `wayland-protocols` does not carry, so the XML is vendored beside this file with its BSD licence header intact: `protocols/hyprland-lock-notify-v1.xml` from hyprwm/hyprland-protocols at tag v0.7.0 (`bd153e76f751f150a09328dbdeb5e4fab9d23622`), byte-identical to `5c2317e086324053d97f5e0aa8a5132dfef5e013`, the commit that added it and the last one to touch it.
+//! Hyprland's own protocol, which `wayland-protocols` does not carry, so the XML is vendored beside this file with its BSD license header intact: `protocols/hyprland-lock-notify-v1.xml` from hyprwm/hyprland-protocols at tag v0.7.0 (`bd153e76f751f150a09328dbdeb5e4fab9d23622`), byte-identical to `5c2317e086324053d97f5e0aa8a5132dfef5e013`, the commit that added it and the last one to touch it.
 
 use wayland_client::globals::GlobalList;
 use wayland_client::{Connection, Dispatch, QueueHandle, delegate_noop};

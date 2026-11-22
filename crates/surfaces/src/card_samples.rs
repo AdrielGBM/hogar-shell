@@ -215,7 +215,7 @@ pub fn lane(
 }
 
 /// The sample launcher in the middle of `bounds`, where no stack says it opens.
-pub fn centred_launcher(
+pub fn centered_launcher(
     launcher: Launcher,
     bounds: impl Fn() -> Rect + 'static,
     draw_launcher: impl Fn(&Launcher) -> Built,

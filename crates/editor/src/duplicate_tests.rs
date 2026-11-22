@@ -249,7 +249,7 @@ mod tests {
             .iter()
             .find(|group| group.id.as_str() == "center")
             .cloned()
-            .expect("the centre group");
+            .expect("the center group");
         assert_eq!(ids(&center), vec!["clock", "clock-3"]);
     }
 
@@ -491,8 +491,8 @@ mod tests {
         let rig = rig_with("duplicate-free-zone", |_| {});
         let _owner = owner();
         let _mode = enter(LayerKind::Desktop);
-        let centre = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
-        select(centre.group(&GroupId::new("clock")));
+        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
+        select(center.group(&GroupId::new("clock")));
         assert!(ctrl_d());
         let area = stored(&rig).outputs[0]
             .layers
@@ -576,7 +576,7 @@ mod tests {
             .groups
             .iter()
             .find(|group| group.id.as_str() == "center")
-            .expect("the centre zone");
+            .expect("the center zone");
         assert_eq!(center.children.len(), 2);
         assert_ne!(center.children[0].id, center.children[1].id);
         crate::rig::undoes_to(&rig, &given);

@@ -169,7 +169,7 @@ fn tile(
     let caption = Text::declaring(
         move || {
             if !offered {
-                // Says *why* rather than greying a tile out silently: a Lock that does nothing on press is indistinguishable from a broken shell.
+                // Says *why* rather than graying a tile out silently: a Lock that does nothing on press is indistinguishable from a broken shell.
                 telar::t!("lock.unsupported")
             } else if armed_caption.get() == id {
                 telar::t!("session.confirm")
@@ -179,8 +179,8 @@ fn tile(
         },
         LayoutStyle::new(),
         move |inherited| {
-            let colour = if offered { theme.text } else { theme.muted };
-            theme.text_over(inherited, FontRole::Caption, colour)
+            let color = if offered { theme.text } else { theme.muted };
+            theme.text_over(inherited, FontRole::Caption, color)
         },
     )?;
 

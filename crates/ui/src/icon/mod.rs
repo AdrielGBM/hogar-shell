@@ -27,7 +27,7 @@ pub use picker::icon_picker_overlay;
 
 /// An **application's own** icon at `size`, cut to `[icons] mask`, or `None` when `reference` resolves to nothing.
 ///
-/// Distinct from [`icon_view`], which fetches a themable Iconify glyph and tints it: this renders the app's artwork untinted and at its own colours, which is what a notification card, a window chip and a launcher row all want. Resolution follows the freedesktop icon spec via [`resolve_app_icon`] and is memoized per surface.
+/// Distinct from [`icon_view`], which fetches a themable Iconify glyph and tints it: this renders the app's artwork untinted and at its own colors, which is what a notification card, a window chip and a launcher row all want. Resolution follows the freedesktop icon spec via [`resolve_app_icon`] and is memoized per surface.
 pub fn app_icon_view(
     reference: &str,
     size: f32,
@@ -91,7 +91,7 @@ fn app_icon_masked(
     mask::masked(widget, size, mask).map(Some)
 }
 
-/// Whether `reference` names a symbolic icon: a one-colour glyph drawn to be tinted, which a mask would only clip.
+/// Whether `reference` names a symbolic icon: a one-color glyph drawn to be tinted, which a mask would only clip.
 fn is_symbolic(reference: &str) -> bool {
     let stem = [".svg", ".png"]
         .iter()
@@ -313,7 +313,7 @@ pub(crate) fn icon_state(name: &str) -> AssetState<Arc<SvgData>> {
 
 /// The `[icons]` config to resolve against: the chrome in scope, else the config the shell is running.
 ///
-/// Falling back to `IconsConfig::default()` here would be wrong, not merely imprecise. Something built outside any area has no chrome in scope, so with a customised `[icons]` it would disagree with the bar about the store's config and [`ensure_store`] would tear the store down and rebuild it on every panel open — cancelling every in-flight download in the process.
+/// Falling back to `IconsConfig::default()` here would be wrong, not merely imprecise. Something built outside any area has no chrome in scope, so with a customized `[icons]` it would disagree with the bar about the store's config and [`ensure_store`] would tear the store down and rebuild it on every panel open — canceling every in-flight download in the process.
 fn icons_config() -> config::IconsConfig {
     Chrome::current()
         .map(|chrome| chrome.config.icons.clone())

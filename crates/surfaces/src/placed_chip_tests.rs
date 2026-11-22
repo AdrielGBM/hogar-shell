@@ -252,7 +252,7 @@ mod tests {
             .unwrap_or_else(|| panic!("`{id}` is a chip something opens from"))
     }
 
-    fn centre(rect: Rect) -> (f32, f32) {
+    fn center(rect: Rect) -> (f32, f32) {
         (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
     }
 
@@ -293,7 +293,7 @@ mod tests {
             let (a, b) = (chip_at("a"), chip_at("b"));
             assert!(a.x + a.width < b.x, "two chips side by side: {a:?} {b:?}");
             assert!(
-                claimed(centre(a)) && claimed(centre(b)),
+                claimed(center(a)) && claimed(center(b)),
                 "each chip claims itself"
             );
             let between = ((a.x + a.width + b.x) / 2.0, a.y + a.height / 2.0);
@@ -348,18 +348,18 @@ mod tests {
             instance: InstanceId::new("owner"),
         };
 
-        shown.press(centre(chip_at("bound")));
+        shown.press(center(chip_at("bound")));
         assert_eq!(heard(), ["bound press"]);
         assert!(!transient::is_open("knob"), "and nothing else");
 
-        shown.press(centre(chip_at("owner")));
+        shown.press(center(chip_at("owner")));
         assert!(crate::panel::is_owned_open(&owner), "the panel it owns");
         assert!(!transient::is_open("knob"), "rather than its module's");
         transient::close_all();
         shown.frame();
 
         let plain = chip_at("plain");
-        shown.press(centre(plain));
+        shown.press(center(plain));
         assert!(transient::is_open("knob"), "its module's panel");
         let (rect, edge, output) = hung("knob");
         assert_eq!(rect, plain, "hung off the child that was pressed");
@@ -368,7 +368,7 @@ mod tests {
         transient::close_all();
         shown.frame();
 
-        shown.scroll(centre(plain), 60.0);
+        shown.scroll(center(plain), 60.0);
         assert_eq!(heard(), ["plain turned 60"]);
     }
 
@@ -385,7 +385,7 @@ mod tests {
                 )])],
             );
             let at = chip_at("loose");
-            shown.press(centre(at));
+            shown.press(center(at));
             assert_eq!(
                 hung("knob"),
                 (at, side, Some(SCREEN.to_string())),
@@ -504,7 +504,7 @@ mod tests {
             ],
         );
         let docked = chip_at("in-dock");
-        shown.press(centre(docked));
+        shown.press(center(docked));
         assert_eq!(
             hung("knob"),
             (docked, Edge::Bottom, Some(SCREEN.to_string())),
@@ -514,7 +514,7 @@ mod tests {
         shown.frame();
 
         let barred = chip_at("on-bar");
-        shown.press(centre(barred));
+        shown.press(center(barred));
         assert_eq!(
             hung("knob"),
             (barred, Edge::Left, Some(SCREEN.to_string())),
@@ -552,7 +552,7 @@ mod tests {
                 ],
             );
             for id in ["on-bar", "in-dock", "on-grid"] {
-                shown.press(centre(chip_at(id)));
+                shown.press(center(chip_at(id)));
                 assert_eq!(heard(), [format!("tapped {id}")], "fill {fill:?}");
             }
         }
@@ -568,7 +568,7 @@ mod tests {
                 vec![instance("pressed", "tapper", Representation::Chip)],
             )],
         );
-        shown.press(centre(chip_at("pressed")));
+        shown.press(center(chip_at("pressed")));
         assert_eq!(heard(), ["tapped pressed"]);
     }
 }

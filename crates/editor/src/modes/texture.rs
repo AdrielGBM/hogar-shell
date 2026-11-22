@@ -2,7 +2,7 @@
 //!
 //! **Nine-slice.** Four handles on the texture set where its image is cut, each in the image's own pixels and whole ones, since smooth sampling reads across a cut that falls between pixels. A cut never passes the one opposite it, so what the model writes is what the renderer draws.
 //!
-//! **Gradient.** The gradient's axis is drawn over the texture, from where its first colour starts to where its last one ends. The handle at its end turns it, snapping to 45° while Shift is held; each stop is a handle on the axis, dragged along it and kept between its neighbours, taken off by dragging it away or with Delete, and a click on the axis adds one there. A gradient holds at most eight stops and at least two, and the popover says so when it is at either. Every one of these has a row too: the angle, where the chosen stop sits, its colour from the theme's swatches, and buttons to add and remove a stop.
+//! **Gradient.** The gradient's axis is drawn over the texture, from where its first color starts to where its last one ends. The handle at its end turns it, snapping to 45° while Shift is held; each stop is a handle on the axis, dragged along it and kept between its neighbors, taken off by dragging it away or with Delete, and a click on the axis adds one there. A gradient holds at most eight stops and at least two, and the popover says so when it is at either. Every one of these has a row too: the angle, where the chosen stop sits, its color from the theme's swatches, and buttons to add and remove a stop.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -25,7 +25,7 @@ use crate::written::Written;
 
 use super::gesture;
 
-/// How many colour stops the renderer holds (F-5.9).
+/// How many color stops the renderer holds (F-5.9).
 pub const MOST_STOPS: usize = 8;
 /// How few a gradient can be drawn from.
 pub const FEWEST_STOPS: usize = 2;
@@ -77,7 +77,7 @@ pub fn first_gradient() -> Gradient {
     }
 }
 
-/// `gradient` with a stop at `at` in the colour of the stop nearest it, in its place along the axis, and where it went; refused once the gradient holds [`MOST_STOPS`].
+/// `gradient` with a stop at `at` in the color of the stop nearest it, in its place along the axis, and where it went; refused once the gradient holds [`MOST_STOPS`].
 pub fn with_stop(gradient: &Gradient, at: f32) -> Result<(Gradient, usize), Refusal> {
     if gradient.stops.len() >= MOST_STOPS {
         return Err(Refusal::Most);
@@ -134,10 +134,10 @@ pub fn turned(angle: f32, by: f32) -> f32 {
     (snapped(angle) + by).rem_euclid(360.0)
 }
 
-/// The angle a pointer at `point` asks for, seen from `centre`: degrees clockwise from a left-to-right sweep, as the model measures it, and on a multiple of [`SNAP_DEGREES`] while `snap`.
-pub fn angle_at(centre: (f32, f32), point: (f32, f32), snap: bool) -> f32 {
-    let angle = (point.1 - centre.1)
-        .atan2(point.0 - centre.0)
+/// The angle a pointer at `point` asks for, seen from `center`: degrees clockwise from a left-to-right sweep, as the model measures it, and on a multiple of [`SNAP_DEGREES`] while `snap`.
+pub fn angle_at(center: (f32, f32), point: (f32, f32), snap: bool) -> f32 {
+    let angle = (point.1 - center.1)
+        .atan2(point.0 - center.0)
         .to_degrees()
         .rem_euclid(360.0);
     match snap {
@@ -146,7 +146,7 @@ pub fn angle_at(centre: (f32, f32), point: (f32, f32), snap: bool) -> f32 {
     }
 }
 
-/// The line a gradient is laid along over `rect`: through its centre at `angle`, as long as the box reaches that way — how the renderer sizes it, the way CSS sizes an angled `linear-gradient`.
+/// The line a gradient is laid along over `rect`: through its center at `angle`, as long as the box reaches that way — how the renderer sizes it, the way CSS sizes an angled `linear-gradient`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Axis {
     pub start: (f32, f32),
@@ -159,14 +159,14 @@ impl Axis {
         let (dx, dy) = (theta.cos(), theta.sin());
         let (half_w, half_h) = (rect.width / 2.0, rect.height / 2.0);
         let reach = half_w * dx.abs() + half_h * dy.abs();
-        let centre = (rect.x + half_w, rect.y + half_h);
+        let center = (rect.x + half_w, rect.y + half_h);
         Self {
-            start: (centre.0 - dx * reach, centre.1 - dy * reach),
-            end: (centre.0 + dx * reach, centre.1 + dy * reach),
+            start: (center.0 - dx * reach, center.1 - dy * reach),
+            end: (center.0 + dx * reach, center.1 + dy * reach),
         }
     }
 
-    pub fn centre(&self) -> (f32, f32) {
+    pub fn center(&self) -> (f32, f32) {
         (
             (self.start.0 + self.end.0) / 2.0,
             (self.start.1 + self.end.1) / 2.0,
@@ -412,7 +412,7 @@ pub(crate) fn tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
     follow(gradient, angle, |gradient| gradient.angle);
     let chosen = signal(0usize);
     let stop_at = signal(0.0f32);
-    let stop_colour = signal(String::new());
+    let stop_color = signal(String::new());
     effect(move || {
         let held = gradient.get();
         let at = chosen.get().min(held.stops.len().saturating_sub(1));
@@ -420,8 +420,8 @@ pub(crate) fn tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
             if stop_at.peek() != stop.at {
                 stop_at.set(stop.at);
             }
-            if stop_colour.peek_with(|now| *now != stop.color) {
-                stop_colour.set(stop.color.clone());
+            if stop_color.peek_with(|now| *now != stop.color) {
+                stop_color.set(stop.color.clone());
             }
         }
     });
@@ -434,14 +434,14 @@ pub(crate) fn tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
         }
     });
     effect(move || {
-        let colour = stop_colour.get();
+        let color = stop_color.get();
         let index = chosen.peek();
         let mut now = gradient.peek();
         if let Some(stop) = now.stops.get_mut(index)
-            && stop.color != colour
-            && !colour.is_empty()
+            && stop.color != color
+            && !color.is_empty()
         {
-            stop.color = colour;
+            stop.color = color;
             gradient.set(now);
         }
     });
@@ -457,7 +457,7 @@ pub(crate) fn tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
         angle,
         chosen,
         stop_at,
-        stop_colour,
+        stop_color,
     };
     let paint_row = rows::together(vec![
         rows::choice(
@@ -514,7 +514,7 @@ struct Parts {
     angle: RwSignal<f32>,
     chosen: RwSignal<usize>,
     stop_at: RwSignal<f32>,
-    stop_colour: RwSignal<String>,
+    stop_color: RwSignal<String>,
 }
 
 impl Parts {
@@ -631,12 +631,12 @@ impl Parts {
                 self.stop_at,
                 Range::new(0.0, 1.0, STOP_STEP),
             )?,
-            rows::colour(
-                label!("editor.texture.stop_colour"),
+            rows::color(
+                label!("editor.texture.stop_color"),
                 help("GradientStop", "color"),
-                self.stop_colour,
+                self.stop_color,
                 Rc::from(config::theme::PAINT_TOKENS),
-                Rc::new(ui::form::swatch_row::is_colour),
+                Rc::new(ui::form::swatch_row::is_color),
             )?,
             rows::action(
                 || telar::t!("editor.texture.add_stop"),
@@ -800,16 +800,16 @@ impl Parts {
             vec![Box::new(dot)],
         )?;
         Ok(Box::new(
-            crate::host::centred(target, SIDE, move || Some(placed.axis().point(t)))
+            crate::host::centered(target, SIDE, move || Some(placed.axis().point(t)))
                 .cursor(Cursor::Crosshair)
                 .input_opaque()
                 .on_pointer_move(move |x, y| seen.set((x, y)))
                 .on_press(move || {
                     let axis = parts.axis();
-                    let (centre_x, centre_y) = axis.point(t);
+                    let (center_x, center_y) = axis.point(t);
                     let (x, y) = pointer.get();
                     let (along, _) =
-                        axis.project((centre_x - SIDE / 2.0 + x, centre_y - SIDE / 2.0 + y));
+                        axis.project((center_x - SIDE / 2.0 + x, center_y - SIDE / 2.0 + y));
                     let now = parts.gradient.peek();
                     if let Ok((added, index)) = with_stop(&now, along) {
                         parts.gradient.set(added);
@@ -827,8 +827,8 @@ impl Parts {
             telar_components::HandleProps::props()
                 .value(self.angle)
                 .to_value(Rc::new(move |x: f32, y: f32| {
-                    let centre = reading.axis().centre();
-                    angle_at(centre, (x, y), telar::modifiers().is_shift)
+                    let center = reading.axis().center();
+                    angle_at(center, (x, y), telar::modifiers().is_shift)
                 }))
                 .to_point(Rc::new(move |angle: f32| {
                     Axis::of(placing.texture_rect(), angle).end
@@ -842,7 +842,7 @@ impl Parts {
         )
     }
 
-    /// Stop `index`: dragged along the axis between its neighbours, let go far off it to take it away; the arrows move it and Delete takes it away while it has the focus.
+    /// Stop `index`: dragged along the axis between its neighbors, let go far off it to take it away; the arrows move it and Delete takes it away while it has the focus.
     fn stop_handle(&self, index: usize) -> Result<Box<dyn LayoutItem>, LayoutError> {
         let theme = telar::use_theme::<NordTheme>();
         let (gradient, chosen) = (self.gradient, self.chosen);
@@ -866,7 +866,7 @@ impl Parts {
                 .width(STOP)
                 .height(STOP),
             move |_| {
-                let colour = gradient.with(|held| {
+                let color = gradient.with(|held| {
                     held.stops
                         .get(index)
                         .map(|stop| layout::color_of(&stop.color, &theme))
@@ -877,14 +877,14 @@ impl Parts {
                     false => Color::WHITE,
                 };
                 let fill = match leaving.get() {
-                    true => colour.with_alpha(0.3),
-                    false => colour,
+                    true => color.with_alpha(0.3),
+                    false => color,
                 };
                 RectStyle::filled(fill, STOP / 2.0).with_border(Border::uniform(ring, 2.0))
             },
             Vec::new(),
         )?;
-        let handle = crate::host::centred(face, STOP, move || Some(painted()))
+        let handle = crate::host::centered(face, STOP, move || Some(painted()))
             .control(Role::Slider)
             .cursor(Cursor::Grab)
             .on_press(move || chosen.set(index))

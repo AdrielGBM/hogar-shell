@@ -54,9 +54,9 @@ whether or not the module is placed anywhere.
 | `$workspace` | `active` (its id), `name`, `count` |
 | `$user` | `name`, `avatar` (a path, empty where there is none) |
 | `$spectrum` | `silent` |
-| `$theme` | every token `[theme.colors]` can set, as a colour, plus `fg` (the text) and `bg` (the base) |
+| `$theme` | every token `[theme.colors]` can set, as a color, plus `fg` (the text) and `bg` (the base) |
 
-`$theme` follows the palette, so a binding on it re-colours when a wallpaper-derived palette lands. The expression field's
+`$theme` follows the palette, so a binding on it re-colors when a wallpaper-derived palette lands. The expression field's
 [source browser](popovers.md#the-expression-field) lists every reading with what it reads now.
 
 ### Events
@@ -73,7 +73,7 @@ it at once, with no reload. A variable is written from a script, a [rule](#rules
 
 ```sh
 hogar-shell var set mood calm
-hogar-shell var set accent_override '#ff8800' --type colour
+hogar-shell var set accent_override '#ff8800' --type color
 ```
 
 A name nothing answers to yet is a variable that has not been set: a layout may read it, and it has no value until `var set`
@@ -140,7 +140,7 @@ df("%H:%M", $clock.now) + " · " + $weather.condition
 The language is a companion to the `telar` UI framework, `telar-expression`, so it behaves identically in every place it is
 used — an editor popover, `layout check`, a rule.
 
-- **Literals.** Numbers (`1_000`, `2.5e-3`), percentages (`10%`), texts (`'…'` or `"…"`), `true` and `false`, colours
+- **Literals.** Numbers (`1_000`, `2.5e-3`), percentages (`10%`), texts (`'…'` or `"…"`), `true` and `false`, colors
   (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`) and lists (`{1, 2, 3}`). Write an expression in TOML inside a string, so a text
   literal in it uses the other kind of quote.
 - **References.** `$name`, `$source.field`, `$event.<kind>`, and in a repeated group `$item` and `$index`.
@@ -163,9 +163,9 @@ Functions come in families, one function per operation:
 | Family | Functions |
 | --- | --- |
 | text | `fmt` (each `{}` takes the next value, `{N}` the value at `N`), `upper`, `lower`, `trim`, `len`, `substring`, `replace`, `contains` |
-| maths | `round` (also `round(x, decimals)`), `floor`, `ceil`, `abs`, `sqrt`, `cbrt`, `pow`, `min`, `max`, `ln`, `log`, `log2`, `exp`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`; constants `pi`, `e`, `tau` |
+| math | `round` (also `round(x, decimals)`), `floor`, `ceil`, `abs`, `sqrt`, `cbrt`, `pow`, `min`, `max`, `ln`, `log`, `log2`, `exp`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`; constants `pi`, `e`, `tau` |
 | list | `len`, `at` (from zero; negative counts from the end), `join` |
-| colour | `mix` (in Oklch), `alpha`, `contrast` (the WCAG ratio) |
+| color | `mix` (in Oklch), `alpha`, `contrast` (the WCAG ratio) |
 | the shell's | `df`, `tr`, `bytes`, `rate` |
 
 The shell adds four that need to know it:
@@ -298,7 +298,7 @@ run = ["toast show Battery low: plug in soon", "var set battery_low true --type 
 - **`run`** is a list of command lines, as everywhere else, stopping at the first the shell refuses.
 - **`store`** keeps `{ var = "<name>", value = "<expression>" }` in a variable after the commands ran, the variable taking the value's type.
 - **They read** module readings, `$theme`, variables and `$event.<kind>` — **not a layout's `[sources]`**, so a rule means the same thing
-  whatever layout is drawn, and a bundle cannot add or change one. Rules live in `config.toml` because they are session behaviour, not placement.
+  whatever layout is drawn, and a bundle cannot add or change one. Rules live in `config.toml` because they are session behavior, not placement.
 - **They keep running while the session is locked.** They are session automation, not something on the lock screen, and a rule that watches
   a radio's or the power profile's event is what keeps that service running.
 - **Reloading** `config.toml` does not fire an unchanged rule again or make it forget a crossing it is waiting on.
@@ -322,7 +322,7 @@ hogar-shell config check     # what keeps a rule from loading, at the line and c
 The `lock` layer evaluates expressions normally, but over **lock views**: it is read by whoever is in the room, so a reading says only
 what it is allowed to say to anyone.
 
-- A reading's **private** field reads as its type's empty value — empty text, `0`, `false`, an empty list, a transparent colour — without its service being
+- A reading's **private** field reads as its type's empty value — empty text, `0`, `false`, an empty list, a transparent color — without its service being
   asked. A notification's `summary` and `body` are always private.
 - Some fields follow `[lock]`. `$notifications.apps` is shown only under `notification_detail = "apps"` (the default,
   `"count"`, shows `count` alone). `$media.title`, `artist` and `art` are shown under `media_detail = "title"` (the

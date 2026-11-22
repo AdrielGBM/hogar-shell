@@ -44,7 +44,7 @@ pub(crate) const SCREENSHOT: Target = Target {
             help: "close the region picker without capturing",
             run: |_| {
                 modules::capture::close_picker();
-                Ok("cancelled".to_string())
+                Ok("canceled".to_string())
             },
         },
         Command {
@@ -176,7 +176,7 @@ pub(crate) const NIGHTLIGHT: Target = Target {
         Command {
             name: "off",
             args: "",
-            help: "restore every screen's own colour",
+            help: "restore every screen's own color",
             run: |_| {
                 if !services::nightlight::off() {
                     return Err(refused());

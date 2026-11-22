@@ -3,7 +3,7 @@ use crate::form_section::{form_section, FormSectionProps};
 use ::ui::form::text_row::{text_row, TextRowProps};
 use crate::save_row::{save_row, SaveRowProps};
 use crate::form::{parse_f32, parse_u32, persist, source};
-use ::config::VisualiserConfig;
+use ::config::VisualizerConfig;
 
 let (config, path) = source();
 let v = config.visualiser;
@@ -18,7 +18,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
     let (bars, smoothing, floor_db) = (bars.clone(), smoothing.clone(), floor_db.clone());
     let (gain, beat, frame_rate) = (gain.clone(), beat.clone(), frame_rate.clone());
     move || {
-        let value = VisualiserConfig {
+        let value = VisualizerConfig {
             face: v.face,
             bars: parse_u32(&bars.peek(), v.bars),
             smoothing: parse_f32(&smoothing.peek(), v.smoothing),
@@ -32,11 +32,11 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
 });
 
 [view]
-form_section title:(Reactive::of(|| telar::t!("settings.section.visualiser")))
-    text_row label:(Reactive::of(|| telar::t!("settings.field.visualiser_bars"))) value:bars placeholder:"48"
+form_section title:(Reactive::of(|| telar::t!("settings.section.visualizer")))
+    text_row label:(Reactive::of(|| telar::t!("settings.field.visualizer_bars"))) value:bars placeholder:"48"
     text_row label:(Reactive::of(|| telar::t!("settings.field.smoothing"))) value:smoothing placeholder:"0.6"
     text_row label:(Reactive::of(|| telar::t!("settings.field.floor_db"))) value:floor_db placeholder:"-60"
     text_row label:(Reactive::of(|| telar::t!("settings.field.gain"))) value:gain placeholder:"1"
     text_row label:(Reactive::of(|| telar::t!("settings.field.beat_sensitivity"))) value:beat placeholder:"1.35"
     text_row label:(Reactive::of(|| telar::t!("settings.field.frame_rate"))) value:frame_rate placeholder:"60"
-    save_row label:(Reactive::of(|| telar::t!("settings.save.visualiser"))) on_press:save
+    save_row label:(Reactive::of(|| telar::t!("settings.save.visualizer"))) on_press:save

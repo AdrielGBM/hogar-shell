@@ -36,34 +36,34 @@ impl AudioConfig {
     }
 }
 
-/// The audio visualiser's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
+/// The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
 ///
-/// Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualiser switched on never opens a stream.
+/// Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug)]
 #[serde(default)]
-pub struct VisualiserConfig {
+pub struct VisualizerConfig {
     /// How a row of these bars placed on the desktop is drawn.
-    pub face: VisualiserFaceConfig,
+    pub face: VisualizerFaceConfig,
     /// How many bands the spectrum is folded into — the number of bars every consumer draws.
     pub bars: u32,
     /// How much of the previous frame each bar keeps, 0–1. Higher is smoother and slower; `0` follows the transform exactly and shimmers.
     pub smoothing: f32,
-    /// How quiet a band has to be to read as nothing, in decibels below full scale. Raise it towards `-40` to make quiet passages flatter, lower it towards `-80` to give them more life.
+    /// How quiet a band has to be to read as nothing, in decibels below full scale. Raise it toward `-40` to make quiet passages flatter, lower it toward `-80` to give them more life.
     pub floor_db: f32,
-    /// A multiplier applied before the bars are normalised. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
+    /// A multiplier applied before the bars are normalized. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
     pub gain: f32,
     /// How far above its recent average the bass has to jump to count as a beat. Around `1.1` finds a beat in almost anything; above `2` only the most obvious ones.
     pub beat_sensitivity: f32,
-    /// Transforms per second. The upper bound on how often a visualiser surface repaints, so it is also the cost.
+    /// Transforms per second. The upper bound on how often a visualizer surface repaints, so it is also the cost.
     pub frame_rate: u32,
 }
 
-/// How a visualiser placed on the desktop is drawn (`[visualiser.face]`), as against what the bars *are* — how many, how smooth, how loud — which is `[visualiser]`'s other keys and is shared with every consumer.
+/// How a visualizer placed on the desktop is drawn (`[visualiser.face]`), as against what the bars *are* — how many, how smooth, how loud — which is `[visualiser]`'s other keys and is shared with every consumer.
 ///
-/// Which edge the bars stand on, how far the tallest reaches and how far the row is held off that edge are not here: they are a dock area's `edge`, its `thickness` and its `padding`, because they describe an arrangement rather than a visualiser.
+/// Which edge the bars stand on, how far the tallest reaches and how far the row is held off that edge are not here: they are a dock area's `edge`, its `thickness` and its `padding`, because they describe an arrangement rather than a visualizer.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug)]
 #[serde(default)]
-pub struct VisualiserFaceConfig {
+pub struct VisualizerFaceConfig {
     /// The gap between two bars, in px.
     pub gap: f32,
     /// How round a bar's ends are, in px. `0` is square; half the bar's own width is a capsule.
@@ -72,11 +72,11 @@ pub struct VisualiserFaceConfig {
     pub opacity: f32,
     /// Fade the bars out when nothing is playing, rather than leaving a flat line across the screen.
     pub hide_when_silent: bool,
-    /// Draw the bars in the theme's accent colour rather than its text colour.
+    /// Draw the bars in the theme's accent color rather than its text color.
     pub accent: bool,
 }
 
-impl Default for VisualiserFaceConfig {
+impl Default for VisualizerFaceConfig {
     fn default() -> Self {
         Self {
             gap: 3.0,
@@ -87,10 +87,10 @@ impl Default for VisualiserFaceConfig {
         }
     }
 }
-impl Default for VisualiserConfig {
+impl Default for VisualizerConfig {
     fn default() -> Self {
         Self {
-            face: VisualiserFaceConfig::default(),
+            face: VisualizerFaceConfig::default(),
             bars: 48,
             smoothing: 0.6,
             floor_db: -60.0,
@@ -101,7 +101,7 @@ impl Default for VisualiserConfig {
     }
 }
 
-impl VisualiserConfig {
+impl VisualizerConfig {
     /// How many bands to compute. Never zero — a spectrum with no bands is a division by its own length — and bounded above because past a couple of hundred a band is narrower than one FFT bin.
     pub fn band_count(&self) -> usize {
         self.bars.clamp(1, 256) as usize
@@ -111,7 +111,7 @@ impl VisualiserConfig {
         self.frame_rate.clamp(10, 144)
     }
 
-    /// How fast a bar rises. Deliberately not the smoothing the user set: a bar that climbs as slowly as it falls misses the attack of every note, which is the part a visualiser exists to show. So rising is always most of the way there in one frame and only the *fall* is smoothed.
+    /// How fast a bar rises. Deliberately not the smoothing the user set: a bar that climbs as slowly as it falls misses the attack of every note, which is the part a visualizer exists to show. So rising is always most of the way there in one frame and only the *fall* is smoothed.
     pub fn attack(&self) -> f32 {
         (1.0 - self.smoothed() * 0.4).clamp(0.05, 1.0)
     }
@@ -176,7 +176,7 @@ impl Default for LyricsConfig {
     }
 }
 
-/// The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favour when several players are running — it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` → `YT Music`) to be worth a config key.
+/// The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favor when several players are running — it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` → `YT Music`) to be worth a config key.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct MediaConfig {
@@ -191,7 +191,7 @@ pub struct MediaConfig {
     pub marquee_speed_ms: u32,
     /// Seconds the wheel moves the playhead per notch, when `scroll = "seek"`.
     pub seek_seconds: u32,
-    /// Ring the dashboard's cover art with the audio visualiser. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
+    /// Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
     pub visualiser: bool,
     pub aliases: HashMap<String, String>,
 }
@@ -234,8 +234,8 @@ pub enum MediaScroll {
     None,
 }
 
-impl VisualiserFaceConfig {
-    /// The bar opacity, never fully transparent — a visualiser switched on is one that can be seen.
+impl VisualizerFaceConfig {
+    /// The bar opacity, never fully transparent — a visualizer switched on is one that can be seen.
     pub fn alpha(&self) -> f32 {
         if self.opacity.is_finite() {
             self.opacity.clamp(0.05, 1.0)

@@ -19,12 +19,12 @@ let scroll = signal(media_scroll_str(m.scroll).to_string());
 let marquee = signal(m.marquee);
 let marquee_speed = signal(m.marquee_speed_ms.to_string());
 let seek_seconds = signal(m.seek_seconds.to_string());
-let visualiser = signal(m.visualiser);
+let visualizer = signal(m.visualiser);
 
 let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
     let (preferred, max_chars, scroll) = (preferred.clone(), max_chars.clone(), scroll.clone());
     let (marquee, marquee_speed) = (marquee.clone(), marquee_speed.clone());
-    let (seek_seconds, visualiser) = (seek_seconds.clone(), visualiser.clone());
+    let (seek_seconds, visualizer) = (seek_seconds.clone(), visualizer.clone());
     move || {
         let value = MediaConfig {
             preferred_player: preferred.peek(),
@@ -33,7 +33,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
             marquee: marquee.peek(),
             marquee_speed_ms: parse_u32(&marquee_speed.peek(), base.marquee_speed_ms),
             seek_seconds: parse_u32(&seek_seconds.peek(), base.seek_seconds),
-            visualiser: visualiser.peek(),
+            visualiser: visualizer.peek(),
             aliases: base.aliases.clone(),
         };
         persist(&path, "media", &value);
@@ -48,5 +48,5 @@ form_section title:(Reactive::of(|| telar::t!("settings.section.media")))
     text_row label:(Reactive::of(|| telar::t!("settings.field.seek_seconds"))) value:seek_seconds placeholder:"5"
     toggle_row label:(Reactive::of(|| telar::t!("settings.field.marquee"))) value:marquee
     text_row label:(Reactive::of(|| telar::t!("settings.field.marquee_speed_ms"))) value:marquee_speed placeholder:"220"
-    toggle_row label:(Reactive::of(|| telar::t!("settings.field.cover_visualiser"))) value:visualiser
+    toggle_row label:(Reactive::of(|| telar::t!("settings.field.cover_visualizer"))) value:visualizer
     save_row label:(Reactive::of(|| telar::t!("settings.save.media"))) on_press:save

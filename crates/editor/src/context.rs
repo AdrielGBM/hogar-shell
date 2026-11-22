@@ -730,7 +730,7 @@ pub(crate) fn trigger_name(trigger: Trigger) -> String {
     }
 }
 
-/// What a module's action is called in a menu: the catalogue's `editor.action.<id>` in the active locale, else the id as words — an action a module adds later still reads as something.
+/// What a module's action is called in a menu: the catalog's `editor.action.<id>` in the active locale, else the id as words — an action a module adds later still reads as something.
 pub fn action_label(id: &str) -> String {
     let catalog = &crate::__rsx_i18n::CATALOG;
     let active = telar::use_locale();
@@ -748,7 +748,7 @@ pub fn action_label(id: &str) -> String {
     }
 }
 
-/// Whether the catalogue names the action `id`, which is what a module's new action needs before its menu row reads as more than its id.
+/// Whether the catalog names the action `id`, which is what a module's new action needs before its menu row reads as more than its id.
 pub fn names_action(id: &str) -> bool {
     let catalog = &crate::__rsx_i18n::CATALOG;
     catalog.locales.iter().all(|locale| {

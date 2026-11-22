@@ -105,7 +105,7 @@ impl IdleStage {
     }
 }
 
-/// Idle behaviour (`[idle]`): the timeouts, and what keeps them from firing.
+/// Idle behavior (`[idle]`): the timeouts, and what keeps them from firing.
 ///
 /// `respect_inhibitors` is not a condition the shell evaluates — it selects which question is asked of the compositor. `ext-idle-notify-v1` has one request that stays quiet while any client holds an idle inhibitor and another that reports raw input idleness, and the compositor is the only thing that can tell them apart.
 #[derive(Deserialize, Serialize, Clone, Debug)]
@@ -117,7 +117,7 @@ pub struct IdleConfig {
     pub inhibit_when_audio: bool,
     /// Hold every stage while the machine is on mains power.
     pub inhibit_when_charging: bool,
-    /// Honour idle inhibitors taken out by other applications.
+    /// Honor idle inhibitors taken out by other applications.
     pub respect_inhibitors: bool,
 }
 

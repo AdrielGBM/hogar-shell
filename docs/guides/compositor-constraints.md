@@ -38,7 +38,7 @@ the window of the chip it hangs off and falls back to the overlay window only wh
 A fullscreen window hides the top layer and leaves the overlay in place. A bar, and everything anchored to it, is
 gone under a fullscreen window; what must stay reachable is drawn in the overlay window.
 
-## Damage is honoured per rectangle
+## Damage is honored per rectangle
 
 The compositor uploads each damaged rectangle with `glTexSubImage2D`, so a quiet fullscreen surface is cheap only
 if its damage is tight. At 60 Hz, full-surface damage cost Hyprland 12.0 % of a core against 7.9 % at 1080p. Every

@@ -631,7 +631,7 @@ pub enum AreaKind {
         fit: Option<Fit>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         transition: Option<Transition>,
-        /// The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centred on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set.
+        /// The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centered on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         focus: Option<Focus>,
         /// How dark the picture goes while an application window covers the screen, from 0 (not at all) to 1 (black). A window covers the screen when the workspace up on it holds one, where the compositor says how many windows a workspace holds, and otherwise when a maximized or fullscreen window is on it. 0 unless set.
@@ -661,7 +661,7 @@ pub enum AreaKind {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         opacity: Option<f32>,
     },
-    /// A strip that hugs an edge and sizes itself to its contents, like today's visualiser.
+    /// A strip that hugs an edge and sizes itself to its contents, like today's visualizer.
     Dock {
         /// Which edge of the output the strip hugs.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -674,7 +674,7 @@ pub enum AreaKind {
     Free {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         rect: Option<Rect>,
-        /// Where what it holds sits inside `rect`: a corner, the middle of an edge, or the centre.
+        /// Where what it holds sits inside `rect`: a corner, the middle of an edge, or the center.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         anchor: Option<Anchor>,
     },
@@ -1048,13 +1048,13 @@ pub struct Gradient {
     pub stops: Vec<GradientStop>,
 }
 
-/// One colour of a gradient, and where along it that colour sits.
+/// One color of a gradient, and where along it that color sits.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct GradientStop {
     /// Where along the gradient this stop sits, from 0 to 1.
     pub at: f32,
-    /// A theme token name or a hex colour, the same vocabulary `[theme.colors]` uses.
+    /// A theme token name or a hex color, the same vocabulary `[theme.colors]` uses.
     pub color: String,
 }
 
@@ -1277,7 +1277,7 @@ fn read_one_or_four<'de, D: serde::Deserializer<'de>>(
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Style {
-    /// A theme token name or a hex colour, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on — below WCAG AA, 4.5:1 — is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt.
+    /// A theme token name or a hex color, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on — below WCAG AA, 4.5:1 — is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt.
     pub fill: Option<String>,
     /// How far the corners are rounded, in logical pixels: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]`. A wallpaper region or a texture is cut to it. A bar is rounded by its own `shape.radius`, so one written here on a bar is reported and not drawn.
     pub radius: Option<Corners>,
@@ -1311,12 +1311,12 @@ impl Style {
             && self.backdrop.is_none()
     }
 
-    /// The colour `fill` names, before any `opacity`: what a box whose opacity is applied to it whole paints.
+    /// The color `fill` names, before any `opacity`: what a box whose opacity is applied to it whole paints.
     pub fn fill_color(&self, theme: &NordTheme) -> Option<Color> {
         self.fill.as_deref().map(|fill| color_of(fill, theme))
     }
 
-    /// The colour `fill` paints, at `opacity` where it names one. `None` when it names no fill.
+    /// The color `fill` paints, at `opacity` where it names one. `None` when it names no fill.
     pub fn paint(&self, theme: &NordTheme) -> Option<Color> {
         let fill = self.fill_color(theme)?;
         Some(match self.opacity {
@@ -1332,7 +1332,7 @@ impl Style {
 pub struct Border {
     /// How thick the line is, in logical pixels. Left out, it is 1; `0` is no line.
     pub width: Option<f32>,
-    /// A theme token name or a hex colour. Left out, it is the theme's `highlight_low`.
+    /// A theme token name or a hex color. Left out, it is the theme's `highlight_low`.
     pub color: Option<String>,
 }
 
@@ -1444,7 +1444,7 @@ pub struct BarShape {
     pub spacing: Option<f32>,
     /// How far its corners are rounded: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]` so a bar that meets another at a corner can square that corner alone.
     pub radius: Option<Corners>,
-    /// The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its colour; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input.
+    /// The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its color; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input.
     pub fillet: Option<f32>,
 }
 
@@ -1477,7 +1477,7 @@ impl Default for AutoHide {
     }
 }
 
-/// The colour a layout names: a hex colour, or else a theme token — the vocabulary `fill` and a gradient stop share with `[theme.colors]`.
+/// The color a layout names: a hex color, or else a theme token — the vocabulary `fill` and a gradient stop share with `[theme.colors]`.
 pub fn color_of(token_or_hex: &str, theme: &NordTheme) -> Color {
     theme.paint_of(token_or_hex)
 }
@@ -1503,12 +1503,12 @@ pub fn laid_over(over: Color, under: Color) -> Color {
     )
 }
 
-/// The contrast ratio of the theme's text colour on `fill`, translucent or not, over the opaque `under`: how a fill under text is judged, in the lock's prompt and in a look block alike.
+/// The contrast ratio of the theme's text color on `fill`, translucent or not, over the opaque `under`: how a fill under text is judged, in the lock's prompt and in a look block alike.
 pub fn text_contrast(fill: Color, under: Color, theme: &NordTheme) -> f32 {
     theme.text.contrast_ratio(laid_over(fill, under))
 }
 
-/// The contrast of the prompt's text on its card laid over the lock's own opaque background, which is the colour a translucent card actually shows: what validation refuses and the lock's rows say.
+/// The contrast of the prompt's text on its card laid over the lock's own opaque background, which is the color a translucent card actually shows: what validation refuses and the lock's rows say.
 pub fn prompt_contrast(style: &Style, theme: &NordTheme) -> f32 {
     text_contrast(prompt_card(style, theme), theme.base, theme)
 }
@@ -1687,7 +1687,7 @@ pub struct Instance {
     /// Option overrides for this instance alone, over its module's defaults: any key of the module's own section (`[clock]` for a clock), and any of `[modules.<id>]` — `accent`, `variant`, `open` and the sizes of what it opens. A key the module does not have is an error.
     #[serde(skip_serializing_if = "toml::Table::is_empty")]
     pub options: toml::Table,
-    /// Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a colour (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colours, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value.
+    /// Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a color (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colors, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub bindings: BTreeMap<String, Expr>,
     /// How the instance's own box is painted, over what its kind of chip or widget draws. Its `fill`, `opacity` and `border.color` can be bound like an option, as `style.fill`, `style.opacity` and `style.border.color`. Written, it replaces the plate a widget draws itself: a `fill` or `opacity` it leaves out is the theme's `surface` at `[theme] opacity`, and a `radius` `[theme] radius`; a chip keeps what it rests on in its bar's mode until the style names a fill.
@@ -2071,7 +2071,7 @@ pub struct Parameter {
     pub default: Expr,
 }
 
-/// What a komponent parameter holds, as the expression language types it, spelt the way `var set` spells a variable's type.
+/// What a komponent parameter holds, as the expression language types it, spelled the way `var set` spells a variable's type.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ParameterType(pub telar_expression::Type);
 

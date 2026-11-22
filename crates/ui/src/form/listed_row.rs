@@ -5,10 +5,10 @@ use telar::{Children, LayoutItem, Reactive, RwSignal, use_theme};
 use config::theme::NordTheme;
 
 use crate::descriptor::Built;
-use crate::form::labelled::labelled;
+use crate::form::labeled::labeled;
 use crate::form::recorder::record_field;
 
-/// A labelled dropdown over `options` decided as the form is built, each the value the file writes and what the list calls it: for choices that are not a model enum — the icon themes installed, a picture of the wallpaper library. A value none of them is shows as the first.
+/// A labeled dropdown over `options` decided as the form is built, each the value the file writes and what the list calls it: for choices that are not a model enum — the icon themes installed, a picture of the wallpaper library. A value none of them is shows as the first.
 pub fn listed_row(
     label: Reactive<String>,
     value: RwSignal<String>,
@@ -67,7 +67,7 @@ pub fn listed_row(
             .flex_basis(0.0)
             .min_width(0.0)
     });
-    labelled(label, select)
+    labeled(label, select)
 }
 
 /// `options` with `current` at the end when it is none of them, so a value the file says that the list does not offer is shown as itself rather than as the first option.

@@ -4,7 +4,7 @@ use ::config::theme::{FontRole, NordTheme};
 use ::services::gpu::{self, Gpu};
 use ::ui::glyph;
 
-// The same load ramp the CPU chip uses, so two readouts side by side mean the same thing at the same colour.
+// The same load ramp the CPU chip uses, so two readouts side by side mean the same thing at the same color.
 fn load_color(percent: Option<f32>, fg: Color) -> Color {
     let t = use_theme::<NordTheme>();
     match percent {
@@ -14,7 +14,7 @@ fn load_color(percent: Option<f32>, fg: Color) -> Color {
     }
 }
 
-// Intel publishes no utilisation counter and NVIDIA needs its own tool; a card that cannot answer draws a dash rather than a 0% that reads as an idle GPU.
+// Intel publishes no utilization counter and NVIDIA needs its own tool; a card that cannot answer draws a dash rather than a 0% that reads as an idle GPU.
 fn load_text(percent: Option<f32>) -> String {
     match percent {
         Some(p) => format!("{p:.0}%"),

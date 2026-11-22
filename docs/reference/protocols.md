@@ -42,7 +42,7 @@ other.
 | `ext-foreign-toplevel-list-v1` | [activewindow](../features/modules/activewindow.md) and [windowinfo](../features/modules/windowinfo.md) likewise; also blocks per-window capture |
 | `wlr-foreign-toplevel-management-v1` | acting on another window portably |
 | `wp-fractional-scale-v1` + `wp-viewporter` | rendering on the true device-pixel grid; `[theme.scale]` is a manual multiplier |
-| `zwlr-gamma-control-v1` | night light / colour temperature |
+| `zwlr-gamma-control-v1` | night light / color temperature |
 | `zwlr-output-management-v1` | configuring outputs from the shell |
 | `ext-background-effect-v1` | blur behind a panel |
 | `idle-inhibit-unstable-v1` | preventing idleness, as opposed to observing it |

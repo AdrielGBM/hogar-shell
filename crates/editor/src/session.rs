@@ -595,12 +595,12 @@ pub fn history_key(key: &Key, modifiers: ModifiersState) -> Option<Way> {
 
 /// One step through the history: which way it went, and the entry it walked over.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Travelled {
+pub struct Traveled {
     pub way: Way,
     pub label: String,
 }
 
-impl Travelled {
+impl Traveled {
     /// What the strip says of it: "Undone: …" or "Redone: …".
     pub fn said(&self) -> String {
         match self.way {
@@ -611,7 +611,7 @@ impl Travelled {
 }
 
 /// Walks `steps` entries through the history — back while negative, forward while positive — each one an ordinary [`undo`] or [`redo`] of its own, so a jump is taken back the way it came, step by step. Answers with the last entry walked over, `None` for a walk of nothing, and stops at the first step refused, with the steps before it taken.
-pub fn travel(steps: isize) -> Result<Option<Travelled>, Message> {
+pub fn travel(steps: isize) -> Result<Option<Traveled>, Message> {
     let way = Way::of(steps);
     let mut last = None;
     for _ in 0..steps.unsigned_abs() {
@@ -619,7 +619,7 @@ pub fn travel(steps: isize) -> Result<Option<Travelled>, Message> {
             Way::Undo => undo()?,
             Way::Redo => redo()?,
         };
-        last = Some(Travelled { way, label });
+        last = Some(Traveled { way, label });
     }
     Ok(last)
 }
@@ -627,7 +627,7 @@ pub fn travel(steps: isize) -> Result<Option<Travelled>, Message> {
 /// [`travel`], saying in the strip where it went or why it stopped there.
 pub(crate) fn travel_saying(steps: isize) {
     match travel(steps) {
-        Ok(Some(travelled)) => mode::confirm(travelled.said()),
+        Ok(Some(traveled)) => mode::confirm(traveled.said()),
         Ok(None) => {}
         Err(why) => mode::refuse(why.render()),
     }

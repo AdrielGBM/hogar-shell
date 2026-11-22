@@ -103,8 +103,8 @@ mod tests {
     /// The built-in layout with its clock on the first cells of the grid, which is what these tests move, stack and resize.
     fn clock_on_grid(layout: &mut Layout) {
         let areas = &mut layout.outputs[0].layers.desktop.areas;
-        let centre = areas.pop().expect("the clock's own area");
-        let mut clock = centre.groups.into_iter().next().expect("its group");
+        let center = areas.pop().expect("the clock's own area");
+        let mut clock = center.groups.into_iter().next().expect("its group");
         clock.kind = Some(GroupKind::Cell {
             col: 0,
             row: 0,
@@ -289,7 +289,7 @@ mod tests {
         }
     }
 
-    /// A grid's cells are where its rectangle puts them, whatever is on it: the built-in grid, empty, has every cell the screen fits inside its padding, centred in what is left over, and a widget added to it moves none of them.
+    /// A grid's cells are where its rectangle puts them, whatever is on it: the built-in grid, empty, has every cell the screen fits inside its padding, centered in what is left over, and a widget added to it moves none of them.
     #[test]
     fn a_grids_cells_hold_still_whatever_is_on_it() {
         let _rig = crate::rig::rig_with("desktop-lattice", |_| {});
@@ -305,7 +305,7 @@ mod tests {
         assert_eq!(
             empty.origin,
             (56.0, 68.0),
-            "centred in what the cells leave"
+            "centered in what the cells leave"
         );
 
         desktop::put(
@@ -852,11 +852,11 @@ mod tests {
         let grids = widgets::grids(SCREEN, LayerKind::Desktop);
         let (geometry, _) = &grids[0];
         let clock = geometry.rect_of(at(0, 0, 4, 2));
-        let centre = (clock.x + clock.width / 2.0, clock.y + clock.height / 2.0);
+        let center = (clock.x + clock.width / 2.0, clock.y + clock.height / 2.0);
         let one = at(0, 0, 1, 1);
         let landed = |point| widgets::landing_at(&grids, point, (0.0, 0.0), one, None);
         assert!(matches!(
-            landed(centre),
+            landed(center),
             Some((_, Landing::Onto(group), widgets::Aim::Onto(_))) if group.as_str() == "clock"
         ));
         assert!(matches!(
@@ -866,7 +866,7 @@ mod tests {
         let own = (&widgets_area(), &GroupId::new("clock"));
         assert!(
             matches!(
-                widgets::landing_at(&grids, centre, (0.0, 0.0), one, Some(own)),
+                widgets::landing_at(&grids, center, (0.0, 0.0), one, Some(own)),
                 Some((_, Landing::Cell { .. }, _))
             ),
             "never onto its own group"
@@ -905,7 +905,7 @@ mod tests {
 
     /// B7: a size drag Esc called off leaves nothing behind for the next one, which reads the widget where it is then: moved two rows down in between, a small pull on its corner keeps its size.
     #[test]
-    fn a_cancelled_size_drag_starts_the_next_one_where_the_widget_is() {
+    fn a_canceled_size_drag_starts_the_next_one_where_the_widget_is() {
         let rig = rig_with("desktop-size-cancel", |layout| {
             layout.outputs[0].layers.desktop.areas[0].kind = Some(AreaKind::Grid {
                 rect: Some(layout::Rect {
@@ -1428,12 +1428,12 @@ mod tests {
         let desktop = surfaces::reconcile::desktops()[0].clone();
         let layout = stored(&rig);
         let library = rig.store.borrow().all().clone();
-        let catalogue = surfaces::catalogue::Descriptors::installed();
+        let catalog = surfaces::catalog::Descriptors::installed();
         let plan = |layer, area: &str, name: &str| {
             crate::komponent::plan_use(
                 &layout,
                 &library,
-                &catalogue,
+                &catalog,
                 (&desktop.resolved, Some(&desktop)),
                 &crate::komponent::Placing {
                     layer,
@@ -1476,9 +1476,9 @@ mod tests {
             }
         ));
         assert!(
-            layout::validate_komponents(&after, &library, &catalogue).is_clean(),
+            layout::validate_komponents(&after, &library, &catalog).is_clean(),
             "{}",
-            layout::validate_komponents(&after, &library, &catalogue).render()
+            layout::validate_komponents(&after, &library, &catalog).render()
         );
     }
 }

@@ -515,7 +515,7 @@ mod tests {
     #[test]
     fn a_bound_value_that_changes_rebuilds_its_own_instance_and_nothing_else() {
         let theme = Config::default().resolve_theme();
-        let red = Color::from_hex("#ff0000").expect("a colour");
+        let red = Color::from_hex("#ff0000").expect("a color");
         let _rig = Rig::new(free(
             None,
             vec![
@@ -577,7 +577,7 @@ mod tests {
     /// What a komponent holds reads each use's own parameters — one the use sets, one left to a default that is itself a live reading — and two uses of one komponent are two instances, each with what it keeps under its own id.
     #[test]
     fn each_use_of_a_komponent_reads_its_own_parameters_and_keeps_its_own_state() {
-        let red = Color::from_hex("#ff0000").expect("a colour");
+        let red = Color::from_hex("#ff0000").expect("a color");
         let stored: layout::Layout = toml::from_str(
             r#"
             id = "mine"
@@ -698,8 +698,8 @@ mod tests {
         area
     }
 
-    /// The child `p`, labelled with what its copy reads.
-    fn labelled(module: &str) -> ResolvedInstance {
+    /// The child `p`, labeled with what its copy reads.
+    fn labeled(module: &str) -> ResolvedInstance {
         ResolvedInstance {
             module: module.to_string(),
             ..placed("p", &[("date_format", "fmt('{}:{}', $index, $item)")])
@@ -717,7 +717,7 @@ mod tests {
     /// DEC-23: a repeated group draws its child once per item, each copy `<id>#<index>` reading its own item and index, and the child as written is never drawn itself.
     #[test]
     fn a_repeated_group_draws_one_copy_per_item_reading_its_item_and_index() {
-        let _rig = Rig::new(repeating("$probe.names", false, labelled("counter")));
+        let _rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
         assert!(
             !drawn("p#0") && builds("p#0").is_empty(),
             "no copies before the list first answers"
@@ -741,7 +741,7 @@ mod tests {
         let group =
             crate::rects::Node::area(Some(SCREEN), LayerKind::Top, &AreaId::new("readings"))
                 .group(&GroupId::new("g"));
-        let rig = Rig::new(repeating("$probe.names", false, labelled("counter")));
+        let rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
         let second = telar::memo({
             let group = group.clone();
             move || crate::expressions::drawn_item(&group, 1)
@@ -764,7 +764,7 @@ mod tests {
     /// A list that grows or shrinks adds or drops copies at its end and builds nothing else again; an item that changes in place rebuilds the copy that reads it, alone.
     #[test]
     fn a_list_that_changes_adds_and_drops_copies_without_rebuilding_the_rest() {
-        let _rig = Rig::new(repeating("$probe.names", false, labelled("counter")));
+        let _rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
         publish_lists(&["a"], &[]);
         assert_eq!(builds("p#0").len(), 1);
 
@@ -796,7 +796,7 @@ mod tests {
     /// DEC-23: each copy keeps its own state, keyed by its index, through rebuilds; forgetting the child forgets every copy of it (F-3.4).
     #[test]
     fn each_copy_keeps_its_own_state_and_forgetting_the_child_forgets_them_all() {
-        let _rig = Rig::new(repeating("$probe.names", false, labelled("counter")));
+        let _rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
         publish_lists(&["a", "b"], &[]);
         let (first, second) = (
             ui::host::InstanceId::new("p#0"),
@@ -817,7 +817,7 @@ mod tests {
     /// DEC-23: a stacked group's copies are its pages, one shown at a time, and a list that changes length keeps the page on show.
     #[test]
     fn a_stacked_repeated_group_shows_its_copies_one_at_a_time() {
-        let mut rig = Rig::new(repeating("$probe.names", true, labelled("counter")));
+        let mut rig = Rig::new(repeating("$probe.names", true, labeled("counter")));
         publish_lists(&["a", "b", "c"], &[]);
         assert_eq!(label("p#0").as_deref(), Some("0:a"));
         assert!(builds("p#1").is_empty(), "only the page on show is built");
@@ -864,7 +864,7 @@ mod tests {
                 .filter(|said| said.contains(&format!("only the first {max} are drawn")))
                 .count()
         };
-        let mut area = repeating("$probe.names", false, labelled("counter"));
+        let mut area = repeating("$probe.names", false, labeled("counter"));
         // The failures registry is process-wide: a group id of its own keeps the other repeat tests from recovering this site.
         area.groups[0].id = GroupId::new("capped");
         let _rig = Rig::new(area);
@@ -887,14 +887,14 @@ mod tests {
     #[test]
     fn on_the_lock_screen_a_private_list_draws_no_copies() {
         let _rig = Rig::shown_to(
-            repeating("$probe.secrets", false, labelled("reader")),
+            repeating("$probe.secrets", false, labeled("reader")),
             Audience::Anyone,
         );
         publish_lists(&["a"], &["one", "two"]);
         assert!(!drawn("p#0") && builds("p#0").is_empty());
 
         let _rig = Rig::shown_to(
-            repeating("$probe.names", false, labelled("reader")),
+            repeating("$probe.names", false, labeled("reader")),
             Audience::Anyone,
         );
         publish_lists(&["a"], &["one", "two"]);
@@ -904,7 +904,7 @@ mod tests {
     /// On a bar a repeated group's copies are chips in its zone beside every other chip, and the list growing builds the new chip alone.
     #[test]
     fn on_a_bar_a_repeated_group_s_copies_are_chips_of_its_zone() {
-        let mut area = repeating("$probe.names", false, labelled("counter"));
+        let mut area = repeating("$probe.names", false, labeled("counter"));
         area.kind = ResolvedAreaKind::Bar {
             edge: config::Edge::Top,
             thickness: 32.0,
@@ -939,7 +939,7 @@ mod tests {
     /// A bar chip's bindings follow the same rule as any other instance's: it is built again alone under what they say, and stays where the bar tracks its chips.
     #[test]
     fn a_bound_chip_on_a_bar_rebuilds_alone_and_keeps_its_place() {
-        let red = Color::from_hex("#ff0000").expect("a colour");
+        let red = Color::from_hex("#ff0000").expect("a color");
         let mut area = free(
             None,
             vec![
@@ -1049,11 +1049,11 @@ mod tests {
 
         let parent: layout::Layout = toml::from_str(KEYED_PARENT).expect("the parent parses");
         let child: layout::Layout = toml::from_str(KEYED).expect("the child parses");
-        let catalogue = crate::catalogue::Descriptors::installed();
+        let catalog = crate::catalog::Descriptors::installed();
         let checked: Vec<(String, String)> = [&parent, &child]
             .into_iter()
             .flat_map(|layout| {
-                layout::validate(layout, &catalogue)
+                layout::validate(layout, &catalog)
                     .findings()
                     .cloned()
                     .collect::<Vec<_>>()

@@ -1,6 +1,6 @@
 //! The top mode's tools (TA-5): bars made, moved from edge to edge, split, joined and sent to another screen, and chips carried between zones and bars.
 //!
-//! **Several bars per edge.** A bar that does not run the whole edge leaves room beside it, and every bar on one edge keeps out of the others' way: a new one fills a free stretch, one moved there fits into one, a slide or a longer length stops at its neighbour ([`room_around`]). Splitting a bar cuts it in two at a point along it, its chips past the cut going to the new bar in the zones they were in; joining two bars that follow each other on an edge makes the first run over both, the second's chips appended zone by zone after its own — so a join undoes a split.
+//! **Several bars per edge.** A bar that does not run the whole edge leaves room beside it, and every bar on one edge keeps out of the others' way: a new one fills a free stretch, one moved there fits into one, a slide or a longer length stops at its neighbor ([`room_around`]). Splitting a bar cuts it in two at a point along it, its chips past the cut going to the new bar in the zones they were in; joining two bars that follow each other on an edge makes the first run over both, the second's chips appended zone by zone after its own — so a join undoes a split.
 //!
 //! **Distinct hotspots (F-7).** A bar's split button sits over the middle of its inner side and the join button over the seam between two bars, never in one place; a split button pressed cuts in half, dragged it cuts where it is let go.
 //!
@@ -351,7 +351,7 @@ pub(crate) fn created(
     Ok((work.done(), id))
 }
 
-/// The bar `id` of `layer` moved to `edge`, fitted beside what is there already: in the free stretch nearest `near` along it, as long as it was where that fits, and centred on `near` where it does not run the whole edge.
+/// The bar `id` of `layer` moved to `edge`, fitted beside what is there already: in the free stretch nearest `near` along it, as long as it was where that fits, and centered on `near` where it does not run the whole edge.
 pub(crate) fn moved_to_edge(
     layout: &Layout,
     desktop: &Desktop,
@@ -394,7 +394,7 @@ pub(crate) fn moved_to_edge(
     Ok(work.done())
 }
 
-/// The bar `id` of `layer` slid along its own edge so it is centred on `near`, kept clear of its neighbours. A bar running the whole edge has nowhere to slide.
+/// The bar `id` of `layer` slid along its own edge so it is centered on `near`, kept clear of its neighbors. A bar running the whole edge has nowhere to slide.
 pub(crate) fn slid(
     layout: &Layout,
     desktop: &Desktop,

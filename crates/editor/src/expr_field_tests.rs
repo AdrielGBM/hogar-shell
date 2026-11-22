@@ -481,7 +481,7 @@ mod tests {
         assert_eq!(rig.undo_label().as_deref(), Some("Customize clock"));
     }
 
-    /// What the stored layout repeats the bar's centre over.
+    /// What the stored layout repeats the bar's center over.
     fn stored_repeat(rig: &Rig) -> Option<Expr> {
         let store = rig.store.borrow();
         let (resolved, _) = layout::resolve(store.active(), store.all(), SCREEN, None);
@@ -536,7 +536,7 @@ mod tests {
                 .groups
                 .iter_mut()
                 .find(|group| group.id.as_str() == "center")
-                .expect("its centre");
+                .expect("its center");
             center.repeat = Some(Expr("{\"a\", \"b\"}".into()));
         });
         let _scope = scope();
@@ -637,7 +637,7 @@ mod tests {
         );
         assert_eq!(word_at(text, text.len()), None, "a number");
         assert_eq!(word_at("\"le", 3), None, "inside a text");
-        assert_eq!(word_at("#ff", 3), None, "a colour");
+        assert_eq!(word_at("#ff", 3), None, "a color");
         assert_eq!(word_at("a < ", 4), None, "nothing typed");
         assert_eq!(
             word_at("\"x\" + le", 8).map(|word| word.typed),

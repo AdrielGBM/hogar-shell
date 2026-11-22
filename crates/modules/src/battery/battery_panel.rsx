@@ -3,7 +3,7 @@ use ::ui::icon_glyph::{icon_glyph, IconGlyphProps};
 use ::config::theme::{FontRole, NordTheme};
 use ::services::battery::{self, BatteryDetails, ChargeState};
 
-// The panel echoes the chip's colour language: warning tints at low charge, the theme's green while charging, otherwise the plain text colour.
+// The panel echoes the chip's color language: warning tints at low charge, the theme's green while charging, otherwise the plain text color.
 fn level_color(level: i32, charging: bool, fg: Color) -> Color {
     let t = use_theme::<NordTheme>();
     if charging {

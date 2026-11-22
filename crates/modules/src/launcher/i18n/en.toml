@@ -4,6 +4,6 @@ empty = "No matches"
 confirm = "Press Enter again to confirm"
 
 [launcher.scheme]
-palette = "Colour palette"
+palette = "Color palette"
 mode = "Light/dark mode"
 variant = "Scheme variant"

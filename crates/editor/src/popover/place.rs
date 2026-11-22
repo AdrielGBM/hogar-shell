@@ -10,9 +10,9 @@ pub const GAP: f32 = 8.0;
 /// The top-left corner of a `card` sized box for an item at `item`: across from the edge a bar or dock hangs off, else below the item, else above, else to its right or left, and over it where nothing else fits. Always inside `usable`, as far as the card is not bigger than it.
 pub fn card_at(item: Rect, edge: Option<Edge>, card: (f32, f32), usable: Rect) -> (f32, f32) {
     let (width, height) = card;
-    let centred = item.x + item.width / 2.0 - width / 2.0;
-    let below = (centred, item.y + item.height + GAP);
-    let above = (centred, item.y - GAP - height);
+    let centered = item.x + item.width / 2.0 - width / 2.0;
+    let below = (centered, item.y + item.height + GAP);
+    let above = (centered, item.y - GAP - height);
     let right = (item.x + item.width + GAP, item.y);
     let left = (item.x - GAP - width, item.y);
     let room_across_y =

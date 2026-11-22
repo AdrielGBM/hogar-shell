@@ -1,6 +1,6 @@
 //! Typed variables: values the user's layouts, rules and scripts set and read by name, kept in machine state (`state.json`) so they survive a restart.
 //!
-//! An expression reads one as `$name`. Its type is fixed by the value it was set to — text, number, bool, colour, image, font, or a list of one of them — and an image or a font reads as its text (a path, a family name), since the language has no such types.
+//! An expression reads one as `$name`. Its type is fixed by the value it was set to — text, number, bool, color, image, font, or a list of one of them — and an image or a font reads as its text (a path, a family name), since the language has no such types.
 //!
 //! **Which exist.** [`declared`] answers a variable's type reactively, which is what an expression is checked against: whatever checked one that names a variable not set yet checks it again once it is, and comes alive without a reload.
 
@@ -62,7 +62,7 @@ fn follow_types(vars: &BTreeMap<String, Var>) {
     });
 }
 
-/// Sets `name` to `value`, persisting it. Refused for a name an expression could not read and for a value that is not a valid one of its own type: a number that is not finite, a colour that is not one, a list whose items are not all of its declared type.
+/// Sets `name` to `value`, persisting it. Refused for a name an expression could not read and for a value that is not a valid one of its own type: a number that is not finite, a color that is not one, a list whose items are not all of its declared type.
 pub fn set(name: &str, value: Var) -> Result<(), Message> {
     check_name(name)?;
     write(name, |_| Ok(value)).map(drop)
@@ -181,7 +181,7 @@ fn not_a_type(name: &str) -> Message {
     util::message!("finding.not_a_type", name = name)
 }
 
-/// A type by the name [`parse_type`] reads back, spelt as the expression language spells it in its own messages.
+/// A type by the name [`parse_type`] reads back, spelled as the expression language spells it in its own messages.
 pub fn type_name(ty: &VarType) -> String {
     match ty {
         VarType::Text => "text".to_string(),
@@ -263,7 +263,7 @@ fn stored(value: &Value, ty: &VarType) -> Result<Var, Message> {
     })
 }
 
-/// A variable's value in the expression language. A stored colour that no longer reads as one is transparent rather than an error, since it was checked when it was set.
+/// A variable's value in the expression language. A stored color that no longer reads as one is transparent rather than an error, since it was checked when it was set.
 pub fn value_of(var: &Var) -> Value {
     match var {
         Var::Text(text) | Var::Image(text) | Var::Font(text) => Value::text(text.as_str()),

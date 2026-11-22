@@ -11,7 +11,7 @@ use crate::chrome::Chrome;
 /// The desktop icon size a notification card asks the theme for; the card renders it at 36px, so a 48px source downscales cleanly, and scalable (SVG) entries match regardless.
 const REQUEST_SIZE: u32 = 48;
 
-/// A resolved application icon, ready to hand to the matching rsx widget: a parsed SVG (rendered untinted, so the app's own colours show) or decoded raster pixels.
+/// A resolved application icon, ready to hand to the matching rsx widget: a parsed SVG (rendered untinted, so the app's own colors show) or decoded raster pixels.
 #[derive(Clone)]
 pub enum AppIcon {
     Vector(Arc<SvgData>),
@@ -196,7 +196,7 @@ fn theme_search_order(preferred: &str, bases: &[PathBuf]) -> Vec<String> {
     order
 }
 
-/// The user's configured icon theme, read from the GTK settings file (the de-facto source most desktops honour), or empty when none is set — the caller then falls back to `hicolor`.
+/// The user's configured icon theme, read from the GTK settings file (the de-facto source most desktops honor), or empty when none is set — the caller then falls back to `hicolor`.
 fn detected_icon_theme() -> String {
     let config_home = util::paths::xdg_config_home();
     for settings in ["gtk-4.0/settings.ini", "gtk-3.0/settings.ini"] {

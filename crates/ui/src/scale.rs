@@ -10,7 +10,7 @@
 ///
 /// Three steps because the shell has three: a panel and its peers, the cards and rows inside them, and the small hover pills inside those. At the default palette's radius of 10 they come out 10 / 8 / 6, within a pixel of the literals they replace — the point is not a new look, it is that a bar's own radius and a palette's finally reach past the outermost corner.
 ///
-/// The ratios are `telar::ThemeTokens`' own (`radius_lg` / `radius_md` / `radius_sm`), so a catalogue widget dropped next to a card rounds by the same rule rather than by a second scale invented here. What stays the shell's is the *base*: these resolve against the surface's configured radius (the bar's own, else the theme's), which a theme token cannot see.
+/// The ratios are `telar::ThemeTokens`' own (`radius_lg` / `radius_md` / `radius_sm`), so a catalog widget dropped next to a card rounds by the same rule rather than by a second scale invented here. What stays the shell's is the *base*: these resolve against the surface's configured radius (the bar's own, else the theme's), which a theme token cannot see.
 ///
 /// **Resolve these once per build and capture the number.** A style closure runs on every paint, and the lookup behind [`content_radius`](crate::chrome::content_radius) is a context read, not a constant.
 pub mod corner {
@@ -32,7 +32,7 @@ pub mod corner {
 
 /// A box's paint at a step of the [`corner`] scale.
 ///
-/// These exist so the radius is resolved *once*, when the box is built, and captured. A style closure runs on every paint and the lookup behind [`corner`] walks the surface context and can rebuild the palette — so `move |_| RectStyle::filled(c, corner::md())` is a correctness trap that only shows up as a slow frame. Taking the colour and handing back the closure makes the resolved-once version the easy one to write.
+/// These exist so the radius is resolved *once*, when the box is built, and captured. A style closure runs on every paint and the lookup behind [`corner`] walks the surface context and can rebuild the palette — so `move |_| RectStyle::filled(c, corner::md())` is a correctness trap that only shows up as a slow frame. Taking the color and handing back the closure makes the resolved-once version the easy one to write.
 pub mod paint {
     use telar::{Color, Rect, RectStyle};
 
@@ -60,7 +60,7 @@ pub mod paint {
 ///
 /// Six steps, doubling from [`md`] in both directions, with [`xs`] below for the hairline gaps a dense list wants. Few enough that picking one is a decision and not a guess, and wide enough to cover the whole shell — which the twelve distinct values it replaced did not do any better.
 ///
-/// [`md`] is the base on purpose, where the radius base is the *largest* step: "how round is the biggest thing" and "what is the default gap" are different questions. The four middle ratios are `telar::ThemeTokens`' own (`spacing_sm` / `spacing_md` / `spacing_lg` / `spacing_xl`), so a catalogue widget dropped next to a shell row is spaced by the same rule rather than by a second scale invented here; [`xs`] and [`xxl`] extend it past what the theme names. What stays the shell's is the *base*: these resolve against the surface's configured spacing (the bar's own, else the theme's), which a theme token cannot see.
+/// [`md`] is the base on purpose, where the radius base is the *largest* step: "how round is the biggest thing" and "what is the default gap" are different questions. The four middle ratios are `telar::ThemeTokens`' own (`spacing_sm` / `spacing_md` / `spacing_lg` / `spacing_xl`), so a catalog widget dropped next to a shell row is spaced by the same rule rather than by a second scale invented here; [`xs`] and [`xxl`] extend it past what the theme names. What stays the shell's is the *base*: these resolve against the surface's configured spacing (the bar's own, else the theme's), which a theme token cannot see.
 ///
 /// **Resolve these once per build and capture the number**, the same rule the [`corner`] scale carries: the lookup behind [`content_spacing`](crate::chrome::content_spacing) is a context read, not a constant.
 pub mod space {

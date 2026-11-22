@@ -17,7 +17,7 @@ mod tests {
 
     use crate::actions::Bound;
     use crate::bundles::{self, Bundled};
-    use crate::catalogue::Descriptors;
+    use crate::catalog::Descriptors;
 
     fn unbuilt(_: &ui::host::Host) -> ui::descriptor::Built {
         Err(telar::LayoutError::Engine("never built".to_string()))
@@ -41,7 +41,7 @@ mod tests {
 
     const TABLE: &[ModuleDescriptor] = &[reading("clock"), reading("battery")];
 
-    fn catalogue() -> Descriptors {
+    fn catalog() -> Descriptors {
         Descriptors::new(TABLE, |_| true)
     }
 
@@ -51,7 +51,7 @@ mod tests {
     }
 
     fn checking() -> bundles::Checking {
-        bundles::Checking::new(&catalogue(), &config::Config::default())
+        bundles::Checking::new(&catalog(), &config::Config::default())
     }
 
     /// What `layout import` does, read, checked and installed on this thread.
@@ -449,7 +449,7 @@ module = "clock"
 
         let (report, _) = {
             let store = store.borrow();
-            catalogue().check(
+            catalog().check(
                 store.get(&LayoutId::new("held-read")).unwrap(),
                 store.all(),
                 &|_| None,
@@ -495,7 +495,7 @@ module = "clock"
         let mut mine = sharing("own");
         mine.outputs[0].layers.top.areas[0].groups.remove(0);
         let (store, _) = shell("own", &[mine]);
-        let from = bundle_of("own-neighbour", sharing("own-neighbour"));
+        let from = bundle_of("own-neighbor", sharing("own-neighbor"));
         import(&from).unwrap_or_else(|report| panic!("{}", report.render()));
 
         assert_eq!(declared(&store, "own"), ["weather"]);

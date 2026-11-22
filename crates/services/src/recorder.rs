@@ -135,7 +135,7 @@ pub fn current() -> Recording {
     STATE.get()
 }
 
-/// The backend a recording would use: the configured one when it is installed, else the first that is. `None` means neither is available, which is what greys the recorder controls out.
+/// The backend a recording would use: the configured one when it is installed, else the first that is. `None` means neither is available, which is what grays the recorder controls out.
 pub fn backend(config: &RecorderConfig) -> Option<Backend> {
     match Backend::from_id(&config.backend) {
         Some(wanted) => wanted.is_installed().then_some(wanted),
@@ -288,7 +288,7 @@ pub fn toggle_pause() -> Result<bool, String> {
     Ok(paused)
 }
 
-/// The same message as a toast, for the user who wants the acknowledgement without a notification in their history. Gated by `[toasts.events] recording`, which is on by default — a recording that started silently is the one that runs for an hour unnoticed.
+/// The same message as a toast, for the user who wants the acknowledgment without a notification in their history. Gated by `[toasts.events] recording`, which is on by default — a recording that started silently is the one that runs for an hour unnoticed.
 fn toast(title: &str, body: &str) {
     let state = STATE.get();
     crate::toaster::post(

@@ -1,6 +1,6 @@
-//! A sentence carried as the catalogue entry it is and the values it is built from, and rendered where it is shown (DEC-27): in English by the command line, in the user's language by the running shell.
+//! A sentence carried as the catalog entry it is and the values it is built from, and rendered where it is shown (DEC-27): in English by the command line, in the user's language by the running shell.
 //!
-//! The entry lives in the catalogue of the crate that says it, so whoever knows what went wrong keeps saying it, and the place that shows it only picks the language. [`crate::message!`] makes one and checks its key and arguments against that catalogue when the crate builds, as `t!` does.
+//! The entry lives in the catalog of the crate that says it, so whoever knows what went wrong keeps saying it, and the place that shows it only picks the language. [`crate::message!`] makes one and checks its key and arguments against that catalog when the crate builds, as `t!` does.
 
 use std::borrow::Cow;
 use std::fmt;
@@ -10,7 +10,7 @@ use telar::i18n::Catalog;
 use telar::{LocaleTag, locale_tag};
 use telar_expression::HostError;
 
-/// The language the command line answers in, and the one every catalogue falls back to.
+/// The language the command line answers in, and the one every catalog falls back to.
 pub static ENGLISH: LocaleTag = locale_tag!("en");
 
 /// A sentence for a person to read, not yet in any language.
@@ -110,7 +110,7 @@ impl Message {
         self
     }
 
-    /// The catalogue entry, or `None` for words shown as they are.
+    /// The catalog entry, or `None` for words shown as they are.
     pub fn key(&self) -> Option<&str> {
         match &self.0 {
             Body::Keyed { key, .. } => Some(key),
@@ -135,9 +135,9 @@ impl Message {
         self.render_in(active.as_ref().unwrap_or(&ENGLISH))
     }
 
-    /// In `locale`, or the catalogue's own language where it has no text for this entry in it. An entry the catalogue lacks is shown as its key, which is visible rather than silent.
+    /// In `locale`, or the catalog's own language where it has no text for this entry in it. An entry the catalog lacks is shown as its key, which is visible rather than silent.
     ///
-    /// What no catalogue wrote is written out where it could disguise what is around it: a value filling a placeholder as [`crate::text::shown`] does, words shown as they are as [`crate::text::shown_lines`] does, which keeps a parser's report on its lines.
+    /// What no catalog wrote is written out where it could disguise what is around it: a value filling a placeholder as [`crate::text::shown`] does, words shown as they are as [`crate::text::shown_lines`] does, which keeps a parser's report on its lines.
     pub fn render_in(&self, locale: &LocaleTag) -> String {
         match &self.0 {
             Body::Verbatim(text) => crate::text::shown_lines(text),
@@ -179,7 +179,7 @@ impl Message {
         }
     }
 
-    /// This message as the failure a host hands `telar-expression`: the key, the arguments in the order the catalogue's own language writes its placeholders, and the English. [`Message::from_host_error`] reads it back.
+    /// This message as the failure a host hands `telar-expression`: the key, the arguments in the order the catalog's own language writes its placeholders, and the English. [`Message::from_host_error`] reads it back.
     ///
     /// A host error carries text, so a message filling a placeholder travels as its English: what a host reports this way is names and values, not sentences.
     pub fn host_error(&self) -> HostError {
@@ -213,7 +213,7 @@ impl Message {
     }
 }
 
-/// The placeholders of `key` in the catalogue's own language, each once, in the order it writes them.
+/// The placeholders of `key` in the catalog's own language, each once, in the order it writes them.
 fn placeholders(catalog: &Catalog, key: &str) -> Vec<&'static str> {
     let mut names: Vec<&'static str> = Vec::new();
     if let Some(message) = catalog.message(key, &catalog.default_locale) {
@@ -297,10 +297,10 @@ impl Hash for Message {
     }
 }
 
-/// A [`Message`] from an entry of the calling crate's catalogue: `message!("finding.unknown_tab", id = id)`.
+/// A [`Message`] from an entry of the calling crate's catalog: `message!("finding.unknown_tab", id = id)`.
 ///
-/// The key and the argument names are checked against that catalogue when the crate builds, as `t!` checks them, so a misspelt key is a build error rather than a key shown to the user. An argument is anything that prints, or another `Message`.
-// `crate` is the calling crate on purpose: the entry is in its catalogue, not in this one.
+/// The key and the argument names are checked against that catalog when the crate builds, as `t!` checks them, so a misspelled key is a build error rather than a key shown to the user. An argument is anything that prints, or another `Message`.
+// `crate` is the calling crate on purpose: the entry is in its catalog, not in this one.
 #[allow(clippy::crate_in_macro_def)]
 #[macro_export]
 macro_rules! message {

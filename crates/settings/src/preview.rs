@@ -17,12 +17,12 @@ pub fn previews() -> Vec<Preview> {
     ]
 }
 
-/// The panel opened on the applications page — the shell's one virtualised list, and the only place a preview can show that a window onto thousands of rows still draws the dozen that are on screen.
+/// The panel opened on the applications page — the shell's one virtualized list, and the only place a preview can show that a window onto thousands of rows still draws the dozen that are on screen.
 fn applications_page() -> Result<Box<dyn LayoutItem>, LayoutError> {
     page("applications")
 }
 
-/// The panel opened on a page of toggles. The application's first page is text fields and colour swatches, so previewing only that leaves every switch in the settings unseen — and they are the rows the catalogue's `toggle` draws.
+/// The panel opened on a page of toggles. The application's first page is text fields and color swatches, so previewing only that leaves every switch in the settings unseen — and they are the rows the catalog's `toggle` draws.
 fn switches_page() -> Result<Box<dyn LayoutItem>, LayoutError> {
     page("notifications")
 }

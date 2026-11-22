@@ -14,7 +14,7 @@ use surfaces::layouts;
 use surfaces::trust_dialog;
 use util::report::Report;
 
-use super::layout::{catalogue, current_config};
+use super::layout::{catalog, current_config};
 
 /// Writes the layout named, or the one being drawn, to a new bundle directory at `args[0]`.
 pub(super) fn export(args: &[&str]) -> Result<String, String> {
@@ -65,7 +65,7 @@ const IMPORT_WAIT: Duration = Duration::from_secs(60);
 pub(super) fn import(args: &[&str]) -> Result<String, String> {
     let from = PathBuf::from(args.first().ok_or("missing argument <bundle-path>")?);
     let started =
-        bundles::import(&from, &catalogue(), &current_config()).map_err(|why| why.english())?;
+        bundles::import(&from, &catalog(), &current_config()).map_err(|why| why.english())?;
     match started {
         Importing::Done(done) => imported(&from, &done),
         Importing::Reading(reading) => {

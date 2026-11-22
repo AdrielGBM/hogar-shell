@@ -683,7 +683,7 @@ mod kept {
         static TOLD: RefCell<HashMap<String, Size>> = RefCell::new(HashMap::new());
     }
 
-    /// A widget that fills its share in a colour of its own, so two of them swapped draw something else, and keeps saying what box its host tells it it has.
+    /// A widget that fills its share in a color of its own, so two of them swapped draw something else, and keeps saying what box its host tells it it has.
     fn swatch(host: &Host) -> Built {
         let id = host.instance.as_str().to_string();
         BUILT.with(|built| built.borrow_mut().push((id.clone(), host.representation)));

@@ -405,7 +405,7 @@ mod clipboard {
         std::thread::spawn(|| set_selection(MIME, b"something else".to_vec()));
         let outcome = when_ended
             .recv_timeout(Duration::from_secs(5))
-            .expect("the first owner ends when its source is cancelled");
+            .expect("the first owner ends when its source is canceled");
         assert!(outcome.is_ok(), "{outcome:?}");
     }
 

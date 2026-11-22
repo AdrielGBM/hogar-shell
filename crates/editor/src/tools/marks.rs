@@ -1,4 +1,4 @@
-//! What the tools draw beside their handles: a tag saying a value, centred where it is put.
+//! What the tools draw beside their handles: a tag saying a value, centered where it is put.
 
 use telar::{Border, LayoutStyle, Rect, RectStyle, StyledContainer, Text, box_item, use_theme};
 
@@ -7,7 +7,7 @@ use config::theme::NordTheme;
 use surfaces::rects::{self, Node};
 use ui::descriptor::Built;
 
-/// A small plate saying `value` as a whole number, centred on wherever `at` puts it in the box `node` is drawn at; it takes no pointer.
+/// A small plate saying `value` as a whole number, centered on wherever `at` puts it in the box `node` is drawn at; it takes no pointer.
 pub(super) fn value_tag(
     node: Node,
     value: impl Fn() -> f32 + 'static,

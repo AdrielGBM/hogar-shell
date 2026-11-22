@@ -1,6 +1,6 @@
 //! What an expression's [`ErrorCode`] says, as a [`Message`] of this crate's `expression.*` entries, keyed by [`ErrorCode::key`]: one wording for every place the shell shows an expression's mistake, in the language it is shown in.
 //!
-//! The types, the things found and the brackets an error names are messages of their own, so a Spanish sentence says "un número" where the English one says "a number". A host's own failure ([`ErrorCode::Host`]) is in the host's catalogue, which this crate cannot see: here it is the host's English, and a host that translates its failures reads them itself before asking for the rest.
+//! The types, the things found and the brackets an error names are messages of their own, so a Spanish sentence says "un número" where the English one says "a number". A host's own failure ([`ErrorCode::Host`]) is in the host's catalog, which this crate cannot see: here it is the host's English, and a host that translates its failures reads them itself before asking for the rest.
 
 use telar_expression::{Closing, Context, ErrorCode, Found, Pattern, Type, ValueKind};
 
@@ -214,7 +214,7 @@ impl Message {
             Type::Number => message!("expression.type.number"),
             Type::Text => message!("expression.type.text"),
             Type::Bool => message!("expression.type.bool"),
-            Type::Color => message!("expression.type.colour"),
+            Type::Color => message!("expression.type.color"),
             Type::List(item) if **item == Type::Never => message!("expression.type.empty_list"),
             Type::List(item) => message!("expression.type.list", item = Message::type_name(item)),
             Type::Never => message!("expression.type.nothing"),
@@ -236,7 +236,7 @@ fn thing(found: &Found) -> Message {
     match found {
         Found::Number => message!("expression.found.number"),
         Found::Text => message!("expression.found.text"),
-        Found::Color => message!("expression.found.colour"),
+        Found::Color => message!("expression.found.color"),
         Found::Name(name) => message!("expression.found.name", name = name),
         Found::Reference(dotted) => message!("expression.found.reference", name = dotted),
         Found::Symbol(symbol) => message!("expression.found.symbol", symbol = symbol),
@@ -275,7 +275,7 @@ fn kind(kind: ValueKind) -> Message {
         ValueKind::Number => message!("expression.kind.number"),
         ValueKind::Text => message!("expression.kind.text"),
         ValueKind::Bool => message!("expression.kind.bool"),
-        ValueKind::Color => message!("expression.kind.colour"),
+        ValueKind::Color => message!("expression.kind.color"),
         ValueKind::List => message!("expression.kind.list"),
     }
 }
@@ -504,7 +504,7 @@ mod tests {
         );
     }
 
-    /// The catalogue's English is the language's own, word for word, so the command line says what it always said.
+    /// The catalog's English is the language's own, word for word, so the command line says what it always said.
     #[test]
     fn the_english_is_what_the_language_itself_says() {
         for code in every_code() {

@@ -351,12 +351,12 @@ pub(crate) fn fill(holder: &impl Styled) -> Built {
     );
     holder.marked(
         &["style.fill"],
-        rows::colour(
+        rows::color(
             label!("editor.look.fill"),
             holder.documented("fill"),
             fill,
             Rc::from(config::theme::PAINT_TOKENS),
-            Rc::new(ui::form::swatch_row::is_colour),
+            Rc::new(ui::form::swatch_row::is_color),
         )?,
     )
 }
@@ -639,12 +639,12 @@ pub(crate) fn edges(holder: &impl Styled) -> Rows {
         )?,
         holder.marked(
             &["style.border.color"],
-            rows::colour(
+            rows::color(
                 label!("editor.look.border_color"),
                 help("Border", "color"),
                 color,
                 Rc::from(config::theme::PAINT_TOKENS),
-                Rc::new(ui::form::swatch_row::is_colour),
+                Rc::new(ui::form::swatch_row::is_color),
             )?,
         )?,
         holder.marked(

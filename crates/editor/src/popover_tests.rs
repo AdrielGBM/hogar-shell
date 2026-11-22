@@ -147,7 +147,7 @@ mod tests {
         (aimed.0 + drawn.0 - resting.0, aimed.1 + drawn.1 - resting.1)
     }
 
-    /// The centre of every handle a bar at `rect` on `edge` is offered, its corners rounded by `radii`, as its popover draws them at rest.
+    /// The center of every handle a bar at `rect` on `edge` is offered, its corners rounded by `radii`, as its popover draws them at rest.
     fn bar_handles(rect: Rect, edge: Edge, radii: [f32; 4]) -> Vec<(String, (f32, f32))> {
         let room = bar_room(rect, edge);
         let (cx, cy) = (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0);
@@ -304,8 +304,8 @@ mod tests {
     }
 
     #[test]
-    fn a_corner_drag_cancelled_with_esc_leaves_the_corners_unwritten() {
-        let rig = rig("popover-corner-cancelled");
+    fn a_corner_drag_canceled_with_esc_leaves_the_corners_unwritten() {
+        let rig = rig("popover-corner-canceled");
         let _scope = Scope::new();
         place_bar();
         let before = crate::rig::stored(&rig);
@@ -348,10 +348,10 @@ mod tests {
         }
     }
 
-    /// Dragging the length handle turns the bar's fill off; cancelling the drag puts both back.
+    /// Dragging the length handle turns the bar's fill off; canceling the drag puts both back.
     #[test]
-    fn a_length_drag_cancelled_with_esc_leaves_the_bar_filling_its_edge() {
-        let rig = rig("popover-length-cancelled");
+    fn a_length_drag_canceled_with_esc_leaves_the_bar_filling_its_edge() {
+        let rig = rig("popover-length-canceled");
         let _scope = Scope::new();
         place_bar();
         let before = crate::rig::stored(&rig);
@@ -481,7 +481,7 @@ mod tests {
         assert_eq!(help("AreaKind::Bar", "nothing"), None);
     }
 
-    /// A corner's handle sits over the centre of its arc, and a pointer there asks for the radius it is at, whichever corner it is.
+    /// A corner's handle sits over the center of its arc, and a pointer there asks for the radius it is at, whichever corner it is.
     #[test]
     fn a_corner_handle_reads_back_the_radius_it_is_drawn_at() {
         for corner in CORNERS {
@@ -527,7 +527,7 @@ mod tests {
         }
     }
 
-    /// A card for a bar sits on the side of it the screen is on, centred on it where there is room.
+    /// A card for a bar sits on the side of it the screen is on, centered on it where there is room.
     #[test]
     fn a_bars_card_hangs_off_the_side_it_faces() {
         let top = Rect::new(0.0, 0.0, 1920.0, 34.0);
@@ -859,7 +859,7 @@ mod tests {
         assert_eq!(rig.undo_label().as_deref(), Some("Customize clock"));
     }
 
-    /// Reset takes one key out of what a level writes and nothing beside it: a border's width leaves its colour, and a table emptied by it goes with it, so the entry inherits the whole of it again.
+    /// Reset takes one key out of what a level writes and nothing beside it: a border's width leaves its color, and a table emptied by it goes with it, so the entry inherits the whole of it again.
     #[test]
     fn taking_a_key_out_of_an_entry_leaves_the_rest_of_it() {
         let area: Area = toml::from_str(
@@ -871,7 +871,7 @@ mod tests {
             .style
             .border
             .clone()
-            .expect("the colour is still written");
+            .expect("the color is still written");
         assert_eq!(
             (border.width, border.color.as_deref()),
             (None, Some("base"))

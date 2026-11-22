@@ -1,7 +1,7 @@
 ---
 id: visualiser
 kind: module
-title: Visualiser
+title: Visualizer
 summary: Bars that follow the music, stood along an edge of the desktop.
 status: partial
 compositor: any
@@ -11,7 +11,7 @@ deps: [libpipewire]
 see_also: [widgets, media]
 ---
 
-# Visualiser
+# Visualizer
 
 ## What you can do with it today
 
@@ -33,7 +33,7 @@ they fade out when nothing plays.
 
 ## What it needs
 
-PipeWire, opened at runtime. Without it the bars stay silent, and a silent visualiser that hides when silent
+PipeWire, opened at runtime. Without it the bars stay silent, and a silent visualizer that hides when silent
 draws nothing at all.
 
 ## Related

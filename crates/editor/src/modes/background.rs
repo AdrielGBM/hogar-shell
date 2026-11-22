@@ -1,8 +1,8 @@
 //! The background mode's tools (TA-5): wallpaper regions split, joined and resized on the screen itself, each with its own picture, fit and transition, and textures over them.
 //!
-//! **Distinct hotspots (F-7).** Splitting and joining are never the same place: a region's two split buttons sit at its centre, one for each way it can be cut, and a join button sits on the edge two regions share, beside the grip that moves that edge. A split button pressed splits the region in half; dragged, it places the cut where it is let go. The grip moves the edge between neighbours, and every region on either side of it follows, so no gap opens and nothing overlaps.
+//! **Distinct hotspots (F-7).** Splitting and joining are never the same place: a region's two split buttons sit at its center, one for each way it can be cut, and a join button sits on the edge two regions share, beside the grip that moves that edge. A split button pressed splits the region in half; dragged, it places the cut where it is let go. The grip moves the edge between neighbors, and every region on either side of it follows, so no gap opens and nothing overlaps.
 //!
-//! **Every drag has a key (WCAG 2.5.7).** `s` splits the selected region side by side and Shift+S top and bottom, Alt+Shift+arrows join it with the region that way, as they join bars, and the generic Shift+arrows and Ctrl+arrows move and resize it as the grips do, neighbours following ([`super::regions`]). A focused grip moves with the arrows. `w` switches editing the workspace that is up alone on and off ([`crate::variant`]); `t` lays a texture over the selected region, as the toolbar's button does, and `n` and `[` `]` slice a texture's image and turn its gradient ([`super::texture`]).
+//! **Every drag has a key (WCAG 2.5.7).** `s` splits the selected region side by side and Shift+S top and bottom, Alt+Shift+arrows join it with the region that way, as they join bars, and the generic Shift+arrows and Ctrl+arrows move and resize it as the grips do, neighbors following ([`super::regions`]). A focused grip moves with the arrows. `w` switches editing the workspace that is up alone on and off ([`crate::variant`]); `t` lays a texture over the selected region, as the toolbar's button does, and `n` and `[` `]` slice a texture's image and turn its gradient ([`super::texture`]).
 //!
 //! **One undo entry each.** A split, a join, an edge moved and a texture added or taken away are each one edit.
 
@@ -151,7 +151,7 @@ pub(crate) fn join_toward(
     Plan::for_node(layout, node)?.join_toward(&node.area, direction)
 }
 
-/// A keyboard move or resize of the region `node` names, its neighbours following ([`regions::Plan::move_step`], [`regions::Plan::resize_step`]).
+/// A keyboard move or resize of the region `node` names, its neighbors following ([`regions::Plan::move_step`], [`regions::Plan::resize_step`]).
 pub(crate) fn stepped(
     node: &Node,
     layout: &Layout,

@@ -191,7 +191,7 @@ fn disk_row(
     theme: NordTheme,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let fraction = (disk.used_percent() / 100.0).clamp(0.0, 1.0);
-    // A filesystem past ninety per cent is the one a user opens this card to find.
+    // A filesystem past ninety percent is the one a user opens this card to find.
     let tint = if fraction >= 0.9 {
         theme.red
     } else if fraction >= 0.75 {

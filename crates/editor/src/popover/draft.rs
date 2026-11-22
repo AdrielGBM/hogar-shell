@@ -70,7 +70,7 @@ pub struct AreaDraft {
     /// The keys Reset has taken back so far, which a change of where the popover writes takes back there too.
     taken_off: Rc<RefCell<Vec<(String, Take)>>>,
     resetting: Resetting,
-    /// Set while a cancelled drag puts the copy and every value back as it found them, so no value writes itself into the copy on the way.
+    /// Set while a canceled drag puts the copy and every value back as it found them, so no value writes itself into the copy on the way.
     putting_back: Rc<Cell<bool>>,
     captures: Rc<RefCell<Vec<Capture>>>,
     /// Moved once a Reset or a put-back has made its writes, which ends it.
@@ -279,7 +279,7 @@ impl AreaDraft {
         }
     }
 
-    /// Whether a Reset is putting values where the area now draws them, or a cancelled drag where it found them, read by what keeps one value in step with another so it does not take that for a change of the other. It stays so until whatever its writes set off directly has run.
+    /// Whether a Reset is putting values where the area now draws them, or a canceled drag where it found them, read by what keeps one value in step with another so it does not take that for a change of the other. It stays so until whatever its writes set off directly has run.
     pub fn is_resetting(&self) -> bool {
         self.resetting.borrow().is_some() || self.putting_back.get()
     }
@@ -485,7 +485,7 @@ impl AreaDraft {
     }
 }
 
-/// The copy and every value of an area's popover as a handle's drag found them, from its start until it is kept or cancelled. Putting each value back where it was would write it into the copy, pinning a key the layout left unset, so a cancelled drag puts the copy back whole instead.
+/// The copy and every value of an area's popover as a handle's drag found them, from its start until it is kept or canceled. Putting each value back where it was would write it into the copy, pinning a key the layout left unset, so a canceled drag puts the copy back whole instead.
 #[derive(Clone)]
 pub struct Grip {
     draft: AreaDraft,
@@ -1123,7 +1123,7 @@ impl InstanceDraft {
         };
         layout::child_locals(
             &crate::session::draft().peek(),
-            &surfaces::catalogue::Descriptors::installed(),
+            &surfaces::catalog::Descriptors::installed(),
             &self.written.borrow().area.site,
             &self.node.area,
             group,

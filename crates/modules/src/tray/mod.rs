@@ -69,13 +69,13 @@ fn icon_widget(
         let glyph = glyph.to_string();
         return icon_view(move || glyph.clone(), move || tint, size);
     }
-    let recolour = config.recolour.then_some(tint);
+    let recolor = config.recolour.then_some(tint);
     if let Some(path) = private_icon(item)
-        && let Some(widget) = app_icon_view_tinted(&path, size, recolour)?
+        && let Some(widget) = app_icon_view_tinted(&path, size, recolor)?
     {
         return Ok(widget);
     }
-    if let Some(widget) = app_icon_view_tinted(item.icon_reference(), size, recolour)? {
+    if let Some(widget) = app_icon_view_tinted(item.icon_reference(), size, recolor)? {
         return Ok(widget);
     }
     if let Some(pixmap) = item.icon_pixmap() {

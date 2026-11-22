@@ -255,7 +255,7 @@ mod tests {
         let (start, end) = (from_middle[0].x, from_middle[2].x + from_middle[2].width);
         assert!(
             ((start + end) / 2.0 - SCREEN.width / 2.0).abs() < 1.0,
-            "centred on the middle: {from_middle:?}"
+            "centered on the middle: {from_middle:?}"
         );
     }
 }

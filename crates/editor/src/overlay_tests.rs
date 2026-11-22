@@ -208,7 +208,7 @@ mod tests {
 
     /// With a stack in the middle routed critical notifications, a critical notification goes there while toasts and every other notification stay in the corner — whatever order the two stacks are in.
     #[test]
-    fn a_critical_notification_goes_to_a_centred_stack_while_toasts_stay_in_the_corner() {
+    fn a_critical_notification_goes_to_a_centered_stack_while_toasts_stay_in_the_corner() {
         let rig = rig_with("overlay-routes", |_| {});
         let _owner = owner();
         let _mode = enter(LayerKind::Overlay);
@@ -243,12 +243,12 @@ mod tests {
         assert_eq!(lands(CRITICAL).as_deref(), Some("stack-2"));
         assert_eq!(lands(TOAST).as_deref(), Some("stack"));
         assert_eq!(lands(NORMAL).as_deref(), Some("stack"));
-        let (centre, corner) = (
-            stack("stack-2").expect("the centred stack"),
+        let (center, corner) = (
+            stack("stack-2").expect("the centered stack"),
             stack("stack").expect("the corner stack"),
         );
-        let (middle, lane) = (centre.bounds.x + centre.bounds.width / 2.0, centre.lane());
-        assert_eq!(lane.x + lane.width / 2.0, middle, "centred");
+        let (middle, lane) = (center.bounds.x + center.bounds.width / 2.0, center.lane());
+        assert_eq!(lane.x + lane.width / 2.0, middle, "centered");
         let corner_lane = corner.lane();
         assert_eq!(
             corner_lane.x + corner_lane.width,
@@ -266,7 +266,7 @@ mod tests {
         overlay::add_stack().expect("a stack in the middle");
         assert!(matches!(
             modules::launcher::placement(Some(SCREEN)),
-            Place::Centred
+            Place::Centered
         ));
 
         assert!(tap(Key::Char('v'), NONE));
@@ -321,7 +321,7 @@ mod tests {
         assert!(tap(Key::Char('O'), SHIFT));
         assert!(matches!(
             modules::launcher::placement(Some(SCREEN)),
-            Place::Centred
+            Place::Centered
         ));
     }
 
@@ -867,8 +867,8 @@ mod tests {
     }
 
     #[test]
-    fn a_width_drag_cancelled_with_esc_leaves_the_width_unwritten() {
-        width_handle_leaves_the_width_unwritten("overlay-width-cancelled", Some(60.0), true);
+    fn a_width_drag_canceled_with_esc_leaves_the_width_unwritten() {
+        width_handle_leaves_the_width_unwritten("overlay-width-canceled", Some(60.0), true);
     }
 
     #[test]

@@ -37,7 +37,7 @@ not repeated here.
 | [System tray](modules/tray.md) | One icon per running tray application. | — |
 | [User](modules/user.md) | Who is signed in — the user's picture and name — drawn as the lock screen and the dashboard draw it; not yet placeable on its own. | — |
 | [Utilities](modules/utilities.md) | The switches you reach for without opening anything. | `gamemode`, `networkmanager`, `bluez`, `pw-dump` |
-| [Visualiser](modules/visualiser.md) | Bars that follow the music, stood along an edge of the desktop. | `libpipewire` |
+| [Visualizer](modules/visualiser.md) | Bars that follow the music, stood along an edge of the desktop. | `libpipewire` |
 | [Volume](modules/volume.md) | The default output's level and mute. | `pw-dump`, `wpctl` |
 | [Weather](modules/weather.md) | The sky and the temperature where you are, as a widget; not yet placeable on its own. | — |
 | [Window info](modules/windowinfo.md) | What the compositor knows about the focused window, and four things to do to it. **(Hyprland only)** | `ext-image-copy-capture`, `wlr-screencopy` |
@@ -50,15 +50,15 @@ not repeated here.
 | --- | --- | --- |
 | [Bars](surfaces/bars.md) | As many as you like on each screen edge, all four at once if you like, on every monitor. | `wlr-layer-shell` |
 | [Drawers](surfaces/drawers.md) | A panel anchored to the chip that opened it. | `wlr-layer-shell` |
-| [Floats](surfaces/floats.md) | A panel as a free-standing, centred window with a title bar and close button. | `wlr-layer-shell` |
+| [Floats](surfaces/floats.md) | A panel as a free-standing, centered window with a title bar and close button. | `wlr-layer-shell` |
 | [Launcher](surfaces/launcher.md) | A full-screen modal that owns the keyboard: applications, actions, a calculator, schemes, wallpapers and the windows already open. | `wlr-layer-shell`, `qalc`, `wlr-foreign-toplevel-management` |
-| [Notification centre](surfaces/notification-centre.md) | A full-height surface for what has arrived and what can be switched. | `wlr-layer-shell` |
+| [Notification center](surfaces/notification-center.md) | A full-height surface for what has arrived and what can be switched. | `wlr-layer-shell` |
 | [On-screen display](surfaces/osd.md) | The overlay that shows a level while you are changing it. | `wlr-layer-shell` |
 | [Panels](surfaces/panels.md) | What a chip opens — as a drawer hanging off it, or as a movable float. | `wlr-layer-shell` |
 | [Popouts](surfaces/popouts.md) | The readout a chip shows while the pointer rests on it. | `wlr-layer-shell` |
 | [Toasts](surfaces/toasts.md) | The small, self-dismissing messages the shell says about itself. | `wlr-layer-shell` |
 | [Wallpaper layer](surfaces/wallpaper.md) | The background image and how one gives way to the next. | `wlr-layer-shell` |
-| [Desktop widgets](surfaces/widgets.md) | The clock face and audio visualiser drawn on the desktop, placed by the layout. | `wlr-layer-shell`, `libpipewire` |
+| [Desktop widgets](surfaces/widgets.md) | The clock face and audio visualizer drawn on the desktop, placed by the layout. | `wlr-layer-shell`, `libpipewire` |
 
 ## System — what it does with no chip involved
 
@@ -83,7 +83,7 @@ not repeated here.
 | --- | --- | --- |
 | [Dynamic scheme](theming/dynamic-scheme.md) | A palette derived from the current wallpaper, in OkLCH, with a contrast pass over the result. | — |
 | [Theme export](theming/export.md) | Writing the palette out so the rest of the desktop matches it. | — |
-| [Palettes](theming/palettes.md) | Twelve built-in schemes, light/dark modes, and your own colours on top. | — |
+| [Palettes](theming/palettes.md) | Twelve built-in schemes, light/dark modes, and your own colors on top. | — |
 | [Theme presets](theming/presets.md) | A whole `[theme]` kept under a name, and put back with one click. | — |
 | [Shape and motion](theming/shape.md) | Bar shape, screen corners, and how much the shell animates. | `xdg-desktop-portal` |
 | [Design tokens](theming/tokens.md) | The unstable surface underneath `[theme]`, for when a key does not exist yet. | — |

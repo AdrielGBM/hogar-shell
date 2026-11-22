@@ -124,7 +124,7 @@ fn preview(
             })
         },
         || Raster::Smooth,
-        // Contained, not cropped: a preview is for recognising the window, and a cover crop of a tall window shows a strip of its middle.
+        // Contained, not cropped: a preview is for recognizing the window, and a cover crop of a tall window shows a strip of its middle.
         || ObjectFit::Contain,
     )?;
 
@@ -474,7 +474,7 @@ mod tests {
         assert_eq!(
             fast.window_preview_interval(),
             Some(Duration::from_millis(250)),
-            "a refresh faster than the capture itself is floored, not honoured"
+            "a refresh faster than the capture itself is floored, not honored"
         );
     }
 }

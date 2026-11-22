@@ -35,7 +35,7 @@ pub enum Control {
     Enum(Vec<&'static str>),
     Number(Number),
     /// One of the theme's accents, by name.
-    Colour,
+    Color,
     Text,
     List(Box<Control>),
     /// Names of the caller's choosing, each holding a value of this kind.
@@ -55,7 +55,7 @@ pub struct Number {
 }
 
 impl OptionField {
-    /// What the option is called where it is edited: the catalogue's `option.<name>` for its last part in the active locale where there is one, else that part as words — `drawer_max_height` reads "Drawer max height". Read inside a build, it follows a change of language.
+    /// What the option is called where it is edited: the catalog's `option.<name>` for its last part in the active locale where there is one, else that part as words — `drawer_max_height` reads "Drawer max height". Read inside a build, it follows a change of language.
     pub fn label(&self) -> String {
         let name = self.key.rsplit('.').next().unwrap_or(&self.key);
         let catalog = &crate::__rsx_i18n::CATALOG;
@@ -87,7 +87,7 @@ impl Control {
             (Control::Enum(variants), Value::String(text)) if variants.contains(&text.as_str()) => {
                 Ok(())
             }
-            (Control::Colour, Value::String(name)) if NordTheme::has_accent(name) => Ok(()),
+            (Control::Color, Value::String(name)) if NordTheme::has_accent(name) => Ok(()),
             (Control::Number(number), Value::Integer(whole)) => number.holds(*whole as f64),
             (Control::Number(number), Value::Float(value)) if !number.integer => {
                 number.holds(*value)
@@ -129,7 +129,7 @@ impl Control {
                 util::message!("finding.control.whole_number")
             }
             Control::Number(_) => util::message!("finding.control.number"),
-            Control::Colour => util::message!(
+            Control::Color => util::message!(
                 "finding.control.accent",
                 accents = crate::theme::ACCENTS.join(", ")
             ),
@@ -302,7 +302,7 @@ fn control_of(declared: &'static str) -> Control {
         "u8" | "u16" | "u32" | "u64" | "usize" => number(true, Some(0.0)),
         "i8" | "i16" | "i32" | "i64" | "isize" => number(true, None),
         "String" | "PathBuf" => Control::Text,
-        "AccentName" => Control::Colour,
+        "AccentName" => Control::Color,
         name if is_struct(name) => Control::Table(fields_of(name, "", None)),
         name => {
             let variants: Vec<&'static str> = CONFIG_VARIANTS

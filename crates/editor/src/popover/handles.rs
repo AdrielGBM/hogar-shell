@@ -22,7 +22,7 @@ pub const GAP: Range = Range::whole(0.0, 64.0);
 pub const SHORTEST: f32 = 48.0;
 /// How near its corner a corner handle is ever drawn, so one at a radius of 0 is still taken hold of apart from the corner and from the handles beside it.
 pub const NEAREST: f32 = 12.0;
-/// How far apart the centres of two corner handles on one side are kept: a whole grab area, so a short side never lays one handle's grab area over the other's.
+/// How far apart the centers of two corner handles on one side are kept: a whole grab area, so a short side never lays one handle's grab area over the other's.
 pub const APART: f32 = telar_components::metrics::MIN_TARGET;
 /// What share of [`NEAREST`] from its corner a corner handle is pulled within to square the corner off.
 pub const SQUARING: f32 = 0.6;
@@ -87,7 +87,7 @@ impl Corner {
         )
     }
 
-    /// Where the handle for a radius of `radius` sits: that far in from the corner along both edges, over the centre of the arc it rounds.
+    /// Where the handle for a radius of `radius` sits: that far in from the corner along both edges, over the center of the arc it rounds.
     pub fn point(self, rect: Rect, radius: f32) -> (f32, f32) {
         let (x, y) = self.at(rect);
         let (sx, sy) = self.signs();
@@ -129,7 +129,7 @@ impl Side {
 
     /// Where the handle for a padding of `width` sits: on the inner edge of the padding, halfway along the side.
     pub fn point(self, rect: Rect, width: f32) -> (f32, f32) {
-        let (cx, cy) = centre(rect);
+        let (cx, cy) = center(rect);
         match self {
             Side::Top => (cx, rect.y + width),
             Side::Right => (rect.x + rect.width - width, cy),
@@ -175,7 +175,7 @@ pub struct Four {
     pub most: f32,
 }
 
-/// What a corner or side handle tells whoever drives its edit: a drag taking hold, every move of a drag with all four values as it leaves them, a drag let go, each arrow pressed on it with all four as the arrow leaves them, and a drag dropped, once it has put back what it moved besides its own value. And the colour it is drawn in, transparent for the theme's accent.
+/// What a corner or side handle tells whoever drives its edit: a drag taking hold, every move of a drag with all four values as it leaves them, a drag let go, each arrow pressed on it with all four as the arrow leaves them, and a drag dropped, once it has put back what it moved besides its own value. And the color it is drawn in, transparent for the theme's accent.
 #[derive(Clone)]
 pub struct Ends {
     pub grabbed: Rc<dyn Fn()>,
@@ -362,7 +362,7 @@ fn placed_corner_handle(
     )
 }
 
-/// Where the handle of `corner` is drawn when the four are rounded by `radii`: over the centre of its arc, but never nearer its corner than `shown_from`, and slid along its own edge where its grab area would lie over the one of the handle at the other end of a short side. Of two that would meet, the bottom one slides in along the bottom edge and the right one down the right edge.
+/// Where the handle of `corner` is drawn when the four are rounded by `radii`: over the center of its arc, but never nearer its corner than `shown_from`, and slid along its own edge where its grab area would lie over the one of the handle at the other end of a short side. Of two that would meet, the bottom one slides in along the bottom edge and the right one down the right edge.
 pub fn handle_point(rect: Rect, corner: Corner, radii: [f32; 4], shown_from: f32) -> (f32, f32) {
     placed(
         rect,
@@ -577,12 +577,12 @@ struct Geometry {
     limit: fn(f32) -> String,
 }
 
-/// Where a drag took hold of a handle, what the four were then, and whether the pointer has since travelled far enough from there to move anything.
+/// Where a drag took hold of a handle, what the four were then, and whether the pointer has since traveled far enough from there to move anything.
 #[derive(Clone, Copy)]
 struct Grab {
     prior: [f32; 4],
     at: (f32, f32),
-    travelled: bool,
+    traveled: bool,
 }
 
 fn four_handle(
@@ -630,12 +630,12 @@ fn four_handle(
         let mut held = grab.get().unwrap_or(Grab {
             prior: values.map(|value| value.peek()),
             at: (x, y),
-            travelled: false,
+            traveled: false,
         });
-        held.travelled |= (x - held.at.0).hypot(y - held.at.1) >= gesture::THRESHOLD;
+        held.traveled |= (x - held.at.0).hypot(y - held.at.1) >= gesture::THRESHOLD;
         grab.set(Some(held));
         let prior = held.prior;
-        if !held.travelled {
+        if !held.traveled {
             return prior[own];
         }
         let asked = to_value(rect_of(&reading), (x, y));
@@ -729,7 +729,7 @@ fn rect_of(node: &Node) -> Rect {
     rects::rect(node).unwrap_or_default()
 }
 
-fn centre(rect: Rect) -> (f32, f32) {
+fn center(rect: Rect) -> (f32, f32) {
     (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
 }
 
@@ -752,7 +752,7 @@ fn thickness(
     });
     let to_point = Rc::new(move |thickness: f32| {
         let rect = rect_of(&node);
-        let (cx, cy) = centre(rect);
+        let (cx, cy) = center(rect);
         let (x, y) = match edge {
             Edge::Top => (cx, rect.y + thickness),
             Edge::Bottom => (cx, rect.y + rect.height - thickness),
@@ -782,7 +782,7 @@ fn offset(
         false => x - origin,
     });
     let to_point = Rc::new(move |offset: f32| {
-        let (cx, cy) = centre(rect_of(&node));
+        let (cx, cy) = center(rect_of(&node));
         match edge.is_vertical() {
             true => (cx, origin + offset),
             false => (origin + offset, cy),
@@ -819,7 +819,7 @@ fn length(
     });
     let to_point = Rc::new(move |length: f32| {
         let rect = rect_of(&node);
-        let (cx, cy) = centre(rect);
+        let (cx, cy) = center(rect);
         match edge.is_vertical() {
             true => (cx, rect.y + length),
             false => (rect.x + length, cy),
@@ -862,7 +862,7 @@ fn gap(
     });
     let to_point = Rc::new(move |gap: f32| {
         let rect = rect_of(&node);
-        let (cx, cy) = centre(rect);
+        let (cx, cy) = center(rect);
         let (x, y) = match edge {
             Edge::Top => (cx, origin + gap),
             Edge::Bottom => (cx, origin - gap),

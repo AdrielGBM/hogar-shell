@@ -19,7 +19,7 @@ mod tests {
     use crate::modes::palette::{self, Line, Pick};
     use crate::modes::widgets;
     use crate::rig::{
-        NONE, Owner, Page, Rig, SCREEN, cell_group, centre, close_within, draw, enter, face, frame,
+        NONE, Owner, Page, Rig, SCREEN, cell_group, center, close_within, draw, enter, face, frame,
         rig_with, stored, tap, undoes_to, undraw, widget,
     };
     use crate::session::{self, Selection};
@@ -391,7 +391,7 @@ mod tests {
         let mut page = palette_page("clock");
         let entry = page.at("Clock");
         let hint = page
-            .drag(entry, centre(target))
+            .drag(entry, center(target))
             .expect("the drag shows a hint");
         assert_eq!(hint.tag.as_deref(), Some("Clock · col 3 · row 4"));
         assert_eq!(hint.ghost, Some(target), "a copy of the cells it covers");
@@ -444,7 +444,7 @@ mod tests {
         let mut page = palette_page("clock");
         page.click(page.at("L"));
         let hint = page
-            .drag(page.at("Clock"), centre(target))
+            .drag(page.at("Clock"), center(target))
             .expect("the drag shows a hint");
         assert_eq!(hint.tag.as_deref(), Some("Clock · col 14 · row 1"));
         assert_eq!(hint.ghost, Some(target));
@@ -470,7 +470,7 @@ mod tests {
         undoes_to(&rig, &before);
     }
 
-    /// Let go anywhere over a container, a new widget joins it where the pointer is — a row's slot, a grid container's cell, a box centred on the pointer in a free one.
+    /// Let go anywhere over a container, a new widget joins it where the pointer is — a row's slot, a grid container's cell, a box centered on the pointer in a free one.
     #[test]
     fn an_entry_dropped_into_a_container_joins_it_at_the_slot_under_the_pointer() {
         let rig = rig_with("palette-into", three_containers);
@@ -481,7 +481,7 @@ mod tests {
         let shelf = frame("shelf");
         let mut page = palette_page("clock");
         let hint = page
-            .drag(page.at("Clock"), centre(shelf.inner))
+            .drag(page.at("Clock"), center(shelf.inner))
             .expect("the drag shows a hint");
         assert_eq!(hint.tag.as_deref(), Some("Clock · Into the container"));
         let row = children(&rig, "shelf");
@@ -536,7 +536,7 @@ mod tests {
         });
         let mut page = palette_page("clock");
         let hint = page
-            .drag(page.at("Clock"), centre(weather))
+            .drag(page.at("Clock"), center(weather))
             .expect("the drag shows a hint");
         assert_eq!(hint.tag.as_deref(), Some("Clock · Stack"));
         let stack = desktop_group(&rig, "weather");
@@ -671,7 +671,7 @@ mod tests {
             .expect("the bar's clock is drawn");
         let mode = mode::current().expect("the mode is up");
         let mut tools = Page::of(crate::modes::bars::tool(&mode));
-        let from = centre(clock);
+        let from = center(clock);
         tools.move_to(from);
         tools.button(from, true);
         tools.move_to((from.0, from.1 + 8.0));

@@ -1,10 +1,10 @@
 //! Lifts the doc comments off this workspace's own source into the tables a generated schema annotates from.
 //!
-//! Two schemas are generated from doc comments — `config.toml`'s and a layout file's — and both are generated for the same reason: a hand-written reference is a second copy of the truth, and the copy is always the one that goes stale. One scanner between them for the same reason again. It lived in `crates/config/build.rs` and read that crate's `src/` alone, which made every doc comment on a layout type invisible to it *silently*, since an item it does not recognise is simply not annotated (F-10.8).
+//! Two schemas are generated from doc comments — `config.toml`'s and a layout file's — and both are generated for the same reason: a hand-written reference is a second copy of the truth, and the copy is always the one that goes stale. One scanner between them for the same reason again. It lived in `crates/config/build.rs` and read that crate's `src/` alone, which made every doc comment on a layout type invisible to it *silently*, since an item it does not recognize is simply not annotated (F-10.8).
 //!
 //! **A scanner rather than a parser.** The input is this workspace's own source in a known shape — a `///` run, then `pub struct X {`, `pub enum X {`, a struct variant or ` pub field:` — so matching that shape costs a few dozen lines instead of a `syn` dependency in every build script.
 //!
-//! **Nothing here can fail a build.** Anything it does not recognise is not annotated, and a missed comment costs one bare key in a printed schema. That is the right trade for documentation, and it is also why the pipeline needs a test at the far end: its failure mode is silence, so only a test that adds a comment and looks for it can tell working from quiet (T-9.2).
+//! **Nothing here can fail a build.** Anything it does not recognize is not annotated, and a missed comment costs one bare key in a printed schema. That is the right trade for documentation, and it is also why the pipeline needs a test at the far end: its failure mode is silence, so only a test that adds a comment and looks for it can tell working from quiet (T-9.2).
 
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};

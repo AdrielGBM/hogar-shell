@@ -1,6 +1,6 @@
 //! What the desktop mode lays over the edited screen: every widget on a grid, dragged by itself, with the cells it would land on outlined as it goes; the selected widget's corner handle, which steps its size; and the cells a widget picked from the palette can be put on.
 //!
-//! **The cells under the pointer hold still.** A drag reads the pointer against the grids as they were drawn when it began ([`Geometry`]), so the preview growing a grid, or an anchored grid centring itself again, does not move the cells from under it.
+//! **The cells under the pointer hold still.** A drag reads the pointer against the grids as they were drawn when it began ([`Geometry`]), so the preview growing a grid, or an anchored grid centering itself again, does not move the cells from under it.
 
 use std::cell::Cell;
 use std::rc::Rc;

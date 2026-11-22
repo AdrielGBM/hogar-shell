@@ -1,4 +1,4 @@
-//! Volume, the mixer, the visualiser and what is playing.
+//! Volume, the mixer, the visualizer and what is playing.
 //!
 //! What is left here is the forms this area cannot say in `.rsx`: the ones whose rows are a list the machine decides the length of. The static-shape forms are `.rsx` components beside this file.
 

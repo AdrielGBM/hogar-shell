@@ -23,13 +23,13 @@ Once it is on, changing the wallpaper changes the palette.
 
 ## How it is derived
 
-Colours are extracted from the image and worked in **OkLCH**, so lightness and chroma can be adjusted without
+Colors are extracted from the image and worked in **OkLCH**, so lightness and chroma can be adjusted without
 the hue shifting under them — then a **WCAG-AA contrast pass** runs over the result. That pass is what makes
 the difference between a palette that matches a photograph and one you can read text on.
 
 ## Variants
 
-`[theme] variant` decides how much colour the result carries:
+`[theme] variant` decides how much color the result carries:
 
 `vibrant` `content` `expressive` `fidelity` `muted`
 

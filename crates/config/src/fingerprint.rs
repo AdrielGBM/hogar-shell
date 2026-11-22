@@ -502,7 +502,7 @@ mod tests {
         cleanup(&path);
     }
 
-    /// **A save is the shell's own write once, and only until the files move past it.** The reload that brings it is told so and forgets it with every save before it; an edit from elsewhere is not one, and leaves a save still on its way to be recognised when it lands.
+    /// **A save is the shell's own write once, and only until the files move past it.** The reload that brings it is told so and forgets it with every save before it; an edit from elsewhere is not one, and leaves a save still on its way to be recognized when it lands.
     #[test]
     fn a_save_is_the_shells_own_write_until_the_files_move_past_it() {
         let path = scratch("own-writes");
@@ -522,7 +522,7 @@ mod tests {
         );
         assert!(
             written_by_shell(&second),
-            "the latest save is recognised whenever its content comes back"
+            "the latest save is recognized whenever its content comes back"
         );
         assert!(
             !written_by_shell(&first),

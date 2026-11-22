@@ -42,7 +42,7 @@ pub fn meter(
     )?
     .with_transform(move |r| {
         let value = fraction.get().clamp(0.0, 1.0);
-        // `box_transform` pivots scale on the rect centre; a bar has to grow rightward from its left edge.
+        // `box_transform` pivots scale on the rect center; a bar has to grow rightward from its left edge.
         Some(Transform::scale_around(
             value,
             1.0,
@@ -167,7 +167,7 @@ pub fn sparkline(
 pub struct SpectrumStyle {
     pub gap: f32,
     pub radius: f32,
-    /// How tall a band reading zero still draws, so a silent row is a line rather than nothing at all. The caller decides whether that is wanted: a background visualiser that vanishes entirely is the point.
+    /// How tall a band reading zero still draws, so a silent row is a line rather than nothing at all. The caller decides whether that is wanted: a background visualizer that vanishes entirely is the point.
     pub floor: f32,
 }
 
@@ -263,9 +263,9 @@ fn bar_rects(
     })
 }
 
-/// The same bands radiating outward from a circle of `inner` radius, centred in the box.
+/// The same bands radiating outward from a circle of `inner` radius, centered in the box.
 ///
-/// A ring rather than a second row because what it wraps is a square picture: bars along one of its sides would read as belonging to the layout, and the thing a cover-art visualiser is *for* is looking like it belongs to the record. Each bar is an upright rect rotated about the centre — the renderer's rotation, so a band that changes costs a matrix and not a re-tessellated path.
+/// A ring rather than a second row because what it wraps is a square picture: bars along one of its sides would read as belonging to the layout, and the thing a cover-art visualizer is *for* is looking like it belongs to the record. Each bar is an upright rect rotated about the center — the renderer's rotation, so a band that changes costs a matrix and not a re-tessellated path.
 pub fn spectrum_ring(
     bands: Live<Arc<[f32]>>,
     tint: Live<Color>,
@@ -320,7 +320,7 @@ fn series_path(values: &[f32], ceiling: f32, rect: Rect) -> Option<PathData> {
     if values.len() < 2 || rect.width <= 0.0 || rect.height <= 0.0 {
         return None;
     }
-    // The stroke is centred on the path, so a reading at either extreme would lose half its width off the edge.
+    // The stroke is centered on the path, so a reading at either extreme would lose half its width off the edge.
     let inset = LINE_WIDTH / 2.0;
     let usable = (rect.height - LINE_WIDTH).max(1.0);
     let ceiling = ceiling.max(f32::EPSILON);
@@ -572,7 +572,7 @@ mod tests {
         let area = close_to_baseline(&line, rect());
         assert!(
             matches!(area.verbs().last(), Some(PathVerb::Close)),
-            "an unclosed area fills to wherever the rasteriser decides"
+            "an unclosed area fills to wherever the rasterizer decides"
         );
         let corners: Vec<&PathVerb> = area.verbs().iter().rev().skip(1).take(2).collect();
         assert!(

@@ -269,7 +269,7 @@ pub(crate) fn common(draft: &AreaDraft) -> Rows {
         list.extend(remove_row(draft)?);
         return Ok(list);
     }
-    list.push(rows::heading(|| telar::t!("editor.area.behaviour"))?);
+    list.push(rows::heading(|| telar::t!("editor.area.behavior"))?);
     if matches!(draft.kind(), "bar" | "dock") {
         let reserves = draft.setting(
             "reserve",

@@ -183,7 +183,7 @@ mod tests {
                     .iter()
                     .find(|group| group.id.as_str() == "center")
             })
-            .expect("the centre zone");
+            .expect("the center zone");
         Instance {
             options,
             ..group

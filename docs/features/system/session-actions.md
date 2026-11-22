@@ -25,7 +25,7 @@ hogar-shell shell quit                  # shut the shell down, not the session
 Two reasons, and both are user-visible:
 
 - **It works without privileges.** logind decides what the active session's user is allowed to do.
-- **It can be asked first.** `CanHibernate` is a question, so the session menu greys out what this machine
+- **It can be asked first.** `CanHibernate` is a question, so the session menu grays out what this machine
   cannot do instead of offering a button that fails.
 
 ## Locking before sleep

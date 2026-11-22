@@ -275,8 +275,8 @@ pub const ALL: &[Entry] = &[
             ],
         },
         need: Need::Optional,
-        what: "capturing what the speakers are playing, for the visualiser",
-        without: "the visualiser bars stay silent",
+        what: "capturing what the speakers are playing, for the visualizer",
+        without: "the visualizer bars stay silent",
     },
     Entry {
         dep: Dep::NetworkManager,
@@ -381,7 +381,7 @@ pub const ALL: &[Entry] = &[
             path: "/sys/class/drm",
         },
         need: Need::Optional,
-        what: "GPU utilisation and VRAM on AMD and Intel, straight from the kernel",
+        what: "GPU utilization and VRAM on AMD and Intel, straight from the kernel",
         without: "GPU fields read unknown on an AMD or Intel card; an NVIDIA one answers through NVML instead",
     },
     Entry {
@@ -396,7 +396,7 @@ pub const ALL: &[Entry] = &[
             ],
         },
         need: Need::Optional,
-        what: "utilisation, temperature and VRAM on an NVIDIA card, which publishes none of it to the kernel",
+        what: "utilization, temperature and VRAM on an NVIDIA card, which publishes none of it to the kernel",
         without: "an NVIDIA GPU reports its name and nothing else",
     },
     Entry {
@@ -430,7 +430,7 @@ pub const ALL: &[Entry] = &[
         },
         need: Need::Optional,
         what: "the game-mode toggle",
-        without: "the toggle is greyed out",
+        without: "the toggle is grayed out",
     },
     Entry {
         dep: Dep::Fprintd,
@@ -648,13 +648,13 @@ pub fn library_names(dep: Dep) -> &'static [&'static str] {
 ///
 /// The library twin of [`command`], and load-bearing for the same reason: taking a [`Dep`] rather than a soname is what stops a second copy of a candidate list existing somewhere else, which is exactly how `libpam`'s list came to be written twice and NVML's not to be declared at all.
 ///
-/// `build` receives the opened library and returns the caller's own handle, holding it so the symbols stay mapped. Returning `Err` rejects *that* candidate and moves to the next, which is what lets a caller refuse a library that opens but has no usable symbols — or one whose own initialiser fails.
+/// `build` receives the opened library and returns the caller's own handle, holding it so the symbols stay mapped. Returning `Err` rejects *that* candidate and moves to the next, which is what lets a caller refuse a library that opens but has no usable symbols — or one whose own initializer fails.
 ///
 /// `preferred` is tried ahead of the row, for the single case where a user can point at a library the row cannot know about: `[lock] pam_library`.
 ///
 /// # Safety
 ///
-/// Opening a shared object runs its initialisers, and the symbols `build` takes out of it are trusted to match the signatures the caller declares — neither is something the type system checks.
+/// Opening a shared object runs its initializers, and the symbols `build` takes out of it are trusted to match the signatures the caller declares — neither is something the type system checks.
 pub unsafe fn open_library<T>(
     dep: Dep,
     preferred: Option<&str>,

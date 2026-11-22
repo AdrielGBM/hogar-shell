@@ -2,7 +2,7 @@
 //!
 //! **Made empty.** `Shift+N` on the desktop and the lock (and the palette's "Container" entry) puts one on the first span of [`SPANS`] still free on the grid, near the selection: a `row` where it is wider than tall, a `column` otherwise. In the top mode it is a group of its own in the selected bar's zone, drawn on a plate.
 //!
-//! **Children.** A widget let go anywhere over a container joins it where the pointer is — a slot of a row or a column, a cell of a grid, a box centred on the pointer in a free one. Dragged inside its own container a child takes another slot, another cell or another box, a free box snapping to its siblings and the container's middle and edges unless Alt is held; dragged out it is a widget of its own again, at the smallest size its module draws. Its handle — the end of a row's or a column's child, the corner of a grid's or a free one's — sets its weight, its span or its box, and the tag beside the pointer says what it now takes. Shift+arrows and Ctrl+arrows do the same a step at a time; Alt+↑ selects the container.
+//! **Children.** A widget let go anywhere over a container joins it where the pointer is — a slot of a row or a column, a cell of a grid, a box centered on the pointer in a free one. Dragged inside its own container a child takes another slot, another cell or another box, a free box snapping to its siblings and the container's middle and edges unless Alt is held; dragged out it is a widget of its own again, at the smallest size its module draws. Its handle — the end of a row's or a column's child, the corner of a grid's or a free one's — sets its weight, its span or its box, and the tag beside the pointer says what it now takes. Shift+arrows and Ctrl+arrows do the same a step at a time; Alt+↑ selects the container.
 //!
 //! **On a panel too.** A panel places its groups on cells as a grid does, so a container on one is made, filled, rearranged, resized and emptied the same way, by the pointer and by the keys.
 //!
@@ -496,7 +496,7 @@ pub(crate) fn stepped(
     rearranged(layout, desktop, node, slot)
 }
 
-/// The child `node` names one step bigger or smaller inside its container: a row's child wider to the right, a column's taller downwards, a grid's child one cell more or less each way, a free one a twentieth of the box.
+/// The child `node` names one step bigger or smaller inside its container: a row's child wider to the right, a column's taller downward, a grid's child one cell more or less each way, a free one a twentieth of the box.
 pub(crate) fn grown(
     layout: &Layout,
     desktop: &Desktop,

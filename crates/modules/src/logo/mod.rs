@@ -4,7 +4,7 @@ use telar::{LayoutError, LayoutItem};
 
 const OS_RELEASE: &str = "/etc/os-release";
 
-/// The Iconify glyph for a distribution `ID` from `os-release`. Only the families with a recognisable mark in the default set are listed; anything else falls back to a generic penguin rather than a wrong logo.
+/// The Iconify glyph for a distribution `ID` from `os-release`. Only the families with a recognizable mark in the default set are listed; anything else falls back to a generic penguin rather than a wrong logo.
 fn glyph_for(id: &str) -> &'static str {
     match id {
         "nixos" => "simple-icons:nixos",

@@ -1,6 +1,6 @@
 //! `hogar-shell var` — the typed variables layouts and rules read as `$name` (TA-6).
 //!
-//! A variable is machine state, so `set` recolours or rewrites every binding that reads it live, with no reload: the bindings follow the state feed. The first `set` of a name fixes its type, from `--type` or else as text; every later one is read as that type and refused when it does not fit.
+//! A variable is machine state, so `set` recolors or rewrites every binding that reads it live, with no reload: the bindings follow the state feed. The first `set` of a name fixes its type, from `--type` or else as text; every later one is read as that type and refused when it does not fit.
 
 use automation::vars;
 

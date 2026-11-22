@@ -2,7 +2,7 @@
 use crate::form::field_row::{field_row, FieldRowProps};
 use crate::form::recorder::{option_index, pick_option};
 
-/// A labelled dropdown over a fixed set of options, bound to the one `value` holds, spelled as the file writes it.
+/// A labeled dropdown over a fixed set of options, bound to the one `value` holds, spelled as the file writes it.
 pub struct Props {
     #[props(into)]
     pub label: Reactive<String> = Reactive::of(String::new),

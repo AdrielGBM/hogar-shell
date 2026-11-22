@@ -3,7 +3,7 @@ use std::rc::Rc;
 use telar::{Children, LayoutError, LayoutItem};
 use telar_components::{ItemProps, SeparatorProps, SubmenuProps, item, separator, submenu};
 
-/// A context menu's row as data: the editor's modes each add the rows that apply to what was asked about, and the catalogue's menu takes its rows as children only once it opens.
+/// A context menu's row as data: the editor's modes each add the rows that apply to what was asked about, and the catalog's menu takes its rows as children only once it opens.
 #[derive(Clone)]
 pub enum MenuEntry {
     Row {

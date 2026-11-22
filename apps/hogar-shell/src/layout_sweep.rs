@@ -279,7 +279,7 @@ fn measure(subject: &Subject) -> Result<Measured, LayoutError> {
         .unwrap_or(PAGE);
     let page = LayoutStyle::new().flex_column().width(width).height(height);
     let size = telar::Size::new(width, height);
-    // A surface of its own, as the catalogue mounts each preview: what one subject keeps with `telar::kept` lives on its surface, and on a shared one it opens the next subject on its page.
+    // A surface of its own, as the catalog mounts each preview: what one subject keeps with `telar::kept` lives on its surface, and on a shared one it opens the next subject on its page.
     let canvas = telar::SurfaceCanvas::new(size, || {
         Ok(Box::new(Container::new(page, vec![subject.build()?])?) as Box<dyn LayoutItem>)
     })?;
@@ -479,7 +479,7 @@ const UNKNOWN: &str = "clokc";
 
 /// An id no module answers to is drawn where it was declared, on every edge and in every shape — laid out on the bar, a chip's size, and never collapsed.
 ///
-/// It used to vanish: the bar skipped the entry with a log line, so the only sign a module had been asked for was its absence. The placeholder that replaces it is the one chip on the bar whose whole job is to be seen, which makes "it built" the wrong question twice over — a placeholder squeezed to a sliver, or pushed past the end of its zone, builds as happily as one on screen. So this measures it: the starter bar plus one misspelt id at the end of its last zone, on all four edges in `bar`, `sections` and `chips`.
+/// It used to vanish: the bar skipped the entry with a log line, so the only sign a module had been asked for was its absence. The placeholder that replaces it is the one chip on the bar whose whole job is to be seen, which makes "it built" the wrong question twice over — a placeholder squeezed to a sliver, or pushed past the end of its zone, builds as happily as one on screen. So this measures it: the starter bar plus one misspelled id at the end of its last zone, on all four edges in `bar`, `sections` and `chips`.
 #[test]
 fn an_unknown_module_holds_a_chips_place_on_every_edge_and_shape() {
     let mut wrong = Vec::new();
@@ -964,7 +964,7 @@ fn in_surface_space(rect: Rect, at: Transform) -> Rect {
 
 /// The rect a command puts visible ink in, in the surface's own coordinates, if it puts any.
 ///
-/// Narrower than [`painted_rect`] by what is not ink: a viewport, and a box drawn in a colour with no alpha — a filler chip holds a place on the bar and paints nothing, and the air it holds belongs to whatever is under the window. Wider by what [`under_transform`] made comparable: a label and a glyph are leaf-local, so until their transform was folded in there was no honest way to measure them against anything.
+/// Narrower than [`painted_rect`] by what is not ink: a viewport, and a box drawn in a color with no alpha — a filler chip holds a place on the bar and paints nothing, and the air it holds belongs to whatever is under the window. Wider by what [`under_transform`] made comparable: a label and a glyph are leaf-local, so until their transform was folded in there was no honest way to measure them against anything.
 fn inked_rect(command: &DrawCommand, at: Transform) -> Option<Rect> {
     let local = match command {
         DrawCommand::Rect { rect, style } => {
@@ -2205,7 +2205,7 @@ fn styled(line: &str, shadow: u8) -> layout::Style {
     }
 }
 
-/// A bar in `mode` on `edge` whose start zone is a styled group, a plate around its chips, whose centre chip is styled on its own beside a plate with nothing on it yet, and whose end is a styled stack.
+/// A bar in `mode` on `edge` whose start zone is a styled group, a plate around its chips, whose center chip is styled on its own beside a plate with nothing on it yet, and whose end is a styled stack.
 fn styled_bar(edge: Edge, mode: Shape) -> layout::ResolvedArea {
     use layout::{GroupKind, Representation as Placed, Zone};
     let mut plated = group(
@@ -2217,14 +2217,14 @@ fn styled_bar(edge: Edge, mode: Shape) -> layout::ResolvedArea {
     );
     plated.id = layout::GroupId::new("plated");
     plated.style = styled("accent", 2);
-    let mut centre = group(
+    let mut center = group(
         GroupKind::Zone { zone: Zone::Center },
         vec![layout::ResolvedInstance {
             style: styled("red", 3),
             ..instance("clock", Placed::Chip)
         }],
     );
-    centre.id = layout::GroupId::new("centre");
+    center.id = layout::GroupId::new("centre");
     let mut empty = group(GroupKind::Zone { zone: Zone::Center }, Vec::new());
     empty.id = layout::GroupId::new("empty");
     empty.style = layout::Style {
@@ -2259,7 +2259,7 @@ fn styled_bar(edge: Edge, mode: Shape) -> layout::ResolvedArea {
             },
             autohide: None,
         },
-        vec![plated, centre, empty, end],
+        vec![plated, center, empty, end],
     );
     bar.style = layout::Style {
         border: Some(layout::Border::default()),
@@ -2372,7 +2372,7 @@ fn a_styled_bar_draws_its_plates_and_chips_inside_its_strip_on_every_edge_and_sh
     );
 }
 
-/// The concave pieces a fillet of `radius` drew: each a square of that side painted as a radial ramp from clear to a colour, with that colour.
+/// The concave pieces a fillet of `radius` drew: each a square of that side painted as a radial ramp from clear to a color, with that color.
 fn notch_pieces(commands: &[DrawCommand], radius: f32) -> Vec<(Rect, telar::Color)> {
     under_transform(commands)
         .into_iter()
@@ -2398,7 +2398,7 @@ fn notch_pieces(commands: &[DrawCommand], radius: f32) -> Vec<(Rect, telar::Colo
         .collect()
 }
 
-/// **A fillet is drawn where a bar owns a corner, and only in `bar`**: on every edge, in every mode and on every monitor, a bar that hides itself carries a piece at each inner end, a steady horizontal bar carries one at each corner a reserving vertical bar leaves it, a vertical bar or a bar alone carries none, and `sections` and `chips` carry none at all. Each piece is on the screen and in the colour of the strip it grows out of.
+/// **A fillet is drawn where a bar owns a corner, and only in `bar`**: on every edge, in every mode and on every monitor, a bar that hides itself carries a piece at each inner end, a steady horizontal bar carries one at each corner a reserving vertical bar leaves it, a vertical bar or a bar alone carries none, and `sections` and `chips` carry none at all. Each piece is on the screen and in the color of the strip it grows out of.
 #[test]
 fn a_fillet_is_drawn_where_a_bar_owns_a_corner_and_in_bar_mode_only() {
     const RADIUS: f32 = 12.0;
@@ -2417,16 +2417,16 @@ fn a_fillet_is_drawn_where_a_bar_owns_a_corner_and_in_bar_mode_only() {
                     true => vec![Edge::Left, Edge::Right],
                     false => vec![Edge::Top],
                 };
-                let neighbours: Vec<_> = across
+                let neighbors: Vec<_> = across
                     .iter()
                     .map(|side| bar_on(*side, None, None))
                     .collect();
                 let cases = [
-                    ("hiding", hide, &neighbours[..], 2),
+                    ("hiding", hide, &neighbors[..], 2),
                     (
                         "steady beside reserving bars",
                         None,
-                        &neighbours[..],
+                        &neighbors[..],
                         if edge.is_horizontal() { 2 } else { 0 },
                     ),
                     ("steady alone", None, &[][..], 0),
@@ -2464,19 +2464,19 @@ fn a_fillet_is_drawn_where_a_bar_owns_a_corner_and_in_bar_mode_only() {
                     }
                     let screen =
                         Rect::new(-SLACK, -SLACK, size.0 + 2.0 * SLACK, size.1 + 2.0 * SLACK);
-                    for (rect, colour) in pieces {
+                    for (rect, color) in pieces {
                         if autohide.is_none() && rect.intersect(screen) != Some(rect) {
                             faults.push(format!("{at}: a piece at {rect:?} is off the screen"));
                         }
-                        if colour.a <= 0.0 {
-                            faults.push(format!("{at}: a piece with no colour"));
+                        if color.a <= 0.0 {
+                            faults.push(format!("{at}: a piece with no color"));
                         }
                         let strip_solid = rounded.iter().any(|command| {
                             matches!(command, DrawCommand::Rect { style, .. }
-                                if style.fill == Some(Paint::Solid(colour)))
+                                if style.fill == Some(Paint::Solid(color)))
                         });
                         if !strip_solid {
-                            faults.push(format!("{at}: a piece in a colour the strip is not"));
+                            faults.push(format!("{at}: a piece in a color the strip is not"));
                         }
                     }
                 }
@@ -2504,7 +2504,7 @@ fn edged(commands: &[DrawCommand]) -> Vec<(Rect, telar::Border, Option<telar::Sh
         .collect()
 }
 
-/// **A container's style is the plate behind it and a child's is its own box**: every arrangement, with a lifted, lined plate and children lined and lifted in another colour, draws one plate exactly over the container's cells and one box per child on show inside it, each in the line and the lift its style names, on every monitor.
+/// **A container's style is the plate behind it and a child's is its own box**: every arrangement, with a lifted, lined plate and children lined and lifted in another color, draws one plate exactly over the container's cells and one box per child on show inside it, each in the line and the lift its style names, on every monitor.
 #[test]
 fn a_styled_container_draws_its_plate_over_its_cells_and_a_box_round_each_child_on_show() {
     let _world = WORLD

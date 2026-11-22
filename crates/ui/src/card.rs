@@ -174,7 +174,7 @@ impl Card {
         self
     }
 
-    /// A line of de-emphasised detail: the sentence a number needs to mean something.
+    /// A line of de-emphasized detail: the sentence a number needs to mean something.
     pub fn detail(mut self, text: Live<String>) -> Self {
         self.body.push(Part::Detail(text));
         self

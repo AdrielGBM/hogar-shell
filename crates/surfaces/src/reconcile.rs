@@ -25,7 +25,7 @@ use util::report::Report;
 use crate::area::{OnScreen, ShellAreas};
 use crate::layer_window::{Content, LayerPlan, LayerWindows, Reconciled, Reserved};
 
-/// One output's arrangement: the config it resolves module behaviour against, what the layout said about it, what its edges reserve and how big it is.
+/// One output's arrangement: the config it resolves module behavior against, what the layout said about it, what its edges reserve and how big it is.
 #[derive(Clone)]
 pub struct Desktop {
     pub output: Option<String>,
@@ -196,7 +196,7 @@ impl Strip {
     }
 }
 
-/// Every output's arrangement under `layout`, with the per-monitor config each one resolves module behaviour against.
+/// Every output's arrangement under `layout`, with the per-monitor config each one resolves module behavior against.
 ///
 /// Resolution is per output and independent, which is what lets a monitor be re-planned on hotplug without touching the others. Whatever a layout could not answer is in the returned [`Report`] and missing from the arrangement, so the screen shows what the user asked for minus the parts that were not finished.
 pub fn plan(
@@ -474,7 +474,7 @@ fn shown_under(reconfigured: &Reconfigured, config: &Arc<Config>) -> Arc<Config>
     })
 }
 
-/// The instance of `module` that what its id opens — a panel, the notification centre — speaks for when no chip of it was pressed: the first on `output`, then the first on any output, else none of the layout's, which leaves the module's defaults (TA-2).
+/// The instance of `module` that what its id opens — a panel, the notification center — speaks for when no chip of it was pressed: the first on `output`, then the first on any output, else none of the layout's, which leaves the module's defaults (TA-2).
 ///
 /// Read without subscribing: it answers a toggle, and a build that asked would be rebuilt by every reconcile after.
 pub fn instance_of(module: &str, output: Option<&str>) -> ui::host::Instance {

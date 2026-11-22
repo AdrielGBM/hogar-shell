@@ -207,7 +207,7 @@ fn rules(config: &Config, file: &Path, text: Option<&str>) -> Report {
     report
 }
 
-/// Every key a `[[rules]]` entry, its `trigger` or its `store` writes that none of them has: a misspelt `when` would otherwise leave the rule firing every time, without a word.
+/// Every key a `[[rules]]` entry, its `trigger` or its `store` writes that none of them has: a misspelled `when` would otherwise leave the rule firing every time, without a word.
 fn unknown_rule_keys(document: &DeValue, file: &Path) -> Report {
     let mut report = Report::default();
     let Some(DeValue::Array(rules)) = document.get("rules").map(|rules| rules.get_ref()) else {
@@ -420,7 +420,7 @@ fn nothing_wrong(path: &Path) -> String {
     }
 }
 
-/// What makes two findings the same problem: the file and what is wrong, not where in the file it is. Moving a module in front of a misspelt one shifts its index, and a notice redrawn every time a list was reordered would be a notice about the reordering.
+/// What makes two findings the same problem: the file and what is wrong, not where in the file it is. Moving a module in front of a misspelled one shifts its index, and a notice redrawn every time a list was reordered would be a notice about the reordering.
 fn identity(finding: &Finding) -> (PathBuf, Message) {
     (finding.file.clone(), finding.message.clone())
 }
@@ -614,7 +614,7 @@ bse = "#2e3440"
         assert_eq!(
             report.render(),
             "config.toml:2:20: error: status_icons.icons[1]: there is no status icon called 'wfi'\n\
-             config.toml:10:7: error: theme.colors.bse: there is no colour token called 'bse', so this colour is not applied\n\
+             config.toml:10:7: error: theme.colors.bse: there is no color token called 'bse', so this color is not applied\n\
              config.toml:5:8: warning: theme.name: there is no theme called 'gruvbx', so the shell uses nord\n\
              config.toml:6:10: warning: theme.accent: there is no accent called 'cyna', so the palette's own accent is used\n",
             "one entry per name nothing answers to"
@@ -732,7 +732,7 @@ width = 320
         );
     }
 
-    /// DEC-18's keys: a panel's and a hover card's sizes are each module's presentation now, the centre's depth an option of the notifications module, and `[shape]` no fallback for any bar — so each is an error naming the option that took its place, placed where the file wrote it.
+    /// DEC-18's keys: a panel's and a hover card's sizes are each module's presentation now, the center's depth an option of the notifications module, and `[shape]` no fallback for any bar — so each is an error naming the option that took its place, placed where the file wrote it.
     #[test]
     fn a_size_or_shape_key_that_moved_into_the_layout_names_where_it_lives_now() {
         let layout = surfaces::layouts::file_for_edits().display().to_string();
@@ -1002,7 +1002,7 @@ store = { var = "evening_from", value = "$clock.time" }
     /// The configs a user is handed — the starter bar a first run writes and the annotated file `config schema` prints — must check clean, or the first thing `config check` says to a new user is that the shell's own defaults are wrong.
     #[test]
     fn the_configs_the_shell_hands_out_report_nothing() {
-        let starter = toml::to_string_pretty(&Config::starter()).expect("the starter serialises");
+        let starter = toml::to_string_pretty(&Config::starter()).expect("the starter serializes");
         let schema = config::schema::render(None).expect("the schema renders");
         for (name, text) in [("starter", starter), ("schema", schema)] {
             let report = check_text(Path::new("config.toml"), &text, None);

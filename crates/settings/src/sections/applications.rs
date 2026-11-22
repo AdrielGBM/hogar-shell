@@ -22,7 +22,7 @@ const OVERSCAN: usize = 6;
 /// The space between two rows, carried as each row's own bottom margin rather than as a gap on the list: a container gap makes the real pitch `height + gap`, which is not the number the window is divided by.
 const ROW_GAP: f32 = 6.0;
 
-/// One row's exact pitch, which a virtualised list divides by to decide what is on screen — so the row is *given* this height rather than assumed to have it. Its parts are the icon field (a `Body` line at 1.6 leading, plus its own 4px above and below), the row's 6px above and below, and the gap under it.
+/// One row's exact pitch, which a virtualized list divides by to decide what is on screen — so the row is *given* this height rather than assumed to have it. Its parts are the icon field (a `Body` line at 1.6 leading, plus its own 4px above and below), the row's 6px above and below, and the gap under it.
 fn row_pitch(theme: NordTheme) -> f32 {
     theme.font(FontRole::Body) * 1.6 + 8.0 + 12.0 + ROW_GAP
 }
@@ -34,7 +34,7 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
     let (config, path) = crate::form::source();
     let theme = telar::use_theme::<NordTheme>();
     let query = signal(String::new());
-    let favourites = signal(config.launcher.favourites.clone());
+    let favorites = signal(config.launcher.favourites.clone());
     let hidden = signal(config.launcher.hidden.clone());
     let icons = signal(config.launcher.icons.clone());
 
@@ -52,27 +52,27 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
 
     let source_apps = installed.read_only();
     let source_query = query.read_only();
-    let source_favourites = favourites.read_only();
+    let source_favorites = favorites.read_only();
     let source_hidden = hidden.read_only();
     let rows = move || {
         // Every signal read out before any of them is mapped: `matching` does no reactive work, but a `with` over one while reading the next is the borrow panic this file keeps documenting.
         let apps = source_apps.get();
         let query = source_query.get();
-        let favourites = source_favourites.get();
+        let favorites = source_favorites.get();
         let hidden = source_hidden.get();
         matching(&apps, &query)
             .into_iter()
             .map(|app| AppRow {
-                favourite: favourites.contains(&app.id),
+                favorite: favorites.contains(&app.id),
                 hidden: hidden.contains(&app.id),
                 app,
             })
             .collect()
     };
-    let key = |row: &AppRow| format!("{}|{}|{}", row.app.id, row.favourite, row.hidden);
+    let key = |row: &AppRow| format!("{}|{}|{}", row.app.id, row.favorite, row.hidden);
     let build = {
-        let (favourites, hidden, icons) = (favourites, hidden, icons);
-        move |row: AppRow| app_row(row, favourites, hidden, icons, theme)
+        let (favorites, hidden, icons) = (favorites, hidden, icons);
+        move |row: AppRow| app_row(row, favorites, hidden, icons, theme)
     };
 
     // Every application the machine has, not a capped slice of them: a list this long only ever shows a dozen rows, so it builds the dozen. Outside a page — a preview, a test — there is no scroll window to compute one against, and a plain list is both correct and what the caller can see anyway.
@@ -112,7 +112,7 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
             .label(telar::Reactive::of(|| telar::t!("settings.save.apps")))
             .on_press(std::rc::Rc::new(move || {
                 persist_with(&path, "launcher", |current| LauncherConfig {
-                    favourites: favourites.peek(),
+                    favourites: favorites.peek(),
                     hidden: hidden.peek(),
                     icons: icons.peek(),
                     ..current.launcher.clone()
@@ -133,7 +133,7 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
 #[derive(Clone, Debug, PartialEq)]
 struct AppRow {
     app: App,
-    favourite: bool,
+    favorite: bool,
     hidden: bool,
 }
 
@@ -155,7 +155,7 @@ fn matching(apps: &[App], query: &str) -> Vec<App> {
 
 fn app_row(
     row: AppRow,
-    favourites: RwSignal<Vec<String>>,
+    favorites: RwSignal<Vec<String>>,
     hidden: RwSignal<Vec<String>>,
     icons: RwSignal<std::collections::HashMap<String, String>>,
     theme: NordTheme,
@@ -237,10 +237,10 @@ fn app_row(
 
     let star = toggle_pill(
         "star",
-        row.favourite,
+        row.favorite,
         theme.yellow,
         theme,
-        toggle_membership(favourites, id.clone()),
+        toggle_membership(favorites, id.clone()),
     )?;
     let eye = toggle_pill(
         "eye-off",
@@ -309,7 +309,7 @@ mod tests {
         );
         assert!(names("zzz-no-such-app").is_empty());
 
-        // No bound: the list is virtualised, so a machine with thousands of entries costs the dozen rows that are on screen rather than one widget per application. A cap here used to be the only defence, and it made the entries past it unreachable by anything but a search.
+        // No bound: the list is virtualized, so a machine with thousands of entries costs the dozen rows that are on screen rather than one widget per application. A cap here used to be the only defense, and it made the entries past it unreachable by anything but a search.
         let many: Vec<apps::App> = (0..2_000)
             .map(|i| app(&format!("app{i}"), &format!("App {i:04}"), ""))
             .collect();

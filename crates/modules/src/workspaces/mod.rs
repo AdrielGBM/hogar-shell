@@ -67,17 +67,17 @@ pub struct PillStyle {
     pub side: f32,
     pub vertical: bool,
     pub occupied_background: bool,
-    /// Whether a sliding indicator paints the active pill. When it does, the pill must not paint its own accent fill: two accents in the same place is the indicator arriving on top of a pill that already recoloured, which reads as no animation at all.
+    /// Whether a sliding indicator paints the active pill. When it does, the pill must not paint its own accent fill: two accents in the same place is the indicator arriving on top of a pill that already recolored, which reads as no animation at all.
     pub indicator: bool,
     /// The spring the indicator chases its target with, `[animation] curve`; `None` where motion is off or reduced, which paints it on its target.
     pub spring: Option<Spring>,
-    /// How far the indicator stretches while travelling, as a fraction of the distance left to cover. `0` is a square box the whole way.
+    /// How far the indicator stretches while traveling, as a fraction of the distance left to cover. `0` is a square box the whole way.
     pub trail: f32,
 }
 
 /// The three states, three fills: the active pill takes the accent, an occupied one the surface token so it reads as "something lives here", and an empty one the bar's own background so it recedes.
 ///
-/// With the sliding indicator on, none of them paints anything. The indicator is one box *under* the row — it has to be, or it would cover the label it marks — so every opaque fill in the row is something it travels behind: the active pill hid it where it landed, and its neighbours hid it the whole way there, leaving a box that only exists at its destination. Occupancy still reads, from the label colour, which is where the difference between an occupied and an empty workspace was already carried.
+/// With the sliding indicator on, none of them paints anything. The indicator is one box *under* the row — it has to be, or it would cover the label it marks — so every opaque fill in the row is something it travels behind: the active pill hid it where it landed, and its neighbors hid it the whole way there, leaving a box that only exists at its destination. Occupancy still reads, from the label color, which is where the difference between an occupied and an empty workspace was already carried.
 fn fill_for(pill: &Pill, style: PillStyle) -> Color {
     if style.indicator {
         Color::TRANSPARENT
@@ -204,7 +204,7 @@ pub fn pill_grid(props: PillGridProps) -> Result<Box<dyn LayoutItem>, LayoutErro
     } = props;
     let slot = signal(ZERO_RECT);
     let for_rows = slot;
-    // `with_style` rather than `with_gap`: the gap constructors hardcode a column, so a bottom bar would stack its pills downwards inside a strip one pill high and show nothing at all.
+    // `with_style` rather than `with_gap`: the gap constructors hardcode a column, so a bottom bar would stack its pills downward inside a strip one pill high and show nothing at all.
     let axis = if style.vertical {
         LayoutStyle::new().flex_column()
     } else {
@@ -266,7 +266,7 @@ fn indicator(slot: RwSignal<Rect>, style: PillStyle) -> Result<Box<dyn LayoutIte
             match existing {
                 Some(animated) => animated.retarget(wanted),
                 None => {
-                    // Seeded collapsed on the goal's own centre and retargeted at once, so the indicator grows into place on the workspace it marks rather than arriving from nowhere.
+                    // Seeded collapsed on the goal's own center and retargeted at once, so the indicator grows into place on the workspace it marks rather than arriving from nowhere.
                     //
                     // The appearance is the smaller half of it. An `Animated` created already at its goal is born *settled*, and a settled animation never registers with the ticker — so nothing scheduled the frame that would have painted the indicator for the first time, and it stayed invisible until some unrelated event forced a redraw. Starting it in motion is what makes the loop keep drawing frames until it arrives.
                     let seed = Rect {
@@ -725,7 +725,7 @@ mod tests {
 
     /// The row runs along the bar, not across it.
     ///
-    /// The regression this exists for: the keyed-list constructors that take a gap hardcode a column, so the pills stacked downwards inside a bottom bar one pill high and the module drew nothing at all. Building successfully proves none of that — only laying it out does.
+    /// The regression this exists for: the keyed-list constructors that take a gap hardcode a column, so the pills stacked downward inside a bottom bar one pill high and the module drew nothing at all. Building successfully proves none of that — only laying it out does.
     #[test]
     fn the_pills_run_along_the_bar_on_every_edge() {
         use telar::{AvailableSpace, compute_layout, new_container, track_layout};
@@ -776,7 +776,7 @@ mod tests {
             )
             .expect("the grid builds");
             let rect = track_layout(grid.layout_node()).expect("the grid registers its rect");
-            // Centred rather than the default stretch, so the grid reports the size of its own content instead of the harness's.
+            // Centered rather than the default stretch, so the grid reports the size of its own content instead of the harness's.
             let root = new_container(
                 LayoutStyle::new()
                     .flex_row()
@@ -897,7 +897,7 @@ mod tests {
         // The text still has to read against the accent the indicator puts behind it.
         assert_eq!(text_for(&active, style(true)), theme.base);
 
-        // And the neighbours, which is the same bug one pill over: the indicator travels *under* the row, so an occupied pill painting its tint is a box the indicator disappears behind on the way past.
+        // And the neighbors, which is the same bug one pill over: the indicator travels *under* the row, so an occupied pill painting its tint is a box the indicator disappears behind on the way past.
         let occupied = Pill {
             active: false,
             ..active.clone()
@@ -913,7 +913,7 @@ mod tests {
             theme.surface,
             "without the indicator the occupied tint is unchanged"
         );
-        // Occupancy has to stay legible once the tint is gone, and the label colour is what carries it.
+        // Occupancy has to stay legible once the tint is gone, and the label color is what carries it.
         assert_ne!(
             text_for(&occupied, style(true)),
             text_for(&empty, style(true))

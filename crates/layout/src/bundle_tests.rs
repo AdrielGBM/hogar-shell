@@ -564,7 +564,7 @@ zone = "end"
     /// Asks nothing of anyone: every module, representation and command line is known, and no expression is written.
     struct Anything;
 
-    impl Catalogue for Anything {
+    impl Catalog for Anything {
         fn knows_module(&self, _: &str) -> bool {
             true
         }

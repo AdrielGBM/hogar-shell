@@ -51,7 +51,7 @@ pub fn close(id: ManagedToplevelId) -> bool {
     platform_wayland::close_toplevel(id)
 }
 
-/// Raises and focuses a window, bringing it back first when it is minimised: not every compositor restores a minimised window it is asked to focus.
+/// Raises and focuses a window, bringing it back first when it is minimized: not every compositor restores a minimized window it is asked to focus.
 pub fn activate(window: &ManagedToplevel) -> bool {
     if window.minimized {
         platform_wayland::set_toplevel_minimized(window.id, false);

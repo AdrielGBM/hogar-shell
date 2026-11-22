@@ -13,7 +13,7 @@ mod tests {
 
     /// `[launcher]` carries both an array of tables (`actions`) and a map (`icons`), and TOML requires every scalar to be emitted before either. Field order on the struct is what decides that, so a key added in the wrong place turns every launcher save into a serialize error the user only sees in the log.
     #[test]
-    fn a_launcher_with_actions_and_icon_overrides_still_serialises() {
+    fn a_launcher_with_actions_and_icon_overrides_still_serializes() {
         let mut icons = HashMap::new();
         icons.insert("firefox".to_string(), "firefox-nightly".to_string());
         let launcher = LauncherConfig {
@@ -26,7 +26,7 @@ mod tests {
             enable_dangerous_actions: true,
             ..LauncherConfig::default()
         };
-        let written = toml::to_string(&launcher).expect("a launcher section serialises");
+        let written = toml::to_string(&launcher).expect("a launcher section serializes");
         let back: LauncherConfig = toml::from_str(&written).expect("round-trips");
         assert_eq!(back.actions.len(), 1);
         assert_eq!(
@@ -658,7 +658,7 @@ mod tests {
     }
 
     #[test]
-    fn workspace_labels_specialise_by_state_and_fall_back_to_the_general_one() {
+    fn workspace_labels_specialize_by_state_and_fall_back_to_the_general_one() {
         let cfg = WorkspacesConfig {
             label: "{id}".to_string(),
             occupied_label: "•{id}".to_string(),
@@ -691,7 +691,7 @@ mod tests {
     }
 
     #[test]
-    fn capitalisation_applies_after_the_template() {
+    fn capitalization_applies_after_the_template() {
         let cfg = WorkspacesConfig {
             label: "{name}".to_string(),
             capitalize: Capitalize::Title,
@@ -765,7 +765,7 @@ mod tests {
         assert!(d.tray.hidden.is_empty() && d.tray.icon_subs.is_empty());
         assert!(
             !d.tray.recolour,
-            "tinting every icon would flatten an application that reports state in colour"
+            "tinting every icon would flatten an application that reports state in color"
         );
         assert!(!d.tray.compact && !d.tray.background);
     }
@@ -1379,7 +1379,7 @@ accent = "orange"
 
     #[test]
     fn a_dynamic_theme_falls_back_to_a_real_palette_until_a_wallpaper_has_been_read() {
-        // Nothing has been quantised in a unit test, which is also the state of a fresh install's first frame.
+        // Nothing has been quantized in a unit test, which is also the state of a fresh install's first frame.
         let dynamic: Config =
             toml::from_str("[theme]\nname = \"dynamic\"\nfallback = \"catppuccin-latte\"\n")
                 .unwrap();

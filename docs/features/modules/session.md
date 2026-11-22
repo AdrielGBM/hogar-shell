@@ -18,7 +18,7 @@ see_also: [logo, lock, session-actions]
 
 A power icon. The panel behind it is the session menu: lock, log out, suspend, hibernate, reboot, shut down.
 
-Actions this machine cannot perform are **greyed out rather than offered**, because logind can be asked first
+Actions this machine cannot perform are **grayed out rather than offered**, because logind can be asked first
 — `CanHibernate` is a question, so the menu does not show a button that would fail.
 
 ## Interacting

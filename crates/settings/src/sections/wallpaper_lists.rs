@@ -17,7 +17,7 @@ use ui::form::enum_row::{EnumRowProps, enum_row};
 use ui::form::text_row::{TextRowProps, text_row};
 use ui::form::toggle_row::{ToggleRowProps, toggle_row};
 
-/// How wide one wallpaper tile is, and the shape of its picture — landscape, because a wallpaper is a picture of a screen and a square crop of one is unrecognisable.
+/// How wide one wallpaper tile is, and the shape of its picture — landscape, because a wallpaper is a picture of a screen and a square crop of one is unrecognizable.
 const WALL_TILE: f32 = 132.0;
 const WALL_ASPECT: f32 = 9.0 / 16.0;
 
@@ -400,7 +400,7 @@ mod tests {
         );
         assert_eq!(grouped[1].1.len(), 2);
 
-        // A folder name matches as well as an image name: "show me the deserts" is the question a grouped browser exists to answer, and typing one image's name to reach its neighbours is not an answer.
+        // A folder name matches as well as an image name: "show me the deserts" is the question a grouped browser exists to answer, and typing one image's name to reach its neighbors is not an answer.
         assert_eq!(folders(&library, "deserts")[0].1.len(), 2);
         assert_eq!(folders(&library, "fjord").len(), 1);
         assert!(folders(&library, "tundra").is_empty());

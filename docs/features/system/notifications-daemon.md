@@ -8,7 +8,7 @@ compositor: any
 config: [stack, notifications]
 commands: [notifs]
 deps: []
-see_also: [notifications, notification-centre, toasts]
+see_also: [notifications, notification-center, toasts]
 ---
 
 # Notification daemon
@@ -72,4 +72,4 @@ moment and the daemon owns the timing.
 ## Related
 
 - [Notification bell](../modules/notifications.md) — the chip and its drawer.
-- [Notification centre](../surfaces/notification-centre.md) — the full-height surface.
+- [Notification center](../surfaces/notification-center.md) — the full-height surface.

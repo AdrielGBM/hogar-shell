@@ -1,6 +1,6 @@
 //! Snapping what a drag moves, and the guide lines that say where it snapped.
 //!
-//! **Rectangles.** A rectangle carried whole — the lock prompt, a texture — snaps its edges and centre to the edges and centres of the regions, textures and free areas of its layer measured in the same box ([`area_siblings`]) and to the start, middle and end of that box, within [`SNAP_PX`] logical pixels ([`snap`] with [`Moving::BODY`]). A corner handle resizing a free area, a texture, a grid or the prompt snaps only the two edges it drags, the same way ([`Motion::Start`], [`Motion::End`]); see [`crate::modes::rect_handles`].
+//! **Rectangles.** A rectangle carried whole — the lock prompt, a texture — snaps its edges and center to the edges and centers of the regions, textures and free areas of its layer measured in the same box ([`area_siblings`]) and to the start, middle and end of that box, within [`SNAP_PX`] logical pixels ([`snap`] with [`Moving::BODY`]). A corner handle resizing a free area, a texture, a grid or the prompt snaps only the two edges it drags, the same way ([`Motion::Start`], [`Motion::End`]); see [`crate::modes::rect_handles`].
 //!
 //! **Region edges.** An edge two wallpaper regions share, and the cut a split makes, snap to the cell lines of the layer's main grid — the desktop's for the background, the lock's own for the lock — in the middle of the gap between two cells: within [`EDGE_TOLERANCE`] of the box for an edge, [`CUT_TOLERANCE`] for a cut. What that gives is then put on [`regions::GRID`], so splits and joins stay exact.
 //!
@@ -15,7 +15,7 @@ use surfaces::reconcile::Desktop;
 use crate::modes::regions::{self, Cut};
 use crate::modes::widgets::Geometry;
 
-/// How near, in logical pixels, an edge or centre has to come to a line to snap to it.
+/// How near, in logical pixels, an edge or center has to come to a line to snap to it.
 pub const SNAP_PX: f32 = 6.0;
 /// How near a dragged region edge has to come to a cell line to snap to it, as a fraction of its box.
 pub const EDGE_TOLERANCE: f32 = 0.012;
@@ -72,7 +72,7 @@ impl Axis {
 /// What a drag does to a rectangle along one axis.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Motion {
-    /// Carries it whole: its start, its centre and its end may each snap.
+    /// Carries it whole: its start, its center and its end may each snap.
     Move,
     /// Drags its start, its end staying put.
     Start,
@@ -193,7 +193,7 @@ pub fn snap(
     snapped
 }
 
-/// How far `rect` moves along `axis` for the nearest of its `edges` (0 its start, ½ its centre, 1 its end) to land on a line within `tolerance`, and that line.
+/// How far `rect` moves along `axis` for the nearest of its `edges` (0 its start, ½ its center, 1 its end) to land on a line within `tolerance`, and that line.
 fn nearest_move(
     rect: Rect,
     axis: Axis,

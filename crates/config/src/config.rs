@@ -46,7 +46,7 @@ pub struct Config {
     pub dock: DockConfig,
     pub launcher: LauncherConfig,
     pub audio: AudioConfig,
-    pub visualiser: VisualiserConfig,
+    pub visualiser: VisualizerConfig,
     pub brightness: BrightnessConfig,
     pub temperature: TemperatureConfig,
     pub battery: BatteryConfig,
@@ -202,7 +202,7 @@ impl Config {
 
     /// The palette `[theme] name` selects, before any override: the wallpaper's for `dynamic`, else the built-in — switched to its light or dark sibling when `[theme] mode` asks for one it has.
     ///
-    /// A dynamic theme with nothing extracted yet resolves to `[theme] fallback` rather than to a blank or a hardcoded default, so the first frame after an install is already the palette the user asked to fall back to instead of a colour scheme they never chose.
+    /// A dynamic theme with nothing extracted yet resolves to `[theme] fallback` rather than to a blank or a hardcoded default, so the first frame after an install is already the palette the user asked to fall back to instead of a color scheme they never chose.
     fn base_palette(&self, t: &ThemeConfig) -> NordTheme {
         if t.is_dynamic() {
             return scheme::theme().unwrap_or_else(|| Self::in_requested_mode(t, &t.fallback));
@@ -282,7 +282,7 @@ impl Config {
     ///
     /// This is also the half of "a blurred shell" that belongs here: the blur is the compositor's, asked for per area through `ext-background-effect-v1`, and it cannot see through an opaque paint.
     ///
-    /// Floored well above transparent, and clamped rather than trusted: a shell painted at `0` is one whose panels are invisible and whose clicks land on them anyway, which reads as the whole thing being broken. A non-finite value in the file falls back to solid instead of poisoning every colour it touches.
+    /// Floored well above transparent, and clamped rather than trusted: a shell painted at `0` is one whose panels are invisible and whose clicks land on them anyway, which reads as the whole thing being broken. A non-finite value in the file falls back to solid instead of poisoning every color it touches.
     pub fn opacity(&self) -> f32 {
         if self.theme.opacity.is_finite() {
             self.theme
@@ -326,7 +326,7 @@ impl Config {
     ///
     /// A merge rather than a replacement, so a per-monitor file says only what differs rather than being a copy of the whole config that then drifts. Tables merge key by key; anything else (a scalar, an array) replaces outright, because a half-overridden array is not something a user can predict.
     ///
-    /// Sections in [`GLOBAL_ONLY_SECTIONS`] are dropped from the override without a word here: one process owns them, so honouring them per monitor would be a setting that silently did nothing on every screen but one. Saying so is the config report's job — it names the section at the line the override sets it, once, where a log line here would repeat it at every merge.
+    /// Sections in [`GLOBAL_ONLY_SECTIONS`] are dropped from the override without a word here: one process owns them, so honoring them per monitor would be a setting that silently did nothing on every screen but one. Saying so is the config report's job — it names the section at the line the override sets it, once, where a log line here would repeat it at every merge.
     pub fn for_output(path: &Path, output: Option<&str>) -> Result<Self, LoadError> {
         let Some(output) = output else {
             return Config::load(path);

@@ -448,7 +448,7 @@ fn border(theme: NordTheme) -> Built {
     ))
 }
 
-/// The strip with the mode's toolbar over it, centred at the foot of what the screen's reserving areas leave, so neither sits over a bar that reserves. In the top mode it rises clear of the bottom edge while that edge has no bar ([`clears_bottom_edge`]), and wherever its grip has dragged it, it stays ([`strip_moved`]).
+/// The strip with the mode's toolbar over it, centered at the foot of what the screen's reserving areas leave, so neither sits over a bar that reserves. In the top mode it rises clear of the bottom edge while that edge has no bar ([`clears_bottom_edge`]), and wherever its grip has dragged it, it stays ([`strip_moved`]).
 fn strip(mode: &Mode) -> Built {
     let shown = indicator(
         IndicatorProps::props()
@@ -481,7 +481,7 @@ fn strip(mode: &Mode) -> Built {
 }
 
 /// `target`, `side` across, drawn with its middle wherever `at` answers as it is painted, and off the screen while it answers `None`.
-pub(crate) fn centred(
+pub(crate) fn centered(
     target: StyledContainer,
     side: f32,
     at: impl Fn() -> Option<(f32, f32)> + 'static,
@@ -495,7 +495,7 @@ pub(crate) fn centred(
     })
 }
 
-/// A split or join button on the screen itself (F-7): a disc with `mark` drawn in it, its middle wherever `at` answers.
+/// A split or join button on the screen itself (F-7): a disk with `mark` drawn in it, its middle wherever `at` answers.
 pub(crate) fn hotspot(
     mark: Box<dyn LayoutItem>,
     at: impl Fn() -> Option<(f32, f32)> + 'static,
@@ -517,7 +517,7 @@ pub(crate) fn hotspot(
         },
         vec![mark],
     )?;
-    Ok(centred(face, HOTSPOT, at).control(telar::Role::Button))
+    Ok(centered(face, HOTSPOT, at).control(telar::Role::Button))
 }
 
 /// The mark of a hotspot that cuts: a line across it, upright where the cut is.

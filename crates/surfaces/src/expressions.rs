@@ -573,7 +573,7 @@ pub fn drawn_item(group: &Node, index: usize) -> Option<Value> {
     repeat?.item_at(index)
 }
 
-/// An instance's options with what its bindings say laid over them, the colour `accent` binds it to, and the style keys its bindings drive.
+/// An instance's options with what its bindings say laid over them, the color `accent` binds it to, and the style keys its bindings drive.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Overlay {
     pub options: toml::Table,
@@ -595,7 +595,7 @@ impl Overlay {
         overlay.map_or(written, |overlay| &overlay.options).clone()
     }
 
-    /// The accent an instance is drawn in: the colour its `accent` binding gives under `overlay`, or `fallback`'s where nothing binds it.
+    /// The accent an instance is drawn in: the color its `accent` binding gives under `overlay`, or `fallback`'s where nothing binds it.
     pub fn accent_or(overlay: Option<&Self>, fallback: impl FnOnce() -> Color) -> Color {
         overlay
             .and_then(|overlay| overlay.accent)

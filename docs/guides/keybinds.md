@@ -22,7 +22,7 @@ the complete, authoritative menu — this page is a starting set, not a second c
 | `hogar-shell launcher toggle` | the application launcher |
 | `hogar-shell dashboard toggle` | the dashboard |
 | `hogar-shell panel toggle notifications` | notification history |
-| `hogar-shell notifs center toggle` | the full-height notification centre |
+| `hogar-shell notifs center toggle` | the full-height notification center |
 | `hogar-shell panel toggle session` | the session menu |
 | `hogar-shell panel toggle settings` | the settings application |
 | `hogar-shell panel toggle utilities` | the utilities panel |
@@ -51,7 +51,7 @@ connector (`brightness up DP-2`) or spell out `all` for the rest. Every other mu
 
 ## Binding them
 
-Hyprland's `.conf` format is deprecated in favour of Lua, but the *command* half is identical either way, and
+Hyprland's `.conf` format is deprecated in favor of Lua, but the *command* half is identical either way, and
 that half is the part this page can promise. Check the binder's own syntax against your Hyprland version — the
 option table (key repeat, release, locked) has moved between releases.
 

@@ -108,7 +108,7 @@ pub fn current() -> Option<Result<Shot, String>> {
     LAST.get()
 }
 
-/// Whether this compositor implements either capture protocol. Read before offering the gesture, so a missing one greys a button out instead of failing a keypress.
+/// Whether this compositor implements either capture protocol. Read before offering the gesture, so a missing one grays a button out instead of failing a keypress.
 pub fn supported() -> bool {
     platform_wayland::capture_supported()
 }
@@ -431,7 +431,7 @@ fn annotator_words(command: &str, path: &Path) -> Vec<String> {
 
 /// Tells the user where the picture went. A capture with no visible outcome is indistinguishable from a keybind that did nothing.
 ///
-/// Two channels, because they answer different questions: the notification is the *record* — it keeps the file name where the user can find it again — and the toast is the acknowledgement. `[screenshot] notify` and `[toasts.events] screenshot` are separate switches for that reason, and the toast is off by default.
+/// Two channels, because they answer different questions: the notification is the *record* — it keeps the file name where the user can find it again — and the toast is the acknowledgment. `[screenshot] notify` and `[toasts.events] screenshot` are separate switches for that reason, and the toast is off by default.
 fn announce(outcome: &Result<Shot, String>, config: &ScreenshotConfig) {
     let (title, body) = message(outcome);
     crate::toaster::post(
@@ -522,7 +522,7 @@ mod tests {
     }
 
     #[test]
-    fn a_selection_is_normalised_whichever_way_it_was_dragged() {
+    fn a_selection_is_normalized_whichever_way_it_was_dragged() {
         let down_right = Area::from_corners((10.0, 20.0), (110.0, 70.0));
         let up_left = Area::from_corners((110.0, 70.0), (10.0, 20.0));
         assert_eq!(down_right, up_left, "a drag has no preferred direction");

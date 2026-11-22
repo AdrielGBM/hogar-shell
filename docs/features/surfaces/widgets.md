@@ -2,7 +2,7 @@
 id: widgets
 kind: surface
 title: Desktop widgets
-summary: The clock face and audio visualiser drawn on the desktop, placed by the layout.
+summary: The clock face and audio visualizer drawn on the desktop, placed by the layout.
 status: stable
 compositor: any
 config: [visualiser, clock]
@@ -29,8 +29,8 @@ What has to sit somewhere that is no cell — the middle of the screen on every 
 a rectangle, with an `anchor` saying where in it what it holds sits.
 
 An area written `within = "usable"` is measured against **the space the bars left**, not the whole screen — so
-`anchor = "center"` is the centre of the application area. On a screen with bars down one side only, that is
-deliberately not the centre of the glass.
+`anchor = "center"` is the center of the application area. On a screen with bars down one side only, that is
+deliberately not the center of the glass.
 
 `hogar-shell layout show <name>` prints the areas a layout has (`layout list` marks the one being drawn); `hogar-shell layout check` says what is
 wrong with one.
@@ -86,9 +86,9 @@ second is a surface that repaints every second.
 area asks the compositor, through `backdrop = "blur"` and `ext-background-effect-v1` — see
 [Compositor rules](../../guides/compositor-rules.md) for how that replaces a namespace-scoped `layer_rule`.
 
-## Visualiser
+## Visualizer
 
-<a id="visualiser"></a>
+<a id="visualizer"></a>
 
 `[visualiser.face]` is how a placed row is drawn: `gap`, `radius`, `opacity`, `accent`, `hide_when_silent`.
 
@@ -105,7 +105,7 @@ of that, not a timer.
 
 ## What it needs
 
-`wlr-layer-shell`. `libpipewire` only for the visualiser.
+`wlr-layer-shell`. `libpipewire` only for the visualizer.
 
 ## Related
 

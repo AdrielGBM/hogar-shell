@@ -16,7 +16,7 @@ use config::presets;
 use config::theme::{ACCENTS, BUILT_IN_THEMES, FontRole, NordTheme, THEME_TOKENS};
 use config::{Config, IconMask, IconsConfig, ScaleConfig, ThemeConfig};
 use ui::form::enum_row::{EnumRowProps, enum_row};
-use ui::form::labelled::labelled;
+use ui::form::labeled::labeled;
 use ui::form::listed_row::{keeping_current, listed_row};
 use ui::form::named_list::{NamedActions, named_list};
 use ui::form::swatch_row::{SwatchRowProps, swatch_row};
@@ -37,7 +37,7 @@ const SWATCH_RADIUS: f32 = 6.0;
 
 /// Resolves the page's unsaved `[theme]` selection into a palette, on every read.
 ///
-/// Not a [`Live`](util::reactive::Live): that is a `Memo`, which needs its value to be `PartialEq` to know whether it moved, and a palette is twenty-two colours and a font table. A closure re-resolving is a match and a struct copy — cheaper than the comparison would be.
+/// Not a [`Live`](util::reactive::Live): that is a `Memo`, which needs its value to be `PartialEq` to know whether it moved, and a palette is twenty-two colors and a font table. A closure re-resolving is a match and a struct copy — cheaper than the comparison would be.
 fn pending_palette(
     config: &Config,
     name: telar::ReadSignal<String>,
@@ -58,7 +58,7 @@ fn pending_palette(
     })
 }
 
-/// The palette as fourteen swatches. The one control on this page that is not a field: a scheme is a thing you look at, and `accent = "cyan"` in a text box is a name for a colour rather than the colour.
+/// The palette as fourteen swatches. The one control on this page that is not a field: a scheme is a thing you look at, and `accent = "cyan"` in a text box is a name for a color rather than the color.
 fn palette_preview(palette: Palette, theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let mut swatches: Vec<Box<dyn LayoutItem>> = Vec::with_capacity(PREVIEW_TOKENS.len());
     for token in PREVIEW_TOKENS {
@@ -81,7 +81,7 @@ fn palette_preview(palette: Palette, theme: NordTheme) -> Result<Box<dyn LayoutI
             .min_width(0.0),
         swatches,
     )?;
-    labelled(
+    labeled(
         Reactive::of(|| telar::t!("settings.field.palette")),
         Box::new(row),
     )
@@ -92,7 +92,7 @@ fn theme_swatches(
     mode: telar::ReadSignal<String>,
     config: Config,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
-    labelled(
+    labeled(
         Reactive::of(|| telar::t!("settings.field.name")),
         theme_tiles(name, mode, Arc::new(config))?,
     )
@@ -479,7 +479,7 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
 
 /// K13, first half: the maps whose keys are enumerable.
 ///
-/// `background.monitors` came off this list with J9 by the route that generalises worst and works best — its keys are not free text, they are the monitors that exist, so the panel names them instead of asking the user to type one. Three of the four remaining maps take the same route, each with its own answer to "what are the keys":
+/// `background.monitors` came off this list with J9 by the route that generalizes worst and works best — its keys are not free text, they are the monitors that exist, so the panel names them instead of asking the user to type one. Three of the four remaining maps take the same route, each with its own answer to "what are the keys":
 ///
 /// - `[theme.colors]` — the palette's own token names, which are fixed and shipped ([`THEME_TOKENS`]).
 /// - `[modules.<id>]` — every module registered in the shell, so a chip can be restyled before it is on a bar.
@@ -557,7 +557,7 @@ mod tests {
         );
         assert_eq!(
             palette().accent,
-            telar::Color::from_hex("#ff8800").expect("a colour")
+            telar::Color::from_hex("#ff8800").expect("a color")
         );
         assert!(!ACCENTS.contains(&accent.peek().as_str()));
     }

@@ -37,7 +37,7 @@ platform_wayland::watch(
 let fg = host.foreground;
 let size = host.live_icon_size();
 let slot = memo(move || (icon_view.get(), size.get()));
-// The app's own artwork, not a tinted glyph: the point of this chip is recognising the app at a glance. A class with no installed icon simply renders nothing, leaving the title to carry the chip.
+// The app's own artwork, not a tinted glyph: the point of this chip is recognizing the app at a glance. A class with no installed icon simply renders nothing, leaving the title to carry the chip.
 let inverted = config.inverted;
 let leading = config.show_icon && !inverted;
 let trailing = config.show_icon && inverted;

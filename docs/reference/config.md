@@ -31,7 +31,7 @@ Two curve families rather than one, because rsx has two motion models and they a
 
 `duration_scale` multiplies every duration at once, so "make it all a bit quicker" is one number; `enabled = false` collapses every duration to zero, for a user on a remote desktop who wants no motion at all.
 
-`reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without travelling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced-motion setting, read from the desktop portal; with no portal, motion is as configured here.
+`reduced` is the accessibility answer: while motion is reduced, a panel, drawer or popout that would slide in fades instead, a bar that hides itself moves at once, the workspace indicator and the dock's magnification land where they are going without traveling, and no transition runs longer than 100 ms. `auto` follows the desktop's own reduced-motion setting, read from the desktop portal; with no portal, motion is as configured here.
 
 - **`autohide_duration_ms`** · default `160`
 
@@ -124,7 +124,7 @@ Full-screen wallpaper behind everything, one surface per monitor. Off by default
 
 ## `[battery]`
 
-Low-battery behaviour (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
+Low-battery behavior (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
 
 - **`critical_action`** · default `""`
 
@@ -213,7 +213,7 @@ How a face placed on the desktop is drawn, as against the chip these other keys 
 
 - **`invert`** · default `false`
 
-  Draw the face in the theme's base colour instead of its text colour — for a pale wallpaper, where light text disappears.
+  Draw the face in the theme's base color instead of its text color — for a pale wallpaper, where light text disappears.
 
 - **`scale`** · default `3.0`
 
@@ -310,13 +310,13 @@ Where bar icons come from: an Iconify-compatible HTTP endpoint (`{provider}/{set
 - **`default_set`** · default `"lucide"`
 - **`mask`** · default `"none"`
 
-  The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recoloured to the bar's ink are never cut.
+  The shape every application's own icon is cut to: `none` draws it as its theme made it, `circle` and `squircle` give every app the same silhouette. Symbolic glyphs, menu entries and a tray icon recolored to the bar's ink are never cut.
 
 - **`provider`** · default `"https://api.iconify.design"`
 
 ## `[idle]`
 
-Idle behaviour (`[idle]`): the timeouts, and what keeps them from firing.
+Idle behavior (`[idle]`): the timeouts, and what keeps them from firing.
 
 `respect_inhibitors` is not a condition the shell evaluates — it selects which question is asked of the compositor. `ext-idle-notify-v1` has one request that stays quiet while any client holds an idle inhibitor and another that reports raw input idleness, and the compositor is the only thing that can tell them apart.
 
@@ -331,7 +331,7 @@ Idle behaviour (`[idle]`): the timeouts, and what keeps them from firing.
 
 - **`respect_inhibitors`** · default `true`
 
-  Honour idle inhibitors taken out by other applications.
+  Honor idle inhibitors taken out by other applications.
 
 ### `[[idle.stages]]`
 
@@ -457,7 +457,7 @@ Where hand-kept `.lrc` files live is `[paths] lyrics`, with every other folder t
 
 ## `[media]`
 
-The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favour when several players are running — it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` → `YT Music`) to be worth a config key.
+The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mpv`) to favor when several players are running — it only wins while that player is actually up, so naming one you don't always run never blanks the chip. `aliases` renames a player for display, since players name themselves badly often enough (`com.github.th_ch.youtube_music` → `YT Music`) to be worth a config key.
 
 - **`marquee`** · default `false`
 
@@ -482,7 +482,7 @@ The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mp
 
 - **`visualiser`** · default `false`
 
-  Ring the dashboard's cover art with the audio visualiser. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
+  Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
 
 ### `[media.aliases]`
 
@@ -555,7 +555,7 @@ The network (`[network]`): the wireless list its panel shows.
 
 Notification popups: what a card shows and how it behaves. Where the column sits, how wide it is, how many cards it holds and how long each stays are the column's — see [`StackConfig`].
 
-The history panel's own behaviour lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
+The history panel's own behavior lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
 
 `sound` is a command run — detached, through `sh -c` — each time a notification actually pops. Empty is silent, which is the default: a shell that started making noise on upgrade would be a bug, and the right command is per-machine (`canberra-gtk-play -i message`, `paplay /usr/share/sounds/…`).
 
@@ -580,14 +580,14 @@ The history panel's own behaviour lives here too, since it draws the same cards:
 - **`open_expanded`** · default `false`
 - **`sidebar_size`** · default `400`
 
-  How deep the notification centre is across its edge — the width of a left or right one, the height of a top or bottom one — in px.
+  How deep the notification center is across its edge — the width of a left or right one, the height of a top or bottom one — in px.
   Range: 240 to 1200.
 
 - **`sound`** · default `""`
 
 ## `[panels]`
 
-Panel behaviour shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, … under `[modules.<id>]` or on its instance).
+Panel behavior shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, … under `[modules.<id>]` or on its instance).
 
 **What is deliberately not here.** The gap a panel keeps from the bar is derived, never set: the bar's own outer gap when it floats, else a default so a hugging bar's panels still breathe. And its opacity is `[theme] opacity`, for every surface at once. Both used to be overridable per-panel, and neither key bought anything but the chance for a drawer to sit at a distance, or at an opacity, that nothing else on the screen shares.
 
@@ -632,7 +632,7 @@ The delays are what separate a popout from a flicker. Without `open_delay`, drag
 
 Screen recording (`[recorder]`).
 
-`backend` is `auto`, `wf-recorder` or `gpu-screen-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell — with no recorder present the controls grey out rather than failing on the press.
+`backend` is `auto`, `wf-recorder` or `gpu-screen-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell — with no recorder present the controls gray out rather than failing on the press.
 
 - **`audio`** · default `false`
 - **`audio_device`** · default `""`
@@ -705,7 +705,7 @@ What sets the rule off: exactly one of `event`, `edge`, `schedule` or `every`.
 
 Screenshots (`[screenshot]`).
 
-`backend` names the protocol to capture through: `auto` (the default), `image-copy-capture` or `screencopy`. `auto` prefers `ext-image-copy-capture`, the standardised one, and falls back to `wlr-screencopy` on a compositor too old for it. Naming one means "this route or none" — a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
+`backend` names the protocol to capture through: `auto` (the default), `image-copy-capture` or `screencopy`. `auto` prefers `ext-image-copy-capture`, the standardized one, and falls back to `wlr-screencopy` on a compositor too old for it. Naming one means "this route or none" — a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
 
 `annotator` is the command a saved capture is handed to, with `{file}` where the path goes (appended when the command does not name it): `satty --filename {file}`, `swappy -f`. Empty means the capture is simply saved.
 
@@ -740,7 +740,7 @@ What every bar shares about its shape. A bar's own mode, gap, spacing and radius
 
 ## `[sidebar]`
 
-The notification centre (`[sidebar]`): a full-height surface that is the home for the notification history and the quick toggles.
+The notification center (`[sidebar]`): a full-height surface that is the home for the notification history and the quick toggles.
 
 Distinct from the bell drawer, which is a glance: this is where a user goes to *deal with* what has arrived, so it takes the whole edge, scrolls, and hosts the utilities panel's own toggles rather than a second set. How deep it is belongs to the notifications module that opens it (`sidebar_size`).
 
@@ -798,7 +798,7 @@ Theme selection and overrides. `name` picks a built-in palette, `custom`, or `dy
 
 - **`fallback`** · default `"nord"`
 
-  The palette a `dynamic` theme falls back to before a wallpaper has been quantised — on the very first start, or with no wallpaper set at all.
+  The palette a `dynamic` theme falls back to before a wallpaper has been quantized — on the very first start, or with no wallpaper set at all.
 
 - **`mode`** · default `"auto"`
 
@@ -813,7 +813,7 @@ Theme selection and overrides. `name` picks a built-in palette, `custom`, or `dy
 
 - **`variant`** · default `"vibrant"`
 
-  How much colour a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built-in palettes, which carry their own.
+  How much color a `dynamic` scheme carries: `vibrant` (the default), `content`, `expressive`, `fidelity` or `muted`. Ignored by the built-in palettes, which carry their own.
 
 - **`radius`** · unset by default
 - **`spacing`** · unset by default
@@ -925,7 +925,7 @@ The system tray (`[tray]`).
 
 `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 
-`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses colour to report state — a sync client going red — so it stays off unless asked for.
+`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
 
 - **`background`** · default `false`
 
@@ -969,9 +969,9 @@ The utilities panel (`[utilities]`): the quick toggles it lists, and in which or
 
 ## `[visualiser]`
 
-The audio visualiser's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
+The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
 
-Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualiser switched on never opens a stream.
+Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 
 - **`bars`** · default `48`
 
@@ -983,15 +983,15 @@ Nothing here starts a capture on its own: the service behind it runs only while 
 
 - **`floor_db`** · default `-60.0`
 
-  How quiet a band has to be to read as nothing, in decibels below full scale. Raise it towards `-40` to make quiet passages flatter, lower it towards `-80` to give them more life.
+  How quiet a band has to be to read as nothing, in decibels below full scale. Raise it toward `-40` to make quiet passages flatter, lower it toward `-80` to give them more life.
 
 - **`frame_rate`** · default `60`
 
-  Transforms per second. The upper bound on how often a visualiser surface repaints, so it is also the cost.
+  Transforms per second. The upper bound on how often a visualizer surface repaints, so it is also the cost.
 
 - **`gain`** · default `1.0`
 
-  A multiplier applied before the bars are normalised. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
+  A multiplier applied before the bars are normalized. Above `1` suits quiet sources; the bars clip at the top rather than distorting.
 
 - **`smoothing`** · default `0.6`
 
@@ -1003,7 +1003,7 @@ How a row of these bars placed on the desktop is drawn.
 
 - **`accent`** · default `true`
 
-  Draw the bars in the theme's accent colour rather than its text colour.
+  Draw the bars in the theme's accent color rather than its text color.
 
 - **`gap`** · default `3.0`
 
@@ -1082,7 +1082,7 @@ The `workspaces` module.
 - **`capitalize`** · default `"none"`
 - **`indicator`** · default `true`
 
-  Mark the active workspace with one box that slides between pills instead of recolouring each pill in place. Off restores the older look exactly — the pill paints its own accent and nothing moves.
+  Mark the active workspace with one box that slides between pills instead of recoloring each pill in place. Off restores the older look exactly — the pill paints its own accent and nothing moves.
 
 - **`indicator_trail`** · default `0.35`
 
@@ -1092,7 +1092,7 @@ The `workspaces` module.
 - **`max_window_icons`** · default `4`
 - **`occupied_background`** · default `true`
 
-  Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label colour carries occupancy there.
+  Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label color carries occupancy there.
 
 - **`occupied_label`** · default `""`
 

@@ -51,7 +51,7 @@ screen appearing the moment it ends.
 
 `[idle]` — `inhibit_when_audio`, `inhibit_when_charging`, `respect_inhibitors`.
 
-`respect_inhibitors` picks which protocol request is used: honouring other clients' idle inhibitors, or
+`respect_inhibitors` picks which protocol request is used: honoring other clients' idle inhibitors, or
 reporting raw input idleness. The second needs `ext-idle-notify` **v2**; on a v1 compositor the shell warns
 once and uses the inhibitor-respecting request rather than silently reporting the wrong thing.
 

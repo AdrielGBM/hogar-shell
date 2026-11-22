@@ -130,7 +130,7 @@ impl Quick {
         matches!(self, Quick::Screenshot | Quick::Settings)
     }
 
-    /// What pressing it does. Every arm is an existing service entry point — this panel adds no behaviour of its own, which is why a toggle here and the same toggle from IPC cannot disagree.
+    /// What pressing it does. Every arm is an existing service entry point — this panel adds no behavior of its own, which is why a toggle here and the same toggle from IPC cannot disagree.
     fn press(self) {
         use services::{bluetooth, gamemode, idle, network, notifications, volume, vpn};
         match self {
@@ -151,7 +151,7 @@ impl Quick {
     }
 }
 
-/// A tile's live state. `available` is the third answer a toggle needs: a machine with no Bluetooth adapter must grey the tile out rather than offer a switch that cannot move.
+/// A tile's live state. `available` is the third answer a toggle needs: a machine with no Bluetooth adapter must gray the tile out rather than offer a switch that cannot move.
 #[derive(Clone, Debug, PartialEq)]
 struct TileState {
     active: bool,
@@ -289,7 +289,7 @@ pub(crate) fn panel_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
     )?))
 }
 
-/// The toggle grid on its own, for a surface that wants the switches without the rest of the panel — the notification centre hosts exactly these, and hosting a second copy of them is what the sidebar existing at all is supposed to avoid.
+/// The toggle grid on its own, for a surface that wants the switches without the rest of the panel — the notification center hosts exactly these, and hosting a second copy of them is what the sidebar existing at all is supposed to avoid.
 pub fn toggles_grid(
     config: &UtilitiesConfig,
     theme: NordTheme,
@@ -446,7 +446,7 @@ fn tile_column() -> LayoutStyle {
         .gap(space::sm())
 }
 
-/// The tile for a toggle id this build does not have: a real tile's box and place in the grid, in the error colour, naming the id as it was written. It subscribes to nothing — there is no service behind an id nothing answers to — and a press opens the settings window, where the list is edited.
+/// The tile for a toggle id this build does not have: a real tile's box and place in the grid, in the error color, naming the id as it was written. It subscribes to nothing — there is no service behind an id nothing answers to — and a press opens the settings window, where the list is edited.
 fn unknown_tile(id: &str, theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let ink = placeholder::ink(theme);
     let fill = placeholder::fill(theme);

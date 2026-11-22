@@ -33,7 +33,7 @@ impl FontRole {
     }
 }
 
-/// The metrics travel with the colours. Without them a catalogue component sizes itself from the trait's own defaults — 4px radius, 8px spacing, 14px text — which is a different design from the one the user configured, on the same screen as the bars that follow it.
+/// The metrics travel with the colors. Without them a catalog component sizes itself from the trait's own defaults — 4px radius, 8px spacing, 14px text — which is a different design from the one the user configured, on the same screen as the bars that follow it.
 #[derive(Clone, Copy, ThemeTokens)]
 // Whichever of the theme's two foregrounds reads on the accent, rather than always the dark one: a light accent takes `base`, a dark one takes `text`. A component that fills with `primary` and writes with `on_primary` is otherwise unreadable on half the palettes this shell ships.
 #[theme(on_primary = self.accent.most_readable(&[self.text, self.base]))]
@@ -123,7 +123,7 @@ pub const ACCENTS: &[&str] = &[
     "blue", "cyan", "teal", "red", "orange", "yellow", "green", "purple",
 ];
 
-/// The theme colours a fill or a gradient stop is picked from: the surfaces and inks, then the accents.
+/// The theme colors a fill or a gradient stop is picked from: the surfaces and inks, then the accents.
 pub const PAINT_TOKENS: &[&str] = &[
     "base", "surface", "overlay", "muted", "text", "accent", "blue", "cyan", "teal", "red",
     "orange", "yellow", "green", "purple",
@@ -143,7 +143,7 @@ pub fn font_weights() -> impl Iterator<Item = u16> {
     FONT_WEIGHT_RANGE.step_by(100)
 }
 
-/// A colour written `#rrggbb`, or `#rrggbbaa` where a translucent one means something; the one spelling every colour the user types is read in.
+/// A color written `#rrggbb`, or `#rrggbbaa` where a translucent one means something; the one spelling every color the user types is read in.
 pub fn parse_hex(text: &str) -> Option<Color> {
     let digits = text.strip_prefix('#')?;
     let well_formed =
@@ -155,7 +155,7 @@ pub fn parse_hex(text: &str) -> Option<Color> {
     }
 }
 
-/// A colour as `#rrggbb`, which is the only spelling `[theme.colors]` and every export file use.
+/// A color as `#rrggbb`, which is the only spelling `[theme.colors]` and every export file use.
 pub fn hex(color: Color) -> String {
     let [r, g, b, _] = color.to_rgba8();
     format!("#{r:02x}{g:02x}{b:02x}")
@@ -216,7 +216,7 @@ impl NordTheme {
 
     /// The sibling of `name` in `mode`, or `name` itself when the family has no palette at that end.
     ///
-    /// A light/dark switch is a *family* choice, not a recolouring: Gruvbox Light is a designed palette, and inverting Gruvbox Dark's ramp would produce something that is neither. A family with only one side — Nord, Tokyo Night, Everforest — therefore keeps what it has rather than being forced through an inversion its author never drew.
+    /// A light/dark switch is a *family* choice, not a recoloring: Gruvbox Light is a designed palette, and inverting Gruvbox Dark's ramp would produce something that is neither. A family with only one side — Nord, Tokyo Night, Everforest — therefore keeps what it has rather than being forced through an inversion its author never drew.
     pub fn in_mode(name: &str, mode: crate::scheme::Mode) -> &'static str {
         use crate::scheme::Mode;
         let normalized = normalize(name);
@@ -277,25 +277,25 @@ impl NordTheme {
             "catppuccin" | "catppuccinmocha" => ThemeMeta {
                 name: "Catppuccin Mocha",
                 author: "Catppuccin",
-                description: "The darkest flavour — soothing pastels on deep violet.",
+                description: "The darkest flavor — soothing pastels on deep violet.",
                 version: "1.0.0",
             },
             "catppuccinmacchiato" => ThemeMeta {
                 name: "Catppuccin Macchiato",
                 author: "Catppuccin",
-                description: "A medium-dark flavour, warmer than Mocha.",
+                description: "A medium-dark flavor, warmer than Mocha.",
                 version: "1.0.0",
             },
             "catppuccinfrappe" => ThemeMeta {
                 name: "Catppuccin Frappé",
                 author: "Catppuccin",
-                description: "The lightest dark flavour — low contrast, easy on the eyes.",
+                description: "The lightest dark flavor — low contrast, easy on the eyes.",
                 version: "1.0.0",
             },
             "catppuccinlatte" => ThemeMeta {
                 name: "Catppuccin Latte",
                 author: "Catppuccin",
-                description: "The light flavour — pastels on cool paper.",
+                description: "The light flavor — pastels on cool paper.",
                 version: "1.0.0",
             },
             "gruvbox" | "gruvboxdark" => ThemeMeta {
@@ -336,7 +336,7 @@ impl NordTheme {
         Self::new()
     }
 
-    /// The Rosé Pine palette — its own colours and a slightly rounder, airier metric set, to show a theme carries all its design tokens.
+    /// The Rosé Pine palette — its own colors and a slightly rounder, airier metric set, to show a theme carries all its design tokens.
     pub fn rose_pine() -> Self {
         Self {
             radius: 10.0,
@@ -438,7 +438,7 @@ impl NordTheme {
         }
     }
 
-    /// Catppuccin Mocha — the darkest flavour. `cyan` carries the flavour's *sky*, since the shipped default `[theme] accent = "cyan"` resolves through it; `accent` itself is *mauve*, the flavour's signature.
+    /// Catppuccin Mocha — the darkest flavor. `cyan` carries the flavor's *sky*, since the shipped default `[theme] accent = "cyan"` resolves through it; `accent` itself is *mauve*, the flavor's signature.
     pub fn catppuccin_mocha() -> Self {
         Self {
             radius: 12.0,
@@ -501,7 +501,7 @@ impl NordTheme {
         }
     }
 
-    /// Catppuccin Frappé — the lightest of the dark flavours.
+    /// Catppuccin Frappé — the lightest of the dark flavors.
     pub fn catppuccin_frappe() -> Self {
         Self {
             base: Color::from_rgb_u8(48, 52, 70),
@@ -530,7 +530,7 @@ impl NordTheme {
         }
     }
 
-    /// Catppuccin Latte — the light flavour. Its surfaces run *darker* than the base, which is how a light theme raises a panel off the page.
+    /// Catppuccin Latte — the light flavor. Its surfaces run *darker* than the base, which is how a light theme raises a panel off the page.
     pub fn catppuccin_latte() -> Self {
         Self {
             base: Color::from_rgb_u8(239, 241, 245),
@@ -792,7 +792,7 @@ impl NordTheme {
         palette.slot(name).map_or(self.accent, |token| *token)
     }
 
-    /// Every token's colour in [`THEME_TOKENS`] order: what two palettes are compared by, since the metrics that travel with them are not colours.
+    /// Every token's color in [`THEME_TOKENS`] order: what two palettes are compared by, since the metrics that travel with them are not colors.
     pub fn colors(&self) -> Vec<Color> {
         THEME_TOKENS.iter().map(|name| self.token(name)).collect()
     }
@@ -841,7 +841,7 @@ impl NordTheme {
         name.is_empty() || Self::new().accent_of(name).is_some()
     }
 
-    /// The colour a layout or a swatch names: a hex colour, else a theme token.
+    /// The color a layout or a swatch names: a hex color, else a theme token.
     pub fn paint_of(&self, token_or_hex: &str) -> Color {
         parse_hex(token_or_hex).unwrap_or_else(|| self.token(token_or_hex))
     }
@@ -888,7 +888,7 @@ mod tests {
             .collect()
     }
 
-    /// Each of these used to fall back without a word — a misspelt theme to nord, a misspelt accent to the palette's own, a misspelt `[theme.colors]` token to nothing — which looks exactly like the setting having no effect. The fallbacks stay; what changes is that each is reported, at the key that caused it.
+    /// Each of these used to fall back without a word — a misspelled theme to nord, a misspelled accent to the palette's own, a misspelled `[theme.colors]` token to nothing — which looks exactly like the setting having no effect. The fallbacks stay; what changes is that each is reported, at the key that caused it.
     ///
     /// **A substitution is a warning, and a drop is an error** — the report's own rule, that a warning is something the shell did instead of what was asked. Nord in place of a theme and the palette's accent in place of an accent are the shell doing something instead; a token nothing answers to is not applied at all, so `config check` fails on it and not on the other two.
     #[test]
@@ -917,7 +917,7 @@ mod tests {
         assert_eq!(
             keyed(&report.errors),
             [
-                "theme.colors.bse: there is no colour token called 'bse', so this colour is not applied"
+                "theme.colors.bse: there is no color token called 'bse', so this color is not applied"
             ],
             "and the one it drops, with nothing for the token that exists"
         );
@@ -928,9 +928,9 @@ mod tests {
         );
     }
 
-    /// `fallback` is only read for a `dynamic` theme, so a misspelt one would first show on a start with no wallpaper — long after the edit, and nowhere near it. Nord stands in for it, which makes it a warning like a misspelt `name`.
+    /// `fallback` is only read for a `dynamic` theme, so a misspelled one would first show on a start with no wallpaper — long after the edit, and nowhere near it. Nord stands in for it, which makes it a warning like a misspelled `name`.
     #[test]
-    fn a_misspelt_fallback_is_reported_whatever_the_theme_is() {
+    fn a_misspelled_fallback_is_reported_whatever_the_theme_is() {
         let theme = theme_section(|theme| theme.fallback = "nrod".to_string());
         let report = theme.check(Path::new("config.toml"));
 
@@ -970,9 +970,9 @@ mod tests {
         }
     }
 
-    /// The colour field an accent is picked with writes a `#rrggbb` as readily as a hue, so `[theme] accent` takes one: it is that colour, whatever the palette.
+    /// The color field an accent is picked with writes a `#rrggbb` as readily as a hue, so `[theme] accent` takes one: it is that color, whatever the palette.
     #[test]
-    fn a_colour_is_a_hash_and_six_or_eight_digits() {
+    fn a_color_is_a_hash_and_six_or_eight_digits() {
         for good in ["#ff8800", "#FF8800", "#ff880080"] {
             assert!(parse_hex(good).is_some(), "{good:?}");
         }
@@ -995,10 +995,10 @@ mod tests {
     }
 
     #[test]
-    fn a_hex_accent_is_that_colour() {
+    fn a_hex_accent_is_that_color() {
         assert!(NordTheme::has_accent("#ff8800"));
         assert!(!NordTheme::has_accent("#ff88zz"));
-        let orange = Color::from_hex("#ff8800").expect("a colour");
+        let orange = Color::from_hex("#ff8800").expect("a color");
         for name in BUILT_IN_THEMES {
             assert_eq!(NordTheme::named(name).with_accent("#ff8800").accent, orange);
         }
@@ -1025,7 +1025,7 @@ mod tests {
         );
     }
 
-    /// A catalogue component asks the theme its questions through `ThemeTokens`, not through `NordTheme`, so a metric this shell configures has to be answerable there — otherwise a `text_field` dropped into the settings float rounds and spaces itself to telar's defaults while every bar on screen follows the theme.
+    /// A catalog component asks the theme its questions through `ThemeTokens`, not through `NordTheme`, so a metric this shell configures has to be answerable there — otherwise a `text_field` dropped into the settings float rounds and spaces itself to telar's defaults while every bar on screen follows the theme.
     #[test]
     fn the_token_contract_answers_with_this_theme_s_own_metrics() {
         let theme = NordTheme::rose_pine();
@@ -1062,10 +1062,10 @@ mod tests {
         }
     }
 
-    /// The two halves of the token table have to name the same tokens. A swatch drawn from a name `token` does not know reads the accent, which is a preview that quietly shows the wrong colour rather than a blank — so the guard is that every name `with_color` writes, `token` reads back.
+    /// The two halves of the token table have to name the same tokens. A swatch drawn from a name `token` does not know reads the accent, which is a preview that quietly shows the wrong color rather than a blank — so the guard is that every name `with_color` writes, `token` reads back.
     #[test]
     fn every_token_reads_back_what_with_color_wrote() {
-        let marker = Color::from_hex("#123456").expect("a hex colour");
+        let marker = Color::from_hex("#123456").expect("a hex color");
         for name in THEME_TOKENS {
             let written = NordTheme::new().with_color(name, marker);
             assert_eq!(written.token(name), marker, "token '{name}'");
@@ -1146,7 +1146,7 @@ mod tests {
         assert_eq!(
             NordTheme::named("catppuccin").base,
             NordTheme::catppuccin_mocha().base,
-            "the bare family name lands on its flagship flavour"
+            "the bare family name lands on its flagship flavor"
         );
         assert_eq!(
             NordTheme::named("gruvbox-dark").base,
@@ -1167,7 +1167,7 @@ mod tests {
             assert_ne!(theme.base, theme.surface, "'{name}' needs a raised surface");
             assert_ne!(
                 theme.muted, theme.text,
-                "'{name}' needs a de-emphasised token distinct from body text"
+                "'{name}' needs a de-emphasized token distinct from body text"
             );
             for (label, token) in [
                 ("highlight_low", theme.highlight_low),
@@ -1190,7 +1190,7 @@ mod tests {
             }
             palettes.push((name, theme.base));
         }
-        // A copy-paste that left two flavours identical would still pass every check above.
+        // A copy-paste that left two flavors identical would still pass every check above.
         for (i, (name, base)) in palettes.iter().enumerate() {
             for (other, other_base) in &palettes[i + 1..] {
                 assert_ne!(
@@ -1264,7 +1264,7 @@ mod tests {
         assert_eq!(t.warning, t.yellow);
         assert_eq!(t.error, t.red);
         assert_eq!(t.info, t.blue);
-        // The catalogue reads them through the ThemeTokens contract.
+        // The catalog reads them through the ThemeTokens contract.
         assert_eq!(ThemeTokens::success(&t), t.green);
         assert_eq!(ThemeTokens::error(&t), t.red);
         assert_eq!(ThemeTokens::info(&t), t.blue);

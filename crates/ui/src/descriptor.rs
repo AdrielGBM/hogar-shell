@@ -906,7 +906,7 @@ mod tests {
                 };
                 let host =
                     crate::preview::host_on(Arc::clone(&config), broken, representation, extent);
-                let neighbour = crate::preview::host_on(
+                let neighbor = crate::preview::host_on(
                     Arc::clone(&config),
                     "works",
                     Representation::Panel,
@@ -915,7 +915,7 @@ mod tests {
                 let failed = place(broken, &host, LayoutStyle::new()).unwrap_or_else(|e| {
                     panic!("{broken} as {representation:?} took the surface down: {e}")
                 });
-                let built = build_panel(&neighbour).expect("the module beside it builds");
+                let built = build_panel(&neighbor).expect("the module beside it builds");
                 let surface = Container::new(
                     LayoutStyle::new().flex_column().width(extent.width),
                     vec![failed, built],

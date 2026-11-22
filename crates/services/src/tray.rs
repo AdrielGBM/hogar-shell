@@ -40,7 +40,7 @@ fn session() -> Option<Connection> {
 /// How an item wants to be presented, per the spec's `Status` property.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Status {
-    /// The item asks to be hidden; the shell honours it by not drawing the icon.
+    /// The item asks to be hidden; the shell honors it by not drawing the icon.
     Passive,
     #[default]
     Active,
@@ -738,7 +738,7 @@ mod tests {
     }
 
     #[test]
-    fn status_defaults_to_active_for_anything_unrecognised() {
+    fn status_defaults_to_active_for_anything_unrecognized() {
         assert_eq!(Status::parse("Passive"), Status::Passive);
         assert_eq!(Status::parse("NeedsAttention"), Status::NeedsAttention);
         assert_eq!(Status::parse("Active"), Status::Active);

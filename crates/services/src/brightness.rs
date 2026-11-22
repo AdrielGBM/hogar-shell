@@ -51,7 +51,7 @@ impl Kind {
 pub struct Display {
     /// The compositor's connector name (`eDP-1`, `DP-1`) wherever it could be resolved — which is what every other per-output feature in the shell keys on. Falls back to the backlight device or `i2c-N` when it could not.
     pub output: String,
-    /// What a human recognises it by: the monitor's model, or the backlight device.
+    /// What a human recognizes it by: the monitor's model, or the backlight device.
     pub label: String,
     pub level: i32,
     pub kind: Kind,

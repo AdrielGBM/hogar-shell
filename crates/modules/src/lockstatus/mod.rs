@@ -42,7 +42,7 @@ pub fn shown(keys: LockKeys, config: LockStatusConfig) -> Vec<Lock> {
 ///
 /// Built here rather than in the view because the view's `for` is reactive: it constructs each item afresh whenever that lock comes back, so its content has to be an expression (`build`) rather than a widget bound once in `[logic]`. Engaged takes the chip's own foreground, so it reads at full strength under every container variant; idle recedes to `idle` rather than vanishing, which keeps the module visible — and the bar's width stable — as soon as it is added.
 ///
-/// Each glyph is padded to an icon chip's square, so a chip bar's surface behind the row leaves it the air its neighbours have.
+/// Each glyph is padded to an icon chip's square, so a chip bar's surface behind the row leaves it the air its neighbors have.
 #[derive(telar::Props)]
 pub struct IndicatorProps {
     pub lock: Lock,

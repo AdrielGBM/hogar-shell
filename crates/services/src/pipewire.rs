@@ -659,7 +659,7 @@ mod tests {
     }
 
     #[test]
-    fn a_stream_is_labelled_by_its_application() {
+    fn a_stream_is_labeled_by_its_application() {
         let mut mirror = Mirror::default();
         mirror.apply(
             r#"[{"id":73,"type":"PipeWire:Interface:Node","info":{

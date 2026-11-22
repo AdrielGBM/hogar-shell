@@ -1,6 +1,6 @@
 //! One PipeWire capture stream, in this process rather than behind a pipe.
 //!
-//! The visualiser needs what the speakers are playing, and reading it used to cost a `pw-cat`: a process, a pipe and a copy per hop, running for as long as anything was subscribed. That was the one genuinely hot subprocess this shell had left. Here it is a `pw_stream` on a main loop of its own, handing the samples straight to a closure.
+//! The visualizer needs what the speakers are playing, and reading it used to cost a `pw-cat`: a process, a pipe and a copy per hop, running for as long as anything was subscribed. That was the one genuinely hot subprocess this shell had left. Here it is a `pw_stream` on a main loop of its own, handing the samples straight to a closure.
 //!
 //! **Loaded at runtime, not linked**, for the same reason as [`nvml`](super::nvml) and [`pam`](super::pam): linking `libpipewire-0.3` would make PipeWire a *build* dependency of a shell that degrades to silent bars without it at runtime, and would put a second library between a clone and a working bar. The other two PipeWire helpers stay subprocesses on purpose — `pw-dump --monitor` is one long-lived process that parses only when the graph changes, and `wpctl` is one fork per volume change. Neither is hot; this one was.
 //!
@@ -170,7 +170,7 @@ fn library() -> Option<&'static Pw> {
 }
 
 fn load() -> Option<Pw> {
-    // SAFETY: loading a shared object runs its initialisers, and every symbol is looked up by the signature PipeWire documents for it.
+    // SAFETY: loading a shared object runs its initializers, and every symbol is looked up by the signature PipeWire documents for it.
     unsafe {
         deps::open_library(Dep::LibPipeWire, None, |library| {
             let init = *library
@@ -189,7 +189,7 @@ fn load() -> Option<Pw> {
                 stream_destroy: *library.get(b"pw_stream_destroy\0")?,
                 _library: library,
             };
-            // Once, here, and never undone: `pw_deinit` on a process that is exiting anyway buys nothing, and a second capture must not re-initialise the library underneath the first.
+            // Once, here, and never undone: `pw_deinit` on a process that is exiting anyway buys nothing, and a second capture must not re-initialize the library underneath the first.
             init(std::ptr::null_mut(), std::ptr::null_mut());
             Ok(pw)
         })
@@ -444,7 +444,7 @@ struct FormatPod([u32; FORMAT_WORDS]);
 
 /// The one format this stream will accept: f32, mono, at `rate`.
 ///
-/// Mono because a visualiser draws one row of bars, and the stream's own adapter sums the channels for less than a fold per hop would cost here.
+/// Mono because a visualizer draws one row of bars, and the stream's own adapter sums the channels for less than a fold per hop would cost here.
 ///
 /// Built by hand because the C spelling of this is `spa_format_audio_raw_build`, a `static inline` in a header — there is no such symbol to load. The shape is in `spa/pod/pod.h`: a pod is a body size, a type and a body padded to eight bytes; an object pod's body is its own type and id followed by properties.
 fn audio_format(rate: u32) -> FormatPod {

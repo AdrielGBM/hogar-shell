@@ -14,7 +14,7 @@ thread_local! {
 
 /// Runs `act` — a chip's press or drag-open handler — with the chip's own laid-out rect in scope.
 ///
-/// The rect is what a drawer hangs off, on the same terms as the card a hover opens over the same chip, and only the chip knows it. What travelled here before was the *zone* the chip sat in, which could say no more than which end of the bar to align to — and could not always say that: an id placed in more than one zone resolves to whichever the config search reaches first, and a module the layout places on the desktop grid sits in no bar zone at all despite being laid out at a very definite place on screen. A rect answers both without asking the config anything.
+/// The rect is what a drawer hangs off, on the same terms as the card a hover opens over the same chip, and only the chip knows it. What traveled here before was the *zone* the chip sat in, which could say no more than which end of the bar to align to — and could not always say that: an id placed in more than one zone resolves to whichever the config search reaches first, and a module the layout places on the desktop grid sits in no bar zone at all despite being laid out at a very definite place on screen. A rect answers both without asking the config anything.
 ///
 /// Ambient rather than a parameter because the handler that reads it may be a `ModuleClick::Action` — a bare `fn()` that opens someone else's panel — which no signature change reaches. Scoped strictly to the synchronous dispatch, so nothing can read a stale rect afterwards.
 /// The chip a press or a drag came from: its rect, the output it is on, which two identical bars on two identical screens need to tell apart, and where the surface that built it placed it.
@@ -100,12 +100,12 @@ pub struct DragOpen {
     pub open: Rc<dyn Fn()>,
     /// The bar's edge, which is what says which direction "away from the bar" is.
     pub edge: Edge,
-    /// How far the pointer must travel inwards before letting go opens the panel, in px.
+    /// How far the pointer must travel inward before letting go opens the panel, in px.
     pub threshold: f32,
 }
 
 impl DragOpen {
-    /// How far a drag has travelled *away from the bar*, from a press at `from` to a pointer now at `to`. Negative is back towards the bar, which is the direction that closes rather than opens.
+    /// How far a drag has traveled *away from the bar*, from a press at `from` to a pointer now at `to`. Negative is back toward the bar, which is the direction that closes rather than opens.
     pub(crate) fn travel(&self, from: (f32, f32), to: (f32, f32)) -> f32 {
         match self.edge {
             Edge::Top => to.1 - from.1,
@@ -190,7 +190,7 @@ mod tests {
         assert!(
             measure(false) > ROOM,
             "and a plain chip must still hold its content width, or every readout on the bar would be \
-             squeezed by whichever neighbour ran long"
+             squeezed by whichever neighbor ran long"
         );
     }
 

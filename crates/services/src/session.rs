@@ -1,6 +1,6 @@
 //! Ending the session: lock, log out, reboot, power off, suspend, hibernate.
 //!
-//! Every action goes through logind rather than through `systemctl`, for two reasons. It works without privileges — logind decides what the active session's user is allowed to do — and it can be *asked* first: `CanHibernate` tells the shell whether to offer hibernate at all, so the session menu greys out what this machine cannot do instead of offering a button that fails.
+//! Every action goes through logind rather than through `systemctl`, for two reasons. It works without privileges — logind decides what the active session's user is allowed to do — and it can be *asked* first: `CanHibernate` tells the shell whether to offer hibernate at all, so the session menu grays out what this machine cannot do instead of offering a button that fails.
 
 use std::time::{Duration, Instant};
 

@@ -165,7 +165,7 @@ impl Bound {
         if up.is_none() && down.is_none() {
             return built_in;
         }
-        let travelled = Cell::new(0.0f32);
+        let traveled = Cell::new(0.0f32);
         Some(Rc::new(move |dx, dy| {
             // `dy > 0` is a scroll up: the platform already flips Wayland's axis.
             let bound = match dy {
@@ -174,21 +174,21 @@ impl Bound {
                 _ => &None,
             };
             let Some(run) = bound else {
-                travelled.set(0.0);
+                traveled.set(0.0);
                 if let Some(built_in) = &built_in {
                     built_in(dx, dy);
                 }
                 return;
             };
-            let so_far = match travelled.get().signum() == dy.signum() {
-                true => travelled.get() + dy,
+            let so_far = match traveled.get().signum() == dy.signum() {
+                true => traveled.get() + dy,
                 false => dy,
             };
             if so_far.abs() < NOTCH {
-                travelled.set(so_far);
+                traveled.set(so_far);
                 return;
             }
-            travelled.set(0.0);
+            traveled.set(0.0);
             run();
         }))
     }

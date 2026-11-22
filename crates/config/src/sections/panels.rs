@@ -63,7 +63,7 @@ impl Edge {
     }
 }
 
-/// How a module's panel opens: a drawer hanging off the bar edge (default), or a centred floating window with a title bar and close button.
+/// How a module's panel opens: a drawer hanging off the bar edge (default), or a centered floating window with a title bar and close button.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum OpenMode {
@@ -72,7 +72,7 @@ pub enum OpenMode {
     Float,
 }
 
-/// A colour named by the theme: one of its accents (`blue`, `cyan`, `teal`, `red`, `orange`, `yellow`, `green`, `purple`).
+/// A color named by the theme: one of its accents (`blue`, `cyan`, `teal`, `red`, `orange`, `yellow`, `green`, `purple`).
 pub type AccentName = String;
 
 /// How a module is presented, whichever module it is: how a chip of it is dressed, and how big the panel and the hover card it opens are. `[modules.<id>]` holds one module's defaults, and an instance of it in the layout overrides any of them with an option of the same name.
@@ -226,7 +226,7 @@ impl PopoutsConfig {
     }
 }
 
-/// Panel behaviour shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, … under `[modules.<id>]` or on its instance).
+/// Panel behavior shared by drawers and floating windows (`[panels]`): the gesture that opens one. How big each form is belongs to the module whose panel it is (`drawer_width`, `float_width`, … under `[modules.<id>]` or on its instance).
 ///
 /// **What is deliberately not here.** The gap a panel keeps from the bar is derived, never set: the bar's own outer gap when it floats, else a default so a hugging bar's panels still breathe. And its opacity is `[theme] opacity`, for every surface at once. Both used to be overridable per-panel, and neither key bought anything but the chance for a drawer to sit at a distance, or at an opacity, that nothing else on the screen shares.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug)]
@@ -383,9 +383,9 @@ pub struct WorkspacesConfig {
     /// Draw an app icon per window inside each pill, capped at `max_window_icons`.
     pub window_icons: bool,
     pub max_window_icons: u32,
-    /// Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label colour carries occupancy there.
+    /// Tint a pill that holds windows differently from an empty one. Ignored while `indicator` is on, which needs every pill transparent to slide under them; the label color carries occupancy there.
     pub occupied_background: bool,
-    /// Mark the active workspace with one box that slides between pills instead of recolouring each pill in place. Off restores the older look exactly — the pill paints its own accent and nothing moves.
+    /// Mark the active workspace with one box that slides between pills instead of recoloring each pill in place. Off restores the older look exactly — the pill paints its own accent and nothing moves.
     pub indicator: bool,
     /// How far the indicator stretches along its direction of travel, as a fraction of the distance still to cover. `0` keeps it exactly one pill wide the whole way; the default gives it a little speed.
     pub indicator_trail: f32,
@@ -581,7 +581,7 @@ impl BatteryWarning {
     }
 }
 
-/// Low-battery behaviour (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
+/// Low-battery behavior (`[battery]`): the levels that raise a notification, and the action to take once the charge is low enough that the machine should put itself away. On a desktop none of it ever fires, since there is no battery to read.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct BatteryConfig {
@@ -636,7 +636,7 @@ impl Default for LockStatusConfig {
 ///
 /// `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 ///
-/// `recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses colour to report state — a sync client going red — so it stays off unless asked for.
+/// `recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct TrayConfig {
@@ -700,7 +700,7 @@ pub struct ClockConfig {
 pub struct ClockFaceConfig {
     /// Multiplies the theme's display size, so the face can be made as large as the screen allows.
     pub scale: f32,
-    /// Draw the face in the theme's base colour instead of its text colour — for a pale wallpaper, where light text disappears.
+    /// Draw the face in the theme's base color instead of its text color — for a pale wallpaper, where light text disappears.
     pub invert: bool,
     pub show_date: bool,
     /// Overrides `[clock] format` for the desktop face only. A desktop clock usually wants `%H:%M` where the bar chip wants seconds.

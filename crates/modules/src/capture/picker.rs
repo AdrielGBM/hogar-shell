@@ -49,7 +49,7 @@ pub fn is_open() -> bool {
     transient::is_open(ID)
 }
 
-/// Opens the picker on the focused screen and calls `then` with the selection. Cancelling — Escape, or a right-click — closes the overlay and calls nothing.
+/// Opens the picker on the focused screen and calls `then` with the selection. Canceling — Escape, or a right-click — closes the overlay and calls nothing.
 pub fn pick(then: impl Fn(Picked) + 'static) {
     if is_open() {
         return;

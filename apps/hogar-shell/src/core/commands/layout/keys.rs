@@ -6,14 +6,14 @@ use layout::{
     Action, AreaId, AreaKind, ChildCell, Group, GroupId, GroupKind, Instance, InstanceId,
     KomponentId, LayerKind, Layout, LayoutOp, Library, NOMINAL_OUTPUT, Style, Trigger, Unset,
 };
-use ui::form::swatch_row::{is_colour, parse_colour};
+use ui::form::swatch_row::{is_color, parse_color};
 use util::report::Finding;
 
 use editor::written::Written;
 use surfaces::layouts;
 
 use super::{
-    area_ids, as_toml, catalogue, group_entry, group_kind, inherited_group_named, listing,
+    area_ids, as_toml, catalog, group_entry, group_kind, inherited_group_named, listing,
     nothing_called, put,
 };
 
@@ -344,14 +344,14 @@ fn arrange_key(group: &mut Group, key: &str, value: &str) -> Result<(), String> 
     Ok(())
 }
 
-/// A colour is taken as the editor's colour rows take it: lowercased, and nothing for an empty one.
+/// A color is taken as the editor's color rows take it: lowercased, and nothing for an empty one.
 fn restyled(style: &Style, path: &str, value: &str) -> Result<Style, String> {
     let mut changed = field_of(style.clone(), &format!("style.{path}"), path, value)?;
     if changed.fill != style.fill {
         changed.fill = painted(changed.fill.as_deref())?;
     }
-    let colour = |style: &Style| style.border.as_ref().and_then(|it| it.color.clone());
-    if colour(&changed) != colour(style)
+    let color = |style: &Style| style.border.as_ref().and_then(|it| it.color.clone());
+    if color(&changed) != color(style)
         && let Some(border) = changed.border.as_mut()
     {
         border.color = painted(border.color.as_deref())?;
@@ -366,10 +366,10 @@ fn painted(paint: Option<&str>) -> Result<Option<String>, String> {
     let Some(text) = paint else {
         return Ok(None);
     };
-    match parse_colour(text, &is_colour) {
-        Some(colour) => Ok((!colour.is_empty()).then_some(colour)),
+    match parse_color(text, &is_color) {
+        Some(color) => Ok((!color.is_empty()).then_some(color)),
         None => Err(format!(
-            "'{text}' is not a colour: write #rrggbb, #rrggbbaa or a theme token such as `surface`"
+            "'{text}' is not a color: write #rrggbb, #rrggbbaa or a theme token such as `surface`"
         )),
     }
 }
@@ -421,7 +421,7 @@ fn unreported(
 }
 
 fn findings(layout: &Layout, known: &Library) -> Vec<Finding> {
-    let mut report = layout::validate(layout, &catalogue());
+    let mut report = layout::validate(layout, &catalog());
     report.merge(layout::resolve(layout, known, NOMINAL_OUTPUT, None).1);
     report.findings().cloned().collect()
 }

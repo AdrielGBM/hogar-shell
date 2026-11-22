@@ -11,11 +11,11 @@ use telar::{
 
 use super::{PageCard, cards_page, shared};
 use config::theme::{FontRole, NordTheme};
-use config::{DashboardConfig, MediaConfig, VisualiserConfig};
+use config::{DashboardConfig, MediaConfig, VisualizerConfig};
 use services::art;
 use services::lyrics;
 use services::mpris::{self, LoopStatus, Playback, Player};
-use services::visualiser;
+use services::visualizer;
 use ui::card::{Card, Parts};
 use ui::host::Host;
 use ui::icon::icon_view;
@@ -26,7 +26,7 @@ use util::reactive::{Live, derive, fixed, fixed_text};
 
 const COVER: f32 = 96.0;
 
-/// Clearance between the art's edge and the innermost bar of the visualiser ring, and how far the bars reach past it. Together they are how much wider the heading's first column gets when the ring is switched on.
+/// Clearance between the art's edge and the innermost bar of the visualizer ring, and how far the bars reach past it. Together they are how much wider the heading's first column gets when the ring is switched on.
 const RING_GAP: f32 = 6.0;
 const RING_REACH: f32 = 22.0;
 
@@ -210,7 +210,7 @@ fn lyrics_viewport(
     Ok(Box::new(scroll))
 }
 
-/// One line of words. An empty line is a gap between verses and still takes its height, so the lines do not shuffle upwards while an instrumental break plays — but it is a *box* of that height rather than a `Text` of blank characters: a space has no outline, and asking the renderer to fill an empty path is how tiny-skia's "empty paths cannot be filled" warning gets emitted once per frame.
+/// One line of words. An empty line is a gap between verses and still takes its height, so the lines do not shuffle upward while an instrumental break plays — but it is a *box* of that height rather than a `Text` of blank characters: a space has no outline, and asking the renderer to fill an empty path is how tiny-skia's "empty paths cannot be filled" warning gets emitted once per frame.
 fn lyric_row(
     text: String,
     is_current: impl Fn() -> bool + Clone + 'static,
@@ -303,11 +303,11 @@ fn track_heading(
     Ok(Box::new(heading))
 }
 
-pub(super) fn ring_bands(media: &MediaConfig, visualiser: &VisualiserConfig) -> Option<usize> {
-    media.visualiser.then(|| visualiser.band_count())
+pub(super) fn ring_bands(media: &MediaConfig, visualizer: &VisualizerConfig) -> Option<usize> {
+    media.visualiser.then(|| visualizer.band_count())
 }
 
-/// The ring is drawn behind the art in a box the art is centred in, so switching it on moves the title and the picture alike; nothing subscribes to the spectrum while `[media] visualiser` is off.
+/// The ring is drawn behind the art in a box the art is centered in, so switching it on moves the title and the picture alike; nothing subscribes to the spectrum while `[media] visualiser` is off.
 fn cover(
     player: RwSignal<Player>,
     ring: Option<usize>,
@@ -318,11 +318,11 @@ fn cover(
         return Ok(art);
     };
 
-    let bands = signal(visualiser::Spectrum::quiet(band_count).bars);
+    let bands = signal(visualizer::Spectrum::quiet(band_count).bars);
     let sink = bands;
     platform_wayland::watch(
-        visualiser::subscribe,
-        move |spectrum: visualiser::Spectrum| sink.set(spectrum.bars),
+        visualizer::subscribe,
+        move |spectrum: visualizer::Spectrum| sink.set(spectrum.bars),
     );
 
     // No fade and no floor: a silent spectrum is every bar at zero length, which draws nothing. The ring hides itself by being made of the readings rather than by a rule about them.
@@ -548,7 +548,7 @@ fn transport(
     )?))
 }
 
-/// A control the player says it cannot honour recedes to muted rather than disappearing: a transport row that changes shape between tracks is harder to aim at than one whose buttons stay put.
+/// A control the player says it cannot honor recedes to muted rather than disappearing: a transport row that changes shape between tracks is harder to aim at than one whose buttons stay put.
 fn enabled(can: bool, theme: NordTheme) -> Color {
     if can { theme.text } else { theme.muted }
 }
@@ -730,11 +730,11 @@ mod tests {
     fn the_cover_grows_by_the_ring_only_when_the_ring_is_on() {
         use telar::{AvailableSpace, compute_layout, new_container};
 
-        let measured = |visualiser: bool| {
+        let measured = |visualizer: bool| {
             telar::reset_layout_runtime();
             telar::set_theme(NordTheme::new());
             let mut config = Config::starter();
-            config.media.visualiser = visualiser;
+            config.media.visualiser = visualizer;
             let cover = cover(
                 signal(Player::default()),
                 ring_bands(&config.media, &config.visualiser),

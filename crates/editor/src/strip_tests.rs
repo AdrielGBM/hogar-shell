@@ -355,7 +355,7 @@ mod tests {
 
     /// Three back then two forward is three undos and two redos, landing where the second edit left the layout.
     #[test]
-    fn travelling_three_back_then_two_forward_lands_on_the_second_edit() {
+    fn traveling_three_back_then_two_forward_lands_on_the_second_edit() {
         let rig = rig("strip-travel");
         let _scope = Scope::new();
         let layouts = three_edits(&rig);

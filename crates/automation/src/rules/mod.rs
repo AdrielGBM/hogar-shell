@@ -914,7 +914,7 @@ mod tests {
         load(
             &rules,
             &[rule(
-                "colours",
+                "colors",
                 event("colors_changed"),
                 &["shell run makoctl reload"],
             )],

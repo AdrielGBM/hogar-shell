@@ -9,7 +9,7 @@ config: [notifications]
 commands: [notifs]
 deps: []
 panel: true
-see_also: [notifications-daemon, notification-centre]
+see_also: [notifications-daemon, notification-center]
 ---
 
 # Notification bell
@@ -29,13 +29,13 @@ A bell with the unread count, and do-not-disturb state when it is on.
 
 ```sh
 hogar-shell panel toggle notifications   # the drawer
-hogar-shell notifs center toggle         # the full-height centre instead
+hogar-shell notifs center toggle         # the full-height center instead
 hogar-shell notifs dnd toggle
 hogar-shell notifs clear [app]
 ```
 
 The drawer is a **glance**: it hangs off its chip, it is as tall as its content, and it closes when you look
-away. The [notification centre](../surfaces/notification-centre.md) is the other thing — it takes the whole
+away. The [notification center](../surfaces/notification-center.md) is the other thing — it takes the whole
 edge, it scrolls, and it is where you work through a morning's notifications.
 
 ## Configuring
@@ -50,4 +50,4 @@ Nothing. hogar-shell **is** the notification daemon; it owns `org.freedesktop.No
 ## Related
 
 - [Notification daemon](../system/notifications-daemon.md) — grouping, DND, per-app mute, actions, sound.
-- [Notification centre](../surfaces/notification-centre.md) — the full-height surface.
+- [Notification center](../surfaces/notification-center.md) — the full-height surface.

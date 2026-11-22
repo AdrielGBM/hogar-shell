@@ -3,10 +3,10 @@ use std::rc::Rc;
 use telar::{AlignItems, Container, LayoutStyle, Reactive, RwSignal, box_item, signal};
 
 use crate::descriptor::Built;
-use crate::form::labelled::labelled;
+use crate::form::labeled::labeled;
 use crate::form::recorder::record_field;
 
-/// A labelled number bound to `value`, changed by dragging it (Shift ×10, Alt ×0.1), by the arrow keys once it has focus, or by typing it after a double-click or Enter — the one convention every number in the shell is scrubbed by.
+/// A labeled number bound to `value`, changed by dragging it (Shift ×10, Alt ×0.1), by the arrow keys once it has focus, or by typing it after a double-click or Enter — the one convention every number in the shell is scrubbed by.
 #[derive(telar::Props)]
 pub struct ScrubRowProps {
     #[props(into, default)]
@@ -71,5 +71,5 @@ pub fn scrub_row(props: ScrubRowProps) -> Built {
             .gap(crate::scale::space::sm()),
         controls,
     )?;
-    labelled(label, box_item(row))
+    labeled(label, box_item(row))
 }

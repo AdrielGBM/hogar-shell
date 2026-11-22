@@ -31,9 +31,9 @@ pub use crate::trust::{
     layout_items, library_items, set_of,
 };
 pub use crate::validate::{
-    Catalogue, INDEX, ITEM, Locals, Mistake, binding_errors, binding_errors_with,
-    check_unknown_keys, child_locals, locate_expressions, locate_komponent_expressions,
-    locate_unsets, parameter_errors, repeat_errors, repeat_item, repeat_locals, validate,
-    validate_komponent, validate_komponents, validate_komponents_lock, validate_lock,
-    validate_resolved, validate_unsets, visible_errors,
+    Catalog, INDEX, ITEM, Locals, Mistake, binding_errors, binding_errors_with, check_unknown_keys,
+    child_locals, locate_expressions, locate_komponent_expressions, locate_unsets,
+    parameter_errors, repeat_errors, repeat_item, repeat_locals, validate, validate_komponent,
+    validate_komponents, validate_komponents_lock, validate_lock, validate_resolved,
+    validate_unsets, visible_errors,
 };

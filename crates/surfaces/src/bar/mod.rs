@@ -31,7 +31,7 @@ use ui::placeholder::placeholder;
 
 /// Builds the content tree for `area`, branching on its resolved `mode` (bar/sections/chips); visual properties come from gap/spacing/radius, not mode.
 ///
-/// Everything that says where the bar's parts go comes off the area and off what surrounds it on the output: the edge it hangs off, how thick it is, how far it runs, its shape and the zones it holds. `surround.config` stays for what is behaviour rather than arrangement — `[popouts] enabled`, `[panels] drag_threshold`, `[theme] opacity` and `[shape] frame` — and for the `[modules.<id>]` defaults each instance's own options are laid over.
+/// Everything that says where the bar's parts go comes off the area and off what surrounds it on the output: the edge it hangs off, how thick it is, how far it runs, its shape and the zones it holds. `surround.config` stays for what is behavior rather than arrangement — `[popouts] enabled`, `[panels] drag_threshold`, `[theme] opacity` and `[shape] frame` — and for the `[modules.<id>]` defaults each instance's own options are laid over.
 ///
 /// The node places itself. One window is the whole output, so the bar is an absolute box at the strip it occupies rather than a child that fills its parent: without that the three zones would divide the screen instead of the strip.
 pub fn build_bar(
@@ -238,7 +238,7 @@ struct Run {
 
 /// Which of the bar's two ends run into something, and so are owed a chip's worth of air rather than reaching a free end.
 ///
-/// A bar that says where it starts and how far it runs has both ends where the layout put them, in the middle of its edge, with nothing there to keep clear of. [`Extent::Fill`] at offset zero is the one case where the ends are wherever the neighbouring edges left them, which is what [`run_of`] answered.
+/// A bar that says where it starts and how far it runs has both ends where the layout put them, in the middle of its edge, with nothing there to keep clear of. [`Extent::Fill`] at offset zero is the one case where the ends are wherever the neighboring edges left them, which is what [`run_of`] answered.
 fn ends_abut(length: Extent, offset: f32, run: Run) -> (bool, bool) {
     if length != Extent::Fill || offset != 0.0 {
         return (false, false);
@@ -421,8 +421,8 @@ pub(crate) fn strip_opacity(config: &Config, style: &Style) -> f32 {
         .clamp(0.0, 1.0)
 }
 
-/// The colour a bar of `shape` fills its strip with when its style is `style`.
-pub(crate) fn strip_colour(
+/// The color a bar of `shape` fills its strip with when its style is `style`.
+pub(crate) fn strip_color(
     config: &Config,
     shape: BarShape,
     style: &Style,
@@ -613,18 +613,18 @@ fn fillet_in(mode: Shape, fillet: Option<f32>) -> Option<f32> {
     fillet.filter(|_| mode.draws_strip())
 }
 
-/// One concave piece of a fillet: the square it fills, in the window's coordinates, and where in that square the curve of the free space is centred.
+/// One concave piece of a fillet: the square it fills, in the window's coordinates, and where in that square the curve of the free space is centered.
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Notch {
     rect: telar::Rect,
-    centre: telar::Point,
+    center: telar::Point,
 }
 
 impl Notch {
-    fn new(x: f32, y: f32, radius: f32, centre: (f32, f32)) -> Self {
+    fn new(x: f32, y: f32, radius: f32, center: (f32, f32)) -> Self {
         Self {
             rect: telar::Rect::new(x, y, radius, radius),
-            centre: telar::Point::new(centre.0 * radius, centre.1 * radius),
+            center: telar::Point::new(center.0 * radius, center.1 * radius),
         }
     }
 }
@@ -660,7 +660,7 @@ fn end_notches(edge: Edge, strip: telar::Rect, radius: f32) -> Vec<Notch> {
     }
 }
 
-/// The pieces at the corners of the usable rect that the horizontal bar `strip` owns: one where a reserving bar crosses its end and the strip runs over the corner, so the windows' area is rounded against it. A vertical bar owns no corner and draws none: the corner is the horizontal bar's, which is also whose colour the piece takes. Its radius is `own`, the owner's fillet, or else the fillet of the vertical bar it meets there.
+/// The pieces at the corners of the usable rect that the horizontal bar `strip` owns: one where a reserving bar crosses its end and the strip runs over the corner, so the windows' area is rounded against it. A vertical bar owns no corner and draws none: the corner is the horizontal bar's, which is also whose color the piece takes. Its radius is `own`, the owner's fillet, or else the fillet of the vertical bar it meets there.
 fn corner_notches(
     edge: Edge,
     strip: telar::Rect,
@@ -734,22 +734,22 @@ fn notches(chrome: &BarFrame) -> Vec<Notch> {
     }
 }
 
-/// `notch` as a node of the bar's own box, which `strip` is where: the strip's colour everywhere in its square but the quarter disc the free space keeps. It paints and nothing else, so it claims no input.
+/// `notch` as a node of the bar's own box, which `strip` is where: the strip's color everywhere in its square but the quarter disk the free space keeps. It paints and nothing else, so it claims no input.
 fn notch_item(
     notch: Notch,
     strip: telar::Rect,
-    colour: Color,
+    color: Color,
     hiding: Option<Hiding>,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let radius = notch.rect.width;
     let edge = ((radius - 1.0) / radius).max(0.0);
     let paint = Gradient::radial(
-        notch.centre,
+        notch.center,
         radius,
         &[
             (0.0, Color::TRANSPARENT),
             (edge, Color::TRANSPARENT),
-            (1.0, colour),
+            (1.0, color),
         ],
     );
     let local = telar::Rect::new(
@@ -785,10 +785,10 @@ fn strip_clipped(chrome: &BarFrame, bar: StyledContainer) -> Built {
     if let Some(hiding) = hiding.filter(|hiding| !hiding.on_hover) {
         children.push(hiding.puller(size)?);
     }
-    let colour = strip_fill(chrome.config, Shape::Bar, chrome.paint, chrome.theme.base);
-    if colour.a > 0.0 {
+    let color = strip_fill(chrome.config, Shape::Bar, chrome.paint, chrome.theme.base);
+    if color.a > 0.0 {
         for notch in notches(chrome) {
-            children.push(notch_item(notch, chrome.strip, colour, hiding)?);
+            children.push(notch_item(notch, chrome.strip, color, hiding)?);
         }
     }
     let shadow = chrome
@@ -979,9 +979,9 @@ fn build_units(
 
 /// Shared surface panel behind a zone's modules (sections mode); children STRETCH with no inner padding so a filled chip reaches the panel edges instead of leaving a thin sliver.
 ///
-/// It is never longer than the zone holding it. Sized from its content instead, a panel behind more chips than the zone can take ran past the cut and was clipped square there — so the section ended in a flat grey stub with nothing drawn on it, which reads as a hole in the bar rather than as a section that ran out of room. Giving up the length it cannot use puts its own rounded end back at the cut, and the chips that overflow it are the clip's business, as they already were.
+/// It is never longer than the zone holding it. Sized from its content instead, a panel behind more chips than the zone can take ran past the cut and was clipped square there — so the section ended in a flat gray stub with nothing drawn on it, which reads as a hole in the bar rather than as a section that ran out of room. Giving up the length it cannot use puts its own rounded end back at the cut, and the chips that overflow it are the clip's business, as they already were.
 ///
-/// It packs its chips the way its zone does, for the same reason: what a shortened panel pushes out has to go out the end nearest the centre, not spill from both at once.
+/// It packs its chips the way its zone does, for the same reason: what a shortened panel pushes out has to go out the end nearest the center, not spill from both at once.
 fn unit(
     edge: Edge,
     in_zone: Zone,
@@ -1012,15 +1012,15 @@ fn unit(
 
 /// One of a bar's three zones.
 ///
-/// The centre keeps its own size and the two sides split everything else (`flex-basis: 0`), which is what puts the centre on the middle of the *bar*. Sizing all three from their content plus an equal share of the slack centres it on the leftover space instead — so it slid sideways every time a chip next to it changed width, and the chip that does that constantly is the window title.
+/// The center keeps its own size and the two sides split everything else (`flex-basis: 0`), which is what puts the center on the middle of the *bar*. Sizing all three from their content plus an equal share of the slack centers it on the leftover space instead — so it slid sideways every time a chip next to it changed width, and the chip that does that constantly is the window title.
 ///
-/// A side that outgrows its half is cut off at the centre's edge rather than allowed to push: the minimum along the bar is zero, so the zone keeps its half whatever it holds, and the clip stops the overflow from being drawn — or clicked — over the centre. The chip that reaches the boundary is cut mid-way, which is what says "there is more here" better than a chip that vanishes whole, and the ones past it never appear. Their zone is justified towards its outer end, so what gets cut is always the side nearest the centre.
+/// A side that outgrows its half is cut off at the center's edge rather than allowed to push: the minimum along the bar is zero, so the zone keeps its half whatever it holds, and the clip stops the overflow from being drawn — or clicked — over the center. The chip that reaches the boundary is cut mid-way, which is what says "there is more here" better than a chip that vanishes whole, and the ones past it never appear. Their zone is justified toward its outer end, so what gets cut is always the side nearest the center.
 ///
 /// The clip runs along the bar only. Across it a chip is routinely a shade wider than the strip its zone was given — the padded box is narrower than the bar, and a square chip is sized from the bar itself — so cutting on that axis too shaved the edge off every one of them, which is a rounded pill with its corners sanded flat and an icon missing its outermost pixels.
 ///
-/// A side stops `spacing` short of the centre, so the cut edge never lands flush against the centre's first chip: a sliced chip touching a whole one reads as one wide chip with a seam, where the same slice with air after it reads as what it is. The margin comes out of the free space both sides divide, so it costs the centre nothing and leaves it exactly where it was.
+/// A side stops `spacing` short of the center, so the cut edge never lands flush against the center's first chip: a sliced chip touching a whole one reads as one wide chip with a seam, where the same slice with air after it reads as what it is. The margin comes out of the free space both sides divide, so it costs the center nothing and leaves it exactly where it was.
 ///
-/// Both sides give up the same length in total whichever end owes air off another bar, or the centre would slide off the middle by half the difference.
+/// Both sides give up the same length in total whichever end owes air off another bar, or the center would slide off the middle by half the difference.
 fn zone(
     edge: Edge,
     in_zone: Zone,
@@ -1095,7 +1095,7 @@ struct Wrapper {
 
 /// A box wrapped around a module's own content to carry what its chip cannot: a wheel handler, the presses its layout binds and the surface a chip rests on for a self-managed module (which has no [`module_shell`] to put them on), and the pointer tracking behind a hover popout. They live here rather than on the chip so a self-managed module gets them on the same terms as any other; the wrapper shrink-wraps its child, so the rect it tracks and the surface it paints are the chip's own.
 ///
-/// `cross` is what the wrapper would otherwise silently change. A chip is a direct zone child under `AlignItems::STRETCH`, so it fills the bar's thickness; a wrapper that centred it instead would shrink every popout-bearing chip to its content. A self-managed module lays itself out and is centred, as it was before any wrapper existed.
+/// `cross` is what the wrapper would otherwise silently change. A chip is a direct zone child under `AlignItems::STRETCH`, so it fills the bar's thickness; a wrapper that centered it instead would shrink every popout-bearing chip to its content. A self-managed module lays itself out and is centered, as it was before any wrapper existed.
 ///
 /// It runs along the bar for the same reason [`zone`] does. A wrapper fixed to a row applies `cross` across the *screen's* vertical, so on a left or right bar it stretched each chip's height — which is already its content — and left its width free: every wrapped chip then sat at its own content width, ragged against the bar's inner edge, with the wide ones running off the screen. Thirteen chips carry a popout, so on a vertical bar that was most of them. `elastic` is the chip's own, forwarded. The wrapper is what the zone actually sizes, so a rigid one around an elastic chip is a chip that never gets the chance to give anything up — and both modules whose label elides carry a popout, which is to say both of them are wrapped.
 fn chip_wrapper(
@@ -1695,16 +1695,16 @@ mod tests {
         built_amid(config, area, &[], modules, page)
     }
 
-    /// [`built`], but with `neighbours` on the same output, so their reservation reaches `area` the way a bar above or below a vertical one does.
+    /// [`built`], but with `neighbors` on the same output, so their reservation reaches `area` the way a bar above or below a vertical one does.
     fn built_amid(
         config: &Config,
         area: &ResolvedArea,
-        neighbours: &[ResolvedArea],
+        neighbors: &[ResolvedArea],
         modules: &[ModuleDescriptor],
         page: (f32, f32),
     ) -> Result<Box<dyn LayoutItem>, LayoutError> {
         let config = Arc::new(config.clone());
-        let reserved = Reserved::of(&resolved_of(area, neighbours), &config);
+        let reserved = Reserved::of(&resolved_of(area, neighbors), &config);
         build_bar(
             area,
             Surround {
@@ -1720,9 +1720,9 @@ mod tests {
         )
     }
 
-    /// `area` and `neighbours` as the one-output arrangement [`Reserved::of`] reads its reservation from.
-    fn resolved_of(area: &ResolvedArea, neighbours: &[ResolvedArea]) -> layout::Resolved {
-        let mut areas = neighbours.to_vec();
+    /// `area` and `neighbors` as the one-output arrangement [`Reserved::of`] reads its reservation from.
+    fn resolved_of(area: &ResolvedArea, neighbors: &[ResolvedArea]) -> layout::Resolved {
+        let mut areas = neighbors.to_vec();
         areas.push(area.clone());
         layout::Resolved::of("test", [(LayerKind::Top, layout::ResolvedLayer { areas })])
     }
@@ -1731,7 +1731,7 @@ mod tests {
     fn strip(
         config: &Config,
         area: &ResolvedArea,
-        neighbours: &[ResolvedArea],
+        neighbors: &[ResolvedArea],
         page: (f32, f32),
     ) -> telar::Rect {
         let config = Arc::new(config.clone());
@@ -1747,7 +1747,7 @@ mod tests {
         else {
             unreachable!("the helper builds a bar")
         };
-        let reserved = Reserved::of(&resolved_of(area, neighbours), &config);
+        let reserved = Reserved::of(&resolved_of(area, neighbors), &config);
         let gap = bar_shape(&config, shape).gap as f32;
         let bounds = telar::Rect::new(0.0, 0.0, page.0, page.1);
         let run = run_of(edge, bounds, reserved, gap, autohide.is_some());
@@ -1933,15 +1933,15 @@ mod tests {
     }
 
     thread_local! {
-        static CENTRED: std::cell::RefCell<Option<telar::RwSignal<telar::Rect>>> =
+        static CENTERED: std::cell::RefCell<Option<telar::RwSignal<telar::Rect>>> =
             const { std::cell::RefCell::new(None) };
     }
 
-    /// `dummy`, publishing where it landed — the one chip a centring test needs to find again.
-    fn centred(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
+    /// `dummy`, publishing where it landed — the one chip a centering test needs to find again.
+    fn centered(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
         let item = dummy(host)?;
         let rect = track_layout(item.layout_node()).expect("a container registers its rect");
-        CENTRED.with(|c| *c.borrow_mut() = Some(rect));
+        CENTERED.with(|c| *c.borrow_mut() = Some(rect));
         Ok(item)
     }
 
@@ -1970,7 +1970,7 @@ mod tests {
         vec![
             module("dummy", chip(dummy)),
             module("wide", chip(wide)),
-            module("centred", chip(centred)),
+            module("centered", chip(centered)),
             // Both eliding modules carry a hover popout, so the wrapper is part of the path under test.
             with_popout(module("stretchy", chip(stretchy).elastic())),
             with_popout(module("rigid", chip(stretchy))),
@@ -2093,9 +2093,9 @@ mod tests {
         static OPENED: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
     }
 
-    /// A misspelt module used to vanish, and the bar closed up around the gap as if it had never been asked for; a chip whose build failed or panicked took the whole bar down. Either is drawn where it was declared instead — between the chips it was written between, as thick as they are, naming itself where there is room to — and a press on it lands on it and opens the settings window rather than falling through to whatever is under the bar. Every shape, down a vertical bar as well as across a horizontal one.
+    /// A misspelled module used to vanish, and the bar closed up around the gap as if it had never been asked for; a chip whose build failed or panicked took the whole bar down. Either is drawn where it was declared instead — between the chips it was written between, as thick as they are, naming itself where there is room to — and a press on it lands on it and opens the settings window rather than falling through to whatever is under the bar. Every shape, down a vertical bar as well as across a horizontal one.
     #[test]
-    fn an_unknown_or_failing_module_holds_its_place_between_its_neighbours() {
+    fn an_unknown_or_failing_module_holds_its_place_between_its_neighbors() {
         use telar::{DrawCommand, Event, Paint, PointerButton, PointerSource, Rect};
 
         let theme = NordTheme::new();
@@ -2239,7 +2239,7 @@ mod tests {
         }
     }
 
-    /// F-10.38 on a bar: the area's `fill` is the strip's colour in every mode and its `opacity` stands in for `[theme] opacity` on everything the bar paints — with the strip the one rect that carries it, rounded by the bar's own shape rather than by the `style.radius` beside it.
+    /// F-10.38 on a bar: the area's `fill` is the strip's color in every mode and its `opacity` stands in for `[theme] opacity` on everything the bar paints — with the strip the one rect that carries it, rounded by the bar's own shape rather than by the `style.radius` beside it.
     #[test]
     fn a_bars_own_style_is_its_strip_painted_once() {
         let theme = NordTheme::new();
@@ -2435,7 +2435,7 @@ mod tests {
     }
 
     #[test]
-    fn a_self_managed_module_rests_on_a_chip_like_its_neighbours() {
+    fn a_self_managed_module_rests_on_a_chip_like_its_neighbors() {
         let surfaces = |mode: &str, def: ChipDef| {
             reset_layout_runtime();
             set_theme(NordTheme::new());
@@ -2479,7 +2479,7 @@ mod tests {
             surfaces("chips", chip(dummy).self_managed()),
             1,
             "a self-managed module on a chip bar sat on nothing — workspaces, tray and lockstatus floated bare between \
-             their neighbours' pills"
+             their neighbors' pills"
         );
         assert_eq!(
             surfaces("chips", chip(dummy).filler()),
@@ -2506,11 +2506,11 @@ mod tests {
         }
     }
 
-    /// The centre zone is centred on the bar, whatever the chips beside it are doing.
+    /// The center zone is centered on the bar, whatever the chips beside it are doing.
     ///
-    /// The regression is the one thing a bar cannot get away with: all three zones took their content width plus an equal share of the slack, so the centre sat on the middle of the *leftover* space. Every chip that changes width slid it — and the window title changes width on every focus change, which walked the clock and the launcher sideways all day.
+    /// The regression is the one thing a bar cannot get away with: all three zones took their content width plus an equal share of the slack, so the center sat on the middle of the *leftover* space. Every chip that changes width slid it — and the window title changes width on every focus change, which walked the clock and the launcher sideways all day.
     #[test]
-    fn the_centre_holds_still_while_a_side_chip_changes_width() {
+    fn the_center_holds_still_while_a_side_chip_changes_width() {
         const BAR: f32 = 1920.0;
 
         let midpoint = |start: &[&str], mode: &str| {
@@ -2518,7 +2518,7 @@ mod tests {
             set_theme(NordTheme::new());
             let cfg = Config::default();
             let shape = shape_of(&format!("mode=\"{mode}\"\nspacing=8\n"));
-            let area = bar_in(shape, Edge::Top, 32.0, [start, &["centred"], &["dummy"]]);
+            let area = bar_in(shape, Edge::Top, 32.0, [start, &["centered"], &["dummy"]]);
             let bar = built(&cfg, &area, &registry(), (BAR, 32.0)).expect("the bar builds");
             compute_layout(
                 bar.layout_node(),
@@ -2526,9 +2526,9 @@ mod tests {
                 AvailableSpace::Definite(32.0),
             )
             .expect("the bar lays out");
-            let rect = CENTRED
+            let rect = CENTERED
                 .with(|c| *c.borrow())
-                .expect("the centre chip published its rect")
+                .expect("the center chip published its rect")
                 .get();
             rect.x + rect.width / 2.0
         };
@@ -2539,28 +2539,28 @@ mod tests {
             assert_eq!(
                 narrow,
                 BAR / 2.0,
-                "{mode}: the centre chip sits at {narrow}, not on the middle of a {BAR}px bar"
+                "{mode}: the center chip sits at {narrow}, not on the middle of a {BAR}px bar"
             );
             assert_eq!(
                 widened, narrow,
-                "{mode}: growing a start chip by 300px moved the centre chip from {narrow} to {widened} — \
-                 the window title would drag the whole centre section around with it"
+                "{mode}: growing a start chip by 300px moved the center chip from {narrow} to {widened} — \
+                 the window title would drag the whole center section around with it"
             );
-            // Four 320px chips want 1304px of a 956px half. A zone free to claim its content would shove the centre 350px sideways; this one is cut off at the centre's edge instead.
+            // Four 320px chips want 1304px of a 956px half. A zone free to claim its content would shove the center 350px sideways; this one is cut off at the center's edge instead.
             let overrun = midpoint(&["wide", "wide", "wide", "wide"], mode);
             assert_eq!(
                 overrun, narrow,
-                "{mode}: a start zone holding more than fits still moved the centre to {overrun} — it has to \
-                 be cut where the centre begins, not push it out of the way"
+                "{mode}: a start zone holding more than fits still moved the center to {overrun} — it has to \
+                 be cut where the center begins, not push it out of the way"
             );
         }
     }
 
-    /// What is cut off stops a chip's width of air short of the centre, on both sides.
+    /// What is cut off stops a chip's width of air short of the center, on both sides.
     ///
-    /// Measured on a bar whose own layout puts nothing between the zones (`bar` mode), which is the case with no gap to hide behind: a slice that ends flush against the centre's first chip reads as one wide chip with a seam down it rather than as a chip that ran out of room.
+    /// Measured on a bar whose own layout puts nothing between the zones (`bar` mode), which is the case with no gap to hide behind: a slice that ends flush against the center's first chip reads as one wide chip with a seam down it rather than as a chip that ran out of room.
     #[test]
-    fn a_cut_side_stops_a_gap_short_of_the_centre() {
+    fn a_cut_side_stops_a_gap_short_of_the_center() {
         const BAR: f32 = 1920.0;
         const SPACING: f32 = 8.0;
 
@@ -2585,15 +2585,15 @@ mod tests {
             )
             .unwrap();
             let start_rect = track_layout(start_zone.layout_node()).expect("the zone registers");
-            let centre_chip = dummy(&host).expect("a chip builds");
-            let centre_rect = track_layout(centre_chip.layout_node()).expect("the chip registers");
-            let centre_zone = zone(
+            let center_chip = dummy(&host).expect("a chip builds");
+            let center_rect = track_layout(center_chip.layout_node()).expect("the chip registers");
+            let center_zone = zone(
                 edge,
                 Zone::Center,
                 SPACING,
                 (0.0, 0.0),
                 AlignItems::STRETCH,
-                vec![ChildSlot::stat(centre_chip)],
+                vec![ChildSlot::stat(center_chip)],
             )
             .unwrap();
             let end_zone = zone(
@@ -2613,7 +2613,7 @@ mod tests {
             };
             let root = Container::new(
                 axis(LayoutStyle::new(), edge).width(w).height(h),
-                vec![start_zone, centre_zone, end_zone],
+                vec![start_zone, center_zone, end_zone],
             )
             .unwrap();
             compute_layout(
@@ -2631,19 +2631,19 @@ mod tests {
                     (r.y, r.height)
                 }
             };
-            let (centre_at, centre_len) = along(centre_rect.get());
+            let (center_at, center_len) = along(center_rect.get());
             let (start_at, start_len) = along(start_rect.get());
             let (end_at, _) = along(end_rect.get());
             assert!(
-                centre_at - (start_at + start_len) >= SPACING,
-                "{edge:?}: the start side is cut {}px before the centre chip, not the {SPACING}px a chip \
+                center_at - (start_at + start_len) >= SPACING,
+                "{edge:?}: the start side is cut {}px before the center chip, not the {SPACING}px a chip \
                  is given",
-                centre_at - (start_at + start_len)
+                center_at - (start_at + start_len)
             );
             assert!(
-                end_at - (centre_at + centre_len) >= SPACING,
+                end_at - (center_at + center_len) >= SPACING,
                 "{edge:?}: and the end side starts {}px after it",
-                end_at - (centre_at + centre_len)
+                end_at - (center_at + center_len)
             );
         }
     }
@@ -2657,13 +2657,13 @@ mod tests {
         let below = || bar_area(Edge::Bottom, 30.0, [&[], &["dummy"], &[]]);
 
         // The chip's rect and the strip the bar landed on, both in the screen's own coordinates: a vertical bar stops where the bars above and below it left it, so its own middle is no longer the screen's.
-        let probe = |mode: &str, neighbours: &[ResolvedArea], zones: [&[&str]; 3]| {
+        let probe = |mode: &str, neighbors: &[ResolvedArea], zones: [&[&str]; 3]| {
             reset_layout_runtime();
             set_theme(NordTheme::new());
             let cfg = Config::default();
             let shape = shape_of(&format!("mode=\"{mode}\"\nspacing=8\n"));
             let area = bar_in(shape, Edge::Left, 32.0, zones);
-            let bar = built_amid(&cfg, &area, neighbours, &registry(), (32.0, LENGTH))
+            let bar = built_amid(&cfg, &area, neighbors, &registry(), (32.0, LENGTH))
                 .expect("the bar builds");
             let page = Container::new(
                 LayoutStyle::new().flex_column().width(32.0).height(LENGTH),
@@ -2676,15 +2676,15 @@ mod tests {
                 AvailableSpace::Definite(LENGTH),
             )
             .expect("the bar lays out");
-            let chip = CENTRED
+            let chip = CENTERED
                 .with(|c| *c.borrow())
                 .expect("the probe published its rect")
                 .get();
-            (chip, strip(&cfg, &area, neighbours, (32.0, LENGTH)))
+            (chip, strip(&cfg, &area, neighbors, (32.0, LENGTH)))
         };
-        let air = |mode: &str, neighbours: &[ResolvedArea]| {
-            let (first, strip) = probe(mode, neighbours, [&["centred"], &[], &[]]);
-            let (last, _) = probe(mode, neighbours, [&[], &[], &["centred"]]);
+        let air = |mode: &str, neighbors: &[ResolvedArea]| {
+            let (first, strip) = probe(mode, neighbors, [&["centered"], &[], &[]]);
+            let (last, _) = probe(mode, neighbors, [&[], &[], &["centered"]]);
             (
                 first.y - strip.y,
                 (strip.y + strip.height) - (last.y + last.height),
@@ -2712,11 +2712,11 @@ mod tests {
                  off the screen's edges"
             );
 
-            let (centre, strip) = probe(mode, &[above()], [&["dummy"], &["centred"], &[]]);
+            let (center, strip) = probe(mode, &[above()], [&["dummy"], &["centered"], &[]]);
             assert_eq!(
-                centre.y + centre.height / 2.0,
+                center.y + center.height / 2.0,
                 strip.y + strip.height / 2.0,
-                "{mode}: air owed at the top end only moved the centre off the middle of the bar"
+                "{mode}: air owed at the top end only moved the center off the middle of the bar"
             );
         }
     }
@@ -2761,7 +2761,7 @@ mod tests {
 
     /// A module that draws past its zone is cut by the zone, and knows nothing about it.
     ///
-    /// The point is where the rule lives. A self-managed module lays itself out — `workspaces` paints a column of pills whose length is the number of workspaces and the icons on them — and it has no idea what else is on the bar or where the centre begins. So the cut cannot be its job, or it would be every module's job: the zone it sits in publishes a clip, and whatever runs past it stops being drawn. This module is the awkward shape that proves it — self-managed *and* scrollable, so it reaches the zone through the wrapper rather than directly, exactly as `workspaces` does.
+    /// The point is where the rule lives. A self-managed module lays itself out — `workspaces` paints a column of pills whose length is the number of workspaces and the icons on them — and it has no idea what else is on the bar or where the center begins. So the cut cannot be its job, or it would be every module's job: the zone it sits in publishes a clip, and whatever runs past it stops being drawn. This module is the awkward shape that proves it — self-managed *and* scrollable, so it reaches the zone through the wrapper rather than directly, exactly as `workspaces` does.
     #[test]
     fn a_module_that_overruns_its_zone_is_cut_by_the_zone_and_never_by_itself() {
         const RUN: f32 = 900.0;
@@ -2825,7 +2825,7 @@ mod tests {
         assert!(
             depth_at_run > 0,
             "a {RUN}px module on a {BAR}px bar drew outside every clip — nothing stops it painting over the \
-             centre, and each module would have to bound itself"
+             center, and each module would have to bound itself"
         );
         let end = clip_end.expect("the zone published a clip");
         assert!(
@@ -2841,7 +2841,7 @@ mod tests {
     fn the_air_at_a_cut_does_not_depend_on_the_mode() {
         const BAR: f32 = 1920.0;
 
-        let gap_before_centre = |mode: &str| {
+        let gap_before_center = |mode: &str| {
             reset_layout_runtime();
             set_theme(NordTheme::new());
             let cfg = Config::default();
@@ -2852,7 +2852,7 @@ mod tests {
                 32.0,
                 [
                     &["wide", "wide", "wide", "wide"],
-                    &["centred"],
+                    &["centered"],
                     &["wide", "wide", "wide", "wide"],
                 ],
             );
@@ -2880,29 +2880,29 @@ mod tests {
                     _ => None,
                 })
                 .fold(f32::INFINITY, f32::min);
-            let centre = CENTRED
+            let center = CENTERED
                 .with(|c| *c.borrow())
-                .expect("the centre chip published its rect")
+                .expect("the center chip published its rect")
                 .get();
-            centre.x - cut
+            center.x - cut
         };
 
         let (bar, sections, chips) = (
-            gap_before_centre("bar"),
-            gap_before_centre("sections"),
-            gap_before_centre("chips"),
+            gap_before_center("bar"),
+            gap_before_center("sections"),
+            gap_before_center("chips"),
         );
         assert_eq!(
             (sections, chips),
             (bar, bar),
-            "a side is cut {bar}px before the centre in `bar` mode, {sections} in `sections` and {chips} in \
+            "a side is cut {bar}px before the center in `bar` mode, {sections} in `sections` and {chips} in \
              `chips` — the same join cannot be three different distances"
         );
     }
 
     /// A section's panel is never longer than the zone it sits in.
     ///
-    /// It used to be sized from its content, so a zone holding more chips than fit drew its panel past the cut and had it clipped square there: the section ended in a flat grey stub with nothing on it — the chip that stub belonged to being off past the boundary — which reads as a hole in the bar rather than as a section that ran out of room. The clip was doing its job; the panel was lying about its length.
+    /// It used to be sized from its content, so a zone holding more chips than fit drew its panel past the cut and had it clipped square there: the section ended in a flat gray stub with nothing on it — the chip that stub belonged to being off past the boundary — which reads as a hole in the bar rather than as a section that ran out of room. The clip was doing its job; the panel was lying about its length.
     #[test]
     fn a_section_panel_is_no_longer_than_the_zone_it_fills() {
         const BAR: f32 = 1920.0;
@@ -3789,17 +3789,17 @@ mod tests {
         bar_area(edge, 34.0, [&[], &[], &[]])
     }
 
-    fn corners_of(area: &ResolvedArea, neighbours: &[ResolvedArea]) -> Vec<Notch> {
+    fn corners_of(area: &ResolvedArea, neighbors: &[ResolvedArea]) -> Vec<Notch> {
         let config = Config::default();
-        let placed = strip(&config, area, neighbours, SCREEN);
-        let reserved = Reserved::of(&resolved_of(area, neighbours), &Arc::new(config));
+        let placed = strip(&config, area, neighbors, SCREEN);
+        let reserved = Reserved::of(&resolved_of(area, neighbors), &Arc::new(config));
         let bounds = telar::Rect::new(0.0, 0.0, SCREEN.0, SCREEN.1);
         let edge = area.kind.edge().expect("a bar has an edge");
         corner_notches(edge, placed, bounds, reserved, Some(12.0))
     }
 
-    fn usable_of(area: &ResolvedArea, neighbours: &[ResolvedArea]) -> telar::Rect {
-        let reserved = Reserved::of(&resolved_of(area, neighbours), &Arc::new(Config::default()));
+    fn usable_of(area: &ResolvedArea, neighbors: &[ResolvedArea]) -> telar::Rect {
+        let reserved = Reserved::of(&resolved_of(area, neighbors), &Arc::new(Config::default()));
         reserved.box_of(layout::Within::Usable, SCREEN)
     }
 
@@ -3808,15 +3808,15 @@ mod tests {
     fn a_hiding_horizontal_bar_starts_after_a_reserving_vertical_one() {
         for (side, other) in [(Edge::Left, Edge::Right), (Edge::Right, Edge::Left)] {
             for edge in [Edge::Top, Edge::Bottom] {
-                let neighbours = [reserving(side)];
+                let neighbors = [reserving(side)];
                 let reserved = Reserved::of(
-                    &resolved_of(&reserving(edge), &neighbours),
+                    &resolved_of(&reserving(edge), &neighbors),
                     &Arc::new(Config::default()),
                 );
                 let hidden =
                     shaped_bar_area(edge, 34.0, [&[], &[], &[]], BarShape::default(), hide());
-                let placed = strip(&Config::default(), &hidden, &neighbours, SCREEN);
-                let owned = strip(&Config::default(), &reserving(edge), &neighbours, SCREEN);
+                let placed = strip(&Config::default(), &hidden, &neighbors, SCREEN);
+                let owned = strip(&Config::default(), &reserving(edge), &neighbors, SCREEN);
                 let (from, to) = match side {
                     Edge::Left => (reserved.on(Edge::Left), SCREEN.0 - owned.x),
                     _ => (owned.x, SCREEN.0 - reserved.on(Edge::Right)),
@@ -3950,13 +3950,13 @@ mod tests {
         }
     }
 
-    /// The corner belongs to the horizontal bar, whose colour it takes; the radius is the owner's fillet, else the neighbour's.
+    /// The corner belongs to the horizontal bar, whose color it takes; the radius is the owner's fillet, else the neighbor's.
     #[test]
-    fn a_corner_takes_the_owners_fillet_else_the_neighbours() {
+    fn a_corner_takes_the_owners_fillet_else_the_neighbors() {
         let across = |fillet| bar_in(filleted(fillet), Edge::Left, 34.0, [&[], &[], &[]]);
-        let reserved_by = |neighbour: ResolvedArea| {
+        let reserved_by = |neighbor: ResolvedArea| {
             Reserved::of(
-                &resolved_of(&reserving(Edge::Top), &[neighbour]),
+                &resolved_of(&reserving(Edge::Top), &[neighbor]),
                 &Arc::new(Config::default()),
             )
         };
@@ -3967,12 +3967,12 @@ mod tests {
             &[across(None)],
             SCREEN,
         );
-        let radius = |own, neighbour| {
+        let radius = |own, neighbor| {
             corner_notches(
                 Edge::Top,
                 placed,
                 bounds,
-                reserved_by(across(neighbour)),
+                reserved_by(across(neighbor)),
                 own,
             )
             .first()
@@ -4007,9 +4007,9 @@ mod tests {
             (Edge::Bottom, Edge::Left),
             (Edge::Bottom, Edge::Right),
         ] {
-            let neighbours = [reserving(side)];
+            let neighbors = [reserving(side)];
             let area = reserving(edge);
-            let usable = usable_of(&area, &neighbours);
+            let usable = usable_of(&area, &neighbors);
             let (right, bottom) = (usable.x + usable.width, usable.y + usable.height);
             let expected = match (edge, side) {
                 (Edge::Top, Edge::Left) => Notch::new(usable.x, usable.y, 12.0, (1.0, 1.0)),
@@ -4018,7 +4018,7 @@ mod tests {
                 _ => Notch::new(right - 12.0, bottom - 12.0, 12.0, (0.0, 0.0)),
             };
             assert_eq!(
-                corners_of(&area, &neighbours),
+                corners_of(&area, &neighbors),
                 vec![expected],
                 "{edge:?} and {side:?}"
             );
@@ -4027,15 +4027,15 @@ mod tests {
 
     #[test]
     fn a_horizontal_bar_between_two_vertical_ones_places_two_pieces() {
-        let neighbours = [reserving(Edge::Left), reserving(Edge::Right)];
-        assert_eq!(corners_of(&reserving(Edge::Top), &neighbours).len(), 2);
+        let neighbors = [reserving(Edge::Left), reserving(Edge::Right)];
+        assert_eq!(corners_of(&reserving(Edge::Top), &neighbors).len(), 2);
     }
 
     #[test]
     fn a_bar_alone_or_a_vertical_one_places_no_corner_piece() {
         assert!(corners_of(&reserving(Edge::Top), &[]).is_empty());
-        let neighbours = [reserving(Edge::Top)];
-        assert!(corners_of(&reserving(Edge::Left), &neighbours).is_empty());
+        let neighbors = [reserving(Edge::Top)];
+        assert!(corners_of(&reserving(Edge::Left), &neighbors).is_empty());
     }
 
     #[test]
@@ -4098,12 +4098,12 @@ mod tests {
         assert!(pieces.iter().all(|piece| piece.rect.width == 10.0));
     }
 
-    fn claimed_by(area: &ResolvedArea, neighbours: &[ResolvedArea]) -> Vec<telar::Rect> {
+    fn claimed_by(area: &ResolvedArea, neighbors: &[ResolvedArea]) -> Vec<telar::Rect> {
         const SCREEN: (f32, f32) = (600.0, 600.0);
         telar::reset_layout_runtime();
         set_theme(NordTheme::new());
         let _scope = telar::owner_scope();
-        let bar = built_amid(&Config::default(), area, neighbours, &registry(), SCREEN)
+        let bar = built_amid(&Config::default(), area, neighbors, &registry(), SCREEN)
             .expect("the bar builds");
         let page = Container::new(
             LayoutStyle::new().width(SCREEN.0).height(SCREEN.1),
@@ -4130,7 +4130,7 @@ mod tests {
             ..BarShape::default()
         };
         for edge in Edge::ALL {
-            let neighbours = [reserving(match edge.is_horizontal() {
+            let neighbors = [reserving(match edge.is_horizontal() {
                 true => Edge::Left,
                 false => Edge::Top,
             })];
@@ -4138,8 +4138,8 @@ mod tests {
                 let area =
                     |shape| shaped_bar_area(edge, 34.0, [&[], &["dummy"], &[]], shape, autohide);
                 assert_eq!(
-                    claimed_by(&area(rounded), &neighbours),
-                    claimed_by(&area(plain), &neighbours),
+                    claimed_by(&area(rounded), &neighbors),
+                    claimed_by(&area(plain), &neighbors),
                     "{edge:?}, hiding: {}",
                     autohide.is_some()
                 );

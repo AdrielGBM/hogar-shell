@@ -19,7 +19,7 @@ pub struct Petal {
     pub layer: LayerKind,
     pub x: f32,
     pub y: f32,
-    /// Where it lies from the centre, clockwise from the right.
+    /// Where it lies from the center, clockwise from the right.
     angle: f32,
 }
 
@@ -32,7 +32,7 @@ pub fn shown() -> RwSignal<bool> {
     SHOWN.with(|shown| *shown)
 }
 
-/// The other modes round the pie's centre, evenly spaced and starting at the top.
+/// The other modes round the pie's center, evenly spaced and starting at the top.
 pub fn petals(current: LayerKind) -> Vec<Petal> {
     let others: Vec<LayerKind> = LayerKind::ALL
         .into_iter()
@@ -55,7 +55,7 @@ pub fn petals(current: LayerKind) -> Vec<Petal> {
         .collect()
 }
 
-/// The mode whose petal lies nearest `direction` from the centre of the pie `current`'s strip shows.
+/// The mode whose petal lies nearest `direction` from the center of the pie `current`'s strip shows.
 pub fn toward(current: LayerKind, direction: Direction) -> Option<LayerKind> {
     let wanted = match direction {
         Direction::Right => 0.0,

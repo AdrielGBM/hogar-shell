@@ -3,7 +3,7 @@ use crate::form::field_row::{field_row, FieldRowProps};
 use crate::form::recorder::record_field;
 use ::config::theme::FontRole;
 
-/// A labelled text field bound to `value`.
+/// A labeled text field bound to `value`.
 pub struct Props {
     #[props(into)]
     pub label: Reactive<String> = Reactive::of(String::new),

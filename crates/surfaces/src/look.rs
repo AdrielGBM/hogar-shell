@@ -20,7 +20,7 @@ pub struct Look {
     pub shadow: Option<Shadow>,
 }
 
-/// What an instance's kind paints under it where its style says nothing: the colour it rests on, the opacity a fill it names is drawn at, and its corner.
+/// What an instance's kind paints under it where its style says nothing: the color it rests on, the opacity a fill it names is drawn at, and its corner.
 #[derive(Clone, Copy, Debug)]
 pub struct Rest {
     pub fill: Color,
@@ -184,7 +184,7 @@ fn own_fill(style: &Style, bound: BoundStyle, theme: &NordTheme, resting: f32) -
     })
 }
 
-/// What holds a style, as far as the colour its box fills with goes.
+/// What holds a style, as far as the color its box fills with goes.
 #[derive(Clone, Copy, Debug)]
 pub enum Holder<'a> {
     /// The area's own box: a bar's strip, a panel's sheet or any other area's box.
@@ -195,7 +195,7 @@ pub enum Holder<'a> {
     Instance(&'a ResolvedArea),
 }
 
-/// The colour the box of `holder` fills with when its style is `style`, through the paint its surface draws it with: `None` for an instance whose style names neither a fill nor an opacity, which shows what its kind rests on instead.
+/// The color the box of `holder` fills with when its style is `style`, through the paint its surface draws it with: `None` for an instance whose style names neither a fill nor an opacity, which shows what its kind rests on instead.
 pub fn fill_of(
     holder: Holder<'_>,
     style: &Style,
@@ -205,7 +205,7 @@ pub fn fill_of(
     match holder {
         Holder::Area(area) => Some(match &area.kind {
             ResolvedAreaKind::Bar { shape, .. } => {
-                crate::bar::strip_colour(config, *shape, style, theme)
+                crate::bar::strip_color(config, *shape, style, theme)
             }
             ResolvedAreaKind::Panel { .. } => Look::sheet(style, config, theme, 0.0).fill,
             _ => Look::area(style, theme).fill,
@@ -296,7 +296,7 @@ mod tests {
     }
 
     #[test]
-    fn a_border_is_its_written_width_in_its_written_colour_and_the_defaults_where_it_names_neither()
+    fn a_border_is_its_written_width_in_its_written_color_and_the_defaults_where_it_names_neither()
     {
         let theme = theme();
         let bordered = |border: layout::Border| {
@@ -368,7 +368,7 @@ mod tests {
         assert_eq!(
             look.border,
             Some(Border::uniform(red, layout::Border::WIDTH)),
-            "a bound border colour draws a line"
+            "a bound border color draws a line"
         );
     }
 
@@ -445,7 +445,7 @@ mod tests {
     }
 
     #[test]
-    fn a_fill_is_what_each_holder_paints_with_its_opacity_in_place_of_the_colour_s_alpha() {
+    fn a_fill_is_what_each_holder_paints_with_its_opacity_in_place_of_the_color_s_alpha() {
         let (config, theme) = (Config::default(), theme());
         let half_red = Style {
             fill: Some("#ff000080".into()),

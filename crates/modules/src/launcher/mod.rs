@@ -38,7 +38,7 @@ const ACTION_PREFIX: char = '>';
 /// Typing this first forces the calculator, for the cases auto-detection deliberately skips — `=2` echoes 2, where a bare `2` is far more likely the start of an app name.
 const CALC_PREFIX: char = '=';
 
-/// Typing this first lists the colour schemes: every palette, the light/dark modes and the dynamic variants.
+/// Typing this first lists the color schemes: every palette, the light/dark modes and the dynamic variants.
 const SCHEME_PREFIX: char = '#';
 
 /// Typing this first browses the wallpaper library as a grid of thumbnails.
@@ -230,7 +230,7 @@ pub fn actions(query: &str, config: &LauncherConfig) -> Vec<Entry> {
     .collect()
 }
 
-/// The colour schemes matching `query`, ranked by the same matcher the other modes use.
+/// The color schemes matching `query`, ranked by the same matcher the other modes use.
 ///
 /// Palettes, modes and variants in one list rather than three sub-modes: they are all answers to "make the desktop look like this", and a picker that made the user first say *which kind* of answer they wanted would be one more step than typing `#latte` needs.
 pub fn schemes(query: &str, config: &LauncherConfig) -> Vec<Entry> {
@@ -312,7 +312,7 @@ fn match_mode(config: &LauncherConfig) -> Mode {
 
 /// The applications matching `query`, ranked and capped.
 ///
-/// Familiarity is folded into the score rather than sorted on separately, so a much better text match still wins over a slightly more familiar app — the user typing `fir` means Firefox even if they open Files more. Favourites are the exception: they are pinned above the ranking, in the order the user listed them, because naming an app there *is* the statement that it outranks the shell's idea of relevance. A favourite that does not match the query is still filtered out, so pinning never puts an irrelevant entry at the top.
+/// Familiarity is folded into the score rather than sorted on separately, so a much better text match still wins over a slightly more familiar app — the user typing `fir` means Firefox even if they open Files more. Favorites are the exception: they are pinned above the ranking, in the order the user listed them, because naming an app there *is* the statement that it outranks the shell's idea of relevance. A favorite that does not match the query is still filtered out, so pinning never puts an irrelevant entry at the top.
 pub fn results(apps: Vec<App>, query: &str, config: &LauncherConfig) -> Vec<App> {
     let counts = state::get().launch_counts;
     let hidden = config.hidden.clone();
@@ -332,10 +332,10 @@ pub fn results(apps: Vec<App>, query: &str, config: &LauncherConfig) -> Vec<App>
             (launches as f32).sqrt().round() as i32 * 4
         },
     );
-    // Pinned before the cap, so a favourite the ranking put 20th still makes a 12-row list. `sort_by_key` is stable, so everything else keeps the order the ranking gave it.
-    let favourites = &config.favourites;
+    // Pinned before the cap, so a favorite the ranking put 20th still makes a 12-row list. `sort_by_key` is stable, so everything else keeps the order the ranking gave it.
+    let favorites = &config.favourites;
     ranked.sort_by_key(|app| {
-        favourites
+        favorites
             .iter()
             .position(|id| *id == app.id)
             .unwrap_or(usize::MAX)
@@ -394,7 +394,7 @@ pub fn toggle() {
 /// Where the launcher opens on `output`: pinned where the first stack there that says so is pinned (`launcher = true`), and in the middle of the screen where none does.
 pub fn placement(output: Option<&str>) -> Place {
     let Some(desktop) = reconcile::desktop_now(output) else {
-        return Place::Centred;
+        return Place::Centered;
     };
     desktop
         .resolved
@@ -412,7 +412,7 @@ pub fn placement(output: Option<&str>) -> Place {
             }),
             _ => None,
         })
-        .unwrap_or(Place::Centred)
+        .unwrap_or(Place::Centered)
 }
 
 /// Where the arrow keys move the selection, given the current index and how many results there are.
@@ -524,7 +524,7 @@ fn columns_memo(query: telar::ReadSignal<String>, width: f32) -> telar::Memo<usi
     memo(move || mode_of(&query.get()).0.columns(width))
 }
 
-/// The panel's look and size, shared by the launcher and its sample: a fixed-width box the scaffold centres, rather than `100%` — which inside a full-screen scrim scaffold would be the whole screen. Height is left to the content so a short result list gives a short panel; the list itself carries the bound (see `result_list`).
+/// The panel's look and size, shared by the launcher and its sample: a fixed-width box the scaffold centers, rather than `100%` — which inside a full-screen scrim scaffold would be the whole screen. Height is left to the content so a short result list gives a short panel; the list itself carries the bound (see `result_list`).
 fn frame(
     theme: NordTheme,
     config: &LauncherConfig,
@@ -706,7 +706,7 @@ fn lines(entries: Vec<Entry>, columns: usize) -> Vec<Line> {
 pub(crate) fn wallpaper_grid_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
     let theme = use_theme::<NordTheme>();
     let images: Vec<Entry> = [
-        "sunset", "forest", "city", "harbour", "dunes", "rain", "pier",
+        "sunset", "forest", "city", "harbor", "dunes", "rain", "pier",
     ]
     .into_iter()
     .map(|name| {
@@ -814,7 +814,7 @@ fn result_list(
 
 /// Moves the selection onto `key`, which is what hovering an entry does.
 ///
-/// The pointer and the keyboard drive the same selection rather than each painting a highlight of its own. Two highlights in the same colour said two different things at once — one for what a click would open and one for what Enter would — and left a stale one behind when the pointer moved off the list entirely.
+/// The pointer and the keyboard drive the same selection rather than each painting a highlight of its own. Two highlights in the same color said two different things at once — one for what a click would open and one for what Enter would — and left a stale one behind when the pointer moved off the list entirely.
 fn select_onto(
     matches: telar::Memo<Vec<Entry>>,
     selected: telar::RwSignal<usize>,
@@ -940,13 +940,13 @@ fn tile(
             .width(SizeDimension::Percent(1.0))
             .height(caption_height),
         move |inherited| {
-            let colour = if selected_label() {
+            let color = if selected_label() {
                 theme.text
             } else {
                 theme.subtle
             };
             theme
-                .text_over(inherited, FontRole::Caption, colour)
+                .text_over(inherited, FontRole::Caption, color)
                 .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
@@ -1055,10 +1055,10 @@ fn row(
         move || name.clone(),
         LayoutStyle::new(),
         move |inherited| {
-            // An armed row reads in the warning colour, so the state is visible and not only implied by the caption underneath it.
-            let colour = if armed_title() { theme.red } else { theme.text };
+            // An armed row reads in the warning color, so the state is visible and not only implied by the caption underneath it.
+            let color = if armed_title() { theme.red } else { theme.text };
             theme
-                .text_over(inherited, FontRole::Body, colour)
+                .text_over(inherited, FontRole::Body, color)
                 .with_clamp(std::num::NonZeroU16::MIN, true)
         },
     )?;
@@ -1077,13 +1077,13 @@ fn row(
             },
             LayoutStyle::new(),
             move |inherited| {
-                let colour = if armed_caption_style() {
+                let color = if armed_caption_style() {
                     theme.red
                 } else {
                     theme.muted
                 };
                 theme
-                    .text_over(inherited, FontRole::Caption, colour)
+                    .text_over(inherited, FontRole::Caption, color)
                     .with_clamp(std::num::NonZeroU16::MIN, true)
             },
         )?;
@@ -1127,7 +1127,7 @@ fn row(
         },
         children,
     )?
-    // Hovering selects rather than painting a highlight of its own, so what the pointer is on and what Enter would open are the same row — and an armed row keeps its warning colour under the pointer instead of being repainted as a plain selection.
+    // Hovering selects rather than painting a highlight of its own, so what the pointer is on and what Enter would open are the same row — and an armed row keeps its warning color under the pointer instead of being repainted as a plain selection.
     .on_hover(move |hovering| {
         if hovering {
             select();
@@ -1276,7 +1276,7 @@ mod tests {
     }
 
     #[test]
-    fn favourites_are_pinned_above_the_ranking_in_the_order_listed() {
+    fn favorites_are_pinned_above_the_ranking_in_the_order_listed() {
         let config = LauncherConfig {
             favourites: vec!["files".to_string(), "code".to_string()],
             ..LauncherConfig::default()
@@ -1294,7 +1294,7 @@ mod tests {
     }
 
     #[test]
-    fn a_favourite_that_does_not_match_stays_out_of_the_results() {
+    fn a_favorite_that_does_not_match_stays_out_of_the_results() {
         let config = LauncherConfig {
             favourites: vec!["code".to_string()],
             ..LauncherConfig::default()
@@ -1308,8 +1308,8 @@ mod tests {
     }
 
     #[test]
-    fn a_favourite_survives_the_result_cap() {
-        // Ranked last but pinned first: the cap must not be what decides whether a favourite is shown.
+    fn a_favorite_survives_the_result_cap() {
+        // Ranked last but pinned first: the cap must not be what decides whether a favorite is shown.
         let config = LauncherConfig {
             favourites: vec!["files".to_string()],
             max_results: 1,
@@ -1779,7 +1779,7 @@ mod tests {
         assert_eq!(
             entries(catalog(), Vec::new(), Vec::new(), "", &config).len(),
             2,
-            "while a list mode still honours it"
+            "while a list mode still honors it"
         );
 
         // It has a bound of its own, and it is the reactive list that needs it: every tile is a widget built up front, so a picture archive would spend the UI thread before the panel appeared.
@@ -1906,7 +1906,7 @@ mod tests {
 
     /// Hovering moves the one selection instead of painting a second highlight beside it.
     ///
-    /// The pointer used to paint its own hover fill in the same colour as the selection, so two entries looked chosen at once — one that a click would open and one that Enter would — and the pointer's stayed lit after it had moved off the list. There is one selection now, and the pointer is one of the two things that moves it.
+    /// The pointer used to paint its own hover fill in the same color as the selection, so two entries looked chosen at once — one that a click would open and one that Enter would — and the pointer's stayed lit after it had moved off the list. There is one selection now, and the pointer is one of the two things that moves it.
     #[test]
     fn hovering_an_entry_moves_the_selection_onto_it() {
         telar::reset_layout_runtime();
@@ -1968,7 +1968,7 @@ mod tests {
         .expect("the list builds");
         let rect = track_layout(list.layout_node()).expect("the list registers its rect");
 
-        // The panel and the scaffold that centres it: a content-sized column inside a full-screen flex, which is where a launcher list has no free space to grow into and has to carry its own height.
+        // The panel and the scaffold that centers it: a content-sized column inside a full-screen flex, which is where a launcher list has no free space to grow into and has to carry its own height.
         let panel = new_container(
             LayoutStyle::new()
                 .flex_column()

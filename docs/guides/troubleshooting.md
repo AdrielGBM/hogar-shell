@@ -31,8 +31,8 @@ Three causes, in order of likelihood:
 
 1. **It is not in a zone.** A bar area's `start`/`center`/`end` group in the active layout — an id not placed
    there is not shown. `hogar-shell layout show <name>` prints a layout as it is stored (`layout list` marks the one being drawn).
-2. **Its id is misspelt.** Then something else is there instead: an id no module answers to is drawn where it
-   was declared as a placeholder in the error colour — the id written on it along a horizontal bar, a warning
+2. **Its id is misspelled.** Then something else is there instead: an id no module answers to is drawn where it
+   was declared as a placeholder in the error color — the id written on it along a horizontal bar, a warning
    glyph alone down a vertical one — and pressing it opens the settings window. `hogar-shell config check` names
    it with its file and line; check the spelling against [features/modules](../features/modules/).
 3. **Its dependency is absent, and its rule is "hide".** Bluetooth with no BlueZ, battery with no battery,
@@ -46,7 +46,7 @@ which. The common ones:
 | Empty | Install |
 | --- | --- |
 | volume, mic, mixer | PipeWire (`pw-dump`, `wpctl`) |
-| the visualiser | PipeWire (`libpipewire`) |
+| the visualizer | PipeWire (`libpipewire`) |
 | network panel (chip still works) | NetworkManager |
 | GPU fields | nothing on AMD/Intel — check `/sys/class/drm`; NVML on NVIDIA |
 | external monitor brightness | `ddcutil` |
@@ -91,8 +91,8 @@ holding what they held reloads nothing. If a change did not show:
   font or an icon theme installed since reaches the shell.
 
 `hogar-shell config check` reports the *ids* and names the shell does not have — modules, dashboard pages,
-utilities toggles, status icons, themes, accents and colour tokens — a corner module no bar is there to draw, and
-a section a monitor override may not set, but not an unknown *key* yet: a misspelt key is still ignored silently.
+utilities toggles, status icons, themes, accents and color tokens — a corner module no bar is there to draw, and
+a section a monitor override may not set, but not an unknown *key* yet: a misspelled key is still ignored silently.
 
 ## An external monitor's brightness is out of step
 
@@ -120,7 +120,7 @@ complete pairing here. Pair it once with `bluetoothctl`; everything afterwards w
 TELAR_PERF=1 hogar-shell     # per-phase frame timing
 ```
 
-An idle shell should sit at 0 % CPU. The one service that publishes at a frame rate is the visualiser, and it
+An idle shell should sit at 0 % CPU. The one service that publishes at a frame rate is the visualizer, and it
 only runs while something is subscribed to it.
 
 ## Related

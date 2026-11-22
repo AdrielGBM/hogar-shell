@@ -27,7 +27,7 @@ static HELD: AtomicBool = AtomicBool::new(false);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct GameMode {
-    /// Whether `gamemoded` is on the bus at all. False on a machine without it, which is what lets a toggle grey out instead of failing silently.
+    /// Whether `gamemoded` is on the bus at all. False on a machine without it, which is what lets a toggle gray out instead of failing silently.
     pub available: bool,
     /// At least one client is registered — the machine is in the performance profile.
     pub active: bool,
@@ -189,7 +189,7 @@ mod tests {
 
     #[test]
     fn a_missing_daemon_reads_as_unavailable_rather_than_off() {
-        // The distinction the UI needs: "no gamemoded here" greys the toggle out, "gamemoded says zero clients" offers to turn it on.
+        // The distinction the UI needs: "no gamemoded here" grays the toggle out, "gamemoded says zero clients" offers to turn it on.
         let absent = GameMode::default();
         assert!(!absent.available && !absent.active);
 

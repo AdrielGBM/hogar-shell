@@ -16,7 +16,7 @@ see_also: [activewindow, workspaces, bars]
 ## What it shows
 
 One entry per open window: the application's icon, and its title where the strip has room for it. The focused
-window's entry rests on the accent colour, so the strip also says where you are.
+window's entry rests on the accent color, so the strip also says where you are.
 
 The strip takes the shape of the place it is put in:
 
@@ -35,7 +35,7 @@ without being placed again. A list shows as many windows as fit.
 
 | Gesture | What happens |
 | --- | --- |
-| Click an entry | focuses that window; a minimised one is restored first |
+| Click an entry | focuses that window; a minimized one is restored first |
 | Drag an entry along the strip | moves it; the others make room as it passes |
 
 The order you drag into is the shell's own and is kept per screen. It is remembered across restarts by
@@ -43,7 +43,7 @@ application, since a window has no identity that outlives the session: a newly o
 windows of its application, or takes the place its application was last dragged to, or goes last.
 
 Each entry also tells the compositor where it is, on the screen the window is on, which a compositor that
-animates minimising uses as the place the window goes to.
+animates minimizing uses as the place the window goes to.
 
 ## In a dock
 
@@ -55,7 +55,7 @@ Placed in a `kind = "dock"` area, the strip becomes a dock, on whichever edge th
   not pinned follow the pins in the order you dragged them into.
 - **Running indicators**: a dot per window on the side of the entry that faces the edge, up to three. The
   focused application's dots and entry are on the accent.
-- **Magnification**: the entries near the pointer grow towards `[dock] magnification` and their neighbours make
+- **Magnification**: the entries near the pointer grow toward `[dock] magnification` and their neighbors make
   room along the dock. Only what is drawn grows — the dock keeps its thickness and what it reserves, so no window
   moves. The entries ease in and out with `[animation]`, and snap while motion is reduced.
 

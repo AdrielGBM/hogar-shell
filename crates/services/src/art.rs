@@ -20,7 +20,7 @@ pub fn cache_dir() -> PathBuf {
 
 /// A stable, filesystem-safe name for a URL.
 ///
-/// Hashed rather than sanitised: an `artUrl` can be a query string hundreds of characters long, longer than any filesystem's name limit, and two URLs differing only past that limit would collide. The extension is carried over where the URL has a plausible one, purely so the cache is browsable.
+/// Hashed rather than sanitized: an `artUrl` can be a query string hundreds of characters long, longer than any filesystem's name limit, and two URLs differing only past that limit would collide. The extension is carried over where the URL has a plausible one, purely so the cache is browsable.
 fn cache_name(url: &str) -> String {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for byte in url.as_bytes() {

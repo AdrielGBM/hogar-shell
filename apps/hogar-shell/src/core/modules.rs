@@ -6,7 +6,7 @@ use config::{
     ActiveWindowConfig, AudioConfig, BatteryConfig, BluetoothConfig, BrightnessConfig, ClockConfig,
     DashboardConfig, GeneralConfig, GpuConfig, LauncherConfig, LockStatusConfig, MediaConfig,
     NetworkConfig, NotificationsConfig, PathsConfig, RecorderConfig, StackConfig,
-    StatusIconsConfig, TemperatureConfig, TrayConfig, UtilitiesConfig, VisualiserConfig,
+    StatusIconsConfig, TemperatureConfig, TrayConfig, UtilitiesConfig, VisualizerConfig,
     WeatherConfig, WindowsConfig, WorkspacesConfig,
 };
 use ui::descriptor::{
@@ -334,7 +334,7 @@ pub static MODULES: &[ModuleDescriptor] = &[
         category: Category::Media,
         options: &[
             OptionsType::of::<MediaConfig>(),
-            OptionsType::of::<VisualiserConfig>(),
+            OptionsType::of::<VisualizerConfig>(),
             OptionsType::of::<DashboardConfig>(),
         ],
         representations: Representations {
@@ -665,12 +665,12 @@ pub static MODULES: &[ModuleDescriptor] = &[
     },
     ModuleDescriptor {
         id: "visualiser",
-        name: "Visualiser",
+        name: "Visualizer",
         icon: "audio-lines",
         category: Category::Media,
-        options: &[OptionsType::of::<VisualiserConfig>()],
+        options: &[OptionsType::of::<VisualizerConfig>()],
         representations: Representations {
-            widget: reading(EVERY_SIZE, modules::visualiser::widget),
+            widget: reading(EVERY_SIZE, modules::visualizer::widget),
             ..Representations::NONE
         },
         actions: &[],
@@ -1020,7 +1020,7 @@ mod tests {
         );
     }
 
-    /// The desktop's areas draw nothing themselves — they place what is in them — so with the table installed a grid holding the clock builds at every anchor and a dock holding the visualiser builds on every edge.
+    /// The desktop's areas draw nothing themselves — they place what is in them — so with the table installed a grid holding the clock builds at every anchor and a dock holding the visualizer builds on every edge.
     #[test]
     fn a_desktop_grid_and_dock_build_their_widgets_through_the_table() {
         telar::set_locale(telar::locale_tag!("en"));

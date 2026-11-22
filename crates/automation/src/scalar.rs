@@ -1,4 +1,4 @@
-//! Text read as a number, a truth value or a colour: one way for a variable set from a command line and a source reading a command's output alike, so `on` means the same wherever it is written.
+//! Text read as a number, a truth value or a color: one way for a variable set from a command line and a source reading a command's output alike, so `on` means the same wherever it is written.
 
 use telar::Color;
 use util::report::Message;
@@ -34,10 +34,10 @@ pub fn truth(text: &str) -> Result<bool, Message> {
     }
 }
 
-/// `text`, trimmed, as a `#rrggbb` (or `#rrggbbaa`) colour.
+/// `text`, trimmed, as a `#rrggbb` (or `#rrggbbaa`) color.
 pub fn color(text: &str) -> Result<Color, Message> {
     let text = text.trim();
-    Color::from_hex(text).ok_or_else(|| util::message!("finding.not_a_colour", text = shown(text)))
+    Color::from_hex(text).ok_or_else(|| util::message!("finding.not_a_color", text = shown(text)))
 }
 
 #[cfg(test)]
@@ -69,13 +69,13 @@ mod tests {
     }
 
     #[test]
-    fn a_colour_is_hex_and_a_long_mistake_is_clipped() {
+    fn a_color_is_hex_and_a_long_mistake_is_clipped() {
         assert!(color("#88c0d0").is_ok());
         assert!(
             color("teal")
                 .unwrap_err()
                 .english()
-                .contains("`teal` is not a colour")
+                .contains("`teal` is not a color")
         );
         let long = "x".repeat(100);
         let refused = number(&long).unwrap_err().english();

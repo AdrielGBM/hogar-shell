@@ -14,7 +14,7 @@ see_also: [dynamic-scheme, launcher, widgets]
 # Wallpaper layer
 
 One surface per monitor, at the bottom of the background layer. It paints the image this screen should show,
-cover-cropped over the theme's base colour, and nothing else — a clock or a visualiser on the desktop is
+cover-cropped over the theme's base color, and nothing else — a clock or a visualizer on the desktop is
 [Desktop widgets](widgets.md), drawn on the desktop layer instead.
 
 ## Choosing an image
@@ -51,7 +51,7 @@ keeps it: the runtime choice never reaches it. `wallpaper set <path> --region <a
 layout edit, so `layout undo` takes it back; add an output to edit the region as that screen's own rule writes
 it. Each region cross-fades on its own, and its fade repaints only its own box.
 
-A region's `style` paints it too: `fill` is the colour wherever the picture does not reach, `radius` cuts its
+A region's `style` paints it too: `fill` is the color wherever the picture does not reach, `radius` cuts its
 corners, `opacity` fades the whole picture and `padding` holds it off the region's edges.
 
 In the background edit mode a region's popover picks its picture from the library as thumbnails, narrowed by a
@@ -72,7 +72,7 @@ parallax = 0.1                 # how far it slides across the workspaces, up to 
 ```
 
 - **`focus`** is a point of the picture, as fractions of its width and height. `cover` crops the picture to
-  fill the region, and it centres the crop on the focus as far as the picture reaches. The middle unless set,
+  fill the region, and it centers the crop on the focus as far as the picture reaches. The middle unless set,
   which is the crop every other wallpaper tool makes. The popover has a row for each fraction and a dot on the
   region: drag it, or focus it and step it with the arrows (Shift ×10, Alt ×0.1).
 - **`dim`** and **`blur`** apply while an application window covers the screen. Where the compositor counts the
@@ -106,5 +106,5 @@ without them leaves the picture as it is.
 
 ## Related
 
-- [Desktop widgets](widgets.md) — the clock and visualiser that used to share this surface.
+- [Desktop widgets](widgets.md) — the clock and visualizer that used to share this surface.
 - [Dynamic scheme](../theming/dynamic-scheme.md) — deriving the palette from whatever is showing here.

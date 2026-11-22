@@ -67,7 +67,7 @@ panel as it always has. An instance on the focused screen is found first.
 
 The panel is drawn from its own `style`, over the theme's surface where the style says nothing:
 
-- `visible` is honoured as it is on any area. A panel whose `visible` reads false does not open, and one that is open
+- `visible` is honored as it is on any area. A panel whose `visible` reads false does not open, and one that is open
   closes when it turns false. In the edit mode of its layer it opens anyway, drawn dim so it can be selected, and
   leaving the mode closes it again if the expression still hides it.
 - `backdrop = "blur"` asks the compositor to blur behind the panel's box through `ext-background-effect-v1`, together
@@ -101,7 +101,7 @@ focus because they have fields: **notes**, **settings** and **session**.
 
 Neither presentation opens a layer-shell surface of its own. A drawer is a node in the window of the chip it
 hangs off (`hogar-shell-top` for a bar chip), and a float — having no chip to anchor to — is a node in
-`hogar-shell-overlay` alongside the launcher and the notification centre. See
+`hogar-shell-overlay` alongside the launcher and the notification center. See
 [Compositor rules](../../guides/compositor-rules.md) for what a `layer_rule` written against the old
 per-panel namespaces reaches now.
 
@@ -115,7 +115,7 @@ Pressing the chip again, `hogar-shell panel close <module>`, and — for a drawe
 panel closes on everything that closes a drawer, and on Esc once a press inside it has given it the keyboard.
 
 **A drawer is also closed by any window opening**: the [launcher](launcher.md), a float, the
-[notification centre](notification-centre.md). A drawer is a glance, and while it is up its window's input
+[notification center](notification-center.md). A drawer is a glance, and while it is up its window's input
 region covers the whole usable area — that is how a press beside it dismisses it — so a window opening
 underneath is a window that is painted, unreachable, and dismissed rather than used by the first press that
 goes near it.
@@ -125,7 +125,7 @@ the next drawer in turn: opening it leaves the panel open, Esc and a press outsi
 closing the panel closes the child with it.
 
 **Nothing closes a float.** It is the presentation you choose when you want a panel to stay put, so opening a
-drawer, pressing a chip, opening the notification centre or opening a second float all leave it exactly where it
+drawer, pressing a chip, opening the notification center or opening a second float all leave it exactly where it
 is. It closes by its ✕, by its chip, or by `hogar-shell panel close`.
 
 Toasts, notification popups and the OSD are pinned to an edge and say something you did not open a window to be

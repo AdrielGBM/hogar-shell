@@ -44,7 +44,7 @@ pub struct WindowKey {
 pub struct LayerPlan<'a> {
     /// The connector name to open on, or `None` to let the compositor choose — which is what a session with no named output gets.
     pub output: Option<&'a str>,
-    /// The global config merged with this monitor's override, which is what the window's theme and every module's behaviour resolve against.
+    /// The global config merged with this monitor's override, which is what the window's theme and every module's behavior resolve against.
     pub config: &'a Arc<Config>,
     pub resolved: &'a Resolved,
     /// What this output's reserving areas take off each edge. Planned once for the whole output, because the strips that commit it are planned from the same number and two derivations of it would be two answers to what a window may have.
@@ -1033,7 +1033,7 @@ impl WindowAreas {
 ///
 /// The node places itself: every window on an output is the whole output and shares one coordinate space (TA-1), so an area is positioned absolutely within it rather than flowed, and the order areas are built in is their z-order within the layer.
 ///
-/// A builder is not asked where it put the area. Where it ended up is a question layout answers, and the window reads it off the node afterwards for the one thing that needs it — see [`blur_of`]. A builder that had to report its own rectangle would be restating something it often cannot know: a bar running [`Extent::Fill`](layout::Extent::Fill) is as long as its neighbours leave it.
+/// A builder is not asked where it put the area. Where it ended up is a question layout answers, and the window reads it off the node afterwards for the one thing that needs it — see [`blur_of`]. A builder that had to report its own rectangle would be restating something it often cannot know: a bar running [`Extent::Fill`](layout::Extent::Fill) is as long as its neighbors leave it.
 pub trait Areas {
     fn build(&self, area: &AreaContext<'_>) -> Result<Box<dyn LayoutItem>, LayoutError>;
 }
@@ -1937,7 +1937,7 @@ mod tests {
         assert!(area_draws(&bar("bar-top", &["clock"]), &config()));
     }
 
-    /// An empty bar the user gave a colour is a stripe they asked for, and a wallpaper region holds no instances at all but is the one thing on its layer.
+    /// An empty bar the user gave a color is a stripe they asked for, and a wallpaper region holds no instances at all but is the one thing on its layer.
     #[test]
     fn an_area_that_is_its_own_paint_draws_whether_or_not_anything_is_placed_in_it() {
         let mut stripe = bar("bar-top", &[]);

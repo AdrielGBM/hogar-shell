@@ -126,7 +126,7 @@ pub fn battery(charging: bool) -> &'static str {
     }
 }
 
-/// Charging reads green, a low charge warns, and anything else takes the surrounding foreground so the icon sits with its neighbours. `fg` is what the caller would otherwise paint with — a chip's own foreground, which follows the container variant, or a panel's text token.
+/// Charging reads green, a low charge warns, and anything else takes the surrounding foreground so the icon sits with its neighbors. `fg` is what the caller would otherwise paint with — a chip's own foreground, which follows the container variant, or a panel's text token.
 pub fn battery_tint(level: i32, charging: bool, theme: NordTheme, fg: Color) -> Color {
     if charging {
         theme.green
@@ -330,7 +330,7 @@ mod tests {
         assert_eq!(
             battery_tint(80, false, theme, theme.text),
             theme.text,
-            "a healthy battery takes the surrounding foreground rather than a colour of its own"
+            "a healthy battery takes the surrounding foreground rather than a color of its own"
         );
     }
 }

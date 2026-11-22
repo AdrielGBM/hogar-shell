@@ -1,4 +1,4 @@
-//! What the shell draws where a config names something this build does not have, or where a module failed to build; a placeholder keeps the entry's place in the error colour rather than vanishing it silently into a log nobody reads.
+//! What the shell draws where a config names something this build does not have, or where a module failed to build; a placeholder keeps the entry's place in the error color rather than vanishing it silently into a log nobody reads.
 
 use std::rc::Rc;
 
@@ -41,7 +41,7 @@ pub fn open_settings() {
 /// How big the glyph a locked screen stands in with is drawn. Large enough to read as deliberate rather than as a speck, small enough not to be the thing the eye goes to on a screen whose point is a password field.
 const NEUTRAL_GLYPH: f32 = 24.0;
 
-/// What stands where a locked screen cannot draw what the layout asked for: the glyph on the error colour, and nothing else.
+/// What stands where a locked screen cannot draw what the layout asked for: the glyph on the error color, and nothing else.
 ///
 /// No id and no reason, unlike [`placeholder`]. Both would be a line about the shell's internals in front of whoever happens to be standing at the screen, and neither is any use to them — what went wrong is in the report, which the user who can do something about it reads once they are back in (TA-8). It takes no press either, for the same reason the box below does not: on that layer nothing may act.
 pub fn neutral(theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
@@ -235,10 +235,10 @@ mod tests {
         )
         .expect("the chip lays out");
 
-        let centre = rect.get();
+        let center = rect.get();
         let (x, y) = (
-            f64::from(centre.width / 2.0),
-            f64::from(centre.height / 2.0),
+            f64::from(center.width / 2.0),
+            f64::from(center.height / 2.0),
         );
         chip.on_event(&Event::PointerPressed {
             x,

@@ -191,12 +191,12 @@ mod tests {
         assert_eq!(
             texture::with_stop(&gradient, 0.9).expect("room").0.stops[1].color,
             gradient.stops[1].color,
-            "a stop takes the colour of the one nearest it"
+            "a stop takes the color of the one nearest it"
         );
     }
 
     #[test]
-    fn a_dragged_stop_stays_between_its_neighbours() {
+    fn a_dragged_stop_stays_between_its_neighbors() {
         let gradient = Gradient {
             angle: 0.0,
             stops: [0.0, 0.4, 0.8]
@@ -217,10 +217,10 @@ mod tests {
         assert_eq!(texture::turned(90.0, 45.0), 135.0);
         assert_eq!(texture::turned(10.0, -45.0), 315.0);
         assert_eq!(texture::snapped(200.0), 180.0);
-        let centre = (100.0, 100.0);
-        assert_eq!(texture::angle_at(centre, (200.0, 100.0), false), 0.0);
-        assert_eq!(texture::angle_at(centre, (100.0, 200.0), false), 90.0);
-        assert_eq!(texture::angle_at(centre, (190.0, 150.0), true), 45.0);
+        let center = (100.0, 100.0);
+        assert_eq!(texture::angle_at(center, (200.0, 100.0), false), 0.0);
+        assert_eq!(texture::angle_at(center, (100.0, 200.0), false), 90.0);
+        assert_eq!(texture::angle_at(center, (190.0, 150.0), true), 45.0);
         let axis = texture::Axis::of(telar::Rect::new(0.0, 0.0, 200.0, 100.0), 0.0);
         assert_eq!((axis.start, axis.end), ((0.0, 50.0), (200.0, 50.0)));
         assert_eq!(axis.project((150.0, 90.0)), (0.75, 40.0));
@@ -363,9 +363,9 @@ mod tests {
         mode::leave();
     }
 
-    /// A shared edge moved through the region planner, and a keyboard move of the middle column, each take their neighbours with them.
+    /// A shared edge moved through the region planner, and a keyboard move of the middle column, each take their neighbors with them.
     #[test]
-    fn a_moved_edge_takes_its_neighbours_along_in_one_entry() {
+    fn a_moved_edge_takes_its_neighbors_along_in_one_entry() {
         let rig = rig_with("background-edge", columns);
         let _host = enter(LayerKind::Background);
         let before = stored(&rig);
@@ -748,7 +748,7 @@ mod tests {
         layout.outputs.push(screen);
     }
 
-    /// Presses a handle of the texture's popover and lets go, either with no travel or dragged by `travel` and cancelled with Esc, then closes the popover: whatever the drag previewed leaves the layout as stored, nothing recorded.
+    /// Presses a handle of the texture's popover and lets go, either with no travel or dragged by `travel` and canceled with Esc, then closes the popover: whatever the drag previewed leaves the layout as stored, nothing recorded.
     fn texture_handle_leaves_the_texture_unwritten(
         test: &str,
         edit: impl FnOnce(&mut Layout),
@@ -792,10 +792,10 @@ mod tests {
     }
 
     #[test]
-    fn a_slice_drag_cancelled_with_esc_leaves_the_slice_unwritten() {
+    fn a_slice_drag_canceled_with_esc_leaves_the_slice_unwritten() {
         let top_cut = || (WASH.x + WASH.width / 2.0, WASH.y + 8.0);
         texture_handle_leaves_the_texture_unwritten(
-            "background-slice-cancelled",
+            "background-slice-canceled",
             sliced_inherited,
             top_cut,
             Some((0.0, 40.0)),
@@ -809,10 +809,10 @@ mod tests {
     }
 
     #[test]
-    fn an_angle_drag_cancelled_with_esc_leaves_the_gradient_unwritten() {
+    fn an_angle_drag_canceled_with_esc_leaves_the_gradient_unwritten() {
         let turning = || texture::Axis::of(WASH, 90.0).end;
         texture_handle_leaves_the_texture_unwritten(
-            "background-angle-cancelled",
+            "background-angle-canceled",
             graded_inherited,
             turning,
             Some((300.0, -300.0)),
@@ -826,10 +826,10 @@ mod tests {
     }
 
     #[test]
-    fn a_stop_drag_cancelled_with_esc_leaves_the_gradient_unwritten() {
+    fn a_stop_drag_canceled_with_esc_leaves_the_gradient_unwritten() {
         let first_stop = || texture::Axis::of(WASH, 90.0).point(0.2);
         texture_handle_leaves_the_texture_unwritten(
-            "background-stop-cancelled",
+            "background-stop-canceled",
             graded_inherited,
             first_stop,
             Some((0.0, 200.0)),
@@ -1041,7 +1041,7 @@ mod tests {
 
     /// B7: a stop drag Esc called off puts the stop back and leaves nothing behind for the next one, which reads the stop where it is then: with the texture moved down in between, a small pull on the middle stop keeps it near the middle. The stops, laid over the axis, leave its dots to the pointer.
     #[test]
-    fn a_cancelled_stop_drag_starts_the_next_one_where_the_stop_is() {
+    fn a_canceled_stop_drag_starts_the_next_one_where_the_stop_is() {
         let _rig = rig_with("background-stop-cancel", |layout| {
             wash(layout);
             let areas = &mut layout.outputs[0].layers.background.areas;

@@ -8,35 +8,35 @@ use telar::{
 use config::theme::{FontRole, NordTheme, hex, parse_hex};
 
 use crate::descriptor::Built;
-use crate::form::labelled::labelled;
+use crate::form::labeled::labeled;
 use crate::form::recorder::record_field;
 
 const CHANNELS: usize = 3;
 
-/// A labelled colour: a text field holding a theme token or a `#hex`, which is the value itself, the theme's colours as swatches with the one `value` names lit (none while it holds a hex), and red, green and blue fields that write `#rrggbb`. Text that is neither writes nothing.
+/// A labeled color: a text field holding a theme token or a `#hex`, which is the value itself, the theme's colors as swatches with the one `value` names lit (none while it holds a hex), and red, green and blue fields that write `#rrggbb`. Text that is neither writes nothing.
 #[derive(telar::Props)]
 pub struct SwatchRowProps {
     #[props(into, default)]
     pub label: Reactive<String>,
     #[props(default = signal(String::new()))]
     pub value: RwSignal<String>,
-    /// The token names offered as swatches, each drawn in the colour the theme gives it.
+    /// The token names offered as swatches, each drawn in the color the theme gives it.
     #[props(into, default = Rc::from(config::theme::ACCENTS))]
     pub tokens: Rc<[&'static str]>,
     #[props(into, default)]
     pub placeholder: Reactive<String>,
     /// Whether typed text may be written; the default takes any theme token or hex.
-    #[props(default = Rc::new(is_colour))]
+    #[props(default = Rc::new(is_color))]
     pub accepts: Rc<dyn Fn(&str) -> bool>,
 }
 
 /// Whether `text` is a theme token or a `#rrggbb`/`#rrggbbaa` hex.
-pub fn is_colour(text: &str) -> bool {
+pub fn is_color(text: &str) -> bool {
     NordTheme::is_token(text) || parse_hex(text).is_some()
 }
 
 /// What `typed` writes: lowercased, or nothing for an empty field; `None` for text `accepts` turns down.
-pub fn parse_colour(typed: &str, accepts: &dyn Fn(&str) -> bool) -> Option<String> {
+pub fn parse_color(typed: &str, accepts: &dyn Fn(&str) -> bool) -> Option<String> {
     let typed = typed.trim().to_ascii_lowercase();
     (typed.is_empty() || accepts(&typed)).then_some(typed)
 }
@@ -61,11 +61,11 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
     record_field(&value);
     let theme = telar::use_theme::<NordTheme>();
     let live = telar::Theme::<NordTheme>::default();
-    let ColourBinding {
+    let ColorBinding {
         typed,
         channels,
         selected,
-    } = bind_colour(value, &tokens, accepts);
+    } = bind_color(value, &tokens, accepts);
 
     let field = {
         let input = Input::declaring(
@@ -144,21 +144,21 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
             .gap(crate::scale::space::sm()),
         rows,
     )?;
-    labelled(label, box_item(column))
+    labeled(label, box_item(column))
 }
 
-/// The signals one colour row keeps in step with its `value`: the text typed, the lit swatch, and the three channels.
-pub struct ColourBinding {
+/// The signals one color row keeps in step with its `value`: the text typed, the lit swatch, and the three channels.
+pub struct ColorBinding {
     pub typed: RwSignal<String>,
     pub channels: [RwSignal<f32>; CHANNELS],
     pub selected: RwSignal<Option<u32>>,
 }
 
-pub fn bind_colour(
+pub fn bind_color(
     value: RwSignal<String>,
     tokens: &Rc<[&'static str]>,
     accepts: Rc<dyn Fn(&str) -> bool>,
-) -> ColourBinding {
+) -> ColorBinding {
     let live = telar::Theme::<NordTheme>::default();
     let index_of = {
         let tokens = Rc::clone(tokens);
@@ -182,12 +182,12 @@ pub fn bind_colour(
     let judge = Rc::clone(&accepts);
     effect(move || {
         let now = followed.get();
-        if typed.peek_with(|typed| parse_colour(typed, &*judge).as_deref() != Some(now.as_str())) {
+        if typed.peek_with(|typed| parse_color(typed, &*judge).as_deref() != Some(now.as_str())) {
             typed.set(now);
         }
     });
     effect(move || {
-        if let Some(parsed) = parse_colour(&typed.get(), &*accepts)
+        if let Some(parsed) = parse_color(&typed.get(), &*accepts)
             && value.peek() != parsed
         {
             value.set(parsed);
@@ -214,7 +214,7 @@ pub fn bind_colour(
             )));
         }
     });
-    ColourBinding {
+    ColorBinding {
         typed,
         channels,
         selected,
@@ -225,19 +225,19 @@ pub fn bind_colour(
 mod tests {
     use super::*;
 
-    fn bound(start: &str) -> (RwSignal<String>, ColourBinding) {
-        bound_by(start, Rc::new(is_colour))
+    fn bound(start: &str) -> (RwSignal<String>, ColorBinding) {
+        bound_by(start, Rc::new(is_color))
     }
 
     fn bound_by(
         start: &str,
         accepts: Rc<dyn Fn(&str) -> bool>,
-    ) -> (RwSignal<String>, ColourBinding) {
+    ) -> (RwSignal<String>, ColorBinding) {
         telar::reset_runtime();
         telar::set_theme(NordTheme::new());
         let value = signal(start.to_string());
         let tokens: Rc<[&'static str]> = Rc::from(["surface", "accent", "blue"]);
-        let binding = bind_colour(value, &tokens, accepts);
+        let binding = bind_color(value, &tokens, accepts);
         (value, binding)
     }
 
@@ -279,7 +279,7 @@ mod tests {
             "bad",
             "add",
             "decade",
-            "not a colour",
+            "not a color",
         ] {
             binding.typed.set(text.to_string());
             assert_eq!(value.peek(), "blue", "{text:?} wrote");
@@ -289,10 +289,10 @@ mod tests {
 
     #[test]
     fn a_hex_needs_its_hash_and_six_or_eight_digits() {
-        assert!(is_colour("#ff8800"));
-        assert!(is_colour("#ff880080"));
+        assert!(is_color("#ff8800"));
+        assert!(is_color("#ff880080"));
         for text in ["add", "decade", "ff8800", "#12345", "#ff88000"] {
-            assert!(!is_colour(text), "{text:?} is a colour");
+            assert!(!is_color(text), "{text:?} is a color");
         }
     }
 

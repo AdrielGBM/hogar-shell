@@ -80,7 +80,7 @@ impl FullscreenPopups {
 
 /// Notification popups: what a card shows and how it behaves. Where the column sits, how wide it is, how many cards it holds and how long each stays are the column's — see [`StackConfig`].
 ///
-/// The history panel's own behaviour lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
+/// The history panel's own behavior lives here too, since it draws the same cards: `group_by_app` collapses an application's notifications under one header with a count, a mute and a clear, showing `group_preview_num` of them until the group is expanded; `action_on_click` makes tapping a card body invoke the notification's `default` action rather than only dismissing it; `body_lines`/`open_expanded` bound (or release) how much of a long body a card shows.
 ///
 /// `sound` is a command run — detached, through `sh -c` — each time a notification actually pops. Empty is silent, which is the default: a shell that started making noise on upgrade would be a bug, and the right command is per-machine (`canberra-gtk-play -i message`, `paplay /usr/share/sounds/…`).
 #[derive(Deserialize, Serialize, Clone, Debug)]
@@ -100,7 +100,7 @@ pub struct NotificationsConfig {
     pub body_lines: u32,
     pub open_expanded: bool,
     pub sound: String,
-    /// How deep the notification centre is across its edge — the width of a left or right one, the height of a top or bottom one — in px.
+    /// How deep the notification center is across its edge — the width of a left or right one, the height of a top or bottom one — in px.
     /// Range: 240 to 1200.
     pub sidebar_size: u32,
 }
@@ -124,7 +124,7 @@ impl Default for NotificationsConfig {
 
 impl NotificationsConfig {
     /// How long a sticky `critical` popup may stay before retiring to the history, or `None` for the unbounded wait `critical_max_secs = 0` asks for.
-    /// The centre's depth, clamped so a hand-edited size cannot produce one too narrow to read or one that covers the screen.
+    /// The center's depth, clamped so a hand-edited size cannot produce one too narrow to read or one that covers the screen.
     pub fn sidebar_thickness(&self) -> u32 {
         self.sidebar_size.clamp(240, 1200)
     }
@@ -239,7 +239,7 @@ impl ToastsConfig {
     }
 }
 
-/// The notification centre (`[sidebar]`): a full-height surface that is the home for the notification history and the quick toggles.
+/// The notification center (`[sidebar]`): a full-height surface that is the home for the notification history and the quick toggles.
 ///
 /// Distinct from the bell drawer, which is a glance: this is where a user goes to *deal with* what has arrived, so it takes the whole edge, scrolls, and hosts the utilities panel's own toggles rather than a second set. How deep it is belongs to the notifications module that opens it (`sidebar_size`).
 #[derive(Deserialize, Serialize, Clone, Debug)]

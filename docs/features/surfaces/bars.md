@@ -91,7 +91,7 @@ slides in underneath it. A vertical bar that hides itself leaves only its peek s
 `chips`). On a bar that hides itself the curve sits at each of its inner ends and fades with it. On a bar that
 reserves, it rounds the corners of the usable area where the bar runs over a reserving bar crossing its end —
 including under `[shape] frame`, where it restores the rounded inner corners the ring leaves square. That corner piece
-belongs to the bar that owns the corner, the horizontal one, and takes its colour; its radius is that bar's own
+belongs to the bar that owns the corner, the horizontal one, and takes its color; its radius is that bar's own
 `shape.fillet`, or else the fillet of the vertical bar it meets there, so a fillet written only on the vertical bar
 still rounds the corner. The curve only paints: it never takes input.
 

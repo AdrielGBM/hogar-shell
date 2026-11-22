@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 use layout::ops::{areas_at, placement_of, site_of_area, sites};
 use layout::reset::Target as Aim;
 use layout::{
-    Area, AreaId, AreaKind, BUILT_IN, Catalogue, Expr, Group, GroupId, GroupKind, Instance,
+    Area, AreaId, AreaKind, BUILT_IN, Catalog, Expr, Group, GroupId, GroupKind, Instance,
     InstanceId, LayerKind, Layout, LayoutId, LayoutOp, LayoutStore, Library, NOMINAL_OUTPUT,
     Representation, Site, Spot,
 };
@@ -23,7 +23,7 @@ use layout::{
 use super::args::{Args, arg};
 use super::{Command, Target};
 use editor::written::Written;
-use surfaces::catalogue::Descriptors;
+use surfaces::catalog::Descriptors;
 use surfaces::layouts;
 
 pub(crate) const LAYOUT: Target = Target {
@@ -265,7 +265,7 @@ fn check_in(
     let config = current_config();
     let config_dir = util::paths::config_dir();
     let text = |file: &str| std::fs::read_to_string(config_dir.join(file)).ok();
-    let (checked, resolved) = catalogue().check(found, store.all(), &text, &config.automation);
+    let (checked, resolved) = catalog().check(found, store.all(), &text, &config.automation);
     report.merge(checked);
     report.merge(layout::validate_resolved(
         &resolved,
@@ -589,7 +589,7 @@ fn set_instance(instance: InstanceId, key: String, value: String) -> Result<Stri
         let mut changed = spot_of(layout, &at.spot)?.children[at.index].clone();
         let locals = layout::child_locals(
             layout,
-            &catalogue(),
+            &catalog(),
             &at.spot.site,
             &at.spot.area,
             &at.spot.group,
@@ -618,7 +618,7 @@ fn unset_binding(target: &str, path: String) -> Result<String, String> {
             .ok_or_else(|| nothing_called(layout, instance.as_str()))?;
         let module = spot_of(placed, &at.spot)?.children[at.index].module.clone();
         if let Some(module) = module
-            && let Err(why) = catalogue().binding_type(&module, &path)
+            && let Err(why) = catalog().binding_type(&module, &path)
         {
             return Err(why.english());
         }
@@ -730,12 +730,12 @@ fn set_expression(target: &str, expression: Expression) -> Result<String, String
         let expr = Expr(text.clone());
         let on_lock = site.layer == LayerKind::Lock;
         let errors = match (&group, &expression.held) {
-            (None, _) => layout::visible_errors(&catalogue(), &expr, on_lock),
+            (None, _) => layout::visible_errors(&catalog(), &expr, on_lock),
             (Some(group), layout::Unset::Parameter(name)) => {
                 let ty = parameter_type(&known, &[layout, &base], (&area, group), name)?;
-                layout::parameter_errors(&catalogue(), &ty, &expr, on_lock)
+                layout::parameter_errors(&catalog(), &ty, &expr, on_lock)
             }
-            (Some(_), _) => layout::repeat_errors(&catalogue(), &expr, on_lock),
+            (Some(_), _) => layout::repeat_errors(&catalog(), &expr, on_lock),
         };
         refuse_errors(&errors, &expr.0)?;
         let written = Written::area(
@@ -927,7 +927,7 @@ fn apply_key(
         }
         Some(("options", path)) => {
             put(&mut instance.options, path, as_toml(value))?;
-            let problems = catalogue().option_problems(&module, &instance.options);
+            let problems = catalog().option_problems(&module, &instance.options);
             let written = |key: &str| path == key || path.starts_with(&format!("{key}."));
             if let Some((key, why)) = problems.into_iter().find(|(key, _)| written(key)) {
                 return Err(format!("`{module}`: `{key}` {}", why.english()));
@@ -936,7 +936,7 @@ fn apply_key(
         Some(("bindings", path)) => {
             let expr = layout::Expr(value.to_string());
             let errors = layout::binding_errors_with(
-                &catalogue(),
+                &catalog(),
                 instance.module.as_deref(),
                 path,
                 &expr,
@@ -1232,7 +1232,7 @@ fn fits(kind: Option<&AreaKind>, module: &str) -> Option<Representation> {
     wanted
         .iter()
         .copied()
-        .find(|it| catalogue().has_representation(module, *it))
+        .find(|it| catalog().has_representation(module, *it))
 }
 
 /// Whether the kind of area holds modules at all, so a group placed in paint is refused rather than written where nothing would draw it.
@@ -1258,7 +1258,7 @@ fn groups_of(area: &Area) -> String {
 }
 
 fn known_module(module: &str) -> Result<(), String> {
-    if catalogue().knows_module(module) {
+    if catalog().knows_module(module) {
         return Ok(());
     }
     let known: Vec<&str> = crate::core::modules::MODULES
@@ -1272,7 +1272,7 @@ fn known_module(module: &str) -> Result<(), String> {
 }
 
 fn drawable(module: &str, representation: Representation) -> Result<(), String> {
-    if catalogue().has_representation(module, representation) {
+    if catalog().has_representation(module, representation) {
         return Ok(());
     }
     Err(format!(
@@ -1287,7 +1287,7 @@ fn allowed_on(
     module: &str,
     representation: Representation,
 ) -> Result<(), String> {
-    if layer != LayerKind::Lock || catalogue().is_read_only(module, representation) {
+    if layer != LayerKind::Lock || catalog().is_read_only(module, representation) {
         return Ok(());
     }
     Err(format!(
@@ -1297,7 +1297,7 @@ fn allowed_on(
 }
 
 /// The descriptors and the command table this binary ships, which is what `layout check`, `layout add` and the lock's own check ask (`config check` takes the table as an argument for the same reason, `check::command`).
-pub(crate) fn catalogue() -> Descriptors {
+pub(crate) fn catalog() -> Descriptors {
     Descriptors::new(crate::core::modules::MODULES, super::resolves)
 }
 
@@ -1467,7 +1467,7 @@ mod tests {
 
     /// The check has to pass on the layout the shell falls back to, or the fallback is not one.
     ///
-    /// **Deliberately without installing the module table**, which is the process this verb actually runs in: `ui::descriptor::install` happens in `setup_shell`, and a check answers in the CLI. Installing it here is what hid the bug — every module in a real user's layout came back "there is no module called `clock`", because the catalogue looked in an empty table while the binary's own table sat one argument away.
+    /// **Deliberately without installing the module table**, which is the process this verb actually runs in: `ui::descriptor::install` happens in `setup_shell`, and a check answers in the CLI. Installing it here is what hid the bug — every module in a real user's layout came back "there is no module called `clock`", because the catalog looked in an empty table while the binary's own table sat one argument away.
     #[test]
     fn the_built_in_layout_checks_clean_without_the_module_table_installed() {
         assert!(
@@ -2204,7 +2204,7 @@ mod tests {
                         representation: Some(representation),
                         ..Instance::default()
                     });
-                let report = layout::validate_lock(&written, &catalogue());
+                let report = layout::validate_lock(&written, &catalog());
                 assert!(
                     report
                         .errors
@@ -2217,7 +2217,7 @@ mod tests {
                     modules::lock::LockLayout::checked(
                         &written,
                         store.borrow().all(),
-                        &catalogue(),
+                        &catalog(),
                         &lock_theme(),
                         &[],
                         "layouts/mine.toml",
@@ -2232,7 +2232,7 @@ mod tests {
             controls > 0,
             "this binary ships no control, so this proves nothing"
         );
-        let catalogue = catalogue();
+        let catalog = catalog();
         for area in &store.borrow().active().outputs[0].layers.lock.areas {
             for child in area.groups.iter().flat_map(|group| &group.children) {
                 let (Some(module), Some(representation)) = (&child.module, child.representation)
@@ -2240,7 +2240,7 @@ mod tests {
                     continue;
                 };
                 assert!(
-                    catalogue.is_read_only(module, representation),
+                    catalog.is_read_only(module, representation),
                     "`layout add` placed `{module}` as {} on the lock layer",
                     representation.as_str()
                 );
@@ -2462,7 +2462,7 @@ mod tests {
         set(&Args::of("widgets style.fill surface")).expect("an area's fill");
         set(&Args::of("box style.radius [4, 4, 0, 0]")).expect("a group's corners");
         set(&Args::of("clock style.border.width 2")).expect("a module's border");
-        set(&Args::of("clock style.border.color #ff0000")).expect("and its colour");
+        set(&Args::of("clock style.border.color #ff0000")).expect("and its color");
 
         let widgets = written_area(&store.borrow(), "widgets");
         assert_eq!(widgets.style.fill.as_deref(), Some("surface"));
@@ -2489,7 +2489,7 @@ mod tests {
         refuses_each(
             &store,
             &[
-                ("clock style.fill nocolour", "not a colour"),
+                ("clock style.fill nocolor", "not a color"),
                 ("clock style.padding 4", "no padding of its own"),
                 ("box style.backdrop blur", "only an area has a backdrop"),
                 ("widgets style.shadow 9", "steps 0 to 3"),
@@ -3210,7 +3210,7 @@ mod tests {
                 ("box nope 1", "not a key `layout set` takes"),
                 ("box style.padding [1, 2, 3]", "`style.padding`"),
                 ("box style.radius [1, 2]", "`style.radius`"),
-                ("box style.border.color nocolour", "not a colour"),
+                ("box style.border.color nocolor", "not a color"),
                 ("box style.border.width wide", "`style.border.width`"),
                 ("box cols many", "`cols`"),
                 ("box gap -", "`gap`"),
@@ -3349,7 +3349,7 @@ mod tests {
                 .fill
                 .as_deref(),
             Some("#aabbcc"),
-            "lowercased, as the editor's colour row writes it"
+            "lowercased, as the editor's color row writes it"
         );
         assert_eq!(
             written_clock(&store.borrow())
@@ -3361,11 +3361,8 @@ mod tests {
         refuses_each(
             &store,
             &[
-                ("bar-top style.fill #abc", "not a colour"),
-                (
-                    "bar-top style.border {color = \"nocolour\"}",
-                    "not a colour",
-                ),
+                ("bar-top style.fill #abc", "not a color"),
+                ("bar-top style.border {color = \"nocolor\"}", "not a color"),
             ],
         );
 

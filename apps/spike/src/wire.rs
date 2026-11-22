@@ -6,7 +6,7 @@
 //! [HH:MM:SS.uuuuuu] [TID#n ][{queue} ][discarded ][ -> ]interface#id.message(arg, arg, …)
 //! ```
 //!
-//! with the stamp taken from `CLOCK_REALTIME` (UTC time of day, microseconds), ` -> ` marking a request the client sent and its absence an event it received, objects printed `interface#id`, a new object `new id interface#id`, strings quoted and unescaped, fixed-point numbers with eight decimals, and `nil` for a null object or string. The colour codes it adds when stderr is a terminal (or `FORCE_COLOR` is set) are stripped by [`strip_ansi`].
+//! with the stamp taken from `CLOCK_REALTIME` (UTC time of day, microseconds), ` -> ` marking a request the client sent and its absence an event it received, objects printed `interface#id`, a new object `new id interface#id`, strings quoted and unescaped, fixed-point numbers with eight decimals, and `nil` for a null object or string. The color codes it adds when stderr is a terminal (or `FORCE_COLOR` is set) are stripped by [`strip_ansi`].
 //!
 //! Older libwayland (≤ 1.22) and wayland-rs's pure-Rust backend print `interface@id` and a stamp of `[ms.µs]` from a wrapping microsecond counter instead; both are accepted, but their stamps are [`Stamp::Relative`] and cannot be lined up against the spike's wall-clock timeline.
 
@@ -100,7 +100,7 @@ pub struct Message<'a> {
     pub args: Vec<Arg<'a>>,
 }
 
-/// Removes the SGR colour sequences libwayland wraps each field in when it believes it is writing to a terminal.
+/// Removes the SGR color sequences libwayland wraps each field in when it believes it is writing to a terminal.
 pub fn strip_ansi(line: &str) -> Cow<'_, str> {
     if !line.contains('\x1b') {
         return Cow::Borrowed(line);
@@ -341,9 +341,9 @@ mod tests {
     }
 
     #[test]
-    fn colour_codes_are_stripped_before_parsing() {
-        let coloured = "\x1b[32m[10:00:00.000000] \x1b[31m\x1b[0m -> \x1b[34mwl_surface\x1b[35m#25\x1b[36m.commit\x1b[0m()\x1b[0m";
-        let clean = strip_ansi(coloured);
+    fn color_codes_are_stripped_before_parsing() {
+        let colored = "\x1b[32m[10:00:00.000000] \x1b[31m\x1b[0m -> \x1b[34mwl_surface\x1b[35m#25\x1b[36m.commit\x1b[0m()\x1b[0m";
+        let clean = strip_ansi(colored);
         let msg = parse(&clean).unwrap();
         assert_eq!(
             (msg.direction, msg.target, msg.name),

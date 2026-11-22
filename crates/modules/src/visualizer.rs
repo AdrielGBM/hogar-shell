@@ -1,12 +1,12 @@
-//! The audio visualiser: a ring in a small widget, a row on `[widgets.visualiser] edge` in a wider one. The bars hide by opacity, never by leaving the tree: rebuilding children on a value that changes with the music is a re-layout per frame.
+//! The audio visualizer: a ring in a small widget, a row on `[widgets.visualiser] edge` in a wider one. The bars hide by opacity, never by leaving the tree: rebuilding children on a value that changes with the music is a re-layout per frame.
 
 use telar::{
     Container, LayoutError, LayoutItem, LayoutStyle, RectStyle, SizeDimension, StyledContainer,
     motion::Animated, signal,
 };
 
-use config::{Align, AnimationConfig, Edge, VisualiserConfig, VisualiserFaceConfig};
-use services::visualiser;
+use config::{Align, AnimationConfig, Edge, VisualizerConfig, VisualizerFaceConfig};
+use services::visualizer;
 use ui::host::Host;
 use ui::layout::{align_items, fill, justify};
 use ui::widget::{self, SpectrumStyle};
@@ -16,20 +16,20 @@ use util::reactive::{derive, fixed};
 const RING_HOLE: f32 = 0.45;
 
 pub fn widget(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
-    let settings = host.options::<VisualiserConfig>().face;
+    let settings = host.options::<VisualizerConfig>().face;
     let tint = if settings.accent {
         host.accent
     } else {
         host.foreground
     };
 
-    let start = visualiser::Spectrum::quiet(host.options::<VisualiserConfig>().band_count());
+    let start = visualizer::Spectrum::quiet(host.options::<VisualizerConfig>().band_count());
     let bands = signal(start.bars.clone());
     let silent = signal(start.silent);
     let (next_bands, next_silent) = (bands, silent);
     platform_wayland::watch(
-        visualiser::subscribe,
-        move |spectrum: visualiser::Spectrum| {
+        visualizer::subscribe,
+        move |spectrum: visualizer::Spectrum| {
             next_bands.set(spectrum.bars);
             next_silent.set(spectrum.silent);
         },
@@ -109,7 +109,7 @@ fn standing_on(edge: Edge, reach: f32) -> LayoutStyle {
 
 /// How opaque the bars are: one with sound, zero when `hide_when_silent` and there is none — switched rather than tweened with animation off, where a tween would have no duration to divide by.
 fn fade(
-    settings: &VisualiserFaceConfig,
+    settings: &VisualizerFaceConfig,
     animation: &AnimationConfig,
     silent: telar::ReadSignal<bool>,
 ) -> Box<dyn Fn() -> f32> {

@@ -17,7 +17,7 @@ mod tests {
         SMALLEST_PROMPT, Site, Style,
     };
     use modules::lock::LockLayout;
-    use surfaces::catalogue::Descriptors;
+    use surfaces::catalog::Descriptors;
     use surfaces::rects::{self, Node};
     use surfaces::transient;
     use ui::descriptor::{

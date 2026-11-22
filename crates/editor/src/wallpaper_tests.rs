@@ -78,7 +78,7 @@ mod tests {
     }
 
     fn library() -> Vec<Entry> {
-        ["dunes", "lake", "harbour"]
+        ["dunes", "lake", "harbor"]
             .into_iter()
             .map(|name| Entry {
                 path: PathBuf::from(format!("/pictures/library/{name}.png")),
@@ -103,9 +103,9 @@ mod tests {
                 .map(|entry| entry.name)
                 .collect::<Vec<_>>()
         };
-        assert_eq!(names(""), ["dunes", "lake", "harbour"]);
+        assert_eq!(names(""), ["dunes", "lake", "harbor"]);
         assert_eq!(names(" LAKE "), ["lake"]);
-        assert_eq!(names("coast"), ["harbour"]);
+        assert_eq!(names("coast"), ["harbor"]);
         assert!(names("forest").is_empty());
         let many: Vec<Entry> = (0..100).map(|_| entries[0].clone()).collect();
         assert!(picture::narrowed(&many, "").len() < many.len());
@@ -235,7 +235,7 @@ mod tests {
 
     /// A dot drag called off with Esc puts the focus back.
     #[test]
-    fn a_focus_drag_cancelled_with_esc_leaves_the_region_unwritten() {
+    fn a_focus_drag_canceled_with_esc_leaves_the_region_unwritten() {
         let rig = rig_with("wallpaper-focus-cancel", halves);
         let _scope = Scope::new();
         let _host = enter(LayerKind::Background);
@@ -301,7 +301,7 @@ mod tests {
             card.route(&event);
         }
         assert!(variant::only().peek(), "the popover's switch is on");
-        card.press("harbour");
+        card.press("harbor");
         popover::close();
 
         let layout = stored(&rig);
@@ -343,7 +343,7 @@ mod tests {
         };
         assert_eq!(
             source_on(Some("2")),
-            Some("/pictures/library/harbour.png".to_string())
+            Some("/pictures/library/harbor.png".to_string())
         );
         assert_eq!(source_on(Some("3")), Some(String::new()));
         assert_eq!(source_on(None), Some(String::new()));

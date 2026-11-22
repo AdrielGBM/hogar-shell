@@ -136,7 +136,7 @@ pub fn expand_tilde(path: &Path) -> PathBuf {
 
 /// A well-known user directory (`XDG_PICTURES_DIR`, `XDG_VIDEOS_DIR`, …), else `<home>/<fallback>`.
 ///
-/// Sessions rarely export these: `xdg-user-dirs` writes them to `user-dirs.dirs` for a login script to source, so reading that file is what finds a localised directory such as `Imágenes`.
+/// Sessions rarely export these: `xdg-user-dirs` writes them to `user-dirs.dirs` for a login script to source, so reading that file is what finds a localized directory such as `Imágenes`.
 pub fn user_dir(name: &str, fallback: &str) -> PathBuf {
     let Some(home) = home_dir() else {
         return PathBuf::from(fallback);
@@ -190,7 +190,7 @@ pub fn state_dir() -> PathBuf {
     xdg("XDG_STATE_HOME", ".local/state").join(APP)
 }
 
-/// Regenerable artefacts — icons, cover art, thumbnails — that are safe to delete.
+/// Regenerable artifacts — icons, cover art, thumbnails — that are safe to delete.
 pub fn cache_dir() -> PathBuf {
     xdg("XDG_CACHE_HOME", ".cache").join(APP)
 }

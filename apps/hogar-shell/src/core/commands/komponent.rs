@@ -11,11 +11,11 @@ use layout::{
 };
 
 use super::args::{Args, Flag, arg, flag};
-use super::layout::{catalogue, group_entry, inherited_group_named};
+use super::layout::{catalog, group_entry, inherited_group_named};
 use super::{Command, Target};
 use editor::komponent::{Placing, Use, plan_use};
 use editor::written::{Written, as_written};
-use layout::Catalogue;
+use layout::Catalog;
 use surfaces::layouts;
 
 pub(crate) const KOMPONENT: Target = Target {
@@ -140,9 +140,9 @@ fn save(args: &Args<'_>) -> Result<String, String> {
             used.id
         ));
     }
-    let catalogue = catalogue();
+    let catalog = catalog();
     let offered = components::candidates(&drawn, &|module, key| {
-        catalogue.binding_type(module, key).ok()
+        catalog.binding_type(module, key).ok()
     });
     let chosen = chosen(&offered, &wanted)?;
     let komponent = components::saved(&drawn, &chosen);
@@ -204,7 +204,7 @@ fn use_komponent(args: &Args<'_>) -> Result<String, String> {
         let (ops, group) = plan_use(
             layout,
             &library,
-            &catalogue(),
+            &catalog(),
             (&resolved, desktop.as_ref()),
             &Placing {
                 layer: site.layer,
@@ -442,7 +442,7 @@ mod tests {
             .iter()
             .find(|group| group.id == GroupId::new("center"))
             .cloned()
-            .expect("the centre group is written")
+            .expect("the center group is written")
     }
 
     /// The verbs end to end: `save` writes the komponent and makes the group draw it, `layout set` sets a parameter of the use — checked as the type the komponent declares — and `detach` writes the group's instances back, each a transaction one `layout undo` takes back.

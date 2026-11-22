@@ -5,13 +5,13 @@ mod tests {
     use std::collections::BTreeMap;
 
     use crate::resolve::{ActiveWorkspace, Resolved, ResolvedAreaKind, resolve};
-    use crate::validate::{Catalogue, validate, validate_resolved, validate_unsets};
+    use crate::validate::{Catalog, validate, validate_resolved, validate_unsets};
     use crate::*;
 
-    /// A catalogue that knows three modules: `clock` and `battery` are readings, `mixer` can be interacted with.
+    /// A catalog that knows three modules: `clock` and `battery` are readings, `mixer` can be interacted with.
     struct Modules;
 
-    impl Catalogue for Modules {
+    impl Catalog for Modules {
         fn knows_module(&self, module: &str) -> bool {
             matches!(module, "clock" | "battery" | "mixer")
         }
@@ -2565,7 +2565,7 @@ mod tests {
         );
     }
 
-    /// The renderer holds a gradient's stops in a fixed array of eight. A ninth is not a subtlety that gets lost in the blend — it is a colour the user wrote and will never see — so it is reported rather than truncated.
+    /// The renderer holds a gradient's stops in a fixed array of eight. A ninth is not a subtlety that gets lost in the blend — it is a color the user wrote and will never see — so it is reported rather than truncated.
     #[test]
     fn a_gradient_with_more_stops_than_can_be_drawn_is_reported() {
         let stops: String = (0..10)
@@ -4353,12 +4353,12 @@ mod tests {
         assert_eq!(area_ids(&resolved, LayerKind::Overlay), ["stack"]);
     }
 
-    /// The built-in layout's desktop has an empty grid of every cell the output fits, held 48 px off its edges, and the clock face where the old default `[widgets.clock]` put it: centred on the whole output at the medium size, in a free area of its own, one instance of the clock module like the bar's chip is another.
+    /// The built-in layout's desktop has an empty grid of every cell the output fits, held 48 px off its edges, and the clock face where the old default `[widgets.clock]` put it: centered on the whole output at the medium size, in a free area of its own, one instance of the clock module like the bar's chip is another.
     #[test]
     fn the_built_in_desktop_shows_the_clock_where_the_old_default_put_it() {
         let resolved = alone(&built_in(), "DP-1");
         let desktop = resolved.layer(LayerKind::Desktop).expect("a desktop layer");
-        let [widgets, centre] = desktop.areas.as_slice() else {
+        let [widgets, center] = desktop.areas.as_slice() else {
             panic!(
                 "a grid and the clock's area on the desktop: {:?}",
                 area_ids(&resolved, LayerKind::Desktop)
@@ -4377,7 +4377,7 @@ mod tests {
         assert_eq!(widgets.style.padding, Some(Sides::all(48.0)));
         assert!(widgets.groups.is_empty(), "nothing on the grid yet");
         assert_eq!(
-            centre.kind,
+            center.kind,
             ResolvedAreaKind::Free {
                 rect: Rect {
                     x: 0.0,
@@ -4388,8 +4388,8 @@ mod tests {
                 anchor: Anchor::Center,
             }
         );
-        assert_eq!(centre.within, Within::Output);
-        let [clock] = centre.groups.as_slice() else {
+        assert_eq!(center.within, Within::Output);
+        let [clock] = center.groups.as_slice() else {
             panic!("one group");
         };
         let [face] = clock.children.as_slice() else {
@@ -4818,7 +4818,7 @@ mod tests {
         );
 
         crate::locate_unsets(&text, &mut report);
-        let colour = report
+        let color = report
             .errors
             .iter()
             .find(|finding| finding.key == format!("{at}.unset[2]"))
@@ -4829,8 +4829,8 @@ mod tests {
             .position(|line| line.contains("\"colour\""))
             .unwrap()
             + 1;
-        assert_eq!(colour.line, line);
-        assert_eq!(&text[colour.bytes.clone()], "\"colour\"");
+        assert_eq!(color.line, line);
+        assert_eq!(&text[color.bytes.clone()], "\"colour\"");
     }
 
     /// Taking back what nothing under the level writes changes nothing, so it is a warning — against the `extends` chain and the rules applied first, and never against a rule for another monitor.
@@ -6035,7 +6035,7 @@ mod tests {
         assert_eq!(written.trim(), "padding = [1.0, 2.0, 3.0, 4.0]");
     }
 
-    /// A monitor rule restyles an inherited group and instance key by key: the border's colour without its width, the shadow without the fill.
+    /// A monitor rule restyles an inherited group and instance key by key: the border's color without its width, the shadow without the fill.
     #[test]
     fn a_monitor_rule_merges_a_style_key_by_key() {
         let parsed = layout(&format!(
@@ -6060,7 +6060,7 @@ mod tests {
                 width: Some(1.0),
                 color: Some("red".into())
             }),
-            "the width is inherited, the colour is the rule's"
+            "the width is inherited, the color is the rule's"
         );
         assert_eq!(group.padding, Some(Sides::all(4.0)));
         assert_eq!(group.fill.as_deref(), Some("overlay"));
@@ -6436,7 +6436,7 @@ mod tests {
         assert!(report(&held("shadow = 1, border = { width = 2 }", "")).is_clean());
     }
 
-    /// A style colour a save makes a parameter is read back through a binding of the instance's style, so the komponent draws what the group drew: a hex as itself, a theme token as the reading of that token.
+    /// A style color a save makes a parameter is read back through a binding of the instance's style, so the komponent draws what the group drew: a hex as itself, a theme token as the reading of that token.
     #[test]
     fn a_saved_komponent_offers_an_instance_s_style_as_parameters() {
         let parsed = layout(STYLED);
@@ -8399,7 +8399,7 @@ stacked = true
         );
         assert!(
             text_contrast(theme.text, theme.base, &theme) < 1.01,
-            "the text colour on itself cannot be read"
+            "the text color on itself cannot be read"
         );
     }
 
@@ -8874,7 +8874,7 @@ mod rename {
             [[outputs.layers.top.areas.groups]]
             id = "extra"
             place = "zone"
-            zone = "centre"
+            zone = "center"
             "#,
         )
         .expect("the layout parses");

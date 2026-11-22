@@ -43,7 +43,7 @@ pub(crate) fn swipe_aside(
     with_offset(card, swiped, swiped.read_only(), threshold, retire)
 }
 
-/// [`swipe_aside`] against a caller's own offset signal, for a card that draws something from how far it has travelled — and for the tests, which read the offset to check the card was put back.
+/// [`swipe_aside`] against a caller's own offset signal, for a card that draws something from how far it has traveled — and for the tests, which read the offset to check the card was put back.
 pub(crate) fn with_offset(
     card: StyledContainer,
     swiped: RwSignal<f32>,

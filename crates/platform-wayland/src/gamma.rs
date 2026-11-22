@@ -1,4 +1,4 @@
-//! Colour temperature over `zwlr-gamma-control-unstable-v1`: warming the screen without a helper process.
+//! Color temperature over `zwlr-gamma-control-unstable-v1`: warming the screen without a helper process.
 //!
 //! A night light is a gamma ramp per output, and this protocol is the portable way to set one. Every wlroots compositor carries it, so nothing here needs `hyprsunset`, `gammastep` or `wlsunset` running alongside.
 //!
@@ -280,7 +280,7 @@ impl Gamma {
 
 /// The white point of a black body at `kelvin`, as red, green and blue multipliers in 0..=1.
 ///
-/// Tanner Helland's approximation, which is what every night-light implementation uses and is accurate enough that the error is invisible next to the effect. The alternative is a Planckian locus and a colour-space conversion for a difference nobody looking at a warm screen can see.
+/// Tanner Helland's approximation, which is what every night-light implementation uses and is accurate enough that the error is invisible next to the effect. The alternative is a Planckian locus and a color-space conversion for a difference nobody looking at a warm screen can see.
 fn white_point(kelvin: u32) -> (f64, f64, f64) {
     let t = f64::from(kelvin) / 100.0;
     let channel = |v: f64| (v / 255.0).clamp(0.0, 1.0);
@@ -456,7 +456,7 @@ mod tests {
         }
     }
 
-    /// The wire format, which the compositor reads without negotiating: three ramps back to back, `size` native-endian `u16` each. Getting the length wrong is a protocol error, not a wrong colour.
+    /// The wire format, which the compositor reads without negotiating: three ramps back to back, `size` native-endian `u16` each. Getting the length wrong is a protocol error, not a wrong color.
     #[test]
     fn the_table_is_three_ramps_of_native_endian_words() {
         let size = 256;

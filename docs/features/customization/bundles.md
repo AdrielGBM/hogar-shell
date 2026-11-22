@@ -223,7 +223,7 @@ Every other command waits for your answer, because each can do something this li
 
 ### Per item, bound to its exact text
 
-Each item is accepted or declined on its own, and the answer is kept with the text that was shown. An edit or a reimport that changes an item's text asks again for **that item alone**; the rest of the file is unaffected. A source's `lock_safe` is part of what is shown and accepted: a file that starts saying a command is safe for the lock screen asks again, and the promise is honoured only once the item is accepted.
+Each item is accepted or declined on its own, and the answer is kept with the text that was shown. An edit or a reimport that changes an item's text asks again for **that item alone**; the rest of the file is unaffected. A source's `lock_safe` is part of what is shown and accepted: a file that starts saying a command is safe for the lock screen asks again, and the promise is honored only once the item is accepted.
 
 **An answer is for what you were shown, and for nothing else.**
 

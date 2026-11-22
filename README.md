@@ -20,8 +20,8 @@ grouped `sections`, or individual `chips` — arranged per output in a layout fi
 `settings` `spacer` `statusicons` `temperature` `tray` `user` `utilities` `visualiser` `volume` `weather` `windowinfo`
 `windows` `workspaces`.
 
-**Surfaces.** Drawers anchored to the chip that opened them, floats centred on screen, hover popouts, OSDs, a
-full-screen launcher, a notification centre, a session-lock screen, a per-monitor wallpaper layer, and in-shell
+**Surfaces.** Drawers anchored to the chip that opened them, floats centered on screen, hover popouts, OSDs, a
+full-screen launcher, a notification center, a session-lock screen, a per-monitor wallpaper layer, and in-shell
 toasts.
 
 **Services.** Audio (PipeWire), network (NetworkManager), Bluetooth (BlueZ), battery (UPower), notifications
@@ -128,7 +128,7 @@ unknown rather than zero, or does not appear at all.
 | Feature | Needs | Without it |
 | --- | --- | --- |
 | Audio, mic, per-app volume | PipeWire (`pw-dump`, `wpctl`) | the audio modules stay empty |
-| Audio visualiser | PipeWire (`libpipewire`, opened at runtime) | the bars stay silent |
+| Audio visualizer | PipeWire (`libpipewire`, opened at runtime) | the bars stay silent |
 | Network | NetworkManager (D-Bus) | the network module reports no connection |
 | VPN | NetworkManager | the VPN list is empty |
 | Bluetooth | BlueZ (D-Bus) | the Bluetooth module is hidden |
@@ -146,7 +146,7 @@ unknown rather than zero, or does not appear at all.
 | Fingerprint unlock | `fprintd` (D-Bus) | password only |
 | Idle actions | `ext-idle-notify` | idle timers do not arm |
 | Global shortcuts | `xdg-desktop-portal` with GlobalShortcuts | bind the IPC commands directly instead |
-| Game mode | `gamemoded` (D-Bus) | the toggle is greyed out |
+| Game mode | `gamemoded` (D-Bus) | the toggle is grayed out |
 | GPU readings | NVML (`libnvidia-ml.so`), or `/sys/class/drm` (AMD/Intel) | GPU fields read unknown |
 | Launcher calculator | `qalc` | a built-in evaluator handles the common cases |
 | Weather | network access | the weather card says so |
@@ -217,6 +217,6 @@ check still passes. It stores no baseline images deliberately, since a stored pi
 a font that shaped differently on the machine running it. See `apps/hogar-shell/src/layout_sweep.rs` for the two
 questions it does *not* ask, and why.
 
-## Licence
+## License
 
 MIT or Apache-2.0, at your option — [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).

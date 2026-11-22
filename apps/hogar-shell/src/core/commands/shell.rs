@@ -252,7 +252,7 @@ pub(crate) const SCHEME: Target = Target {
         Command {
             name: "variant",
             args: "[name]",
-            help: "read or set how much colour a dynamic scheme carries",
+            help: "read or set how much color a dynamic scheme carries",
             run: |args| {
                 use config::scheme::{self, Variant};
                 let Some(wanted) = args.first().copied() else {
@@ -401,7 +401,7 @@ fn kib(bytes: usize) -> String {
 ///
 /// glibc keeps the pages it has freed inside its arenas rather than returning them to the kernel — which is most of why a shell with no leak still climbs, since profiling put a quarter of its three million allocations in the transient bucket, and that churn is what leaves arenas full of holes.
 ///
-/// The renderer's caches used to be the other half of this and no longer are: each surface rasterises on its own render thread, which sweeps its own caches once it has been idle for their horizon. A sweep from here would reach neither those (they are thread-local to the render threads) nor anything else — the shell never rasterises on the UI thread — and could not evict earlier than that horizon anyway.
+/// The renderer's caches used to be the other half of this and no longer are: each surface rasterizes on its own render thread, which sweeps its own caches once it has been idle for their horizon. A sweep from here would reach neither those (they are thread-local to the render threads) nor anything else — the shell never rasterizes on the UI thread — and could not evict earlier than that horizon anyway.
 ///
 /// A command rather than a timer because the shell already has somewhere to put it: `[[idle.stages]]` runs shell commands, so `action = "shell reclaim"` on a stage makes this automatic at whatever idleness the user means.
 fn reclaim() -> String {

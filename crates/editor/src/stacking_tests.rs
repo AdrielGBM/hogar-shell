@@ -219,7 +219,7 @@ mod tests {
         assert_eq!(stored(&rig), before);
     }
 
-    /// The menu of what overlaps something has "Order ▸", its ends greyed, and each of its rows is one undo entry; a grid's menu has none.
+    /// The menu of what overlaps something has "Order ▸", its ends grayed, and each of its rows is one undo entry; a grid's menu has none.
     #[test]
     fn the_order_submenu_restacks_as_the_keys_do() {
         let rig = rig_with("order-menu", overlapping);

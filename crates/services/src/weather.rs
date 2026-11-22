@@ -65,7 +65,7 @@ impl Condition {
         }
     }
 
-    /// The stable slug, for IPC and config. Deliberately not the translated name: a script branching on the weather must not change behaviour when the user switches the UI language.
+    /// The stable slug, for IPC and config. Deliberately not the translated name: a script branching on the weather must not change behavior when the user switches the UI language.
     pub fn id(self) -> &'static str {
         match self {
             Self::Clear => "clear",
@@ -121,7 +121,7 @@ impl Day {
     }
 }
 
-/// The current conditions plus the days ahead. Serialised as-is to the cache, so a shell that starts offline shows the last reading it had instead of a blank card.
+/// The current conditions plus the days ahead. Serialized as-is to the cache, so a shell that starts offline shows the last reading it had instead of a blank card.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Weather {
     pub place: String,

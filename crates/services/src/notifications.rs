@@ -17,7 +17,7 @@ const MAX_HISTORY: usize = 50;
 /// `[notifications]` gates on it, so the type is the config's; this is the name the daemon reads it by.
 pub use config::policy::Urgency;
 
-/// The `urgency` hint as the spec sends it: a byte, with anything unrecognised treated as normal.
+/// The `urgency` hint as the spec sends it: a byte, with anything unrecognized treated as normal.
 fn urgency_from_hint(byte: u8) -> Urgency {
     match byte {
         0 => Urgency::Low,
@@ -186,7 +186,7 @@ enum Kept {
     WhileCurrent,
 }
 
-/// The daemon's `[notifications]`-derived behaviour: the auto-dismiss defaults and the sound a pop makes.
+/// The daemon's `[notifications]`-derived behavior: the auto-dismiss defaults and the sound a pop makes.
 ///
 /// Held behind a lock rather than copied in at startup, so [`set_policy`] can hand the daemon a new one on a config reload — the D-Bus name and the notification history stay put, only the policy moves.
 #[derive(Clone, Debug, Default)]
@@ -389,7 +389,7 @@ impl Inner {
 
     /// Schedules a popup expiry for `id` per the spec's `expire_timeout` (`>0` ms, `0` = never, `<0` = the configured default) and the urgency/critical-sticky policy. A detached timer keeps this independent of any surface, so popups expire correctly across focus changes and reloads. The notification stays in the history.
     ///
-    /// The timer carries the stamp of the send it was started for, and a timer cannot be cancelled: a notification replaced while it runs is a new send with its own clock, and the old timer finds a newer stamp and retires nothing.
+    /// The timer carries the stamp of the send it was started for, and a timer cannot be canceled: a notification replaced while it runs is a new send with its own clock, and the old timer finds a newer stamp and retires nothing.
     fn schedule_expiry(&self, id: u32, expire_timeout: i32, urgency: Urgency) {
         let Some(after) = expiry_delay(expire_timeout, urgency, &self.policy()) else {
             return;
@@ -427,7 +427,7 @@ fn expiry_delay(expire_timeout: i32, urgency: Urgency, policy: &Policy) -> Optio
     }
     let ms = match expire_timeout {
         t if t > 0 => t as u64,
-        // The spec's "never expire". Honoured for a non-critical notification, whose card can still be pressed and swiped — it is the critical one, floated above everything and outliving the column, that needs a floor under it.
+        // The spec's "never expire". Honored for a non-critical notification, whose card can still be pressed and swiped — it is the critical one, floated above everything and outliving the column, that needs a floor under it.
         0 => return None,
         _ => policy.timeout.as_millis() as u64,
     };
@@ -1182,7 +1182,7 @@ mod tests {
         assert_eq!(state.unread, 1);
     }
 
-    /// A timer cannot be cancelled, so a replaced notice was retired by the clock its *first* send started — and a card updated a second before that clock ran out vanished almost as it appeared. The clock carries the send it was started for, and a newer send makes it a no-op.
+    /// A timer cannot be canceled, so a replaced notice was retired by the clock its *first* send started — and a card updated a second before that clock ran out vanished almost as it appeared. The clock carries the send it was started for, and a newer send makes it a no-op.
     #[test]
     fn a_replaced_notice_is_not_retired_by_the_clock_an_earlier_send_started() {
         let inner = test_inner(Vec::new());
@@ -1323,7 +1323,7 @@ mod tests {
         assert_eq!(
             expiry_delay(0, Urgency::Normal, &policy),
             None,
-            "the spec's `never` is honoured for a card that can still be pressed and swiped"
+            "the spec's `never` is honored for a card that can still be pressed and swiped"
         );
         assert_eq!(
             expiry_delay(-1, Urgency::Critical, &policy_with(false, None)),

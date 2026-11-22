@@ -23,7 +23,7 @@ const GAP_PENALTY: i32 = 2;
 
 /// Scores `candidate` against `query`, or `None` when it doesn't match at all.
 ///
-/// Matching is case-insensitive; a longer candidate is penalised slightly so that between two equally good matches the shorter, more specific one wins.
+/// Matching is case-insensitive; a longer candidate is penalized slightly so that between two equally good matches the shorter, more specific one wins.
 pub fn score(candidate: &str, query: &str, mode: Mode) -> Option<i32> {
     if query.is_empty() {
         return Some(0);

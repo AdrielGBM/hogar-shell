@@ -1,12 +1,12 @@
 //! Windows over `zwlr-foreign-toplevel-management-v1`: which one has focus, where it is, and acting on it.
 //!
-//! The other half of a window list, and the only portable one. `ext-foreign-toplevel-list-v1` (`toplevels.rs`) enumerates windows and gives each a stable identifier; it says nothing about which is focused, minimised or fullscreen, reports no output, and offers no way to raise or close anything. This protocol answers all of that and carries no identifier at all.
+//! The other half of a window list, and the only portable one. `ext-foreign-toplevel-list-v1` (`toplevels.rs`) enumerates windows and gives each a stable identifier; it says nothing about which is focused, minimized or fullscreen, reports no output, and offers no way to raise or close anything. This protocol answers all of that and carries no identifier at all.
 //!
 //! **The two do not join.** A handle here and a handle there describe the same window and share nothing a client could match on — not an id, not a serial, nothing but a title and an app id that any two windows of the same application have in common. So a reading is taken from one protocol or the other in whole, never assembled from both: "the focused window" comes from here, "the window to capture" from there.
 //!
-//! **What it cannot say either.** No geometry, no workspace, no process id. A window's position and size are deliberately absent — `set_rectangle` sends a rectangle *to* the compositor, for the animation a minimise comes out of, and there is no reverse. Anything needing those stays on a compositor's own IPC.
+//! **What it cannot say either.** No geometry, no workspace, no process id. A window's position and size are deliberately absent — `set_rectangle` sends a rectangle *to* the compositor, for the animation a minimize comes out of, and there is no reverse. Anything needing those stays on a compositor's own IPC.
 //!
-//! **It speaks over the shell's own connection whenever one is running.** `set_rectangle` names a surface, and a surface can only be named on the connection it was created on, so a watcher on a connection of its own could never tell the compositor where a window minimises to. It keeps its own queue and thread on that connection, and moves onto it when the shell's connection comes up after it started; a process with no shell running (a one-shot CLI) opens a connection of its own.
+//! **It speaks over the shell's own connection whenever one is running.** `set_rectangle` names a surface, and a surface can only be named on the connection it was created on, so a watcher on a connection of its own could never tell the compositor where a window minimizes to. It keeps its own queue and thread on that connection, and moves onto it when the shell's connection comes up after it started; a process with no shell running (a one-shot CLI) opens a connection of its own.
 //!
 //! **On a connection of its own the watcher stops when the last registration is retired**, dropping the connection with it, and the next [`watch`] starts a fresh one — the shell's rule that nothing is resident unless something is asking for it. Bounded by the next event, as a polling producer is bounded by its next turn: until the compositor says something the thread is asleep in `poll`, resident but not running.
 //!
@@ -208,16 +208,16 @@ pub fn set_maximized(id: ManagedToplevelId, maximized: bool) -> bool {
     send(Request::Maximized(id, maximized))
 }
 
-/// Tells the compositor where on `surface` the window is represented, which it may use as the place a minimise flies to; `None` withdraws a rectangle `surface` set, and leaves one another surface set since.
+/// Tells the compositor where on `surface` the window is represented, which it may use as the place a minimize flies to; `None` withdraws a rectangle `surface` set, and leaves one another surface set since.
 pub fn set_rectangle(id: ManagedToplevelId, surface: &SurfaceRef, area: Option<Area>) -> bool {
     let sent = send(Request::Rectangle(id, surface.0.clone(), area));
     if !sent && area.is_some() {
-        tracing::warn!("no window watcher is running, so a minimise target was not sent");
+        tracing::warn!("no window watcher is running, so a minimize target was not sent");
     }
     sent
 }
 
-/// Whether the request could be handed to the watcher — not whether the compositor honoured it. The protocol answers an action by publishing a new state, so a caller wanting to know watches for it.
+/// Whether the request could be handed to the watcher — not whether the compositor honored it. The protocol answers an action by publishing a new state, so a caller wanting to know watches for it.
 fn send(request: Request) -> bool {
     let slot = RUNNING.lock().unwrap();
     slot.as_ref()
@@ -264,7 +264,7 @@ fn handover(running_on_shell: Option<bool>, shell: bool, listening: bool) -> Han
     }
 }
 
-/// Moves the watcher onto the connection the shell speaks over now, called as that connection comes and goes. A watcher started before the shell was up is on a connection of its own, which can never name a surface of the shell's, so every minimise target it was handed would be dropped for as long as it ran.
+/// Moves the watcher onto the connection the shell speaks over now, called as that connection comes and goes. A watcher started before the shell was up is on a connection of its own, which can never name a surface of the shell's, so every minimize target it was handed would be dropped for as long as it ran.
 pub(crate) fn follow_shell_connection() {
     let shell = crate::platform::shell_connection().is_some();
     let listening = anyone_listening();
@@ -616,7 +616,7 @@ impl Watcher {
         if !on_this_connection {
             if !std::mem::replace(&mut self.warned_foreign_surface, true) {
                 tracing::warn!(
-                    "minimise targets are being dropped: they name a surface this window watcher's connection cannot name"
+                    "minimize targets are being dropped: they name a surface this window watcher's connection cannot name"
                 );
             }
             return;
@@ -996,7 +996,7 @@ mod tests {
     }
 
     #[test]
-    fn a_minimise_target_covers_every_pixel_its_rect_touches_and_an_empty_one_is_none() {
+    fn a_minimize_target_covers_every_pixel_its_rect_touches_and_an_empty_one_is_none() {
         assert_eq!(
             Area::covering(telar::Rect::new(10.4, 2.6, 30.2, 20.0)),
             Some(Area {
@@ -1037,7 +1037,7 @@ mod tests {
         assert!(windows.iter().all(|w| w.outputs == vec!["eDP-1"]));
     }
 
-    /// The `state` event carries the whole set every time, so unsetting one is that value no longer arriving — a handler that merged rather than replaced would leave a window minimised for ever.
+    /// The `state` event carries the whole set every time, so unsetting one is that value no longer arriving — a handler that merged rather than replaced would leave a window minimized for ever.
     #[test]
     fn a_state_that_stops_being_reported_is_unset() {
         let mut state = open_windows();

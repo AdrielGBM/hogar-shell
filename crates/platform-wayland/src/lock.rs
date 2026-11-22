@@ -2,7 +2,7 @@
 //!
 //! A lock surface is not a layer surface with a higher layer. The compositor stops rendering normal clients entirely, refuses input to them, and will keep the session locked even if this process dies — which is what makes it a lock rather than a very insistent overlay. The protocol's rules follow from that:
 //!
-//! - Lock surfaces must be created for **every** output as soon as the compositor has not refused the lock — one roundtrip after asking, see [`start`] — and for any output plugged in afterwards, or the compositor blanks that screen to a solid colour instead.
+//! - Lock surfaces must be created for **every** output as soon as the compositor has not refused the lock — one roundtrip after asking, see [`start`] — and for any output plugged in afterwards, or the compositor blanks that screen to a solid color instead.
 //! - A second lock surface on one output is a protocol error, so [`LockSession::covered`] tracks which outputs already have one rather than trusting the surface list to stay in step.
 //! - The first commit must follow an `ack_configure`, and the buffer must match the size it acked.
 //! - Once the `locked` event has arrived, `destroy` is a protocol error — it must be `unlock_and_destroy`.
@@ -193,7 +193,7 @@ fn start(driver: &mut Driver, pending: PendingLock, qh: &QueueHandle<Driver>, co
     tracing::info!("session lock requested");
 }
 
-/// Creates a lock surface for every output that has none — at lock time for all of them, and afterwards for a monitor plugged in while the screen is locked, which would otherwise show the compositor's fallback colour.
+/// Creates a lock surface for every output that has none — at lock time for all of them, and afterwards for a monitor plugged in while the screen is locked, which would otherwise show the compositor's fallback color.
 fn cover_outputs(driver: &mut Driver, compositor: &CompositorState, qh: &QueueHandle<Driver>) {
     // Checked on every loop turn for as long as the screen is locked, so the ordinary answer — "every output already has one" — costs a count rather than a collect.
     if driver

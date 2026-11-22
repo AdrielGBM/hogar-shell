@@ -9,7 +9,7 @@ use services::hyprland::Snapshot;
 use services::netspeed::NetSpeed;
 use services::powerprofiles::PowerProfile;
 use services::resources::Resources;
-use services::visualiser::Spectrum;
+use services::visualizer::Spectrum;
 use services::volume::Volume;
 use services::weather::Weather;
 
@@ -169,12 +169,12 @@ fn user(mut sink: Sink) {
     ]));
 }
 
-/// Whether the audio the visualiser hears is silent.
+/// Whether the audio the visualizer hears is silent.
 pub const SPECTRUM: SourceDef = SourceDef {
     id: "spectrum",
     fields: &[public("silent", BOOL)],
     feed: |sink| {
-        watch_feed(services::visualiser::subscribe, sink, |s: &Spectrum| {
+        watch_feed(services::visualizer::subscribe, sink, |s: &Spectrum| {
             Reading::from([Value::Bool(s.silent)])
         })
     },

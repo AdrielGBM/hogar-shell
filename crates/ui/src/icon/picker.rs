@@ -346,7 +346,7 @@ fn default_set() -> String {
         .unwrap_or_else(|| "lucide".to_string())
 }
 
-/// The picker's panel over a fixed set of glyphs, for [`crate::preview`]. Shows the cell centring and the wrapping the grid does — which is what there was to look at, and what no unit test can see.
+/// The picker's panel over a fixed set of glyphs, for [`crate::preview`]. Shows the cell centering and the wrapping the grid does — which is what there was to look at, and what no unit test can see.
 pub(crate) fn grid_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
     let theme = use_theme::<NordTheme>();
     let ids: Vec<String> = [

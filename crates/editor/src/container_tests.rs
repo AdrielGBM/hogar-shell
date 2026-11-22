@@ -18,7 +18,7 @@ mod tests {
     use crate::modes::palette::{self, Line, Pick};
     use crate::modes::widgets;
     use crate::rig::{
-        NONE, Owner, Page, Rig, SCREEN, cell_group, centre, close_within, draw, enter, frame,
+        NONE, Owner, Page, Rig, SCREEN, cell_group, center, close_within, draw, enter, frame,
         hold_alt, module, rig_with, stored, tap, undoes_to, undraw, widget, with,
     };
     use crate::session::{self, Selection};
@@ -353,7 +353,7 @@ mod tests {
             shelf.inner.x + shelf.inner.width / 2.0,
             shelf.inner.y + shelf.inner.height / 2.0,
         );
-        let hint = screen.drag(centre(drawn("weather")), between);
+        let hint = screen.drag(center(drawn("weather")), between);
         assert_eq!(
             hint.and_then(|hint| hint.tag).as_deref(),
             Some("Into the container")
@@ -380,7 +380,7 @@ mod tests {
             board.inner.x + board.inner.width * 0.75,
             board.inner.y + board.inner.height * 0.75,
         );
-        screen.drag(centre(drawn("weather")), lower_right);
+        screen.drag(center(drawn("weather")), lower_right);
         assert_eq!(
             child(&rig, "board", "weather").cell,
             Some(ChildCell::at(1, 1))
@@ -388,7 +388,7 @@ mod tests {
     }
 
     #[test]
-    fn a_widget_dropped_over_a_free_container_is_centred_on_the_pointer() {
+    fn a_widget_dropped_over_a_free_container_is_centered_on_the_pointer() {
         let rig = rig_with("container-adopt-free", four_containers);
         let _owner = owner();
         let _host = enter(LayerKind::Desktop);
@@ -398,7 +398,7 @@ mod tests {
             pad.inner.x + pad.inner.width * 0.5,
             pad.inner.y + pad.inner.height * 0.4,
         );
-        screen.drag(centre(drawn("weather")), at);
+        screen.drag(center(drawn("weather")), at);
         let placed = child(&rig, "pad", "weather")
             .rect
             .expect("a box of its own");
@@ -423,7 +423,7 @@ mod tests {
         let loose = grids[0].0.rect_of(
             crate::modes::grid::cells_of(&shown("weather")).expect("the loose widget's cells"),
         );
-        let over_middle = widgets::landing_at(&grids, centre(loose), (0.0, 0.0), one, None)
+        let over_middle = widgets::landing_at(&grids, center(loose), (0.0, 0.0), one, None)
             .expect("over the grid");
         assert!(matches!(over_middle.1, Landing::Onto(ref group) if group.as_str() == "weather"));
         assert_eq!(widgets::landing_tag(&over_middle.1), "Stack");
@@ -439,7 +439,7 @@ mod tests {
 
         let col = frame("col");
         let top = (col.inner.x + 4.0, col.inner.y + 4.0);
-        screen.drag(centre(drawn("weather")), top);
+        screen.drag(center(drawn("weather")), top);
         assert_eq!(child_ids(&rig, "col"), ["weather", "col-a", "col-b"]);
     }
 
@@ -455,7 +455,7 @@ mod tests {
             shelf.inner.x + shelf.inner.width * 0.9,
             shelf.inner.y + shelf.inner.height / 2.0,
         );
-        screen.drag(centre(drawn("row-a")), right);
+        screen.drag(center(drawn("row-a")), right);
         assert_eq!(child_ids(&rig, "shelf"), ["row-b", "row-a"]);
         assert_eq!(rig.undo_label().as_deref(), Some("Move Clock"));
         undoes_to(&rig, &before);
@@ -472,7 +472,7 @@ mod tests {
             board.inner.x + board.inner.width * 0.8,
             board.inner.y + board.inner.height * 0.8,
         );
-        screen.drag(centre(drawn("board-a")), lower_right);
+        screen.drag(center(drawn("board-a")), lower_right);
         assert_eq!(
             child(&rig, "board", "board-a").cell,
             Some(ChildCell::at(1, 1))
@@ -941,7 +941,7 @@ mod tests {
             shelf.inner.x + shelf.inner.width * 0.9,
             shelf.inner.y + shelf.inner.height / 2.0,
         );
-        page.drag(centre(start), far_end);
+        page.drag(center(start), far_end);
         assert_eq!(panel_children(&rig), ["row-b", "row-a"]);
         undoes_to(&rig, &before);
 
@@ -967,7 +967,7 @@ mod tests {
         let before = stored(&rig);
         let shelf = || grid_node().group(&GroupId::new("shelf"));
         let mut screen = tools_page();
-        let at = centre(drawn("row-b"));
+        let at = center(drawn("row-b"));
         let apart = |step: f32| (at.0 + step * 20.0, at.1);
         screen.click(apart(0.0));
         assert_eq!(session::selected(), Selection::Instance(node_of("row-b")));
@@ -1017,12 +1017,12 @@ mod tests {
             (inner.x + inner.width * x, inner.y + inner.height * y)
         };
         match what {
-            "reorder" => (centre(drawn("row-a")), middle(shelf.inner, 0.9, 0.5)),
+            "reorder" => (center(drawn("row-a")), middle(shelf.inner, 0.9, 0.5)),
             "take out" => {
                 let out = drawn("row-b");
                 ((out.x + 2.0, out.y + 2.0), (empty.x + 2.0, empty.y + 2.0))
             }
-            "adopt" => (centre(drawn("weather")), middle(shelf.inner, 0.5, 0.5)),
+            "adopt" => (center(drawn("weather")), middle(shelf.inner, 0.5, 0.5)),
             "weight" => {
                 let at = drawn("row-a");
                 (
@@ -1066,7 +1066,7 @@ mod tests {
             let mut screen = tools_page();
             let (from, to) = gesture(what);
             assert!(
-                screen.drag_cancelled(&before, from, to),
+                screen.drag_canceled(&before, from, to),
                 "{what} previews first"
             );
             assert_eq!(session::draft().peek(), before, "{what}: Esc puts it back");

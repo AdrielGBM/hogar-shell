@@ -2,7 +2,7 @@
 //!
 //! A capture is not a surface: nothing is mapped, nothing is drawn, and the answer is wanted synchronously by whoever asked. So this takes its own short-lived connection — the same shape [`enumerate_outputs`] uses — rather than borrowing the driver's loop, which would mean pumping a screenshot's round trips through the thread every bar is painted on.
 //!
-//! Two protocols answer the same question, and both are spoken. `ext-image-copy-capture-v1` is the standardised successor and the route taken first; `zwlr-screencopy-v1` is what every wlroots compositor has carried for years and is the fallback. The same two-spelling shape [`crate::clipboard`] takes, for the same reason: which of the two is the difference between working on the current Hyprland and working on a two-year-old Sway.
+//! Two protocols answer the same question, and both are spoken. `ext-image-copy-capture-v1` is the standardized successor and the route taken first; `zwlr-screencopy-v1` is what every wlroots compositor has carried for years and is the fallback. The same two-spelling shape [`crate::clipboard`] takes, for the same reason: which of the two is the difference between working on the current Hyprland and working on a two-year-old Sway.
 //!
 //! The newer protocol will not crop. It captures a *source* whole and has no region request, so a selection is read back at output size and cut here — which is what [`region`] is, and why the older route is not simply the worse one.
 //!
@@ -80,7 +80,7 @@ pub const IMAGE_COPY_CAPTURE_INTERFACES: &[&str] = &[
 /// The interface the `wlr-screencopy` route needs.
 pub const SCREENCOPY_INTERFACES: &[&str] = &["zwlr_screencopy_manager_v1"];
 
-/// Whether this compositor can be asked for pixels at all, by either route. Asked before offering a capture rather than after: finding out from a failed keypress is worse than greying the button out.
+/// Whether this compositor can be asked for pixels at all, by either route. Asked before offering a capture rather than after: finding out from a failed keypress is worse than graying the button out.
 pub fn capture_supported() -> bool {
     let has = |interfaces| crate::globals::advertises_all(interfaces) == Some(true);
     has(IMAGE_COPY_CAPTURE_INTERFACES) || has(SCREENCOPY_INTERFACES)
@@ -194,7 +194,7 @@ impl Reader {
         })
     }
 
-    /// The standardised route: a source for the output, a session over it, then one frame into a buffer sized the way the session said it must be.
+    /// The standardized route: a source for the output, a session over it, then one frame into a buffer sized the way the session said it must be.
     fn image_copy_capture(
         &mut self,
         target: &Target,
@@ -889,7 +889,7 @@ mod tests {
 
     #[test]
     fn a_rotated_screen_comes_back_the_right_way_up() {
-        // A screen the compositor turned a quarter turn anticlockwise is undone by turning it back, not by turning it the same way again — which is the mistake that leaves a portrait monitor upside down.
+        // A screen the compositor turned a quarter turn counterclockwise is undone by turning it back, not by turning it the same way again — which is the mistake that leaves a portrait monitor upside down.
         let turned = upright(numbered(), 2, 2, wl_output::Transform::_90);
         assert_eq!(corners(&turned), vec![3, 1, 4, 2]);
         assert_eq!(

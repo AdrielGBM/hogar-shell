@@ -1,6 +1,6 @@
-//! `$theme.*`: the colours the shell is painting with, as a reading every expression may name — `mix($theme.accent, #f00, $cpu.usage / 100)`.
+//! `$theme.*`: the colors the shell is painting with, as a reading every expression may name — `mix($theme.accent, #f00, $cpu.usage / 100)`.
 //!
-//! Every token `[theme.colors]` can set ([`THEME_TOKENS`]), with `fg` and `bg` for the text and the base under it. Read from the config of the area the expression is drawn in where it has one, so a monitor with a theme of its own answers with its colours, else from the running config, and read again each time the palette changes (`colors_changed`): a binding is made again with every rebuild, but a rule outlives them all, so this is what keeps it on the palette being painted. Public: the palette says nothing about the user.
+//! Every token `[theme.colors]` can set ([`THEME_TOKENS`]), with `fg` and `bg` for the text and the base under it. Read from the config of the area the expression is drawn in where it has one, so a monitor with a theme of its own answers with its colors, else from the running config, and read again each time the palette changes (`colors_changed`): a binding is made again with every rebuild, but a rule outlives them all, so this is what keeps it on the palette being painted. Public: the palette says nothing about the user.
 
 use std::sync::Arc;
 
@@ -12,7 +12,7 @@ use ui::descriptor::{FieldDef, FieldType, Privacy, Reading, Sink, SourceDef};
 
 use crate::sources::{self, SourceSpec};
 
-/// The name the theme's colours are read under: `$theme.accent`.
+/// The name the theme's colors are read under: `$theme.accent`.
 pub const THEME_SOURCE: &str = "theme";
 
 /// Names a theme reading gives a token besides its own, and the token each one reads.
@@ -20,7 +20,7 @@ const ALIASES: [(&str, &str); 2] = [("fg", "text"), ("bg", "base")];
 
 const FIELD_COUNT: usize = THEME_TOKENS.len() + ALIASES.len();
 
-const fn colour(name: &'static str) -> FieldDef {
+const fn color(name: &'static str) -> FieldDef {
     FieldDef {
         name,
         privacy: Privacy::Public,
@@ -29,15 +29,15 @@ const fn colour(name: &'static str) -> FieldDef {
 }
 
 const fn fields() -> [FieldDef; FIELD_COUNT] {
-    let mut fields = [colour(""); FIELD_COUNT];
+    let mut fields = [color(""); FIELD_COUNT];
     let mut token = 0;
     while token < THEME_TOKENS.len() {
-        fields[token] = colour(THEME_TOKENS[token]);
+        fields[token] = color(THEME_TOKENS[token]);
         token += 1;
     }
     let mut alias = 0;
     while alias < ALIASES.len() {
-        fields[token + alias] = colour(ALIASES[alias].0);
+        fields[token + alias] = color(ALIASES[alias].0);
         alias += 1;
     }
     fields
@@ -45,7 +45,7 @@ const fn fields() -> [FieldDef; FIELD_COUNT] {
 
 static FIELDS: [FieldDef; FIELD_COUNT] = fields();
 
-/// The theme's colours: every token, then the aliases.
+/// The theme's colors: every token, then the aliases.
 pub static THEME: SourceDef = SourceDef {
     id: THEME_SOURCE,
     fields: &FIELDS,
@@ -83,7 +83,7 @@ fn palette(area: Option<&Config>) -> NordTheme {
         .unwrap_or_default()
 }
 
-/// `theme`'s colours in the order [`THEME`] declares them.
+/// `theme`'s colors in the order [`THEME`] declares them.
 fn reading(theme: &NordTheme) -> Reading {
     FIELDS
         .iter()

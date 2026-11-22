@@ -20,14 +20,14 @@ bar, sized to its content up to a limit.
 
 A drawer is positioned by the **chip's own place on the bar**, the same arithmetic a [popout](popouts.md) is
 placed by — so what a click opens and what a hover opens land in the same spot, and a chip in the middle of a
-bar no longer opens its panel at an end of it. Along a horizontal bar the drawer centres on its chip; along a
+bar no longer opens its panel at an end of it. Along a horizontal bar the drawer centers on its chip; along a
 vertical one it lines up with the chip's top. Either way it is kept clear of the far end of the screen, so a
 drawer never opens off the side.
 
 A chip anywhere else opens its drawer off itself too, never off another chip of the same module. A chip on a
 dock hangs it off the dock's side, as a bar chip does off its bar's. A chip on no edge — on the desktop grid,
 in a free area, inside a container or in a panel an instance owns — hangs it below itself where it fits there,
-else above itself where it fits there, else on whichever side has more room, centred on the chip. A panel the
+else above itself where it fits there, else on whichever side has more room, centered on the chip. A panel the
 layout gives such a chip opens on the same side by the same rule, so the two never disagree.
 
 Opened with no chip in hand — `hogar-shell panel toggle`, a keybind — there is nothing to follow, and the drawer
@@ -68,4 +68,4 @@ set `[modules.<id>] open = "float"`. See [Floats](floats.md).
 
 ## Related
 
-- [Panels](panels.md) — the shared behaviour, and the list of what has one.
+- [Panels](panels.md) — the shared behavior, and the list of what has one.

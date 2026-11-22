@@ -1,6 +1,6 @@
 //! One area of a resolved layout, built into the node its layer draws.
 //!
-//! An area carries its own geometry, so a builder here takes the area and nothing else about where it was found: a [`ResolvedAreaKind::Grid`] decides how big its cells are, a [`ResolvedAreaKind::Dock`] how deep its strip is, a [`ResolvedAreaKind::WallpaperRegion`] which picture is showing and how it fades, a [`ResolvedAreaKind::Texture`] what paints over whatever is behind it. What every area shares is what surrounds it — the config an instance reads its options from, the theme it takes its colours from and the monitor it is on — and that is [`Surround`].
+//! An area carries its own geometry, so a builder here takes the area and nothing else about where it was found: a [`ResolvedAreaKind::Grid`] decides how big its cells are, a [`ResolvedAreaKind::Dock`] how deep its strip is, a [`ResolvedAreaKind::WallpaperRegion`] which picture is showing and how it fades, a [`ResolvedAreaKind::Texture`] what paints over whatever is behind it. What every area shares is what surrounds it — the config an instance reads its options from, the theme it takes its colors from and the monitor it is on — and that is [`Surround`].
 //!
 //! This is why the instances here are built through [`Host::placed`]: an area answers for its own box and shape, and several areas can share an edge.
 
@@ -1023,7 +1023,7 @@ pub fn texture(area: &ResolvedArea, surround: Surround) -> Built {
             let (fit, slice) = match tile {
                 Tile::None => (ObjectFit::Fill, None),
                 Tile::Repeat => (ObjectFit::Tile { scale: 1.0 }, None),
-                // A slice draws its own borders and middle, so the fit under it only decides what happens to the centre patch.
+                // A slice draws its own borders and middle, so the fit under it only decides what happens to the center patch.
                 Tile::NineSlice {
                     top,
                     right,
@@ -1232,7 +1232,7 @@ pub fn within(rect: Rect, bounds: telar::Rect) -> telar::Rect {
     )
 }
 
-/// An absolute box at exactly `rect`, which is how every area is placed: one window is the whole output, so an area positions itself in it rather than being flowed with its neighbours.
+/// An absolute box at exactly `rect`, which is how every area is placed: one window is the whole output, so an area positions itself in it rather than being flowed with its neighbors.
 pub fn at(rect: telar::Rect) -> LayoutStyle {
     pixels(rect)
 }
@@ -1545,7 +1545,7 @@ pub(crate) fn smart_stack(
             pick(next as usize);
         })
     };
-    let travelled = Cell::new(0.0f32);
+    let traveled = Cell::new(0.0f32);
     let wheel = Rc::clone(&step);
     let navigation = ui::keynav::from_config(&surround.config.keynav);
     Ok(Box::new(
@@ -1553,12 +1553,12 @@ pub(crate) fn smart_stack(
             .control(Role::TabPanel)
             .consumes_keys(|| ConsumedKeys::VERTICAL_ARROWS.with(ConsumedKeys::EDGES))
             .on_scroll(move |_, dy| {
-                let so_far = travelled.get() + dy;
+                let so_far = traveled.get() + dy;
                 if so_far.abs() < NOTCH {
-                    travelled.set(so_far);
+                    traveled.set(so_far);
                     return;
                 }
-                travelled.set(0.0);
+                traveled.set(0.0);
                 wheel(if so_far > 0.0 { 1 } else { -1 });
             })
             .on_focused_key(move |key: &Key| match navigation.interpret(key) {
@@ -1959,7 +1959,7 @@ fn slot_at(share: telar::Rect) -> LayoutStyle {
         .justify_content(telar::JustifyContent::CENTER)
 }
 
-/// One group's share of a dock: an equal part of the strip's length, across the whole of its thickness, its instances packed towards its own zone.
+/// One group's share of a dock: an equal part of the strip's length, across the whole of its thickness, its instances packed toward its own zone.
 fn run(
     area: &ResolvedArea,
     group: &ResolvedGroup,
@@ -2309,7 +2309,7 @@ pub fn cells_of(group: &ResolvedGroup) -> Footprint {
     }
 }
 
-/// The cell a group starts at. A group that names none is auto-placed, and counts from the origin towards the grid's own size.
+/// The cell a group starts at. A group that names none is auto-placed, and counts from the origin toward the grid's own size.
 fn origin_of(group: &ResolvedGroup) -> (u16, u16) {
     match group.kind {
         GroupKind::Cell { col, row, .. } => (cell_at(col), cell_at(row)),
@@ -2357,7 +2357,7 @@ fn hugging(edge: Edge) -> (Align, Align) {
     }
 }
 
-/// Which end of its share of the strip a run packs towards.
+/// Which end of its share of the strip a run packs toward.
 fn packing(zone: Zone) -> Align {
     match zone {
         Zone::Start => Align::Start,
@@ -2830,7 +2830,7 @@ mod tests {
                     bottom_left: 4.0,
                 }
             )],
-            "one rect, the whole region, at the fill's colour and the area's opacity, each corner its own"
+            "one rect, the whole region, at the fill's color and the area's opacity, each corner its own"
         );
         let (_, landed) = LANDED
             .with(|landed| *landed.borrow())
@@ -2851,7 +2851,7 @@ mod tests {
         assert_eq!(
             rects_filled(&tree, theme.surface).len(),
             1,
-            "a theme token paints the theme's colour, as it is"
+            "a theme token paints the theme's color, as it is"
         );
     }
 
@@ -2909,7 +2909,7 @@ mod tests {
         let tree = drawn(build(&placed, surrounded(&config)).expect("a grid builds"));
 
         let edged = |line: &str| -> Vec<(telar::Rect, Option<telar::Shadow>)> {
-            let line = Paint::Solid(Color::from_hex(line).expect("a colour"));
+            let line = Paint::Solid(Color::from_hex(line).expect("a color"));
             tree.commands()
                 .iter()
                 .filter_map(|command| match command {
@@ -3345,10 +3345,10 @@ mod tests {
                     (blur.max(*backdrop_blur), dim)
                 }
                 telar::DrawCommand::Rect { style, .. } => match style.fill {
-                    Some(Paint::Solid(colour))
-                        if colour.r == 0.0 && colour.g == 0.0 && colour.b == 0.0 =>
+                    Some(Paint::Solid(color))
+                        if color.r == 0.0 && color.g == 0.0 && color.b == 0.0 =>
                     {
-                        (blur, dim.max(colour.a))
+                        (blur, dim.max(color.a))
                     }
                     _ => (blur, dim),
                 },
@@ -3356,9 +3356,9 @@ mod tests {
             })
     }
 
-    /// `cover` scales a picture to the smallest size that covers the box and centres the focus in it as far as the picture reaches past the box, so the focus never leaves the box; parallax widens the box the picture covers.
+    /// `cover` scales a picture to the smallest size that covers the box and centers the focus in it as far as the picture reaches past the box, so the focus never leaves the box; parallax widens the box the picture covers.
     #[test]
-    fn cover_centres_the_focus_as_far_as_the_picture_reaches() {
+    fn cover_centers_the_focus_as_far_as_the_picture_reaches() {
         let at = |intrinsic, focus: (f32, f32), parallax| {
             let rect = covering(
                 intrinsic,
@@ -3388,7 +3388,7 @@ mod tests {
         assert_eq!(
             at((400.0, 200.0), (0.375, 0.5), 0.0),
             (-25.0, 0.0, 200.0, 100.0),
-            "centred on it"
+            "centered on it"
         );
         assert_eq!(
             at((100.0, 400.0), (0.5, 0.1), 0.0),

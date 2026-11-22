@@ -22,7 +22,7 @@ popout, and pressing one opens that chip's panel rather than dismissing the laun
 dismisses it, as does Escape.
 
 Opening it closes whatever drawer was up, which it would otherwise cover. A [float](floats.md), the
-[notification centre](notification-centre.md), toasts and notification popups are left where they are.
+[notification center](notification-center.md), toasts and notification popups are left where they are.
 
 ```sh
 hogar-shell launcher toggle
@@ -83,7 +83,7 @@ dates; without it those queries simply do not resolve. `[launcher] calculator` a
 ## Where it lives
 
 The launcher has no chip to anchor to, so it is a node in the shell's shared **Overlay** layer window
-(`hogar-shell-overlay`) alongside a float, the notification centre and the region picker — never a surface of
+(`hogar-shell-overlay`) alongside a float, the notification center and the region picker — never a surface of
 its own. See [Compositor rules](../../guides/compositor-rules.md) for what a rule against the old
 `hogar-shell-overlay` namespace (the launcher's alone, before DEC-14) reaches now.
 

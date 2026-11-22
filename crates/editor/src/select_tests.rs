@@ -10,7 +10,7 @@ mod tests {
     use crate::rig::bar;
     use crate::session::{self, Selection};
 
-    /// A bar, its centre zone and the clock in it, one inside the other, and the end zone beside them.
+    /// A bar, its center zone and the clock in it, one inside the other, and the end zone beside them.
     fn placed() -> Vec<(Node, Rect)> {
         let center = GroupId::new("center");
         vec![

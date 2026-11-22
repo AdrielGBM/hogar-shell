@@ -266,7 +266,7 @@ fn is_name(c: char) -> bool {
     c.is_alphanumeric() || c == '_' || c == '.'
 }
 
-/// The word at `caret` in `text`, if one is being written there: not inside a text literal, a colour or a number.
+/// The word at `caret` in `text`, if one is being written there: not inside a text literal, a color or a number.
 pub(crate) fn word_at(text: &str, caret: usize) -> Option<Word> {
     let mut caret = caret.min(text.len());
     while !text.is_char_boundary(caret) {

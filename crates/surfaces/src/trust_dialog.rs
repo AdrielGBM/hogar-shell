@@ -90,7 +90,7 @@ pub(crate) fn open_unless(locked: bool) -> Result<usize, Message> {
     }
     let output = transient::focused_output();
     transient::open(
-        Spec::new(ID, Place::Centred, Rc::new(tree))
+        Spec::new(ID, Place::Centered, Rc::new(tree))
             .slot(Slot::Standing)
             .output(output)
             .keyboard(KeyboardMode::Exclusive)

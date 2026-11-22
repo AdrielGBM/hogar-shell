@@ -1,4 +1,4 @@
-//! That the settings catalogue resolves, and that switching the locale changes what it answers.
+//! That the settings catalog resolves, and that switching the locale changes what it answers.
 
 #[cfg(test)]
 mod tests {

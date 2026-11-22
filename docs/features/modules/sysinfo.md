@@ -22,10 +22,10 @@ together because they share their producers and their rules, not because they sh
 
 | Id | Reading | Source |
 | --- | --- | --- |
-| `cpu` | utilisation | `/proc` |
+| `cpu` | utilization | `/proc` |
 | `memory` | used / total, and swap where there is one | `/proc` |
 | `temperature` | a hwmon sensor of your choosing | sysfs |
-| `gpu` | utilisation, VRAM and temperature | `/sys/class/drm` (AMD, Intel) or NVML (NVIDIA) |
+| `gpu` | utilization, VRAM and temperature | `/sys/class/drm` (AMD, Intel) or NVML (NVIDIA) |
 | `netspeed` | live upload and download rates | the kernel's byte counters |
 
 ## Interacting
@@ -48,9 +48,9 @@ Poll intervals are `[dashboard] resource_update_interval`, shared with the dashb
 `lm-sensors`, no helper daemon.
 
 GPU is the exception, and it is two backends because the kernel only tells half the story: AMD publishes
-utilisation and VRAM into sysfs, so a reading costs four file reads and no process; NVIDIA publishes none of
+utilization and VRAM into sysfs, so a reading costs four file reads and no process; NVIDIA publishes none of
 that and answers only **NVML**, which the shell `dlopen`s rather than forking `nvidia-smi` per reading. Intel
-sits in between — a temperature from hwmon and no utilisation counter outside the perf interface — and reports
+sits in between — a temperature from hwmon and no utilization counter outside the perf interface — and reports
 what it has rather than inventing the rest.
 
 Every field is optional as a result. **A card that cannot answer says unknown; it never reads zero.**

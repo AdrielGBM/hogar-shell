@@ -277,7 +277,7 @@ mod tests {
     }
 
     #[test]
-    fn an_attempt_from_a_previous_lock_is_never_honoured() {
+    fn an_attempt_from_a_previous_lock_is_never_honored() {
         // The case this guards: a finger presented as the screen unlocks, answered by fprintd afterwards. If generation were not checked, that answer would unlock whatever lock came next.
         stop();
         let stale = GENERATION.load(Ordering::Relaxed);

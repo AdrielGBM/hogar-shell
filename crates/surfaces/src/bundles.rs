@@ -19,7 +19,7 @@ use services::state::{BundleRecord, ShellState, TrustDecision};
 use telar::{ReadSignal, RwSignal, signal};
 use util::report::{Finding, Message, Report};
 
-use crate::catalogue::{Descriptors, Tables};
+use crate::catalog::{Descriptors, Tables};
 
 thread_local! {
     static PENDING: RwSignal<bool> = telar::detached(|| signal(false));
@@ -366,9 +366,9 @@ pub struct Checking {
 }
 
 impl Checking {
-    pub fn new(catalogue: &Descriptors, config: &config::Config) -> Self {
+    pub fn new(catalog: &Descriptors, config: &config::Config) -> Self {
         Self {
-            tables: catalogue.tables(),
+            tables: catalog.tables(),
             config: config.clone(),
         }
     }
@@ -711,16 +711,16 @@ struct Installing {
     reply: Option<ImportReply>,
 }
 
-/// Imports the bundle in `dir` into the running shell: read and checked against `catalogue` and `config` on the import worker ([`load`]), then installed on the driver thread ([`install`]) and said to whoever waits for it ([`Reading::answer_with`]) or else in a notice, with the trust dialog opened when the bundle brought something new to answer. One import at a time: a second while one is reading is refused.
+/// Imports the bundle in `dir` into the running shell: read and checked against `catalog` and `config` on the import worker ([`load`]), then installed on the driver thread ([`install`]) and said to whoever waits for it ([`Reading::answer_with`]) or else in a notice, with the trust dialog opened when the bundle brought something new to answer. One import at a time: a second while one is reading is refused.
 pub fn import(
     dir: &Path,
-    catalogue: &Descriptors,
+    catalog: &Descriptors,
     config: &config::Config,
 ) -> Result<Importing, Message> {
     if IMPORTING.with(|importing| importing.borrow().is_some()) {
         return Err(util::message!("finding.bundle_importing"));
     }
-    let checking = Checking::new(catalogue, config);
+    let checking = Checking::new(catalog, config);
     IMPORTING.with(|importing| {
         *importing.borrow_mut() = Some(Installing {
             dir: dir.to_path_buf(),
@@ -972,12 +972,7 @@ fn clashes(
 }
 
 /// Everything wrong with what `bundle`'s files say, checked against the built-in layout and the bundle alone, each finding naming the file in `dir` it is about.
-fn checked(
-    bundle: &Bundle,
-    dir: &Path,
-    catalogue: &Descriptors,
-    config: &config::Config,
-) -> Report {
+fn checked(bundle: &Bundle, dir: &Path, catalog: &Descriptors, config: &config::Config) -> Report {
     let mut library = Library::of_layouts(
         std::iter::once(layout::built_in()).chain(bundle.layouts.values().cloned()),
     );
@@ -987,10 +982,9 @@ fn checked(
     let mut report = Report::default();
     let mut drawn = BTreeSet::new();
     for layout in bundle.layouts.values() {
-        let (found, resolved) =
-            catalogue
-                .clone()
-                .check(layout, &library, &text, &config.automation);
+        let (found, resolved) = catalog
+            .clone()
+            .check(layout, &library, &text, &config.automation);
         report.merge(found);
         report.merge(layout::validate_resolved(
             &resolved,
@@ -1004,7 +998,7 @@ fn checked(
         .iter()
         .filter(|(id, _)| !drawn.contains(*id))
     {
-        let mut found = layout::validate_komponent(id, komponent, catalogue);
+        let mut found = layout::validate_komponent(id, komponent, catalog);
         if let Some(written) = text(&layout::komponent_path(id)) {
             layout::locate_komponent_expressions(&written, &mut found);
         }

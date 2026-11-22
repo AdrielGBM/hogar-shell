@@ -290,7 +290,7 @@ fn grip(node: Node, vertical: bool, theme: NordTheme) -> Built {
     };
     Ok(Box::new(
         StyledContainer::new(
-            centred(LayoutStyle::new().width(width).height(height)),
+            centered(LayoutStyle::new().width(width).height(height)),
             |_| RectStyle::default(),
             vec![icon],
         )?
@@ -301,7 +301,7 @@ fn grip(node: Node, vertical: bool, theme: NordTheme) -> Built {
     ))
 }
 
-fn centred(style: LayoutStyle) -> LayoutStyle {
+fn centered(style: LayoutStyle) -> LayoutStyle {
     style
         .flex_row()
         .align_items(AlignItems::CENTER)
@@ -319,7 +319,7 @@ fn face(button: Button, at: usize, node: Node, theme: NordTheme) -> Built {
     let icon = ui::icon::icon_view(move || icon_of(button).to_string(), tint, ICON)?;
     let radius = ui::scale::corner::xs();
     let face = StyledContainer::new(
-        centred(LayoutStyle::new().width(BUTTON).height(BUTTON)),
+        centered(LayoutStyle::new().width(BUTTON).height(BUTTON)),
         move |_| {
             let fill = match lit(button, &lighting) {
                 true => theme.accent.with_alpha(0.2),
@@ -538,7 +538,7 @@ pub(crate) fn drawn_box() -> Option<Rect> {
 }
 
 #[cfg(test)]
-pub(crate) fn centre_of(button: Button) -> Option<(f32, f32)> {
+pub(crate) fn center_of(button: Button) -> Option<(f32, f32)> {
     let bar = shown_for(&session::selected())?;
     let at = bar.buttons.iter().position(|shown| *shown == button)?;
     let drawn = drawn_box()?;
@@ -550,7 +550,7 @@ pub(crate) fn centre_of(button: Button) -> Option<(f32, f32)> {
 }
 
 #[cfg(test)]
-pub(crate) fn grip_centre() -> Option<(f32, f32)> {
+pub(crate) fn grip_center() -> Option<(f32, f32)> {
     let drawn = drawn_box()?;
     let vertical = drawn.height > drawn.width;
     Some(match vertical {

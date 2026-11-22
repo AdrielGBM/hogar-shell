@@ -8,7 +8,7 @@ thread_local! {
     static TARGETS: RefCell<Targets<(SurfaceRef, ManagedToplevelId)>> = RefCell::new(Targets::new());
 }
 
-/// An entry's say over one window's minimise target on the surface it is drawn on, for as long as it is the latest entry speaking for that window there.
+/// An entry's say over one window's minimize target on the surface it is drawn on, for as long as it is the latest entry speaking for that window there.
 pub(crate) struct Holding {
     key: (SurfaceRef, ManagedToplevelId),
     holder: u64,
@@ -35,7 +35,7 @@ impl Holding {
     }
 }
 
-/// The minimise targets the strips have sent, each with the entry that speaks for it now.
+/// The minimize targets the strips have sent, each with the entry that speaks for it now.
 ///
 /// An entry is built again whenever its strip changes shape, and the list may build the new one before it lets the old one go. Both send from the same surface and the compositor keeps one target per window, so the old entry's withdrawal would take down the target the new one had just set. Only the latest entry for a window on a surface sets or withdraws its target.
 struct Targets<K> {
@@ -135,7 +135,7 @@ mod tests {
         assert!(targets.send(&7, new, Some(SLOT)));
     }
 
-    /// A new entry with nowhere to stand still withdraws the target its predecessor left up, rather than leaving the window minimising to a place nothing is drawn.
+    /// A new entry with nowhere to stand still withdraws the target its predecessor left up, rather than leaving the window minimizing to a place nothing is drawn.
     #[test]
     fn a_successor_with_no_target_withdraws_its_predecessors() {
         let mut targets = Targets::new();

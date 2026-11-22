@@ -85,7 +85,7 @@ fn widgets() -> Area {
     }
 }
 
-/// The clock face on the desktop, where the old `[widgets.clock]` put it by default: centred on the output at the medium size. A free area rather than a cell of the grid, because the middle of the output is not a cell on every monitor.
+/// The clock face on the desktop, where the old `[widgets.clock]` put it by default: centered on the output at the medium size. A free area rather than a cell of the grid, because the middle of the output is not a cell on every monitor.
 fn desktop_clock() -> Area {
     Area {
         id: AreaId::new("centre"),

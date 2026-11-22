@@ -2,7 +2,7 @@
 //!
 //! `hogar-shell config schema layout` prints a layout that parses back as one, with every key explained by the doc comment on the field that backs it — so the reference for the file everything the shell draws is written in is a view of [`crate::model`] rather than a second copy of it. Same pipeline the config's own schema goes through, and the same scanner behind it (`hogar-shell-doc-scanner`).
 //!
-//! **Its failure mode is silence.** A comment the scanner does not recognise is simply not printed, and nothing about a missing one looks wrong — which is how the whole of this crate's prose stayed invisible to the config's generator for a sprint (F-10.8). So two tests hold the pipeline down: one takes a comment from the table and looks for it in the printed file, and one asserts that every item with keys is named in [`vocabulary`], which is what the manual and `docs/reference/layout.md` walk.
+//! **Its failure mode is silence.** A comment the scanner does not recognize is simply not printed, and nothing about a missing one looks wrong — which is how the whole of this crate's prose stayed invisible to the config's generator for a sprint (F-10.8). So two tests hold the pipeline down: one takes a comment from the table and looks for it in the printed file, and one asserts that every item with keys is named in [`vocabulary`], which is what the manual and `docs/reference/layout.md` walk.
 
 use std::fmt::Write as _;
 

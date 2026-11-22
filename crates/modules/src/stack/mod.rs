@@ -896,7 +896,7 @@ mod tests {
         let room = |offset| lane_of(SCREEN, Anchor::Bottom, 380.0, StackFlow::Row, offset, 12.0).1;
         assert!(
             room(Offset { x: 600.0, y: 0.0 }) < room(Offset::ZERO),
-            "a centred row moved towards an edge has less room than one left in the middle"
+            "a centered row moved toward an edge has less room than one left in the middle"
         );
         assert_eq!(
             lane_of(

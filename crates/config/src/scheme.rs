@@ -1,12 +1,12 @@
-//! Colour schemes derived from the wallpaper.
+//! Color schemes derived from the wallpaper.
 //!
-//! `[theme] name = "dynamic"` resolves through here instead of through [`NordTheme::named`]: an image is reduced to one seed colour, and that seed is expanded into the same token set every built-in palette fills, so every surface picks a dynamic scheme up through the reload path it already has. Nothing downstream learns a new concept — a dynamic theme is a `NordTheme` like any other.
+//! `[theme] name = "dynamic"` resolves through here instead of through [`NordTheme::named`]: an image is reduced to one seed color, and that seed is expanded into the same token set every built-in palette fills, so every surface picks a dynamic scheme up through the reload path it already has. Nothing downstream learns a new concept — a dynamic theme is a `NordTheme` like any other.
 //!
 //! Two decisions are worth stating up front.
 //!
 //! **The ramp is built in OkLCH, not RGB.** A palette is a set of lightness steps at a shared hue, and only a perceptual space makes "one step lighter" mean the same thing at every hue; the same nudge in RGB moves a yellow far more than a blue.
 //!
-//! **Semantic colours keep their own hue.** An error that came out green because the wallpaper was a forest is not a theme, it is a bug. `red`/`green`/`yellow`/`blue` are pinned to fixed hues and only *harmonised* toward the seed — rotated by at most [`HARMONY`] degrees — which is enough to make them belong to the palette and not enough to make them lie.
+//! **Semantic colors keep their own hue.** An error that came out green because the wallpaper was a forest is not a theme, it is a bug. `red`/`green`/`yellow`/`blue` are pinned to fixed hues and only *harmonized* toward the seed — rotated by at most [`HARMONY`] degrees — which is enough to make them belong to the palette and not enough to make them lie.
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -79,7 +79,7 @@ impl Mode {
     }
 }
 
-/// How much colour the scheme carries. The names match what other Material-You-style generators call the same idea, so a user moving from one does not have to relearn them.
+/// How much color the scheme carries. The names match what other Material-You-style generators call the same idea, so a user moving from one does not have to relearn them.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Variant {
@@ -90,7 +90,7 @@ pub enum Variant {
     Content,
     /// Louder than the source, with the secondary hues pushed apart.
     Expressive,
-    /// The seed reproduced as closely as the ramp allows — the accent *is* the wallpaper's colour.
+    /// The seed reproduced as closely as the ramp allows — the accent *is* the wallpaper's color.
     Fidelity,
     /// Barely tinted, for a wallpaper that should stay in the background.
     Muted,
@@ -128,7 +128,7 @@ impl Variant {
 
     /// How much of the seed's chroma the neutral surfaces carry.
     ///
-    /// Calibrated against the built-in palettes rather than guessed: their bases and surfaces sit between C 0.015 (Everforest) and C 0.036 (Tokyo Night), and Nord, Catppuccin and Rosé Pine all land near 0.030. The first pass here used a tenth of that, which turned a blue-sky wallpaper into a grey shell with one blue accent — technically a tint, visibly a monochrome.
+    /// Calibrated against the built-in palettes rather than guessed: their bases and surfaces sit between C 0.015 (Everforest) and C 0.036 (Tokyo Night), and Nord, Catppuccin and Rosé Pine all land near 0.030. The first pass here used a tenth of that, which turned a blue-sky wallpaper into a gray shell with one blue accent — technically a tint, visibly a monochrome.
     fn neutral_chroma(self) -> f32 {
         match self {
             Variant::Muted => 0.010,
@@ -138,7 +138,7 @@ impl Variant {
         }
     }
 
-    /// The chroma the accent and the semantic colours are drawn at. `Fidelity` is the exception: it takes the source's own chroma instead of a fixed one, which is what makes it a reproduction rather than a style.
+    /// The chroma the accent and the semantic colors are drawn at. `Fidelity` is the exception: it takes the source's own chroma instead of a fixed one, which is what makes it a reproduction rather than a style.
     fn accent_chroma(self, seed: f32) -> f32 {
         match self {
             Variant::Muted => 0.055,
@@ -159,12 +159,12 @@ impl Variant {
     }
 }
 
-/// A resolved scheme: the seed it came from and the palette built out of it. Serialised to the cache so a restart repaints in the user's colours immediately instead of flashing the fallback palette while an image is quantised again.
+/// A resolved scheme: the seed it came from and the palette built out of it. Serialized to the cache so a restart repaints in the user's colors immediately instead of flashing the fallback palette while an image is quantized again.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scheme {
     /// The wallpaper the seed was taken from, for the cache key and for `hogar-shell scheme status`.
     pub source: PathBuf,
-    /// The seed colour, as hex.
+    /// The seed color, as hex.
     pub seed: String,
     pub mode: Mode,
     pub variant: Variant,
@@ -192,9 +192,9 @@ impl Scheme {
     }
 }
 
-/// The dominant colours of an RGBA buffer, most populous first.
+/// The dominant colors of an RGBA buffer, most populous first.
 ///
-/// A histogram rather than k-means: the buckets are fixed, so the answer does not depend on where the centroids happened to start, and a wallpaper reduces to the same palette every time it is opened. Four bits per channel is coarse enough that a photograph's gradient collapses into a handful of buckets and fine enough to keep two distinct colours apart.
+/// A histogram rather than k-means: the buckets are fixed, so the answer does not depend on where the centroids happened to start, and a wallpaper reduces to the same palette every time it is opened. Four bits per channel is coarse enough that a photograph's gradient collapses into a handful of buckets and fine enough to keep two distinct colors apart.
 fn histogram(rgba: &[u8], samples: usize) -> Vec<(Color, u32)> {
     const BUCKETS: usize = 16 * 16 * 16;
     let pixels = rgba.len() / 4;
@@ -235,9 +235,9 @@ fn histogram(rgba: &[u8], samples: usize) -> Vec<(Color, u32)> {
     found
 }
 
-/// The seed colour of an image: the bucket that best combines "there is a lot of it" with "it is actually a colour".
+/// The seed color of an image: the bucket that best combines "there is a lot of it" with "it is actually a color".
 ///
-/// Population alone picks the sky out of every landscape and the grey out of every screenshot, which is how a generated palette ends up with no colour in it. Chroma alone picks a single red pixel of a logo. The product of a damped population and a capped chroma is what lands on the colour a person would name if asked what the picture is.
+/// Population alone picks the sky out of every landscape and the gray out of every screenshot, which is how a generated palette ends up with no color in it. Chroma alone picks a single red pixel of a logo. The product of a damped population and a capped chroma is what lands on the color a person would name if asked what the picture is.
 pub fn seed_of(rgba: &[u8], samples: usize) -> Option<Color> {
     let buckets = histogram(rgba, samples);
     if buckets.is_empty() {
@@ -248,7 +248,7 @@ pub fn seed_of(rgba: &[u8], samples: usize) -> Option<Color> {
             .partial_cmp(&score(b.0, b.1))
             .unwrap_or(std::cmp::Ordering::Equal)
     });
-    // Every candidate scoring zero means a greyscale image, which is a legitimate wallpaper and not a failure: the most populous bucket then seeds a near-neutral scheme.
+    // Every candidate scoring zero means a grayscale image, which is a legitimate wallpaper and not a failure: the most populous bucket then seeds a near-neutral scheme.
     match scored {
         Some((color, count)) if score(*color, *count) > 0.0 => Some(*color),
         _ => buckets.first().map(|(color, _)| *color),
@@ -257,16 +257,16 @@ pub fn seed_of(rgba: &[u8], samples: usize) -> Option<Color> {
 
 fn score(color: Color, count: u32) -> f32 {
     let (lightness, chroma, _, _) = color.to_oklcha();
-    // The extremes carry no usable hue and are where compression artefacts pile up.
+    // The extremes carry no usable hue and are where compression artifacts pile up.
     if !(0.12..=0.92).contains(&lightness) || chroma < 0.02 {
         return 0.0;
     }
     (count as f32).sqrt() * (chroma / 0.16).min(1.0)
 }
 
-/// The closest sRGB colour to `(lightness, chroma, hue)` that survives the round trip.
+/// The closest sRGB color to `(lightness, chroma, hue)` that survives the round trip.
 ///
-/// OkLCH describes far more colours than a screen can show, and asking for one it cannot does not fail — it clips each channel on its own, which does not desaturate the colour, it *rotates* it. A red anchored at hue 27° at full chroma came back at 40°, which is an orange; the semantic-hue test is what caught it. Halving the chroma until the round trip agrees gives up only the saturation the screen was never going to show, and keeps the hue the token's name promises.
+/// OkLCH describes far more colors than a screen can show, and asking for one it cannot does not fail — it clips each channel on its own, which does not desaturate the color, it *rotates* it. A red anchored at hue 27° at full chroma came back at 40°, which is an orange; the semantic-hue test is what caught it. Halving the chroma until the round trip agrees gives up only the saturation the screen was never going to show, and keeps the hue the token's name promises.
 fn in_gamut(lightness: f32, chroma: f32, hue: f32) -> Color {
     let fits = |candidate: Color, wanted: f32| {
         let (l, c, h, _) = candidate.to_oklcha();
@@ -293,12 +293,12 @@ fn in_gamut(lightness: f32, chroma: f32, hue: f32) -> Color {
 }
 
 /// Rotates `hue` toward `toward` by at most [`HARMONY`] degrees, the short way round.
-fn harmonise(hue: f32, toward: f32) -> f32 {
+fn harmonize(hue: f32, toward: f32) -> f32 {
     let difference = (toward - hue + 540.0).rem_euclid(360.0) - 180.0;
     (hue + difference.clamp(-HARMONY, HARMONY)).rem_euclid(360.0)
 }
 
-/// The hue each semantic token is anchored at, before harmonisation. These are the hues the names mean; a palette that moved them would be renaming its own tokens.
+/// The hue each semantic token is anchored at, before harmonization. These are the hues the names mean; a palette that moved them would be renaming its own tokens.
 const HUES: &[(&str, f32)] = &[
     ("red", 27.0),
     ("orange", 55.0),
@@ -312,7 +312,7 @@ const HUES: &[(&str, f32)] = &[
 
 /// The lightness ramp for a mode, as the tokens that step through it.
 ///
-/// The steps are taken from where the built-in palettes actually sit, so a dynamic theme is recognisably a member of the same family rather than a much darker stranger: their bases run L 0.21–0.32 and their surfaces 0.24–0.38. An earlier ramp starting at 0.17 produced a near-black shell that no shipped palette resembles.
+/// The steps are taken from where the built-in palettes actually sit, so a dynamic theme is recognizably a member of the same family rather than a much darker stranger: their bases run L 0.21–0.32 and their surfaces 0.24–0.38. An earlier ramp starting at 0.17 produced a near-black shell that no shipped palette resembles.
 fn neutrals(mode: Mode) -> [(&'static str, f32); 9] {
     match mode {
         Mode::Dark => [
@@ -344,7 +344,7 @@ fn neutrals(mode: Mode) -> [(&'static str, f32); 9] {
 /// Builds the full token set from one seed.
 pub fn palette(seed: Color, mode: Mode, variant: Variant) -> Vec<(String, String)> {
     let (_, seed_chroma, seed_hue, _) = seed.to_oklcha();
-    // Scaled by how colourful the wallpaper actually is, with no floor: a photograph of a grey city should keep a grey shell, and a floor here is exactly what would tint it by the faint cast its sky happened to have.
+    // Scaled by how colorful the wallpaper actually is, with no floor: a photograph of a gray city should keep a gray shell, and a floor here is exactly what would tint it by the faint cast its sky happened to have.
     let neutral_chroma = variant.neutral_chroma() * (seed_chroma / 0.10).min(1.2);
     let chroma = variant.accent_chroma(seed_chroma);
     let accent_lightness = match mode {
@@ -368,10 +368,10 @@ pub fn palette(seed: Color, mode: Mode, variant: Variant) -> Vec<(String, String
     ));
 
     for (name, base_hue) in HUES {
-        // Spread pushes each anchor away from the seed before harmonisation pulls it back, which is what makes `expressive` read as more colours rather than as one louder one.
+        // Spread pushes each anchor away from the seed before harmonization pulls it back, which is what makes `expressive` read as more colors rather than as one louder one.
         let offset = (base_hue - seed_hue + 540.0).rem_euclid(360.0) - 180.0;
         let spread = (seed_hue + offset * variant.spread()).rem_euclid(360.0);
-        let hue = harmonise(spread, seed_hue);
+        let hue = harmonize(spread, seed_hue);
         colors.push((
             name.to_string(),
             hex(in_gamut(accent_lightness, chroma, hue)),
@@ -429,7 +429,7 @@ fn readable(colors: &mut [(String, String)], mode: Mode) {
     }
 }
 
-/// Derives a scheme from an image file. Decoding and quantising is tens of milliseconds on a large wallpaper, so every caller runs it off the UI thread.
+/// Derives a scheme from an image file. Decoding and quantizing is tens of milliseconds on a large wallpaper, so every caller runs it off the UI thread.
 pub fn from_image(path: &Path, mode: Mode, variant: Variant) -> Option<Scheme> {
     let image = ::image::open(path).ok()?.to_rgba8();
     let seed = seed_of(image.as_raw(), 40_000)?;
@@ -461,7 +461,7 @@ thread_local! {
     static PAINTED: RefCell<Option<Option<Scheme>>> = const { RefCell::new(None) };
 }
 
-/// Records the palette the surfaces about to be built will carry, so the delivery that follows is recognised as old news.
+/// Records the palette the surfaces about to be built will carry, so the delivery that follows is recognized as old news.
 ///
 /// Called from the reload path, which resolves the scheme *before* it rebuilds the surfaces: without this, the rebuild would be followed by a delivery that looked like a change and asked for a second, identical reload.
 pub fn mark_painted() {
@@ -483,7 +483,7 @@ pub fn on_change(scheme: Option<Scheme>) {
     }
 }
 
-/// The dynamic theme, or `None` when no wallpaper has been quantised yet — which is what makes `[theme] fallback` a real setting rather than a formality.
+/// The dynamic theme, or `None` when no wallpaper has been quantized yet — which is what makes `[theme] fallback` a real setting rather than a formality.
 pub fn theme() -> Option<NordTheme> {
     current().map(|scheme| scheme.theme())
 }
@@ -563,16 +563,16 @@ pub fn is_cached(source: &Path, mode: Mode, variant: Variant) -> bool {
 
 /// The image a dynamic palette is derived from: whatever the focused screen is showing, falling back through the service's own resolution order to the global choice.
 ///
-/// The focused screen rather than the global image, because there is only ever one palette and a multi-monitor desktop has to take it from somewhere. Reading the global one meant a per-monitor wallpaper change re-derived nothing at all — the command answered `ok` and the colours stayed where they were.
+/// The focused screen rather than the global image, because there is only ever one palette and a multi-monitor desktop has to take it from somewhere. Reading the global one meant a per-monitor wallpaper change re-derived nothing at all — the command answered `ok` and the colors stayed where they were.
 fn source_image(config: &Config) -> Option<PathBuf> {
     crate::live::wallpaper_source(config)
 }
 
-/// Re-derives the scheme for `config`'s current wallpaper off the UI thread. The one entry point for "the wallpaper changed" and "the mode changed" alike, so the two cannot drift into different behaviours.
+/// Re-derives the scheme for `config`'s current wallpaper off the UI thread. The one entry point for "the wallpaper changed" and "the mode changed" alike, so the two cannot drift into different behaviors.
 ///
-/// `settle` is how long to wait before publishing. Landing a palette draws every surface again — including the wallpaper surface that is halfway through cross-fading to the very image the palette came from, whose fade lives in the tree being replaced. Waiting out the transition means the colours arrive once the picture has, which is both what the eye expects and the only way the fade survives. Zero everywhere a transition is not running. Re-derives the palette after *the shell itself* changed the wallpaper, reading the running config for both the dynamic check and the transition to wait out.
+/// `settle` is how long to wait before publishing. Landing a palette draws every surface again — including the wallpaper surface that is halfway through cross-fading to the very image the palette came from, whose fade lives in the tree being replaced. Waiting out the transition means the colors arrive once the picture has, which is both what the eye expects and the only way the fade survives. Zero everywhere a transition is not running. Re-derives the palette after *the shell itself* changed the wallpaper, reading the running config for both the dynamic check and the transition to wait out.
 ///
-/// Every path that sets a wallpaper has to call this, and there is more than one: the IPC commands, and the launcher's `@` grid — which shipped without it, so a dynamic theme kept the old picture's colours until the next reload. One helper rather than the two lines at each call site is what stops the third one forgetting too.
+/// Every path that sets a wallpaper has to call this, and there is more than one: the IPC commands, and the launcher's `@` grid — which shipped without it, so a dynamic theme kept the old picture's colors until the next reload. One helper rather than the two lines at each call site is what stops the third one forgetting too.
 pub fn refresh_current() {
     if let Some(config) = crate::live::config() {
         let settle = config.wallpaper_transition();
@@ -618,7 +618,7 @@ pub fn derives_palette(config: &Config) -> bool {
     config.theme.is_dynamic() && source_image(config).is_some()
 }
 
-/// Loads the scheme for `config` synchronously when it is already cached, so a restart paints in the user's colours on its first frame; otherwise hands the work to [`refresh`].
+/// Loads the scheme for `config` synchronously when it is already cached, so a restart paints in the user's colors on its first frame; otherwise hands the work to [`refresh`].
 pub fn init(config: &Config) {
     if !config.theme.is_dynamic() {
         return;
@@ -814,7 +814,7 @@ fn as_shell(scheme: &Scheme) -> String {
     out
 }
 
-/// The sixteen ANSI colours as OSC escapes, which is how a running terminal is recoloured without restarting it (`cat sequences > /dev/pts/N`). The bright half is the same hue one lightness step up, so the pairs stay recognisably the same colour.
+/// The sixteen ANSI colors as OSC escapes, which is how a running terminal is recolored without restarting it (`cat sequences > /dev/pts/N`). The bright half is the same hue one lightness step up, so the pairs stay recognizably the same color.
 fn as_sequences(scheme: &Scheme) -> String {
     let get = |name: &str| scheme.color(name).unwrap_or(Color::BLACK);
     let brighter = |color: Color| {
@@ -852,7 +852,7 @@ fn as_sequences(scheme: &Scheme) -> String {
 mod tests {
     use super::*;
 
-    /// A buffer of one repeated colour, plus `noise` pixels of a second one.
+    /// A buffer of one repeated color, plus `noise` pixels of a second one.
     fn image(main: [u8; 3], count: usize, other: [u8; 3], noise: usize) -> Vec<u8> {
         let mut pixels = Vec::new();
         for _ in 0..count {
@@ -865,12 +865,12 @@ mod tests {
     }
 
     #[test]
-    fn the_seed_is_the_colour_a_person_would_name() {
-        // Mostly sky, with a small area of vivid orange. Population alone answers "grey-blue"; the score is what keeps the picture's actual colour.
+    fn the_seed_is_the_color_a_person_would_name() {
+        // Mostly sky, with a small area of vivid orange. Population alone answers "gray-blue"; the score is what keeps the picture's actual color.
         let pixels = image([120, 140, 160], 900, [230, 120, 20], 100);
         let seed = seed_of(&pixels, 4000).expect("a seed comes out");
         let (_, chroma, hue, _) = seed.to_oklcha();
-        assert!(chroma > 0.05, "the seed carries colour, not grey: {chroma}");
+        assert!(chroma > 0.05, "the seed carries color, not gray: {chroma}");
         assert!(
             (20.0..100.0).contains(&hue),
             "it is the orange, not the sky: {hue}"
@@ -878,10 +878,10 @@ mod tests {
     }
 
     #[test]
-    fn a_greyscale_wallpaper_still_yields_a_scheme() {
+    fn a_grayscale_wallpaper_still_yields_a_scheme() {
         // Every candidate scores zero here. Refusing would leave the shell with no palette at all, which is worse than a near-neutral one.
         let pixels = image([90, 90, 90], 500, [200, 200, 200], 100);
-        let seed = seed_of(&pixels, 4000).expect("grey is a wallpaper too");
+        let seed = seed_of(&pixels, 4000).expect("gray is a wallpaper too");
         assert!(seed.to_oklcha().1 < 0.02);
         let colors = palette(seed, Mode::Dark, Variant::Vibrant);
         assert_eq!(colors.len(), TOKENS.len(), "a full token set either way");
@@ -917,7 +917,7 @@ mod tests {
     }
 
     #[test]
-    fn a_ratio_and_a_pair_of_colours_are_judged_by_one_line() {
+    fn a_ratio_and_a_pair_of_colors_are_judged_by_one_line() {
         assert!(readable_ratio(MIN_TEXT_CONTRAST));
         assert!(!readable_ratio(MIN_TEXT_CONTRAST - 0.01));
         let (white, black) = (Color::rgb(1.0, 1.0, 1.0), Color::rgb(0.0, 0.0, 0.0));
@@ -966,8 +966,8 @@ mod tests {
     }
 
     #[test]
-    fn a_colourful_wallpaper_tints_the_surfaces_not_only_the_accent() {
-        // The failure this guards is not a crash and not an unreadable pairing, so nothing else catches it: a sky-blue wallpaper produced surfaces at C 0.010, which reads as a grey shell with one blue accent. The floor is where the built-in palettes sit — Everforest, the flattest of them, is C 0.015.
+    fn a_colorful_wallpaper_tints_the_surfaces_not_only_the_accent() {
+        // The failure this guards is not a crash and not an unreadable pairing, so nothing else catches it: a sky-blue wallpaper produced surfaces at C 0.010, which reads as a gray shell with one blue accent. The floor is where the built-in palettes sit — Everforest, the flattest of them, is C 0.015.
         let sky = Color::from_rgb_u8(109, 134, 236);
         let (_, seed_chroma, seed_hue, _) = sky.to_oklcha();
         for mode in Mode::ALL {
@@ -1000,14 +1000,14 @@ mod tests {
             base.to_oklcha().0
         );
 
-        let grey = Color::from_rgb_u8(128, 128, 128);
+        let gray = Color::from_rgb_u8(128, 128, 128);
         assert!(
-            colors_of(grey, Mode::Dark, "base").to_oklcha().1 < 0.005,
-            "a greyscale wallpaper stays grey"
+            colors_of(gray, Mode::Dark, "base").to_oklcha().1 < 0.005,
+            "a grayscale wallpaper stays gray"
         );
         assert!(
             seed_chroma > 0.05,
-            "the fixture is a colourful seed, or this test proves nothing"
+            "the fixture is a colorful seed, or this test proves nothing"
         );
     }
 
@@ -1020,8 +1020,8 @@ mod tests {
     }
 
     #[test]
-    fn semantic_colours_keep_their_own_hue() {
-        // A blue-green wallpaper must not produce a green error. Harmonisation may rotate the anchors, never rename them.
+    fn semantic_colors_keep_their_own_hue() {
+        // A blue-green wallpaper must not produce a green error. Harmonization may rotate the anchors, never rename them.
         let seed = Color::from_rgb_u8(30, 140, 120);
         let colors = palette(seed, Mode::Dark, Variant::Vibrant);
         let hue_of = |name: &str| {
@@ -1035,15 +1035,15 @@ mod tests {
         let red = hue_of("red");
         assert!(
             !(60.0..300.0).contains(&red),
-            "the error colour is still a red: {red}"
+            "the error color is still a red: {red}"
         );
         let distance = |a: f32, b: f32| ((a - b + 540.0).rem_euclid(360.0) - 180.0).abs();
-        // The tolerance is the harmony budget plus what a hex round trip costs: the palette is stored as 8-bit `#rrggbb`, and quantising a colour moves its hue by a degree or so.
-        const QUANTISATION: f32 = 2.0;
+        // The tolerance is the harmony budget plus what a hex round trip costs: the palette is stored as 8-bit `#rrggbb`, and quantizing a color moves its hue by a degree or so.
+        const QUANTIZATION: f32 = 2.0;
         for (name, anchor) in HUES {
             let drift = distance(hue_of(name), *anchor);
             assert!(
-                drift <= HARMONY + QUANTISATION,
+                drift <= HARMONY + QUANTIZATION,
                 "'{name}' drifted {drift:.1}° off its anchor"
             );
         }
@@ -1159,7 +1159,7 @@ mod tests {
         ANNOUNCED.lock().unwrap().push(on_disk);
     }
 
-    /// **The hook `colors_changed` hangs off reads the files it announces.** Whatever it sets off — a rule reloading a terminal's colours — asks the files on disk, so announcing while they are still queued would hand it the old palette.
+    /// **The hook `colors_changed` hangs off reads the files it announces.** Whatever it sets off — a rule reloading a terminal's colors — asks the files on disk, so announcing while they are still queued would hand it the old palette.
     #[test]
     fn a_palette_is_announced_once_its_files_are_on_disk() {
         let path = std::env::temp_dir().join(format!(
@@ -1212,7 +1212,7 @@ mod tests {
         assert!(landing.is_latest(latest));
     }
 
-    /// **The race the per-call export thread had.** Two scheme changes a moment apart made two threads, and whichever renamed last decided what every other program on the desktop was coloured — as often as not the older palette. Queued in call order, the newer one is what stays, in every file.
+    /// **The race the per-call export thread had.** Two scheme changes a moment apart made two threads, and whichever renamed last decided what every other program on the desktop was colored — as often as not the older palette. Queued in call order, the newer one is what stays, in every file.
     #[test]
     fn two_exports_a_moment_apart_leave_the_later_palette_behind() {
         let dir =

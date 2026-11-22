@@ -22,7 +22,7 @@ enum Dimension {
 
 /// One unit, and how to get from it to its dimension's base: `base = value * scale + offset`.
 struct Unit {
-    /// What an answer in this unit is labelled with.
+    /// What an answer in this unit is labeled with.
     symbol: &'static str,
     /// Every spelling that resolves here, lowercase. The first is not special; the symbol is.
     names: &'static [&'static str],
@@ -46,7 +46,7 @@ const fn unit(
     }
 }
 
-/// The table. Bases: metre, gram, second, byte, kelvin, metre per second, radian, square metre, litre.
+/// The table. Bases: meter, gram, second, byte, kelvin, meter per second, radian, square meter, liter.
 static UNITS: &[Unit] = &[
     unit(
         "m",

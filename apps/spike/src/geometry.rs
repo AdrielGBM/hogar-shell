@@ -159,7 +159,7 @@ impl PxRegion {
         self.area_within(rect) > 0
     }
 
-    /// Sums the cells of the grid every rect edge cuts the plane into, keeping those `keep` accepts given whether the cell is in this region and whether it is in `other`. Each cell is wholly in or out of every rect, so testing its centre is exact.
+    /// Sums the cells of the grid every rect edge cuts the plane into, keeping those `keep` accepts given whether the cell is in this region and whether it is in `other`. Each cell is wholly in or out of every rect, so testing its center is exact.
     fn measure(
         &self,
         clip: Option<PxRect>,

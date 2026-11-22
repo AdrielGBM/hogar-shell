@@ -1,8 +1,8 @@
 //! The sound coming out of the speakers, as a row of bars.
 //!
-//! One PipeWire stream on the default sink's *monitor* — what is being played, not what a microphone hears — feeds a windowed FFT, and each transform is folded into the handful of log-spaced bands a visualiser draws. The shell's usual rule applies: one capture for the whole process, however many surfaces subscribe.
+//! One PipeWire stream on the default sink's *monitor* — what is being played, not what a microphone hears — feeds a windowed FFT, and each transform is folded into the handful of log-spaced bands a visualizer draws. The shell's usual rule applies: one capture for the whole process, however many surfaces subscribe.
 //!
-//! **A visualiser is the one service that can undo the idle budget**, because its data source never stops: a monitor stream delivers silence at exactly the same rate it delivers music, so a naive producer would wake every surface sixty times a second in front of a paused player. Two things prevent that. Nothing starts until something subscribes — `Service` is lazy — and a frame identical to the one before it is not published, so silence costs one final all-zero frame and then nothing at all until sound returns. That is also what gives every consumer its auto-hide for free: [`Spectrum::silent`] is a reading, not a timer.
+//! **A visualizer is the one service that can undo the idle budget**, because its data source never stops: a monitor stream delivers silence at exactly the same rate it delivers music, so a naive producer would wake every surface sixty times a second in front of a paused player. Two things prevent that. Nothing starts until something subscribes — `Service` is lazy — and a frame identical to the one before it is not published, so silence costs one final all-zero frame and then nothing at all until sound returns. That is also what gives every consumer its auto-hide for free: [`Spectrum::silent`] is a reading, not a timer.
 
 use std::collections::VecDeque;
 use std::ops::ControlFlow;
@@ -13,7 +13,7 @@ use platform_wayland::EventSender;
 use rustfft::num_complex::Complex32;
 
 use crate::pwstream;
-use config::VisualiserConfig;
+use config::VisualizerConfig;
 use util::broadcast::{Broadcast, Service};
 
 /// Samples per second asked of the capture. Chosen over 48 kHz so the top band sits near the limit of what a person hears rather than a couple of empty bins above it; PipeWire resamples either way.
@@ -44,7 +44,7 @@ const REATTACH: Duration = Duration::from_secs(3);
 /// One transform's worth of sound.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Spectrum {
-    /// One normalised 0–1 magnitude per band, low frequencies first. As many entries as `[visualiser] bars`.
+    /// One normalized 0–1 magnitude per band, low frequencies first. As many entries as `[visualiser] bars`.
     pub bars: Arc<[f32]>,
     /// Overall loudness, 0–1, on the same curve the bars use. What a single meter draws.
     pub level: f32,
@@ -66,7 +66,7 @@ impl Spectrum {
     }
 }
 
-static SPECTRUM: Service<Spectrum> = Service::new("hogar-shell-visualiser", run);
+static SPECTRUM: Service<Spectrum> = Service::new("hogar-shell-visualizer", run);
 
 pub fn subscribe(tx: EventSender<Spectrum>) {
     SPECTRUM.subscribe(tx);
@@ -77,7 +77,7 @@ pub fn current() -> Option<Spectrum> {
     SPECTRUM.current()
 }
 
-fn settings() -> VisualiserConfig {
+fn settings() -> VisualizerConfig {
     config::shared_config()
         .map(|config| config.visualiser)
         .unwrap_or_default()
@@ -97,7 +97,7 @@ fn run(out: &Arc<Broadcast<Spectrum>>) {
             }
             // The same retirement `pipewire` makes: a machine with no PipeWire does not grow one while the shell runs, so retrying forever would fork a doomed process all day.
             Err(e) if !attached => {
-                tracing::info!("no audio capture ({e}); the visualiser will stay silent");
+                tracing::info!("no audio capture ({e}); the visualizer will stay silent");
                 return;
             }
             Err(e) => tracing::warn!("cannot re-attach the audio capture ({e}); retrying"),
@@ -119,14 +119,14 @@ enum Wanted {
 /// Runs one capture to completion, publishing a spectrum per hop that differs from the one before it.
 ///
 /// This is the one service that publishes at a frame rate, so it is also the one that must notice soonest that nobody is watching: the check runs per hop and breaks the stream itself rather than waiting for a reattach, which is what stops an idle machine paying for an FFT nothing draws.
-fn capture(out: &Arc<Broadcast<Spectrum>>, config: &VisualiserConfig) -> std::io::Result<Wanted> {
+fn capture(out: &Arc<Broadcast<Spectrum>>, config: &VisualizerConfig) -> std::io::Result<Wanted> {
     let hop = (RATE as f32 / config.rate() as f32).round().max(64.0) as usize;
-    let mut analyser = Analyser::new(config, hop);
+    let mut analyzer = Analyzer::new(config, hop);
     let mut last = Spectrum::quiet(config.band_count());
     let mut wanted = Wanted::Yes;
 
     let captured = pwstream::monitor(RATE, hop, &mut |samples| {
-        let next = analyser.push(samples);
+        let next = analyzer.push(samples);
         // Silence is a state, not a stream of frames: publishing the same all-zero spectrum sixty times a second is exactly the idle cost this service exists to avoid.
         if next != last {
             last = next.clone();
@@ -143,7 +143,7 @@ fn capture(out: &Arc<Broadcast<Spectrum>>, config: &VisualiserConfig) -> std::io
 }
 
 /// The sliding window, the transform, and the state that smooths one frame into the next.
-struct Analyser {
+struct Analyzer {
     plan: Arc<dyn rustfft::Fft<f32>>,
     /// Hann coefficients, precomputed — the same multiply runs on every hop for the life of the process.
     window: Vec<f32>,
@@ -153,7 +153,7 @@ struct Analyser {
     scratch: Vec<Complex32>,
     /// Working space the transform needs beside its buffer, held rather than asked for each hop.
     ///
-    /// `Fft::process` allocates this itself on every call — `vec![Complex::zero(); get_inplace_scratch_len()]`, straight from its source — and the visualiser runs one per audio hop for as long as anything is listening. It was the single largest source of transient allocation in the shell: 66,571 of the 66,839 allocations at that call site were freed almost immediately, 99.6%, and that churn is what keeps glibc's arenas fragmented and RSS above the heap that is actually live.
+    /// `Fft::process` allocates this itself on every call — `vec![Complex::zero(); get_inplace_scratch_len()]`, straight from its source — and the visualizer runs one per audio hop for as long as anything is listening. It was the single largest source of transient allocation in the shell: 66,571 of the 66,839 allocations at that call site were freed almost immediately, 99.6%, and that churn is what keeps glibc's arenas fragmented and RSS above the heap that is actually live.
     fft_scratch: Vec<Complex32>,
     /// The first and last FFT bin of each band, inclusive.
     bands: Vec<(usize, usize)>,
@@ -174,8 +174,8 @@ struct Analyser {
     sensitivity: f32,
 }
 
-impl Analyser {
-    fn new(config: &VisualiserConfig, hop: usize) -> Self {
+impl Analyzer {
+    fn new(config: &VisualizerConfig, hop: usize) -> Self {
         let bars = config.band_count();
         let bands = band_bins(bars);
         let bin_hz = RATE as f32 / WINDOW as f32;
@@ -230,7 +230,7 @@ impl Analyser {
             .process_with_scratch(&mut self.scratch, &mut self.fft_scratch);
 
         // A full-scale sine puts half its energy in each of two mirrored bins and the Hann window halves the amplitude again, so this is the factor that makes such a tone read as exactly 1.0.
-        let normalise = 4.0 / WINDOW as f32;
+        let normalize = 4.0 / WINDOW as f32;
         let bars: Vec<f32> = (0..self.bands.len())
             .map(|band| {
                 let (start, end) = self.bands[band];
@@ -239,7 +239,7 @@ impl Analyser {
                     .iter()
                     .map(|bin| bin.norm())
                     .fold(0.0f32, f32::max);
-                self.normalise(peak * normalise)
+                self.normalize(peak * normalize)
             })
             .collect();
 
@@ -256,7 +256,7 @@ impl Analyser {
         }
 
         let rms = (samples.iter().map(|s| s * s).sum::<f32>() / samples.len() as f32).sqrt();
-        let level = self.normalise(rms * std::f32::consts::SQRT_2);
+        let level = self.normalize(rms * std::f32::consts::SQRT_2);
         let bass = &self.smoothed[..self.beat_bands];
         let energy = bass.iter().sum::<f32>() / bass.len() as f32;
         let beat = self.beat(energy);
@@ -272,8 +272,8 @@ impl Analyser {
 
     /// An amplitude on the 0–1 curve the bars are drawn against: decibels, floored, then rescaled.
     ///
-    /// Linear amplitude is the wrong axis for a visualiser for the same reason it is the wrong axis for a volume slider — a bar drawn from it spends its life within a few pixels of the bottom.
-    fn normalise(&self, amplitude: f32) -> f32 {
+    /// Linear amplitude is the wrong axis for a visualizer for the same reason it is the wrong axis for a volume slider — a bar drawn from it spends its life within a few pixels of the bottom.
+    fn normalize(&self, amplitude: f32) -> f32 {
         let amplitude = amplitude * self.gain;
         if amplitude <= 0.0 {
             return 0.0;
@@ -332,11 +332,11 @@ fn band_bins(bars: usize) -> Vec<(usize, usize)> {
 mod tests {
     use super::*;
 
-    fn analyser(bars: usize) -> Analyser {
-        Analyser::new(
-            &VisualiserConfig {
+    fn analyzer(bars: usize) -> Analyzer {
+        Analyzer::new(
+            &VisualizerConfig {
                 bars: bars as u32,
-                ..VisualiserConfig::default()
+                ..VisualizerConfig::default()
             },
             735,
         )
@@ -377,16 +377,16 @@ mod tests {
     fn a_band_count_of_one_still_produces_one_band() {
         // The config clamps, but the geometry has to survive the edge on its own — `bars.windows(2)` above never runs for a single band, so nothing else would catch a panic here.
         assert_eq!(band_bins(1).len(), 1);
-        let _ = analyser(1).push(&tone(440.0, 735));
+        let _ = analyzer(1).push(&tone(440.0, 735));
     }
 
     #[test]
     fn silence_reads_as_silent_rather_than_as_a_frame_of_zeroes() {
         // The distinction the whole idle budget rests on: a consumer hides on `silent`, and the producer publishes nothing more once it is true.
-        let mut analyser = analyser(24);
-        let mut spectrum = analyser.push(&vec![0.0; 735]);
+        let mut analyzer = analyzer(24);
+        let mut spectrum = analyzer.push(&vec![0.0; 735]);
         for _ in 0..64 {
-            spectrum = analyser.push(&vec![0.0; 735]);
+            spectrum = analyzer.push(&vec![0.0; 735]);
         }
         assert!(spectrum.silent);
         assert_eq!(spectrum.level, 0.0);
@@ -396,23 +396,23 @@ mod tests {
     #[test]
     fn a_silent_frame_equals_the_one_before_it() {
         // `capture` publishes on inequality, so this equality *is* the mechanism — a spectrum carrying a decaying tail of 1e-9s would compare unequal for ever and wake every surface sixty times a second.
-        let mut analyser = analyser(24);
+        let mut analyzer = analyzer(24);
         for _ in 0..64 {
-            analyser.push(&vec![0.0; 735]);
+            analyzer.push(&vec![0.0; 735]);
         }
         assert_eq!(
-            analyser.push(&vec![0.0; 735]),
-            analyser.push(&vec![0.0; 735])
+            analyzer.push(&vec![0.0; 735]),
+            analyzer.push(&vec![0.0; 735])
         );
     }
 
     #[test]
     fn a_tone_lands_in_the_band_that_covers_it() {
-        let mut analyser = analyser(24);
+        let mut analyzer = analyzer(24);
         // Several hops, because one fills only a third of the window — the rest is still the zeroed history.
         let mut spectrum = Spectrum::default();
         for _ in 0..6 {
-            spectrum = analyser.push(&tone(1000.0, 735));
+            spectrum = analyzer.push(&tone(1000.0, 735));
         }
 
         let bin_hz = RATE as f32 / WINDOW as f32;
@@ -435,11 +435,11 @@ mod tests {
 
     #[test]
     fn a_full_scale_tone_reaches_the_top_of_the_scale() {
-        // The normalisation is the one number in here with an absolute right answer, and getting it wrong is invisible — every bar simply sits low, which reads as "quiet music" rather than as a bug.
-        let mut analyser = analyser(24);
+        // The normalization is the one number in here with an absolute right answer, and getting it wrong is invisible — every bar simply sits low, which reads as "quiet music" rather than as a bug.
+        let mut analyzer = analyzer(24);
         let mut spectrum = Spectrum::default();
         for _ in 0..40 {
-            spectrum = analyser.push(&tone(1000.0, 735));
+            spectrum = analyzer.push(&tone(1000.0, 735));
         }
         let peak = spectrum.bars.iter().fold(0.0f32, |a, b| a.max(*b));
         assert!(
@@ -451,12 +451,12 @@ mod tests {
     #[test]
     fn a_beat_is_reported_once_rather_than_for_its_whole_length() {
         // A kick held for a tenth of a second is one beat. Without the refractory it is six, and anything pulsing on `beat` flickers instead of pulsing.
-        let mut analyser = analyser(24);
+        let mut analyzer = analyzer(24);
         for _ in 0..40 {
-            analyser.push(&vec![0.0; 735]);
+            analyzer.push(&vec![0.0; 735]);
         }
         let kick = tone(60.0, 735);
-        let beats = (0..8).filter(|_| analyser.push(&kick).beat).count();
+        let beats = (0..8).filter(|_| analyzer.push(&kick).beat).count();
         assert_eq!(
             beats, 1,
             "the transient is one beat, however long it is held"
@@ -482,13 +482,13 @@ mod live {
             eprintln!("set TELAR_LIVE_VISUALISER to capture real audio; skipping");
             return;
         }
-        let config = VisualiserConfig::default();
+        let config = VisualizerConfig::default();
         let hop = (RATE as f32 / config.rate() as f32).round() as usize;
-        let mut analyser = Analyser::new(&config, hop);
+        let mut analyzer = Analyzer::new(&config, hop);
         let mut frame = 0;
         pwstream::monitor(RATE, hop, &mut |samples| {
             assert_eq!(samples.len(), hop, "a hop is what the consumer asked for");
-            let spectrum = analyser.push(samples);
+            let spectrum = analyzer.push(samples);
             if frame % 10 == 0 {
                 let art: String = spectrum
                     .bars

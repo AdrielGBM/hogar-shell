@@ -48,7 +48,7 @@ status mirrors that — see [Scripting](../guides/scripting.md).
 | `toggle` | `<module\|instance>` | open a module's panel, or close it if it is up; an instance opens the panel the layout gives it, else its module's panel beside it |
 | `open` | `<module\|instance>` | open a module's panel, or what `panel toggle` opens for an instance (idempotent) |
 | `close` | `<module\|instance>` | close a module's panel, what `panel toggle` opens for an instance, or anything `panel list` names |
-| `list` |  | which transients are open right now — a panel, but also the drawer, popout, tray menu, float, launcher, notification centre or region picker |
+| `list` |  | which transients are open right now — a panel, but also the drawer, popout, tray menu, float, launcher, notification center or region picker |
 
 ## `launcher`
 
@@ -93,7 +93,7 @@ status mirrors that — see [Scripting](../guides/scripting.md).
 | `mute` | `<app> [on\|off\|toggle]` | read or set whether an application's notifications may pop |
 | `muted` |  | the applications whose notifications are muted |
 | `dnd` | `<on\|off\|toggle>` | read or set do-not-disturb |
-| `center` | `[open\|close\|toggle]` | the notification centre: history and quick toggles on a full-height surface |
+| `center` | `[open\|close\|toggle]` | the notification center: history and quick toggles on a full-height surface |
 
 ## `screenshot`
 
@@ -237,7 +237,7 @@ status mirrors that — see [Scripting](../guides/scripting.md).
 | Command | Arguments | What it does |
 | --- | --- | --- |
 | `on` | `[kelvin]` | warm every screen, 4000K by default |
-| `off` |  | restore every screen's own colour |
+| `off` |  | restore every screen's own color |
 | `toggle` | `[kelvin]` | turn the night light off if it is on, and on if it is not |
 | `status` |  | the temperature currently held, or `off` |
 
@@ -261,7 +261,7 @@ status mirrors that — see [Scripting](../guides/scripting.md).
 | `list` |  | the palettes `scheme set` accepts |
 | `set` | `<name>` | switch palette, `dynamic` for one built from the wallpaper |
 | `mode` | `[dark\|light\|auto\|toggle]` | read or set the light/dark mode |
-| `variant` | `[name]` | read or set how much colour a dynamic scheme carries |
+| `variant` | `[name]` | read or set how much color a dynamic scheme carries |
 | `refresh` |  | re-derive a dynamic palette from the current wallpaper |
 | `export` |  | write the palette out for the rest of the desktop, ignoring [theme.export] enabled |
 

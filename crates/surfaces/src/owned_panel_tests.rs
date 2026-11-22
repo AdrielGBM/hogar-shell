@@ -207,7 +207,7 @@ mod tests {
     #[test]
     fn a_chip_pulled_off_its_bar_opens_the_panel_its_instance_owns() {
         let mut shown = show(LayerKind::Top, vec![bar(Edge::Top), panel(false)]);
-        let (x, y) = centre(shown.owner_rect());
+        let (x, y) = center(shown.owner_rect());
         assert!(!crate::panel::is_owned_open(&owner()));
         shown.drag((x, y), (x, y + 120.0));
         assert!(
@@ -217,7 +217,7 @@ mod tests {
         transient::close_all();
     }
 
-    fn centre(rect: Rect) -> (f32, f32) {
+    fn center(rect: Rect) -> (f32, f32) {
         (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
     }
 
@@ -425,8 +425,8 @@ mod tests {
                                 "{what}: {rect:?} covers its owner at {chip:?}"
                             );
                             let (owner_at, from, to) = match edge.is_vertical() {
-                                true => (centre(chip).1, rect.y, rect.y + rect.height),
-                                false => (centre(chip).0, rect.x, rect.x + rect.width),
+                                true => (center(chip).1, rect.y, rect.y + rect.height),
+                                false => (center(chip).0, rect.x, rect.x + rect.width),
                             };
                             assert!(
                                 from - 0.5 <= owner_at && owner_at <= to + 0.5,
@@ -459,7 +459,7 @@ mod tests {
         assert_eq!(
             rect.x + rect.width / 2.0,
             widget.x + widget.width / 2.0,
-            "centred under it"
+            "centered under it"
         );
         assert_confined(&opened, &closed, rect, "opening");
         crate::panel::close_owned(&owner());
@@ -521,7 +521,7 @@ mod tests {
             (LayerKind::Desktop, desktop_grid()),
         ] {
             let mut shown = show(layer, vec![holder, panel(false)]);
-            let at = centre(shown.owner_rect());
+            let at = center(shown.owner_rect());
             shown.press(at);
             assert!(crate::panel::is_owned_open(&owner()), "{layer}: opened");
             assert_eq!(
@@ -546,7 +546,7 @@ mod tests {
 
         crate::panel::open_owned(&owner());
         shown.frame();
-        shown.press(centre(shown.panel_rect()));
+        shown.press(center(shown.panel_rect()));
         assert!(
             crate::panel::is_owned_open(&owner()),
             "a press inside leaves it open"
@@ -558,7 +558,7 @@ mod tests {
         transient::open(
             transient::Spec::new(
                 "launcher",
-                transient::Place::Centred,
+                transient::Place::Centered,
                 Rc::new(|_: &ui::chrome::Chrome| {
                     Ok(Box::new(telar::Container::new(telar::LayoutStyle::new(), vec![])?) as _)
                 }),
@@ -635,7 +635,7 @@ mod tests {
             |_| true,
         );
         let mut shown = show(LayerKind::Desktop, vec![held, panel(false)]);
-        shown.press(centre(shown.owner_rect()));
+        shown.press(center(shown.owner_rect()));
         assert_eq!(ran.get(), 1);
         assert!(!crate::panel::is_owned_open(&owner()));
     }
@@ -1069,7 +1069,7 @@ mod tests {
                     areas.push(panel(false));
                 }
                 let mut shown = show(LayerKind::Top, areas);
-                shown.press(centre(shown.owner_rect()));
+                shown.press(center(shown.owner_rect()));
                 let module_panel = match module {
                     "probe" => transient::is_open("probe"),
                     _ => RAN.with(|ran| ran.borrow().contains(&"open settings".to_string())),
@@ -1108,9 +1108,9 @@ mod tests {
             )],
         );
         let mut shown = show(LayerKind::Top, vec![dock]);
-        shown.press(centre(shown.owner_rect()));
+        shown.press(center(shown.owner_rect()));
         assert!(transient::is_open("probe"));
-        shown.press(centre(shown.owner_rect()));
+        shown.press(center(shown.owner_rect()));
         assert!(!transient::is_open("probe"), "a second press closes it");
         transient::close_all();
     }
@@ -1151,7 +1151,7 @@ mod tests {
         };
         let mut shown = show(LayerKind::Top, vec![bar(Edge::Top), panel]);
         let inner = || {
-            centre(
+            center(
                 crate::rects::instance(Some(SCREEN), &InstanceId::new("inner"))
                     .expect("the chip inside the panel is drawn")
                     .1,
@@ -1224,7 +1224,7 @@ mod tests {
                 bar_offset(&settled(&shown)) > 1.0,
                 "{what}: hidden at first"
             );
-            let chip = centre(shown.owner_rect());
+            let chip = center(shown.owner_rect());
             hover(&mut shown, (chip.0, 1.0));
             assert_eq!(
                 bar_offset(&settled(&shown)),

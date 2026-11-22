@@ -61,7 +61,7 @@ pub struct Workspace {
     pub urgent: bool,
     /// The compositor asks that this one not be displayed.
     pub hidden: bool,
-    /// Whether [`activate`] would be honoured. Hyprland drops this on the workspace that is already active.
+    /// Whether [`activate`] would be honored. Hyprland drops this on the workspace that is already active.
     pub can_activate: bool,
 }
 
@@ -118,7 +118,7 @@ pub fn current() -> Vec<Workspace> {
 
 /// Asks the compositor to activate a workspace, reporting whether the request could be sent.
 ///
-/// Sent, not honoured: the protocol makes no promise that a workspace activates, and the compositor answers by publishing a new state rather than by replying. A caller wanting to know watches for it.
+/// Sent, not honored: the protocol makes no promise that a workspace activates, and the compositor answers by publishing a new state rather than by replying. A caller wanting to know watches for it.
 pub fn activate(id: WorkspaceId) -> bool {
     let slot = REQUESTS.lock().unwrap();
     slot.as_ref()

@@ -181,7 +181,7 @@ A region of the output that draws a wallpaper of its own.
 | `source` | A path to the picture this region shows, which `hogar-shell wallpaper set <path> --region <id>` writes. Left out or empty, it shows whatever `[background]` and a plain `wallpaper set` say — so changing the desktop's picture stays a config action, and only a region that names its own keeps it through one. An empty one is how a rule says so over a region another level gave a picture. |
 | `fit` | How the picture is fitted to the region. |
 | `transition` | How a wallpaper changes to the next one. |
-| `focus` | The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centred on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set. |
+| `focus` | The point of the picture `fit = "cover"` keeps in view when it crops, as fractions of the picture's width and height from its top left: the crop is centered on it as far as the picture reaches. The other fits crop nothing and ignore it. The middle unless set. |
 | `dim` | How dark the picture goes while an application window covers the screen, from 0 (not at all) to 1 (black). A window covers the screen when the workspace up on it holds one, where the compositor says how many windows a workspace holds, and otherwise when a maximized or fullscreen window is on it. 0 unless set. |
 | `blur` | How far the picture is blurred while an application window covers the screen, as a radius in logical pixels up to 64. 0 unless set. |
 | `parallax` | How far the picture slides across the screen's workspaces, as a fraction of the region's width up to 0.5: on the first workspace it shows its left edge and on the last its right, moving as the workspace up changes. Only `fit = "cover"` has picture to spare, and reduced motion holds it still. 0, which is off, unless set. |
@@ -201,7 +201,7 @@ An image or gradient painted over what is behind it.
 
 ## `AreaKind::Dock`
 
-A strip that hugs an edge and sizes itself to its contents, like today's visualiser.
+A strip that hugs an edge and sizes itself to its contents, like today's visualizer.
 
 | Key | What it is |
 | --- | --- |
@@ -215,7 +215,7 @@ A rectangle placed by hand.
 | Key | What it is |
 | --- | --- |
 | `rect` | A rectangle in fractions of the box it is measured in, so one layout describes every monitor: an area's of its output, a child's of its `free` group. `0,0` is the top left corner and `1,1` the bottom right. |
-| `anchor` | Where what it holds sits inside `rect`: a corner, the middle of an edge, or the centre. |
+| `anchor` | Where what it holds sits inside `rect`: a corner, the middle of an edge, or the center. |
 
 ## `AreaKind::Panel`
 
@@ -244,7 +244,7 @@ How an area, a group or a placed instance is painted. Every field is optional: t
 
 | Key | What it is |
 | --- | --- |
-| `fill` | A theme token name or a hex colour, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on — below WCAG AA, 4.5:1 — is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt. |
+| `fill` | A theme token name or a hex color, painted across the whole box under what it holds. A bar paints it as its strip in place of the theme's base, and a wallpaper region shows it wherever its picture does not reach. Behind the lock's prompt it is the card the password field sits on, and one the field's text cannot be read on — below WCAG AA, 4.5:1 — is refused, because an unreadable prompt is a lockout too; the same holds for a group or an instance inside the prompt. |
 | `radius` | How far the corners are rounded, in logical pixels: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]`. A wallpaper region or a texture is cut to it. A bar is rounded by its own `shape.radius`, so one written here on a bar is reported and not drawn. |
 | `opacity` | How opaque its own paint is, from 0 to 1, whatever alpha its `fill` names: the fill, everything a bar paints — its strip, sections and resting chips — in place of `[theme] opacity`, a wallpaper region's picture, or a texture on top of its own `opacity`. What it holds is drawn as it is. The lock's prompt, and anything inside it, is kept at 0.9 or above: a prompt faded into its background is a lockout. |
 | `padding` | How far an area or a group holds its contents off its own edges: one number for all four sides, or `[top, right, bottom, left]`. A bar that names none pads by half its spacing in `bar` mode and not at all in the others. An instance lays out its own content, so one written on an instance is reported. |
@@ -259,7 +259,7 @@ A line around a box. Either key may be left out.
 | Key | What it is |
 | --- | --- |
 | `width` | How thick the line is, in logical pixels. Left out, it is 1; `0` is no line. |
-| `color` | A theme token name or a hex colour. Left out, it is the theme's `highlight_low`. |
+| `color` | A theme token name or a hex color. Left out, it is the theme's `highlight_low`. |
 
 ## `Corners`
 
@@ -283,7 +283,7 @@ A bar's shape: whether it is one surface, sections or chips, how far it floats a
 | `gap` | How far the bar floats from its edge and from the screen's sides. |
 | `spacing` | The space between two modules on it. |
 | `radius` | How far its corners are rounded: one number for all four, or `[top_left, top_right, bottom_right, bottom_left]` so a bar that meets another at a corner can square that corner alone. |
-| `fillet` | The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its colour; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input. |
+| `fillet` | The concave radius, in logical pixels, at the bar's inner corners, so the screen's free space meets the bar in a curve. Only a bar in `bar` mode has a strip to curve out of, and there is none unless set. While the bar hides itself the curve sits at each of its inner ends and fades with it; a bar that reserves draws it at the usable rect's corner wherever it runs over a reserving bar crossing its end. That corner piece belongs to the bar that owns the corner, the horizontal one, and takes its color; its radius is the owner's fillet, or else the fillet of the vertical bar it meets there. The curve never takes input. |
 
 ## `AutoHide`
 
@@ -312,16 +312,16 @@ A gradient with its stops in order along `angle`.
 | Key | What it is |
 | --- | --- |
 | `angle` | Degrees clockwise from a left-to-right sweep. |
-| `stops` | One colour of a gradient, and where along it that colour sits. |
+| `stops` | One color of a gradient, and where along it that color sits. |
 
 ## `GradientStop`
 
-One colour of a gradient, and where along it that colour sits.
+One color of a gradient, and where along it that color sits.
 
 | Key | What it is |
 | --- | --- |
 | `at` | Where along the gradient this stop sits, from 0 to 1. |
-| `color` | A theme token name or a hex colour, the same vocabulary `[theme.colors]` uses. |
+| `color` | A theme token name or a hex color, the same vocabulary `[theme.colors]` uses. |
 
 ## `Tile::NineSlice`
 
@@ -411,7 +411,7 @@ One placed module.
 | `module` | The module descriptor this instance shows. Required the first time the instance is named. |
 | `representation` | How big it is drawn: `chip`, `widget_s`, `widget_m`, `widget_l` or `card`. Defaults to `chip`. Inside a container it is not read: the container draws the largest size its module has that fits the share. |
 | `options` | Option overrides for this instance alone, over its module's defaults: any key of the module's own section (`[clock]` for a clock), and any of `[modules.<id>]` — `accent`, `variant`, `open` and the sizes of what it opens. A key the module does not have is an error. |
-| `bindings` | Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a colour (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colours, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value. |
+| `bindings` | Options driven by an expression instead of a fixed value, keyed by the option's path: any key `options` takes, of the type that option takes (`show_date = "$battery.level > 50"`), `accent`, a color (`accent = "mix($theme.accent, #f00, $cpu.usage / 100)"`), or one of `style.fill` and `style.border.color`, colors, and `style.opacity`, a number. Each value is laid over `options` or `style` as it changes, and only this instance is drawn again. One that does not check is reported and left out; through an evaluation error a binding keeps its last value. |
 | `style` | How the instance's own box is painted, over what its kind of chip or widget draws. Its `fill`, `opacity` and `border.color` can be bound like an option, as `style.fill`, `style.opacity` and `style.border.color`. Written, it replaces the plate a widget draws itself: a `fill` or `opacity` it leaves out is the theme's `surface` at `[theme] opacity`, and a `radius` `[theme] radius`; a chip keeps what it rests on in its bar's mode until the style names a fill. |
 | `weight` | How much of a `row` or `column` group's length this child takes against its siblings' weights: one of `2` beside two of `1` takes half. 1 unless set, and counted between 0.25 and 8: one outside is held to the nearer bound and reported. |
 | `cell` | Which cells of a `grid` group's inner grid this child covers. A child that names none takes the first free cell in reading order, and one that runs past the inner grid is pulled back onto it. |

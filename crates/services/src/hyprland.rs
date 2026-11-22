@@ -170,7 +170,7 @@ struct ActiveJson {
     id: i32,
 }
 
-/// One output, as `j/monitors` describes it. The connector `name` (`DP-1`) is what per-monitor config, the layer-shell surfaces and the settings app all key on; `make`/`model` are what a human recognises it by.
+/// One output, as `j/monitors` describes it. The connector `name` (`DP-1`) is what per-monitor config, the layer-shell surfaces and the settings app all key on; `make`/`model` are what a human recognizes it by.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Screen {
     pub name: String,

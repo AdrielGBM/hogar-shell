@@ -5,9 +5,9 @@
 //! - [`bindings`]: what a layout binding drives, and how its value is written as an instance's option.
 //! - [`rules`]: `[[rules]]`, a trigger and a `when` running a chain of commands and keeping a value in a variable.
 //! - [`failures`]: what is failing as the shell runs — a source, a layout expression, a rule — for the problems notice.
-//! - [`theme`]: `$theme.*`, the colours the shell paints with.
+//! - [`theme`]: `$theme.*`, the colors the shell paints with.
 //! - [`vars`]: typed variables kept in machine state.
-//! - [`scalar`]: text read as a number, a truth value or a colour, one way for a variable and a source alike.
+//! - [`scalar`]: text read as a number, a truth value or a color, one way for a variable and a source alike.
 //! - [`functions`]: `df`, `tr`, `bytes` and `rate`, on top of the standard families.
 
 telar::rsx_modules!();

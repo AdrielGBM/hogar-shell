@@ -351,7 +351,7 @@ pub struct Host {
     pub output: Option<String>,
     pub audience: Audience,
     docked: bool,
-    /// The module defaults [`Host::options`] lays the instance's own options over, and every behaviour key.
+    /// The module defaults [`Host::options`] lays the instance's own options over, and every behavior key.
     config: Arc<Config>,
 }
 
@@ -396,7 +396,7 @@ impl Host {
 
     /// A representation placed inside an area of the layout, with its box and its shape already decided.
     ///
-    /// An area carries its own box and shape, and several areas can share an edge, so the caller passes what it resolved. `config` stays, because it is what `host.options()` and every behaviour key are read from.
+    /// An area carries its own box and shape, and several areas can share an edge, so the caller passes what it resolved. `config` stays, because it is what `host.options()` and every behavior key are read from.
     #[allow(clippy::too_many_arguments)]
     pub fn placed(
         instance: Instance,

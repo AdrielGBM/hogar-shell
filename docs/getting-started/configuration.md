@@ -16,10 +16,10 @@ see_also: [first-run, per-monitor, tokens]
 
 | Path | What it is |
 | --- | --- |
-| `~/.config/hogar-shell/config.toml` | behaviour, theme and module defaults; hot-reloaded when a save changes it |
+| `~/.config/hogar-shell/config.toml` | behavior, theme and module defaults; hot-reloaded when a save changes it |
 | `~/.config/hogar-shell/layouts/<name>.toml` | what is drawn and where — bars, desktop widgets, the notification stack, per-output arrangement; see [Bars](../features/surfaces/bars.md) and the [Layout reference](../reference/layout.md) |
 | `~/.config/hogar-shell/tokens.toml` | design-token overrides — see [Tokens](../features/theming/tokens.md); hot-reloaded too |
-| `~/.config/hogar-shell/monitors/<output>/config.toml` | per-monitor behaviour and theme overrides, same shape as the global file; hot-reloaded too |
+| `~/.config/hogar-shell/monitors/<output>/config.toml` | per-monitor behavior and theme overrides, same shape as the global file; hot-reloaded too |
 | `$XDG_STATE_HOME/hogar-shell/state.json` | runtime state the shell owns, not settings, including which layout is active |
 
 `XDG_CONFIG_HOME` moves the first three; `hogar-shell config path` prints where the shell is actually reading
@@ -42,7 +42,7 @@ modification times, so a save that leaves them as they were — an editor writin
 change, a `touch` — reloads nothing. The reload is non-destructive in both directions:
 
 - A surface that is already up is **reused**, not replaced — its layer-shell configuration is adjusted in
-  place. A bar does not blink because you changed a colour.
+  place. A bar does not blink because you changed a color.
 - What the user opened stays open. Panels and drawers are tracked separately from the surfaces the config
   describes.
 
@@ -85,7 +85,7 @@ read. The shell also draws an unknown module or toggle as a placeholder where it
 leaving it out.
 
 `config check` fails only on an error — something asked for that the shell cannot do: a module, dashboard page,
-utilities toggle, status icon or colour token it has no such name for, a key that moved to the layout, or a
+utilities toggle, status icon or color token it has no such name for, a key that moved to the layout, or a
 file that does not load. What the shell does *instead* of what was asked is a warning: `nord` for an unknown
 theme, the palette's own accent for an unknown accent, every dashboard page when no page listed is one it has,
 and a section an override may not set.

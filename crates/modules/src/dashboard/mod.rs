@@ -42,7 +42,7 @@ pub fn set_tab(instance: &InstanceId, tab: DashboardTab) {
 /// The dashboard's cards one at a time, as the `card` representation of the module each one reads — which is also how its pages place them.
 pub mod cards {
     use super::*;
-    use config::{ClockConfig, MediaConfig, TemperatureConfig, VisualiserConfig};
+    use config::{ClockConfig, MediaConfig, TemperatureConfig, VisualizerConfig};
 
     pub fn clock(host: &Host) -> Card {
         dash::clock_card(host.options::<ClockConfig>(), use_theme::<NordTheme>())
@@ -83,7 +83,7 @@ pub mod cards {
             &host.options::<DashboardConfig>(),
             media::ring_bands(
                 &host.options::<MediaConfig>(),
-                &host.options::<VisualiserConfig>(),
+                &host.options::<VisualizerConfig>(),
             ),
             use_theme::<NordTheme>(),
         )
@@ -93,7 +93,7 @@ pub mod cards {
         media::track_card(
             media::ring_bands(
                 &host.options::<MediaConfig>(),
-                &host.options::<VisualiserConfig>(),
+                &host.options::<VisualizerConfig>(),
             ),
             use_theme::<NordTheme>(),
         )

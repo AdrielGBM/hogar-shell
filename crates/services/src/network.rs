@@ -47,7 +47,7 @@ const ACTION_TIMEOUT: Duration = Duration::from_secs(45);
 /// A scan republishes a signal strength per visible network, which is exactly the burst a coalescing refresher exists to fold into one re-read.
 const COALESCE: Duration = Duration::from_millis(150);
 const WIRELESS_STATUS: &str = "/proc/net/wireless";
-/// `/proc/net/wireless` reports link quality on a 0–70 scale on most drivers; used to normalise it to a percentage.
+/// `/proc/net/wireless` reports link quality on a 0–70 scale on most drivers; used to normalize it to a percentage.
 const LINK_QUALITY_MAX: f32 = 70.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -213,7 +213,7 @@ pub struct AccessPoint {
 }
 
 impl AccessPoint {
-    /// The band a user recognises, from the channel frequency.
+    /// The band a user recognizes, from the channel frequency.
     pub fn band(&self) -> &'static str {
         match self.frequency {
             0 => "",

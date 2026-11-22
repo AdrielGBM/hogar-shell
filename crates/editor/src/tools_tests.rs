@@ -916,15 +916,15 @@ mod tests {
             assert!(tools::offers(&selection, Tool::Radius), "{id}");
             assert_eq!(tools::offers(&selection, Tool::Padding), padding, "{id}");
         }
-        let centre = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
-        let run = centre.group(&GroupId::new("clock"));
+        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
+        let run = center.group(&GroupId::new("clock"));
         assert!(tools::offers(&Selection::Group(run.clone()), Tool::Radius));
         assert!(
             !tools::offers(&Selection::Group(run.clone()), Tool::Padding),
             "a loose run holds nothing off its edges"
         );
         let widget = Selection::Instance(
-            centre.instance(&GroupId::new("clock"), &InstanceId::new("clock-2")),
+            center.instance(&GroupId::new("clock"), &InstanceId::new("clock-2")),
         );
         assert!(tools::offers(&widget, Tool::Radius));
         assert!(!tools::offers(&widget, Tool::Padding));

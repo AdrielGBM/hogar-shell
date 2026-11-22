@@ -68,7 +68,7 @@ unsafe impl Sync for Pam {}
 static PAM: OnceLock<Option<Pam>> = OnceLock::new();
 
 fn load(preferred: &str) -> Option<Pam> {
-    // SAFETY: loading a shared object runs its initialisers, which for libpam allocate and read config — no more than any process that links it. The symbols are looked up by their documented C signatures.
+    // SAFETY: loading a shared object runs its initializers, which for libpam allocate and read config — no more than any process that links it. The symbols are looked up by their documented C signatures.
     let loaded = unsafe {
         deps::open_library(Dep::LibPam, Some(preferred), |library| {
             let start = *library.get::<StartFn>(b"pam_start\0")?;

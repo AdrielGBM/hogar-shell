@@ -2,7 +2,7 @@
 id: palettes
 kind: theming
 title: Palettes
-summary: Twelve built-in schemes, light/dark modes, and your own colours on top.
+summary: Twelve built-in schemes, light/dark modes, and your own colors on top.
 status: stable
 compositor: any
 config: [theme]
@@ -38,12 +38,12 @@ one — `catppuccin-frappe` becomes `catppuccin-latte`, `gruvbox` becomes `gruvb
 **`auto` means "keep whatever the palette already is".** It is *not* a sunrise/sunset switch; there is no clock
 driving a mode change yet.
 
-## Your own colours
+## Your own colors
 
 `[theme.colors]` overrides individual tokens on top of whichever palette is selected, as `#rrggbb`. Setting
 `[theme] name = "custom"` starts from nord and lets the config say the rest.
 
-`[theme] accent` picks the accent: one of the palette's hues by name, or an opaque `#rrggbb` (the `#` and six digits; a colour without its `#`, a three-digit one or one with alpha is reported by `config check` and the palette's own accent stays). The Theme popover and the settings page offer the same values, so a theme token such as `surface` is refused there too. A module can override it for itself with `[modules.<id>] accent`.
+`[theme] accent` picks the accent: one of the palette's hues by name, or an opaque `#rrggbb` (the `#` and six digits; a color without its `#`, a three-digit one or one with alpha is reported by `config check` and the palette's own accent stays). The Theme popover and the settings page offer the same values, so a theme token such as `surface` is refused there too. A module can override it for itself with `[modules.<id>] accent`.
 
 ## Type and scale
 

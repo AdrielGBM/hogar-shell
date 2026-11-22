@@ -2,7 +2,7 @@
 use crate::form::field_row::{field_row, FieldRowProps};
 use crate::form::recorder::record_field;
 
-/// A labelled switch bound to `value`. The switch itself is the catalogue's, so it looks like every other one in the shell.
+/// A labeled switch bound to `value`. The switch itself is the catalog's, so it looks like every other one in the shell.
 pub struct Props {
     #[props(into)]
     pub label: Reactive<String> = Reactive::of(String::new),

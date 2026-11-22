@@ -665,7 +665,7 @@ fn lock_layer() -> Option<modules::lock::LockLayout> {
         modules::lock::LockLayout::checked(
             store.active(),
             store.all(),
-            &crate::core::commands::layout::catalogue(),
+            &crate::core::commands::layout::catalog(),
             &crate::core::commands::layout::lock_theme(),
             &names,
             &store.path_of(store.active_id()).display().to_string(),
@@ -695,7 +695,7 @@ fn apply_config(config: &Arc<Config>) {
     platform_wayland::set_surface_fonts(surface_fonts(config));
     config::set_config(Arc::clone(config));
     ui::icon::init_store(&config.icons);
-    // After `set_config`: deriving a palette needs to know which wallpaper is up, and that answer comes from the config that was just published. Cheap when the palette is already cached, which is every start after the first; a miss quantises the image on a thread of its own and lands through the scheme watcher below.
+    // After `set_config`: deriving a palette needs to know which wallpaper is up, and that answer comes from the config that was just published. Cheap when the palette is already cached, which is every start after the first; a miss quantizes the image on a thread of its own and lands through the scheme watcher below.
     config::scheme::init(config);
     // The surfaces this reload is about to open will carry whatever `init` just resolved, so the watcher must not read the delivery that follows as a change and ask for a second, identical reload.
     config::scheme::mark_painted();
@@ -724,12 +724,12 @@ fn apply_look(config: &Config) {
     );
 }
 
-/// The colours the shell last painted with, as far as `colors_changed` has been told.
+/// The colors the shell last painted with, as far as `colors_changed` has been told.
 static PALETTE: Edge<Vec<telar::Color>> = Edge::new();
 
 /// Announces the shell's palette changing, whatever changed it: another built-in theme, a `[theme]` edit, or a derived palette landing.
 ///
-/// A config that derives its palette from a wallpaper is not judged here: its colours are announced by [`palette_landed`] once the export files are on disk, which is after this reload, so announcing here would fire before whatever reads those files could see them. It only records where the palette stands, so a reload that changes nothing is not a change when the export lands. Every other way the palette moves reaches the shell through [`apply_look`], so this is the one place that sees them.
+/// A config that derives its palette from a wallpaper is not judged here: its colors are announced by [`palette_landed`] once the export files are on disk, which is after this reload, so announcing here would fire before whatever reads those files could see them. It only records where the palette stands, so a reload that changes nothing is not a change when the export lands. Every other way the palette moves reaches the shell through [`apply_look`], so this is the one place that sees them.
 fn palette_applied(
     seen: &Edge<Vec<telar::Color>>,
     palette: Vec<telar::Color>,
@@ -1426,7 +1426,7 @@ mod colors_changed_tests {
     }
 
     #[test]
-    fn a_reload_that_leaves_the_colours_alone_announces_nothing() {
+    fn a_reload_that_leaves_the_colors_alone_announces_nothing() {
         let (seen, heard) = (Edge::new(), heard());
         heard.applied(&seen, 10, false);
         heard.applied(&seen, 10, false);

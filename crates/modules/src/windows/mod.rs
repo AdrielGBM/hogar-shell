@@ -673,10 +673,10 @@ mod tests {
     }
 
     #[test]
-    fn dragging_an_entry_onto_its_neighbour_swaps_the_two() {
+    fn dragging_an_entry_onto_its_neighbor_swaps_the_two() {
         assert_eq!(
             dragged(
-                &widget("neighbour"),
+                &widget("neighbor"),
                 listed(),
                 (40.0, row(1.0)),
                 (40.0, row(0.0))

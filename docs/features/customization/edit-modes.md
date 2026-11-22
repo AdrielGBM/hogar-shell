@@ -116,7 +116,7 @@ edit. `lock` is refused while the session is locked.
 - **Rectangles.** A selected texture, free area, grid or lock prompt, on any layer that has them, has a handle on each corner
   that resizes it from there, the opposite corner staying put, with its size shown beside the pointer as a share of its
   box ("40 × 25 %"). Dragging a texture's body moves it, as dragging the prompt does. Whatever you move or resize snaps
-  its dragged edges (or, when moved whole, its edges and centre) to the areas, textures and free areas beside it and to
+  its dragged edges (or, when moved whole, its edges and center) to the areas, textures and free areas beside it and to
   the edges and middle of its box within 6 pixels, with a guide drawn where it snapped. The prompt never gets smaller
   than the least a prompt may be and never leaves its screen. A selected free area also shows its nine anchors: press
   one, or drag the area's body, to pin what it holds to that ninth. Every one of these has a popover row, and
@@ -168,7 +168,7 @@ edit. `lock` is refused while the session is locked.
 ## The theme
 
 **Theme…** on the strip, or in the context menu of anything on the layer being edited, opens a popover for how the whole
-shell looks: the palette (one tile per palette, painted in its own colours), the accent (a hue swatch or a `#rrggbb`),
+shell looks: the palette (one tile per palette, painted in its own colors), the accent (a hue swatch or a `#rrggbb`),
 the base radius, the opacity of the plates and the size of the text. Every change shows at once on every bar, widget and
 other area. The theme is `[theme]` config rather than layout, so it is **outside the layout's undo history**: closing the
 popover any way but Esc writes it to `config.toml`, keeping the comments and everything else the file says, and **Esc**
@@ -182,7 +182,7 @@ the minimal one with it — a prompt fill its text would no longer be readable o
 ### Background
 
 Wallpaper regions: split a region side by side (`s`) or top and bottom (Shift+S), join it with the region that way
-(Alt+Shift+arrows, as bars are joined), drag the grip on the edge two regions share, or move and resize it with the generic keys — neighbours follow,
+(Alt+Shift+arrows, as bars are joined), drag the grip on the edge two regions share, or move and resize it with the generic keys — neighbors follow,
 so no gap opens. Each region has its own picture, fit and transition; "Follow the background" puts it back on whatever
 `[background]` says. Split and join are different hotspots on purpose.
 
@@ -213,7 +213,7 @@ widget onto the one that way, or put it into the container that way.
 **Containers.** Shift+N — or "Container" at the top of the palette — puts an empty container on the first span of
 6×4, 4×3, 6×1, 4×1, 1×4, 2×2, 2×1, 1×2 or 1×1 cells still free near the selection: a row where it is wider than tall, a
 column otherwise. A widget let go anywhere over a container joins it where the pointer is — a slot of a row or a column,
-a cell of a grid container, a box centred on the pointer in a free one — and the note beside the pointer says "Into the
+a cell of a grid container, a box centered on the pointer in a free one — and the note beside the pointer says "Into the
 container" rather than "Stack". Inside, drag a child to another slot, cell or place (a free child snaps; Alt frees it),
 or out of the container to make it a widget of its own at its smallest size. A selected child has one handle: the end
 of a row's or a column's child sets its weight, the corner of a grid's or a free one's its span or its box, with the

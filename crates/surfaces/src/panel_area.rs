@@ -189,7 +189,7 @@ mod tests {
     }
 
     #[test]
-    fn beside_a_top_bar_hangs_below_the_owner_centred_on_it() {
+    fn beside_a_top_bar_hangs_below_the_owner_centered_on_it() {
         let owner = Rect::new(900.0, 8.0, 60.0, 24.0);
         let rect = beside_in_bar(Edge::Top, owner);
         let (width, height) = shape(6, 4).size();

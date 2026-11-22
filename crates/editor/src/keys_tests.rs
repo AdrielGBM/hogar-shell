@@ -143,7 +143,7 @@ mod tests {
         }
     }
 
-    /// One keyboard edit: pressed on `node` towards `direction` with `modifiers`, read back through `seen`.
+    /// One keyboard edit: pressed on `node` toward `direction` with `modifiers`, read back through `seen`.
     struct Stepped {
         node: Node,
         direction: Direction,

@@ -19,7 +19,7 @@ use telar::{
 use config::Config;
 use config::theme::{FontRole, NordTheme};
 use layout::{
-    AreaId, Catalogue, LayerKind, Layout, Library, NOMINAL_OUTPUT, Rect, Resolved, ResolvedArea,
+    AreaId, Catalog, LayerKind, Layout, Library, NOMINAL_OUTPUT, Rect, Resolved, ResolvedArea,
     ResolvedAreaKind, Style, prompt_card,
 };
 use services::lock::{self, LockState, Method, Screen};
@@ -52,12 +52,12 @@ impl LockLayout {
     pub fn checked(
         layout: &Layout,
         known: &Library,
-        catalogue: &dyn Catalogue,
+        catalog: &dyn Catalog,
         theme: &NordTheme,
         outputs: &[Option<&str>],
         file: &str,
     ) -> Result<Self, Report> {
-        let report = Self::problems(layout, known, catalogue, theme, outputs, file);
+        let report = Self::problems(layout, known, catalog, theme, outputs, file);
         match report.errors.is_empty() {
             true => Ok(Self::of(layout, known)),
             false => Err(report),
@@ -68,13 +68,13 @@ impl LockLayout {
     pub fn problems(
         layout: &Layout,
         known: &Library,
-        catalogue: &dyn Catalogue,
+        catalog: &dyn Catalog,
         theme: &NordTheme,
         outputs: &[Option<&str>],
         file: &str,
     ) -> Report {
-        let mut report = layout::validate_lock(layout, catalogue);
-        report.merge(layout::validate_komponents_lock(layout, known, catalogue));
+        let mut report = layout::validate_lock(layout, catalog);
+        report.merge(layout::validate_komponents_lock(layout, known, catalog));
         let nominal = [None];
         let outputs = match outputs.is_empty() {
             true => &nominal[..],
@@ -383,7 +383,7 @@ fn prompt_area(
     Ok(Box::new(area))
 }
 
-/// The minimal lock: the prompt alone, centred, on the surface's own background.
+/// The minimal lock: the prompt alone, centered, on the surface's own background.
 ///
 /// Built from code rather than from a layout, and depending on nothing but [`LockState`], the theme and i18n. It is what a lock taken back after a crash mounts, and what every failure below falls back to (TA-8).
 pub(crate) fn minimal_screen(prompting: Prompting) -> Result<Box<dyn LayoutItem>, LayoutError> {
@@ -427,7 +427,7 @@ fn biometric_hint(
         return Ok(Vec::new());
     }
     let line = telar::t!("lock.also_unlocks_with", methods = methods.join(", "));
-    Ok(vec![centred(box_item(Text::declaring(
+    Ok(vec![centered(box_item(Text::declaring(
         move || line.clone(),
         LayoutStyle::new(),
         move |inherited| theme.text_over(inherited, FontRole::Caption, theme.subtle),
@@ -481,10 +481,10 @@ fn output_size(output: Option<&str>) -> (f32, f32) {
         .unwrap_or((1920.0, 1080.0))
 }
 
-/// Centres one item across the card.
+/// Centers one item across the card.
 ///
-/// A `Text` laid out in a column takes the column's width and draws its glyphs from the left, so `align_items: center` on the card does nothing for it — the row it sits in has to do the centring. Every single-line reading on this screen goes through here rather than each one growing its own wrapper.
-pub(crate) fn centred(item: Box<dyn LayoutItem>) -> Result<Box<dyn LayoutItem>, LayoutError> {
+/// A `Text` laid out in a column takes the column's width and draws its glyphs from the left, so `align_items: center` on the card does nothing for it — the row it sits in has to do the centering. Every single-line reading on this screen goes through here rather than each one growing its own wrapper.
+pub(crate) fn centered(item: Box<dyn LayoutItem>) -> Result<Box<dyn LayoutItem>, LayoutError> {
     Ok(Box::new(Container::new(
         LayoutStyle::new()
             .flex_row()
@@ -581,7 +581,7 @@ fn preview_badge(theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
             move |inherited| theme.text_over(inherited, FontRole::Caption, theme.base),
         )?)],
     )?;
-    centred(box_item(pill))
+    centered(box_item(pill))
 }
 
 /// The line under the field: what the shell is waiting for, what went wrong, or how long the lockout has left.
@@ -594,7 +594,7 @@ fn status_line(
     let text = state;
     let tint = state;
     // The line is drawn even when it says nothing, so a wrong password does not resize the card under the hand that is about to retype the password.
-    centred(box_item(Text::declaring(
+    centered(box_item(Text::declaring(
         move || {
             let state = text.get();
             if state.is_locked_out() {
@@ -614,19 +614,19 @@ fn status_line(
         LayoutStyle::new(),
         move |inherited| {
             let state = tint.get();
-            let colour = if state.message.is_some() || state.is_locked_out() {
+            let color = if state.message.is_some() || state.is_locked_out() {
                 theme.red
             } else {
                 theme.muted
             };
-            theme.text_over(inherited, FontRole::Caption, colour)
+            theme.text_over(inherited, FontRole::Caption, color)
         },
     )?))
 }
 
 /// Resolves one of the lock screen's own message keys.
 ///
-/// `t!` takes a literal so the analyzer can prove every key exists, but which message the status line shows is decided by a worker thread — so the keys are enumerated here instead. Anything unrecognised falls through to a generic failure rather than printing the key at the user.
+/// `t!` takes a literal so the analyzer can prove every key exists, but which message the status line shows is decided by a worker thread — so the keys are enumerated here instead. Anything unrecognized falls through to a generic failure rather than printing the key at the user.
 fn translate(key: &str) -> String {
     match key {
         "lock.checking" => telar::t!("lock.checking"),
@@ -836,7 +836,7 @@ mod tests {
         }
     }
 
-    /// A grid of one instance of `module`, covering the top half of the screen so it cannot overlap a centred prompt.
+    /// A grid of one instance of `module`, covering the top half of the screen so it cannot overlap a centered prompt.
     fn readings(module: &str) -> Area {
         Area {
             id: AreaId::new("readings"),

@@ -110,7 +110,7 @@ fn item(id: &str, tooltip: &str, rgb: (u8, u8, u8)) -> TrayItem {
     }
 }
 
-/// An item's `IconPixmap`: a rounded square in the application's colour, at the 24px most of them publish.
+/// An item's `IconPixmap`: a rounded square in the application's color, at the 24px most of them publish.
 fn app_pixmap(rgb: (u8, u8, u8)) -> Arc<Pixmap> {
     const SIDE: u32 = 24;
     let radius = SIDE as f32 * 0.3;

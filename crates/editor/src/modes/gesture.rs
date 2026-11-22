@@ -126,7 +126,7 @@ pub(crate) fn pressable(
         })
 }
 
-/// `target` dragged through `transaction` once the pointer travels past [`THRESHOLD`]. The first move asks `take` what the drag holds on to — what it read when it began, so its own preview cannot move what it aims at — told where the press that began it landed, in the window's coordinates as [`surfaces::menu::pointer`] gives them: a grab measured from there keeps what is carried under the very point it was taken hold of, not one the travel before the threshold has slid away from it. Every move, the first included, hands what was taken to `follow` with where the pointer is in the target's own coordinates. Whether the drag is let go or cancelled, what it held goes to `release`, told which (`true` for let go), and the drag holds nothing after. While it goes [`dragging`] says so, and as it ends its [`hint`] is cleared.
+/// `target` dragged through `transaction` once the pointer travels past [`THRESHOLD`]. The first move asks `take` what the drag holds on to — what it read when it began, so its own preview cannot move what it aims at — told where the press that began it landed, in the window's coordinates as [`surfaces::menu::pointer`] gives them: a grab measured from there keeps what is carried under the very point it was taken hold of, not one the travel before the threshold has slid away from it. Every move, the first included, hands what was taken to `follow` with where the pointer is in the target's own coordinates. Whether the drag is let go or canceled, what it held goes to `release`, told which (`true` for let go), and the drag holds nothing after. While it goes [`dragging`] says so, and as it ends its [`hint`] is cleared.
 pub(crate) fn drag<T: 'static, X: Clone + 'static>(
     target: StyledContainer,
     transaction: Transaction<X>,
@@ -135,9 +135,9 @@ pub(crate) fn drag<T: 'static, X: Clone + 'static>(
     release: impl Fn(Option<T>, bool) + 'static,
 ) -> StyledContainer {
     let holding: Rc<RefCell<Option<T>>> = Rc::default();
-    let (ending, cancelling) = (Rc::clone(&holding), Rc::clone(&holding));
+    let (ending, canceling) = (Rc::clone(&holding), Rc::clone(&holding));
     let release = Rc::new(release);
-    let cancelled = Rc::clone(&release);
+    let canceled = Rc::clone(&release);
     target
         .drag_threshold(THRESHOLD)
         .drag_transaction(transaction)
@@ -159,7 +159,7 @@ pub(crate) fn drag<T: 'static, X: Clone + 'static>(
         })
         .on_drag_cancel(move || {
             ended();
-            cancelled(cancelling.borrow_mut().take(), false);
+            canceled(canceling.borrow_mut().take(), false);
         })
 }
 

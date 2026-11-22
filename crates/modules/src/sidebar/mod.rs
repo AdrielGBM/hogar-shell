@@ -1,4 +1,4 @@
-//! The notification centre: a full-height transient that is the home for what has arrived and what can be switched.
+//! The notification center: a full-height transient that is the home for what has arrived and what can be switched.
 //!
 //! The bell drawer is a *glance* — it hangs off its chip, it is as tall as its content, and it closes when you look away. This is the other thing: it takes the whole edge, it scrolls, and it is where a user goes to work through a morning's notifications. It hosts the utilities panel's own toggles rather than a second set of them, which is the whole reason the two were built together: two independent copies of "turn Wi-Fi off" would drift the day one of them gained a toggle.
 
@@ -17,7 +17,7 @@ use ui::scale::{corner, space};
 
 pub const ID: &str = "sidebar";
 
-/// Opens the centre, or closes it if it is up. Registered with the shell's transient registry under [`ID`], so a press on the bell, `hogar-shell notifs center` and a keybind all reach the same transient rather than stacking copies of it.
+/// Opens the center, or closes it if it is up. Registered with the shell's transient registry under [`ID`], so a press on the bell, `hogar-shell notifs center` and a keybind all reach the same transient rather than stacking copies of it.
 ///
 /// A standing window, not a glance: opening it takes the screen from whatever drawer was up — including the bell's own, which is the same notifications seen the other way — and nothing takes it away again but the user. Opening a drawer afterwards leaves it exactly where it was.
 pub fn toggle() {
@@ -38,7 +38,7 @@ pub fn is_open() -> bool {
     transient::is_open(ID)
 }
 
-/// The module whose centre this is: its `center` action opens it, so how deep it is (`sidebar_size`) is one of that module's options, read off its first instance on the screen it opens on (TA-2).
+/// The module whose center this is: its `center` action opens it, so how deep it is (`sidebar_size`) is one of that module's options, read off its first instance on the screen it opens on (TA-2).
 const OWNER: &str = "notifications";
 
 fn spec() -> Spec {
@@ -105,7 +105,7 @@ fn body(config: &Config) -> Result<Box<dyn LayoutItem>, LayoutError> {
 
 /// The title and the way out.
 ///
-/// The close button is not decoration: a transient docked to an edge has no "outside" for a press to land in, and this one takes no keyboard on purpose — a centre held open while the user works must not keep focus away from what they are typing in — so Escape never reaches it either. Without the ✕ the only way to dismiss it is the IPC command that opened it, which is not a way a user has.
+/// The close button is not decoration: a transient docked to an edge has no "outside" for a press to land in, and this one takes no keyboard on purpose — a center held open while the user works must not keep focus away from what they are typing in — so Escape never reaches it either. Without the ✕ the only way to dismiss it is the IPC command that opened it, which is not a way a user has.
 fn header(theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let title = Text::declaring(
         || telar::t!("sidebar.title"),
@@ -158,7 +158,7 @@ mod tests {
         assert_eq!(huge.sidebar_thickness(), 1200);
     }
 
-    /// The regression this exists for: the centre shipped with no way to dismiss it. It is docked to an edge, so there is no outside to press, and it takes no keyboard, so Escape never arrives — the ✕ is the only way out a user has, and it must be in the tree.
+    /// The regression this exists for: the center shipped with no way to dismiss it. It is docked to an edge, so there is no outside to press, and it takes no keyboard, so Escape never arrives — the ✕ is the only way out a user has, and it must be in the tree.
     #[test]
     fn the_header_carries_the_only_way_out() {
         telar::reset_layout_runtime();
@@ -167,7 +167,7 @@ mod tests {
 
         assert!(
             matches!(spec().keyboard, platform_wayland::KeyboardMode::None),
-            "a centre held open while the user types must not hold their keyboard — which is exactly why it \
+            "a center held open while the user types must not hold their keyboard — which is exactly why it \
              cannot rely on Escape and needs the button above"
         );
     }

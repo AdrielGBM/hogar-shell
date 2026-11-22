@@ -591,8 +591,8 @@ fn run(mode: &Mode, row: &Row, chord: &Chord) -> Result<bool, EditError> {
         Does::History => {
             let way =
                 session::history_key(&chord.key, chord.modifiers).ok_or_else(EditError::nothing)?;
-            if let Some(travelled) = session::travel(way.steps()).map_err(EditError::Refused)? {
-                mode::confirm(travelled.said());
+            if let Some(traveled) = session::travel(way.steps()).map_err(EditError::Refused)? {
+                mode::confirm(traveled.said());
             }
         }
         Does::Dismiss => return Ok(false),
@@ -1469,8 +1469,8 @@ pub(crate) fn nearest<T>(
     direction: Direction,
     candidates: impl IntoIterator<Item = (T, Rect)>,
 ) -> Option<T> {
-    let centre = |rect: &Rect| (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0);
-    let (fx, fy) = centre(&from);
+    let center = |rect: &Rect| (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0);
+    let (fx, fy) = center(&from);
     let apart = |a: (f32, f32), b: (f32, f32)| {
         let overlap = a.1.min(b.1) - a.0.max(b.0);
         (-overlap).max(0.0)
@@ -1478,7 +1478,7 @@ pub(crate) fn nearest<T>(
     candidates
         .into_iter()
         .filter_map(|(item, rect)| {
-            let (cx, cy) = centre(&rect);
+            let (cx, cy) = center(&rect);
             let (ahead, across) = match direction {
                 Direction::Right => (
                     cx - fx,

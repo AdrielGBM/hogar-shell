@@ -486,7 +486,7 @@ impl LauncherConfig {
 
 /// Screenshots (`[screenshot]`).
 ///
-/// `backend` names the protocol to capture through: `auto` (the default), `image-copy-capture` or `screencopy`. `auto` prefers `ext-image-copy-capture`, the standardised one, and falls back to `wlr-screencopy` on a compositor too old for it. Naming one means "this route or none" — a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
+/// `backend` names the protocol to capture through: `auto` (the default), `image-copy-capture` or `screencopy`. `auto` prefers `ext-image-copy-capture`, the standardized one, and falls back to `wlr-screencopy` on a compositor too old for it. Naming one means "this route or none" — a user who names a backend is usually debugging one, and a silent fallback is what hides the answer.
 ///
 /// `annotator` is the command a saved capture is handed to, with `{file}` where the path goes (appended when the command does not name it): `satty --filename {file}`, `swappy -f`. Empty means the capture is simply saved.
 #[derive(Deserialize, Serialize, Clone, Debug)]
@@ -522,7 +522,7 @@ impl Default for ScreenshotConfig {
 }
 
 impl ScreenshotConfig {
-    /// The route a capture takes. Anything unrecognised reads as `auto`, which is what a config carried over from a build that named a backend this one no longer has should do.
+    /// The route a capture takes. Anything unrecognized reads as `auto`, which is what a config carried over from a build that named a backend this one no longer has should do.
     pub fn backend(&self) -> CaptureBackend {
         match self.backend.trim().to_ascii_lowercase().as_str() {
             "image-copy-capture" => CaptureBackend::ImageCopyCapture,
@@ -538,7 +538,7 @@ impl ScreenshotConfig {
 
 /// Screen recording (`[recorder]`).
 ///
-/// `backend` is `auto`, `wf-recorder` or `gpu-screen-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell — with no recorder present the controls grey out rather than failing on the press.
+/// `backend` is `auto`, `wf-recorder` or `gpu-screen-recorder`; `auto` takes whichever is installed. Neither is a dependency of the shell — with no recorder present the controls gray out rather than failing on the press.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct RecorderConfig {
@@ -731,7 +731,7 @@ mod tests {
             .collect()
     }
 
-    /// A misspelt page used to cost a log line and nothing else: the dashboard opened without it and gave no sign that anything had been asked for.
+    /// A misspelled page used to cost a log line and nothing else: the dashboard opened without it and gave no sign that anything had been asked for.
     #[test]
     fn an_unknown_tab_is_reported_where_it_is_listed() {
         let report = dashboard(&["dash", "wether", "media"]).check(Path::new("config.toml"));
@@ -752,7 +752,7 @@ mod tests {
         );
     }
 
-    /// The fallback is kept — a dashboard with no pages opens onto nothing — but it is no longer silent: a user who listed only misspelt pages sees every page and would otherwise have no way to tell why.
+    /// The fallback is kept — a dashboard with no pages opens onto nothing — but it is no longer silent: a user who listed only misspelled pages sees every page and would otherwise have no way to tell why.
     #[test]
     fn a_list_with_no_page_left_falls_back_to_every_page_and_says_so() {
         let config = dashboard(&["wether"]);

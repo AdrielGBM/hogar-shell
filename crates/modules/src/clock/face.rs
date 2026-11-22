@@ -85,7 +85,7 @@ pub fn widget(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
         lines.push(box_item(date));
     }
 
-    // A `Text` in a column takes the column's width and draws its glyphs from the left, so each line is centred inside a row of its own.
+    // A `Text` in a column takes the column's width and draws its glyphs from the left, so each line is centered inside a row of its own.
     let mut rows: Vec<Box<dyn LayoutItem>> = Vec::new();
     for line in lines {
         rows.push(Box::new(Container::new(
@@ -108,7 +108,7 @@ pub fn widget(host: &Host) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let plate_radius = theme.radius.max(12.0);
     let opacity = settings.plate_opacity();
     let feather = settings.background_blur.max(0.0);
-    // The raised surface, not the base: a plate painted in the colour behind it is invisible on a screen with no image, which is exactly the state a user switching it on for the first time is looking at.
+    // The raised surface, not the base: a plate painted in the color behind it is invisible on a screen with no image, which is exactly the state a user switching it on for the first time is looking at.
     let plate_fill = if settings.invert {
         host.foreground
     } else {

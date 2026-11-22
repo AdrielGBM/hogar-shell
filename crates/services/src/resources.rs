@@ -168,7 +168,7 @@ fn parse_cpu_mhz(text: &str) -> Option<f32> {
 
 /// Cumulative sectors read and written across every physical disk, from `/proc/diskstats`.
 ///
-/// Partitions are skipped, not summed: `/proc/diskstats` lists `sda` *and* `sda1`, so counting both would double every byte. A partition is recognised by its parent existing in sysfs — `/sys/block/<name>` holds whole devices only, which is the kernel's own answer to the question and needs no name-shape guessing.
+/// Partitions are skipped, not summed: `/proc/diskstats` lists `sda` *and* `sda1`, so counting both would double every byte. A partition is recognized by its parent existing in sysfs — `/sys/block/<name>` holds whole devices only, which is the kernel's own answer to the question and needs no name-shape guessing.
 fn parse_diskstats(text: &str, is_whole_disk: impl Fn(&str) -> bool) -> (u64, u64) {
     let (mut read, mut written) = (0u64, 0u64);
     for line in text.lines() {
@@ -239,7 +239,7 @@ fn read_cpu_times(text: &str) -> Vec<CpuTimes> {
     text.lines().map_while(parse_cpu_line).collect()
 }
 
-/// Parses `/proc/meminfo`. "Used" follows what `free` reports: total minus available, which counts reclaimable cache as free — the number a user recognises as their memory pressure.
+/// Parses `/proc/meminfo`. "Used" follows what `free` reports: total minus available, which counts reclaimable cache as free — the number a user recognizes as their memory pressure.
 fn parse_meminfo(text: &str) -> Memory {
     let field = |name: &str| -> u64 {
         text.lines()
@@ -569,7 +569,7 @@ SwapFree:        3000000 kB
         assert_eq!(memory.swap_percent(), 0.0);
     }
 
-    /// A scratch hwmon tree: one chip with a labelled sensor, an unlabelled one, and an implausible reading.
+    /// A scratch hwmon tree: one chip with a labeled sensor, an unlabeled one, and an implausible reading.
     fn hwmon_fixture(tag: &str) -> PathBuf {
         let dir =
             std::env::temp_dir().join(format!("hogar-shell-hwmon-{}-{tag}", std::process::id()));
@@ -604,7 +604,7 @@ SwapFree:        3000000 kB
         assert_eq!(sensors[0].label, "Package id 0", "the kernel's label wins");
         assert_eq!(
             sensors[1].label, "temp2",
-            "an unlabelled sensor keeps its file name"
+            "an unlabeled sensor keeps its file name"
         );
 
         let resources = Resources {

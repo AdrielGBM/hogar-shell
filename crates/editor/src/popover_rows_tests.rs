@@ -27,8 +27,8 @@ mod tests {
     fn grid_rig(test: &str) -> Rig {
         rig_with(test, |layout| {
             let areas = &mut layout.outputs[0].layers.desktop.areas;
-            let centre: Area = areas.pop().expect("the clock's own area");
-            let mut clock = centre.groups.into_iter().next().expect("its group");
+            let center: Area = areas.pop().expect("the clock's own area");
+            let mut clock = center.groups.into_iter().next().expect("its group");
             clock.kind = Some(GroupKind::Cell {
                 col: 0,
                 row: 0,
@@ -670,7 +670,7 @@ mod tests {
         }
     }
 
-    /// A fill is judged as its surface draws it: an opacity takes the place of the alpha its colour names, a group's plate rests at the plate's opacity, and an instance is laid over its group's plate where the group draws one.
+    /// A fill is judged as its surface draws it: an opacity takes the place of the alpha its color names, a group's plate rests at the plate's opacity, and an instance is laid over its group's plate where the group draws one.
     #[test]
     fn a_fill_is_judged_as_its_surface_draws_it() {
         use crate::popover::look::{Backing, Held};
@@ -693,7 +693,7 @@ mod tests {
         assert_eq!(
             opaque,
             text_contrast(color_of("#ebcb8b", &theme), theme.base, &theme),
-            "an opacity of 1 is opaque, whatever alpha the colour names"
+            "an opacity of 1 is opaque, whatever alpha the color names"
         );
         assert_eq!(
             area.ratio(&filled("#ebcb8b80", None), &theme),
@@ -702,7 +702,7 @@ mod tests {
                 theme.base,
                 &theme
             )),
-            "with no opacity the colour's own alpha shows"
+            "with no opacity the color's own alpha shows"
         );
 
         let group = backing(Held::Group);
@@ -765,10 +765,10 @@ mod tests {
         }
     }
 
-    /// The fill's colour field takes a theme token or a hex typed into it, writes each as it is typed, ignores what is neither, and Esc puts the whole popover back.
+    /// The fill's color field takes a theme token or a hex typed into it, writes each as it is typed, ignores what is neither, and Esc puts the whole popover back.
     #[test]
-    fn the_colour_field_is_typed_into_and_writes_a_token_or_a_hex() {
-        let rig = grid_rig("rows-colour-typed");
+    fn the_color_field_is_typed_into_and_writes_a_token_or_a_hex() {
+        let rig = grid_rig("rows-color-typed");
         let _scope = Scope::new();
         place_grid();
         let shelf = widgets().group(&GroupId::new("shelf"));
@@ -781,7 +781,7 @@ mod tests {
         assert_eq!(fill().as_deref(), Some("base"), "a token is written");
         type_into(&mut card, "#ff8800");
         assert_eq!(fill().as_deref(), Some("#ff8800"), "so is a hex");
-        type_into(&mut card, "not a colour");
+        type_into(&mut card, "not a color");
         assert_eq!(
             fill().as_deref(),
             Some("#ff8800"),
@@ -835,7 +835,7 @@ mod tests {
             .find(|(text, _)| text == "Thickness")
             .cloned()
             .expect("the thickness row is drawn");
-        card.route(&crate::rig::pointer_at(crate::rig::centre(row)));
+        card.route(&crate::rig::pointer_at(crate::rig::center(row)));
         let hint = card
             .texts()
             .into_iter()

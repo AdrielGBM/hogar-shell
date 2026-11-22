@@ -1,7 +1,7 @@
 ---
-id: notification-centre
+id: notification-center
 kind: surface
-title: Notification centre
+title: Notification center
 summary: A full-height surface for what has arrived and what can be switched.
 status: stable
 compositor: any
@@ -11,7 +11,7 @@ deps: [wlr-layer-shell]
 see_also: [notifications, utilities, notifications-daemon, compositor-rules]
 ---
 
-# Notification centre
+# Notification center
 
 ## What it is
 
@@ -23,18 +23,18 @@ hogar-shell notifs center toggle
 hogar-shell notifs center open
 ```
 
-## Drawer or centre?
+## Drawer or center?
 
-| | Bell drawer | Notification centre |
+| | Bell drawer | Notification center |
 | --- | --- | --- |
 | Anchored to | the chip that opened it | a screen edge |
 | Height | its content | the whole edge |
 | Closes | when you look away | when you close it |
 | For | a glance | working through a backlog |
 
-Opening the centre closes whatever drawer was up — including the bell's own, which is the same notifications
-seen the other way. Nothing closes the centre back: a chip pressed afterwards opens its drawer beside it and
-leaves the centre where it is.
+Opening the center closes whatever drawer was up — including the bell's own, which is the same notifications
+seen the other way. Nothing closes the center back: a chip pressed afterwards opens its drawer beside it and
+leaves the center where it is.
 
 ## What is on it
 
@@ -57,7 +57,7 @@ The toggles themselves come from `[utilities] toggles`; the history's grouping a
 
 ## Where it lives
 
-The centre is a node rather than a surface of its own, and it does not anchor to a chip: it always opens in
+The center is a node rather than a surface of its own, and it does not anchor to a chip: it always opens in
 `hogar-shell-overlay` on the focused output, whether it was reached from the bell, `notifs center toggle` or a
 keybind. See [Compositor rules](../../guides/compositor-rules.md) for the namespace this used to have of its
 own, and where a rule against it reaches now.

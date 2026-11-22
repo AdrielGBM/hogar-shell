@@ -20,8 +20,8 @@ const PERF_LEAD_IN_US: u64 = 50_000;
 /// Damage rects at least this large on either side are the "everything" some WSIs send (`INT32_MAX`), not a real extent.
 const EVERYTHING: i64 = 1 << 30;
 
-/// Expected rects closer than this, in logical pixels, are one neighbourhood: stacked cards 8 px apart are one, the clock and a chip on the other bar are two.
-const NEIGHBOURHOOD_PX: f64 = 16.0;
+/// Expected rects closer than this, in logical pixels, are one neighborhood: stacked cards 8 px apart are one, the clock and a chip on the other bar are two.
+const NEIGHBORHOOD_PX: f64 = 16.0;
 
 pub const MEASURED_SCENARIOS: [&str; 7] = [
     "clock",
@@ -433,12 +433,12 @@ pub struct EventCheck {
     pub buffer: Option<(i64, i64)>,
     /// The most damage rects any one of the change's frames sent.
     pub regions: usize,
-    /// Excess that lies outside every neighbourhood of expected rects as well: damage that reached across the window, rather than filling the gaps between changes next to each other.
+    /// Excess that lies outside every neighborhood of expected rects as well: damage that reached across the window, rather than filling the gaps between changes next to each other.
     pub stray: i64,
 }
 
 /// The bounding boxes of `rects` grouped by proximity: rects within `reach` of each other, directly or through others, share one box.
-fn neighbourhoods(rects: &[PxRect], reach: i64) -> Vec<PxRect> {
+fn neighborhoods(rects: &[PxRect], reach: i64) -> Vec<PxRect> {
     let mut hulls: Vec<PxRect> = Vec::new();
     for rect in rects {
         let mut hull = *rect;
@@ -486,9 +486,9 @@ pub fn check_events(run: &Run, scenario: &str) -> Option<Vec<EventCheck>> {
             .all()
             .map(|r| PxRect::enclosing(r.x, r.y, r.w, r.h, scale))
             .collect();
-        let reach = (NEIGHBOURHOOD_PX * scale).ceil() as i64;
+        let reach = (NEIGHBORHOOD_PX * scale).ceil() as i64;
         let near = PxRegion::from_rects(
-            neighbourhoods(&expected_px, reach)
+            neighborhoods(&expected_px, reach)
                 .into_iter()
                 .map(|hull| hull.inflate(TOLERANCE_PX)),
         );
@@ -704,13 +704,13 @@ fn damage_containment(
         title,
         status,
         format!(
-            "{exact}/{} {noun} inside the expected rects (±{TOLERANCE_PX} px), {gap_only} more with excess only in gaps < {NEIGHBOURHOOD_PX:.0} px between them · worst excess {worst_excess} px, of which stray {worst_stray} px · least coverage {}",
+            "{exact}/{} {noun} inside the expected rects (±{TOLERANCE_PX} px), {gap_only} more with excess only in gaps < {NEIGHBORHOOD_PX:.0} px between them · worst excess {worst_excess} px, of which stray {worst_stray} px · least coverage {}",
             checks.len(),
             percent(worst_cover)
         ),
     )
     .note(format!(
-        "rule (DEC-11 follow-up): each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds) or bound-only (a clock tick's chip, where only the changed glyphs repaint). A change passes when its damage covers every must-cover pixel and lies within the expected rects (±{TOLERANCE_PX} px) or the bounding box of expected rects less than {NEIGHBOURHOOD_PX:.0} px apart (the gaps a folded region spans); stray damage beyond those, reaching across the window, or a missed must-cover pixel fails"
+        "rule (DEC-11 follow-up): each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds) or bound-only (a clock tick's chip, where only the changed glyphs repaint). A change passes when its damage covers every must-cover pixel and lies within the expected rects (±{TOLERANCE_PX} px) or the bounding box of expected rects less than {NEIGHBORHOOD_PX:.0} px apart (the gaps a folded region spans); stray damage beyond those, reaching across the window, or a missed must-cover pixel fails"
     ));
     if observed.len() < checks.len() {
         verdict = verdict.note(format!(
@@ -725,7 +725,7 @@ fn damage_containment(
     }
     if worst_stray > 0 {
         verdict = verdict.note(format!(
-            "up to {worst_stray} px of excess lies away from every group of neighbouring expected rects: damage reached across the window"
+            "up to {worst_stray} px of excess lies away from every group of neighboring expected rects: damage reached across the window"
         ));
     }
     let (fewest, most) = observed

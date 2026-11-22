@@ -6,9 +6,9 @@
 
 use config::schema;
 
-/// A catalogue lookup for a key assembled at runtime.
+/// A catalog lookup for a key assembled at runtime.
 ///
-/// `t!` validates its key while it compiles, which it can only do for a literal — and the nav's labels come out of a table. The check is moved rather than lost: `every_label_has_a_translation` asks the catalogue for all of them, and a missing one fails the suite instead of showing a user a raw key.
+/// `t!` validates its key while it compiles, which it can only do for a literal — and the nav's labels come out of a table. The check is moved rather than lost: `every_label_has_a_translation` asks the catalog for all of them, and a missing one fails the suite instead of showing a user a raw key.
 pub fn label(prefix: &str, name: &str) -> String {
     telar::i18n::translate(
         &crate::__rsx_i18n::CATALOG,
@@ -212,9 +212,9 @@ pub const PAGES: &[Page] = &[
             section!("audio", ["audio"], || crate::sections::audio::audio(
                 crate::sections::audio::AudioProps::props().build(),
             )),
-            section!("visualiser", ["visualiser"], || {
-                crate::sections::visualiser::visualiser(
-                    crate::sections::visualiser::VisualiserProps::props().build(),
+            section!("visualizer", ["visualiser"], || {
+                crate::sections::visualizer::visualizer(
+                    crate::sections::visualizer::VisualizerProps::props().build(),
                 )
             }),
             section!("media", ["media"], || crate::sections::media::media(
@@ -463,11 +463,11 @@ mod tests {
     #[test]
     fn a_search_finds_a_form_by_a_key_it_does_not_display() {
         english();
-        // The point of indexing the schema: `beat_sensitivity` is a field on the visualiser form, and nothing about the words "Audio visualiser" would ever match it.
+        // The point of indexing the schema: `beat_sensitivity` is a field on the visualizer form, and nothing about the words "Audio visualizer" would ever match it.
         let found = visible(0, "beat_sensitivity");
         assert_eq!(
             found.iter().map(|s| s.label).collect::<Vec<_>>(),
-            vec!["visualiser"]
+            vec!["visualizer"]
         );
         let audio = PAGES
             .iter()
@@ -511,7 +511,7 @@ mod tests {
 
     #[test]
     fn every_label_has_a_translation() {
-        // The check `t!` would have made, moved: these keys are assembled at runtime from the table above, so a page added without its catalogue entry would draw the literal `settings.page.foo` at a user.
+        // The check `t!` would have made, moved: these keys are assembled at runtime from the table above, so a page added without its catalog entry would draw the literal `settings.page.foo` at a user.
         for locale in [telar::locale_tag!("en"), telar::locale_tag!("es")] {
             services::locale::attach(locale.clone());
             for page in PAGES {
