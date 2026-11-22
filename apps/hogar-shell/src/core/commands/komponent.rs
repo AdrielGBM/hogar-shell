@@ -1,4 +1,4 @@
-//! `hogar-shell komponent` — the saved groups layouts draw from `components/<name>.toml` (TA-6).
+//! `hogar-shell komponent` — the saved groups layouts draw from `components/<name>.toml`.
 //!
 //! `list` and `show` read the files and answer in the CLI process, as `layout list` and `layout show` do. `save` and `detach` change the layout being drawn, so they go to the shell, which owns the store: each is one transaction, taken back by one `layout undo`. A saved komponent is a file of its own and outlives an undo of the edit that first used it.
 
@@ -675,7 +675,7 @@ mod tests {
         );
     }
 
-    /// DEC-30 over IPC: a komponent a bundle brought may be used — the group names it, and its file stays the bundle's, held line by line — but detaching it would write its `shell run` line into the user's layout untrusted, so that is refused with what to do, nothing written, until the line is trusted.
+    /// Trust over IPC: a komponent a bundle brought may be used — the group names it, and its file stays the bundle's, held line by line — but detaching it would write its `shell run` line into the user's layout untrusted, so that is refused with what to do, nothing written, until the line is trusted.
     #[test]
     fn detaching_a_bundles_komponent_over_ipc_waits_for_trust_in_its_lines() {
         let store = shell("detach-held");
@@ -712,7 +712,7 @@ mod tests {
         assert!(dispatch("komponent detach bar-top.pill").starts_with("ok "));
     }
 
-    /// DEC-30 over IPC: saving a group of a bundle's layout whose chip runs a held `shell run` line would make the line the user's, in a komponent file of their own — refused with what to do and nothing written, never saved without the line; once the line is trusted the komponent is saved with it.
+    /// Trust over IPC: saving a group of a bundle's layout whose chip runs a held `shell run` line would make the line the user's, in a komponent file of their own — refused with what to do and nothing written, never saved without the line; once the line is trusted the komponent is saved with it.
     #[test]
     fn saving_a_group_with_a_held_line_waits_for_trust_and_never_drops_it() {
         const HELD: &str = "shell run date";

@@ -81,7 +81,7 @@ pub struct NordTheme {
     pub highlight_high: Color,
 }
 
-/// A theme's descriptive metadata (§9), so a theme can present itself (in a picker, logs, etc.).
+/// A theme's descriptive metadata, so a theme can present itself (in a picker, logs, etc.).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ThemeMeta {
     pub name: &'static str,

@@ -1,4 +1,4 @@
-//! A sentence carried as the catalog entry it is and the values it is built from, and rendered where it is shown (DEC-27): in English by the command line, in the user's language by the running shell.
+//! A sentence carried as the catalog entry it is and the values it is built from, and rendered where it is shown: in English by the command line, in the user's language by the running shell.
 //!
 //! The entry lives in the catalog of the crate that says it, so whoever knows what went wrong keeps saying it, and the place that shows it only picks the language. [`crate::message!`] makes one and checks its key and arguments against that catalog when the crate builds, as `t!` does.
 

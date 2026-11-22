@@ -1,4 +1,4 @@
-//! Komponents (TA-6): a group saved to `components/<name>.toml` to be used again, and the two ways a group turns into a use of one and back.
+//! Komponents: a group saved to `components/<name>.toml` to be used again, and the two ways a group turns into a use of one and back.
 //!
 //! **Saving** takes a group as its files write it — every level merged, with nothing trust holds back left out, so a line a bundle has not been trusted for goes into the komponent and the store refuses the save rather than the save dropping it — and writes its children, how it arranges them and its `repeat` to a komponent, turning the values the user picks into parameters: an option becomes a parameter whose default is its value, read back through a binding of the same key, and a binding becomes a parameter whose default is its expression. The group is then written as a use of the komponent, which a level does by naming it, since naming a komponent replaces whatever the group held under it.
 //!

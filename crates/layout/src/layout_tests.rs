@@ -939,7 +939,7 @@ mod tests {
         );
     }
 
-    /// A reserving area hidden by its expression still holds its edge, since reservation never follows a workspace or a reading (F-6.7), and that is worth saying.
+    /// A reserving area hidden by its expression still holds its edge, since reservation never follows a workspace or a reading, and that is worth saying.
     #[test]
     fn a_reserving_area_with_a_visible_expression_is_warned_about() {
         let parsed = layout(
@@ -1151,7 +1151,7 @@ mod tests {
         assert_eq!(&text[span.bytes], "$battery.nope");
     }
 
-    /// DEC-23: a grid cell covers the cells it was placed at and no more, so a `repeat` there is refused — and a file edited past that draws the children once, as written.
+    /// A grid cell covers the cells it was placed at and no more, so a `repeat` there is refused — and a file edited past that draws the children once, as written.
     #[test]
     fn a_grid_cell_refuses_repeat_and_draws_its_children_once() {
         let parsed = layout(
@@ -1247,7 +1247,7 @@ mod tests {
         assert!(report.is_clean(), "{}", report.render());
     }
 
-    /// DEC-23: a copy is drawn as `<id>#<index>`, so a written id may not contain the mark, and a copy's id names the child it copies.
+    /// A copy is drawn as `<id>#<index>`, so a written id may not contain the mark, and a copy's id names the child it copies.
     #[test]
     fn a_copy_s_id_names_its_child_and_no_written_id_may_look_like_one() {
         let player = InstanceId::new("player");
@@ -2107,7 +2107,7 @@ mod tests {
         dir
     }
 
-    /// A layout file is the only way to edit bars and widgets between this sprint and the editor, so what the store writes has to stay something a person can read. Empty scaffolding — a layer with no areas, a style with nothing set, an instance's three empty tables — buries the two lines that matter.
+    /// A layout file is a way to edit bars and widgets without the editor, so what the store writes has to stay something a person can read. Empty scaffolding — a layer with no areas, a style with nothing set, an instance's three empty tables — buries the two lines that matter.
     #[test]
     fn a_written_layout_carries_no_empty_scaffolding() {
         let grid = Area {
@@ -2190,7 +2190,7 @@ mod tests {
         );
     }
 
-    /// F-10.2: the built-in layout is read-only, so a file named after it does not stand in for it — at load or at a reload — and says so, naming itself, while everything that names `default` still means the layout that ships.
+    /// The built-in layout is read-only, so a file named after it does not stand in for it — at load or at a reload — and says so, naming itself, while everything that names `default` still means the layout that ships.
     #[test]
     fn a_file_named_after_the_built_in_layout_is_reported_and_never_read() {
         let dir = scratch("shadow");
@@ -2822,7 +2822,7 @@ mod tests {
             }
             edits += made;
         }
-        // A generator that produced nothing would pass every assertion above without testing anything, which is exactly how the unknown-key test first passed with its own fault in place (F-10.4).
+        // A generator that produced nothing would pass every assertion above without testing anything, which is exactly how the unknown-key test first passed with its own fault in place.
         assert!(edits > 256, "only {edits} edits were generated");
     }
 
@@ -3311,7 +3311,7 @@ mod tests {
         assert_eq!(actions("HDMI-A-1")[0].1, "panel toggle launcher");
     }
 
-    /// An area's command lines are checked on load exactly like an instance's, and refused on the lock layer the same way (TA-8).
+    /// An area's command lines are checked on load exactly like an instance's, and refused on the lock layer the same way.
     #[test]
     fn an_area_s_actions_are_checked_like_an_instance_s() {
         let parsed = layout(
@@ -3618,7 +3618,7 @@ mod tests {
         ));
     }
 
-    /// TA-2's invariant held where the edit is made: a workspace rule changes what a reserving area holds, never whether it is there, what it reserves or how big it is.
+    /// The workspace rule's limit held where the edit is made: a workspace rule changes what a reserving area holds, never whether it is there, what it reserves or how big it is.
     #[test]
     fn an_edit_in_a_workspace_rule_may_not_touch_reservation() {
         let start = layout(RULED);
@@ -3736,7 +3736,7 @@ mod tests {
         Site::everywhere(LayerKind::Lock)
     }
 
-    /// The prompt can be moved and restyled, never removed, turned into something else or given an expression that could hide it — by any edit, whatever made it (TA-8).
+    /// The prompt can be moved and restyled, never removed, turned into something else or given an expression that could hide it — by any edit, whatever made it.
     #[test]
     fn an_edit_can_move_and_restyle_the_prompt_and_nothing_else() {
         let start = locked();
@@ -3865,7 +3865,7 @@ mod tests {
         )
     }
 
-    /// A prompt drawn on a card its own text cannot be read on is as much a lockout as a hidden one, so a fill below WCAG AA is refused — and a refusal is the minimal lock, not a quietly restyled prompt (TA-8).
+    /// A prompt drawn on a card its own text cannot be read on is as much a lockout as a hidden one, so a fill below WCAG AA is refused — and a refusal is the minimal lock, not a quietly restyled prompt.
     #[test]
     fn a_prompt_card_its_text_cannot_be_read_on_is_refused() {
         let theme = theme();
@@ -4518,7 +4518,7 @@ mod tests {
         assert_eq!(flow_on("DP-1"), (StackFlow::Row, Anchor::Bottom));
     }
 
-    /// F-2.8: a card goes to the first stack with a route that takes it, and a stack with no routes takes the rest — the first of them, wherever it is in the order — while a stack whose routes take nothing of the card's never sees it.
+    /// A card goes to the first stack with a route that takes it, and a stack with no routes takes the rest — the first of them, wherever it is in the order — while a stack whose routes take nothing of the card's never sees it.
     #[test]
     fn a_card_goes_to_the_first_route_that_takes_it_and_else_to_the_first_stack_with_none() {
         let critical = route(Some(CardKind::Notification), None, Some(Urgency::Critical));
@@ -4661,7 +4661,7 @@ mod tests {
         }
     }
 
-    /// DEC-26 across output rules: a monitor's rule takes back each kind of expression the `*` rule gives, and every other monitor keeps them.
+    /// Taking back across output rules: a monitor's rule takes back each kind of expression the `*` rule gives, and every other monitor keeps them.
     #[test]
     fn an_output_rule_takes_back_what_a_broader_rule_drives_by_an_expression() {
         let parsed = layout(&format!("{EXPRESSIVE}{}", taking_back("DP-1")));
@@ -4675,7 +4675,7 @@ mod tests {
         assert!(validate_unsets(&parsed, &Library::default()).is_clean());
     }
 
-    /// DEC-26 across `extends`: a layout takes back what the layout it extends drives, and a level above it can drive it again, since a level's own keys are laid over after what it takes back.
+    /// Taking back across `extends`: a layout takes back what the layout it extends drives, and a level above it can drive it again, since a level's own keys are laid over after what it takes back.
     #[test]
     fn a_layout_takes_back_what_the_layout_it_extends_drives_by_an_expression() {
         let base = layout(EXPRESSIVE);
@@ -5584,7 +5584,7 @@ mod tests {
         assert!(keys.contains(&"parameters.battery".to_string()), "{keys:?}");
     }
 
-    /// TA-8 reaches inside a komponent: one used on the lock layer may hold readings only and no actions, whatever its file allows elsewhere — the full check and the lock opener's both refuse it.
+    /// The lock layer's rules reach inside a komponent: one used on the lock layer may hold readings only and no actions, whatever its file allows elsewhere — the full check and the lock opener's both refuse it.
     #[test]
     fn a_komponent_on_the_lock_layer_may_not_hold_a_control() {
         let mut controls = pill();
@@ -5830,7 +5830,7 @@ mod tests {
         );
     }
 
-    /// F-10.4's guard for komponents: a group using one writes keys validation knows, and a komponent file, every field filled, parses back as itself while a key no komponent has is refused.
+    /// The unknown-key guard for komponents: a group using one writes keys validation knows, and a komponent file, every field filled, parses back as itself while a key no komponent has is refused.
     #[test]
     fn every_key_a_komponent_and_its_use_write_is_one_validation_knows() {
         let area = Area {
@@ -6390,7 +6390,7 @@ mod tests {
         assert!(validate(&painted, &Modules).is_clean());
     }
 
-    /// Whatever is drawn inside the lock's prompt is held to the prompt's own rules: never fainter than it may be, never a card its text cannot be read on, and never painted by an expression that could answer either (TA-8).
+    /// Whatever is drawn inside the lock's prompt is held to the prompt's own rules: never fainter than it may be, never a card its text cannot be read on, and never painted by an expression that could answer either.
     #[test]
     fn what_the_prompt_holds_cannot_fade_or_hide_it() {
         let held = |style: &str, bindings: &str| {

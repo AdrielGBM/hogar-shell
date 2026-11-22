@@ -99,7 +99,7 @@ impl Areas for ShellAreas {
     }
 }
 
-/// Every area `layer` draws on `desktop`'s output, built into the window being built rather than into `layer`'s own: what an edit mode shows in the overlay window for a layer it cannot raise there (TA-4, R-6), while [`crate::transient::conceal`] keeps the layer's own window from drawing them twice. The builders are the window's own, so it is the same tree, not a second renderer.
+/// Every area `layer` draws on `desktop`'s output, built into the window being built rather than into `layer`'s own: what an edit mode shows in the overlay window for a layer it cannot raise there, while [`crate::transient::conceal`] keeps the layer's own window from drawing them twice. The builders are the window's own, so it is the same tree, not a second renderer.
 ///
 /// Nothing is asked of the compositor's blur: the region belongs to the window drawing these, and its own areas already set it.
 pub fn stand_in(desktop: &Desktop, layer: LayerKind) -> Built {
@@ -593,7 +593,7 @@ type FadeControl = (Rc<dyn Fn() -> f32>, Box<dyn Fn(f32)>);
 /// Per area as well as per output, so two regions on one screen never share a decode slot or a fade timeline.
 type RegionKey = (Option<String>, AreaId);
 
-/// A region with its own `source` never follows the per-output feed (F-10.22). A rebuild — a layout or config edit — starts from what [`opened`] says it last showed, since a fresh node has nothing of the old picture to fade from.
+/// A region with its own `source` never follows the per-output feed. A rebuild — a layout or config edit — starts from what [`opened`] says it last showed, since a fresh node has nothing of the old picture to fade from.
 pub fn wallpaper_region(area: &ResolvedArea, surround: Surround) -> Built {
     let ResolvedAreaKind::WallpaperRegion {
         rect,
@@ -1471,7 +1471,7 @@ pub fn shown_in(key: &StackKey) -> Option<PlacedId> {
     SHOWN.with(|shown| shown.borrow().get(key).cloned())
 }
 
-/// Drops what is kept across rebuilds for areas, groups and instances the layout no longer places: the child a stack was showing, the picture a region last faded to (F-3.4).
+/// Drops what is kept across rebuilds for areas, groups and instances the layout no longer places: the child a stack was showing, the picture a region last faded to.
 pub fn forget_gone(gone: &layout::Placed) {
     SHOWN.with(|shown| {
         shown.borrow_mut().retain(|(_, area, group), child| {
@@ -1487,7 +1487,7 @@ pub fn forget_gone(gone: &layout::Placed) {
     });
 }
 
-/// Only the shown child is built, so a hidden widget runs no subscriptions; on the lock layer ([`Audience::Anyone`]) it answers nothing (TA-8).
+/// Only the shown child is built, so a hidden widget runs no subscriptions; on the lock layer ([`Audience::Anyone`]) it answers nothing.
 pub(crate) fn smart_stack(
     key: StackKey,
     children: &[ResolvedInstance],
@@ -2039,7 +2039,7 @@ fn place(
     (style, frame): (LayoutStyle, Frame),
     surround: Surround,
 ) -> Built {
-    // The last of three lines on "readings only, never controls" (TA-8): validation refuses a representation that acts on the lock layer, `layout add` refuses to place one, and a file that was hand-edited past both is drawn as a placeholder rather than built. Placed here because this is the one point every lock instance goes through, whatever kind of area holds it.
+    // The last of three lines on "readings only, never controls": validation refuses a representation that acts on the lock layer, `layout add` refuses to place one, and a file that was hand-edited past both is drawn as a placeholder rather than built. Placed here because this is the one point every lock instance goes through, whatever kind of area holds it.
     if surround.audience == Audience::Anyone && !reads_only(instance) {
         return ui::placeholder::neutral(surround.theme);
     }
@@ -2790,7 +2790,7 @@ mod tests {
             .collect()
     }
 
-    /// F-10.38: what an area's `style` says is what its box draws — the fill at its opacity across the whole region, each corner at its own radius, and the contents held off the edges by its padding.
+    /// What an area's `style` says is what its box draws — the fill at its opacity across the whole region, each corner at its own radius, and the contents held off the edges by its padding.
     #[test]
     fn an_areas_fill_radius_opacity_and_padding_reach_the_box_it_draws() {
         reset_layout_runtime();
@@ -3030,7 +3030,7 @@ mod tests {
         found
     }
 
-    /// F-10.22: a region that names its own picture shows it whatever `[background]` says, and one that names none shows `[background]`.
+    /// A region that names its own picture shows it whatever `[background]` says, and one that names none shows `[background]`.
     #[test]
     fn a_region_keeps_its_own_source_and_one_without_follows_the_background() {
         reset_layout_runtime();
@@ -3136,7 +3136,7 @@ mod tests {
             .collect()
     }
 
-    /// F-2.12, F-10.49: what is under an area of the background layer is the pictures its own surface drew, so the shell frosts them itself, on any compositor; an area of a layer application windows sit among leaves its blur to the compositor, and its own paint stays unblurred.
+    /// What is under an area of the background layer is the pictures its own surface drew, so the shell frosts them itself, on any compositor; an area of a layer application windows sit among leaves its blur to the compositor, and its own paint stays unblurred.
     #[test]
     fn a_background_area_styled_to_blur_frosts_what_its_own_surface_drew_under_it() {
         reset_layout_runtime();
@@ -3208,7 +3208,7 @@ mod tests {
         );
     }
 
-    /// Two regions side by side paint only inside their own boxes, so a hand-over in one — which changes only that region's layers, and telar's diff damages only the elements that changed (F-5.1, F-5.2) — repaints nothing of the other.
+    /// Two regions side by side paint only inside their own boxes, so a hand-over in one — which changes only that region's layers, and telar's diff damages only the elements that changed — repaints nothing of the other.
     #[test]
     fn two_regions_each_paint_only_inside_their_own_box() {
         reset_layout_runtime();
@@ -4006,7 +4006,7 @@ mod tests {
         assert!(rects::instance(None, &PlacedId::new("weather")).is_none());
     }
 
-    /// F-3.4: what is kept across rebuilds goes with the area, group or instance it was kept for, and nothing else's goes with it.
+    /// What is kept across rebuilds goes with the area, group or instance it was kept for, and nothing else's goes with it.
     #[test]
     fn what_is_kept_across_rebuilds_goes_with_what_it_was_kept_for() {
         let key = |output: &str, area: &str, group: &str| {

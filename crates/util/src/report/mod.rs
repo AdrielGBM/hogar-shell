@@ -1,6 +1,6 @@
 //! What a check found wrong with a file the user wrote, and where in it.
 //!
-//! The shape is the smallest one every checker can fill: the file, the key path inside it, where in the text that key sits when the checker had the text to look in, and a [`Message`] saying what is wrong, in no language until it is shown. Nothing here knows about bars or modules, and of TOML only how a string's quotes sit around what it reads as ([`Span::within_toml_string`]), because the config check that fills it today is not meant to be the only one — the layout model a later sprint brings gets a checker of its own, and two report types would be two renderings of "what is wrong", two exit-status rules and two ways for `hogar-shell` to disagree with itself.
+//! The shape is the smallest one every checker can fill: the file, the key path inside it, where in the text that key sits when the checker had the text to look in, and a [`Message`] saying what is wrong, in no language until it is shown. Nothing here knows about bars or modules, and of TOML only how a string's quotes sit around what it reads as ([`Span::within_toml_string`]), because the config check is not the only one that fills it — the layout check fills it too, and two report types would be two renderings of "what is wrong", two exit-status rules and two ways for `hogar-shell` to disagree with itself.
 //!
 //! Errors and warnings are kept apart rather than tagged, because a caller does different things with them: an error is something the file asks for that the shell cannot do, and `config check` fails on one; a warning is something the shell did *instead* of what was asked, which is worth saying and not worth failing a script over.
 
@@ -59,7 +59,7 @@ pub struct Finding {
     pub key: String,
     /// Where `key` sits in the text; `None` when whoever found it had only the parsed value to go on.
     pub span: Option<Span>,
-    /// What is wrong, in no language yet: the checker knows what went wrong, so it is the one that says it, and whoever shows it picks the language (DEC-27).
+    /// What is wrong, in no language yet: the checker knows what went wrong, so it is the one that says it, and whoever shows it picks the language.
     pub message: Message,
 }
 

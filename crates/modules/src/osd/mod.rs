@@ -4,7 +4,7 @@ use config::theme::NordTheme;
 use config::{AudioConfig, BrightnessConfig};
 use ui::host::Host;
 
-/// Which live state an OSD reflects. A single-slot OSD (§6): one at a time, replaced on the next trigger.
+/// Which live state an OSD reflects. A single-slot OSD: one at a time, replaced on the next trigger.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum OsdKind {
     Volume,

@@ -1,10 +1,10 @@
 //! The shell's expression environment: what `$name` and `$source.field` mean, of which type, and how a binding reads them live.
 //!
-//! **Names.** `$name` is a source the layout declares, else a variable; `$source.field` is a module's reading (`$battery.level`); `$event.<kind>` is the last event of a kind. A layout source may not take a module source's name (validation says so), and shadows a variable of the same name. In a copy of a repeated group, `$item` and `$index` are read before any of them ([`Local`]). A source the layout declares that waits for the user's trust (DEC-30) checks as the type it will read and reads as a wait until it is trusted, never as a variable. A `$name` nothing answers to yet is a variable not set yet: it does not check until one is ([`Environment::awaits_variable`]), and whatever checked it then checks it again ([`vars::declared`]).
+//! **Names.** `$name` is a source the layout declares, else a variable; `$source.field` is a module's reading (`$battery.level`); `$event.<kind>` is the last event of a kind. A layout source may not take a module source's name (validation says so), and shadows a variable of the same name. In a copy of a repeated group, `$item` and `$index` are read before any of them ([`Local`]). A source the layout declares that waits for the user's trust checks as the type it will read and reads as a wait until it is trusted, never as a variable. A `$name` nothing answers to yet is a variable not set yet: it does not check until one is ([`Environment::awaits_variable`]), and whatever checked it then checks it again ([`vars::declared`]).
 //!
-//! **Lock views.** An [`Environment`] is shown to an [`Audience`]. For [`Audience::Anyone`] — the lock screen — a field whose `Privacy` does not allow anyone reads as its type's empty value without its service ever being asked, an `OnLock` field asks `[lock]`, and a source that runs a command is refused unless it says `lock_safe = true` (TA-8). Variables are readable.
+//! **Lock views.** An [`Environment`] is shown to an [`Audience`]. For [`Audience::Anyone`] — the lock screen — a field whose `Privacy` does not allow anyone reads as its type's empty value without its service ever being asked, an `OnLock` field asks `[lock]`, and a source that runs a command is refused unless it says `lock_safe = true`. Variables are readable.
 //!
-//! **Live readings.** [`Readings`] is the resolver a binding evaluates through. Each source a binding actually reads gets signals of its own and a subscription to its producer, made the first time the evaluation reads it and owned by the reactive owner the binding was made under, so the subscription goes when that tree goes (F-10.43) and a branch never taken starts nothing. The subscription is held only while the binding's [`Gate`] says it is on screen — and, for anything but the lock screen, while the session is unlocked — so a hidden consumer stops counting and its producer retires once nobody else reads it (TA-6). A rule's readings ([`Environment::for_rules`]) are held for as long as the rule is loaded. A field is written only when its value changes, so a binding re-evaluates only when something it read moved.
+//! **Live readings.** [`Readings`] is the resolver a binding evaluates through. Each source a binding actually reads gets signals of its own and a subscription to its producer, made the first time the evaluation reads it and owned by the reactive owner the binding was made under, so the subscription goes when that tree goes and a branch never taken starts nothing. The subscription is held only while the binding's [`Gate`] says it is on screen — and, for anything but the lock screen, while the session is unlocked — so a hidden consumer stops counting and its producer retires once nobody else reads it. A rule's readings ([`Environment::for_rules`]) are held for as long as the rule is loaded. A field is written only when its value changes, so a binding re-evaluates only when something it read moved.
 
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -203,7 +203,7 @@ impl Environment {
         self.shown_to(audience, lock)
     }
 
-    /// The same names, read by a rule rather than by something on screen: what it reads keeps being read whatever is shown and while the session is locked, since a rule is session automation rather than lock content (TA-8).
+    /// The same names, read by a rule rather than by something on screen: what it reads keeps being read whatever is shown and while the session is locked, since a rule is session automation rather than lock content.
     pub fn for_rules(mut self) -> Self {
         self.for_rules = true;
         self
@@ -451,7 +451,7 @@ fn no_copy_drawn(reference: &Reference) -> HostError {
     ))
 }
 
-/// What a source held for the user's trust reads: a wait, which ends when the user trusts what it runs (DEC-30).
+/// What a source held for the user's trust reads: a wait, which ends when the user trusts what it runs.
 fn held_until_trusted(reference: &Reference) -> HostError {
     refusal(util::message!(
         "expression.held_until_trusted",
@@ -969,7 +969,7 @@ mod tests {
         assert_eq!(subscribed(), 0, "the source was never started");
     }
 
-    /// F-10.43: a binding's subscription is its owner's, and goes when the tree that made it goes.
+    /// A binding's subscription is its owner's, and goes when the tree that made it goes.
     #[test]
     fn disposing_the_owner_takes_the_subscription_with_it() {
         let scope = telar::owner_scope();

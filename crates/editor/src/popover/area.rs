@@ -179,7 +179,7 @@ fn free(draft: &AreaDraft) -> Result<Inspector, telar::LayoutError> {
     })
 }
 
-/// A rectangle's four fractions of the output, for every kind placed by one — the lock's prompt kept wholly on its output and no smaller than it may be (TA-8) — under one line saying where the rectangle comes from, since a level writes it whole.
+/// A rectangle's four fractions of the output, for every kind placed by one — the lock's prompt kept wholly on its output and no smaller than it may be — under one line saying where the rectangle comes from, since a level writes it whole.
 pub(crate) fn rect_rows(draft: &AreaDraft, seed: Rect) -> Rows {
     let kind = draft.kind();
     let drawn = Rc::new(Cell::new(seed));
@@ -341,7 +341,7 @@ fn lattice_row(draft: &AreaDraft) -> Rows {
     })?])
 }
 
-/// The backdrop picker, and under it, while the area asks for a blur only the compositor can give and this one gives none, why it draws translucent instead (F-10.49).
+/// The backdrop picker, and under it, while the area asks for a blur only the compositor can give and this one gives none, why it draws translucent instead.
 fn style_backdrop(draft: &AreaDraft) -> Rows {
     let mut list = chosen(
         draft,
@@ -393,7 +393,7 @@ pub(crate) fn variant_rows(node: &surfaces::rects::Node) -> Rows {
     )?])
 }
 
-/// What an expression row of an area writes: the text its field holds, and whether the level the popover writes takes back the expression it inherits there (DEC-26) — which an expression of its own makes moot.
+/// What an expression row of an area writes: the text its field holds, and whether the level the popover writes takes back the expression it inherits there — which an expression of its own makes moot.
 #[derive(Clone, Debug, Default, PartialEq)]
 struct Held {
     text: String,
@@ -513,7 +513,7 @@ fn expr_row(row: ExprRow) -> Built {
     )
 }
 
-/// When the area is drawn: an expression giving true or false, checked and evaluated as it is typed, on the lock layer over what the lock screen may show. The lock's prompt has none, since it can never be hidden (TA-8).
+/// When the area is drawn: an expression giving true or false, checked and evaluated as it is typed, on the lock layer over what the lock screen may show. The lock's prompt has none, since it can never be hidden.
 pub(crate) fn visible_row(draft: &AreaDraft) -> Built {
     let written = draft.area().peek();
     let seed = Held {
@@ -555,7 +555,7 @@ pub(crate) fn visible_row(draft: &AreaDraft) -> Built {
     })
 }
 
-/// What each group the area places repeats its children over: a list expression per group, one copy of the children per item — but on a grid cell, whose footprint is fixed (DEC-23). A group the area only inherits gets a partial entry naming its `repeat` alone, and only once its expression changes.
+/// What each group the area places repeats its children over: a list expression per group, one copy of the children per item — but on a grid cell, whose footprint is fixed. A group the area only inherits gets a partial entry naming its `repeat` alone, and only once its expression changes.
 pub(crate) fn repeat_rows(draft: &AreaDraft, only: Option<&GroupId>) -> Rows {
     let written = draft.area().peek();
     let groups: Vec<(GroupId, Held, bool, Option<Origin>)> = draft

@@ -325,7 +325,7 @@ mod tests {
         ));
     }
 
-    /// DEC-17 in the overlay mode: a stack's popover offers "above fullscreen" with the note that it keeps the screen off direct scanout, its routes, volume and brightness and the launcher; its menu offers the launcher and a new stack, and on the stack that takes what no route takes, no way to give it volume and brightness alone.
+    /// Above fullscreen in the overlay mode: a stack's popover offers "above fullscreen" with the note that it keeps the screen off direct scanout, its routes, volume and brightness and the launcher; its menu offers the launcher and a new stack, and on the stack that takes what no route takes, no way to give it volume and brightness alone.
     #[test]
     fn a_stacks_popover_and_menu_offer_what_the_overlay_mode_places() {
         let rig = rig_with("overlay-popover", |_| {});

@@ -1,6 +1,6 @@
 //! Every option a section declares, typed: the control an inspector draws for it, what it means and what it is when unset.
 //!
-//! Read off the same declaration the schema, the man page and the validator read (F-1.8). The field's Rust type says which control it is, the enum's own variants what it may be, the doc comment what it means, and a `Range: <min> to <max>[, step <step>].` line in that comment how far a number goes, so nothing here is a second description of a key that could drift from the first.
+//! Read off the same declaration the schema, the man page and the validator read. The field's Rust type says which control it is, the enum's own variants what it may be, the doc comment what it means, and a `Range: <min> to <max>[, step <step>].` line in that comment how far a number goes, so nothing here is a second description of a key that could drift from the first.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

@@ -27,7 +27,7 @@ fn row_pitch(theme: NordTheme) -> f32 {
     theme.font(FontRole::Body) * 1.6 + 8.0 + 12.0 + ROW_GAP
 }
 
-/// K7: the installed applications, as the launcher sees them.
+/// The installed applications, as the launcher sees them.
 ///
 /// `[launcher] favorites` and `hidden` are lists of desktop-entry ids, and a user does not know their software by desktop-entry id — the CSV fields these replace asked them to type `org.gnome.Nautilus` from memory. Here the list is the control: every application it found, each with the two switches and the icon override that are the only per-app settings there are.
 pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {

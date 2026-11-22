@@ -1,6 +1,6 @@
 //! Reading `config.toml`, and the monitor overrides merged into it.
 //!
-//! There is no migration step and no `version` key: a key that moves is a key renamed by hand. That is a deliberate trade for a shell with one installation — see the non-goal in `features.md` for when to reopen it.
+//! There is no migration step and no `version` key: a key that moves is a key renamed by hand. That is a deliberate trade for a shell with one installation, where a migration only ever rewrites a file its one user could edit; it is worth having again the day there is a second installation to carry forward.
 
 use std::path::{Path, PathBuf};
 

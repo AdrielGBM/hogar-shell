@@ -2,7 +2,7 @@
 //!
 //! The store is created at startup and lives on the driver thread, because that is where the windows that draw from it are built and where the commands that change it run. Published here so everything that is not the startup code can reach it: the `layout` IPC verbs, the lock session opener, which resolves the lock layer the moment a lock is taken, and an edit mode.
 //!
-//! **Only the shell's driver thread has one.** A `hogar-shell layout …` invocation that arrives in the CLI process finds nothing here, which is why the verbs that change a layout are sent to the shell rather than answered locally while the ones that only read answer from the files. That distinction is the whole reason this is a thread-local rather than a global: a second process cannot borrow a store that is not its own, and the absence is an error that says so rather than a silently empty answer (F-10.29).
+//! **Only the shell's driver thread has one.** A `hogar-shell layout …` invocation that arrives in the CLI process finds nothing here, which is why the verbs that change a layout are sent to the shell rather than answered locally while the ones that only read answer from the files. That distinction is the whole reason this is a thread-local rather than a global: a second process cannot borrow a store that is not its own, and the absence is an error that says so rather than a silently empty answer.
 //!
 //! **Every change is one transaction, redrawn and then written.** [`edit`] and [`commit`] commit, bring the screen in line with the result and ask for the write; the write itself waits out [`SETTLE`], so a burst of edits — a drag committing per frame, a script running ten lines — costs one file write rather than one each. [`revision`] moves with every change, so a reactive reader of the store runs again after each one.
 
@@ -171,7 +171,7 @@ pub fn preview(draft: &Layout) {
     }
 }
 
-/// Reads the layout files again, and which one is active with it, keeping every layout its file agrees with (F-10.34). The watcher fingerprints the layout files and `layout use` asks for a reload, so this is how both reach the store; the caller redraws.
+/// Reads the layout files again, and which one is active with it, keeping every layout its file agrees with. The watcher fingerprints the layout files and `layout use` asks for a reload, so this is how both reach the store; the caller redraws.
 pub fn reload() {
     let Some(store) = store() else {
         return;
@@ -200,7 +200,7 @@ pub fn flush() {
 
 /// Makes the store draw the layout this installation chose, or say why it cannot.
 ///
-/// The name lives in `state.json` because it is a decision about this machine rather than a description of one (TA-2), and `layout use` is the only thing that writes it. A name nothing answers to is reported and the built-in layout stands in — the same shape as every other unknown id in this shell: say what was asked for, draw something anyway.
+/// The name lives in `state.json` because it is a decision about this machine rather than a description of one, and `layout use` is the only thing that writes it. A name nothing answers to is reported and the built-in layout stands in — the same shape as every other unknown id in this shell: say what was asked for, draw something anyway.
 ///
 /// **The copy that last worked comes first, though.** A layout whose file has gone missing or stopped parsing is exactly what `layouts/.last-good/` is kept for, so it is drawn from there and said so, rather than the user losing their whole desktop to one bad save. Nothing is written back: the file is theirs to fix, and the next start rescues it again until they do.
 pub fn select_active(store: &mut LayoutStore, report: &mut Report) {
@@ -292,7 +292,7 @@ pub(crate) fn change_or<R, E>(
     done
 }
 
-/// Forgets what every owner of state kept by id holds for what the layout no longer places: each instance's stores, the copies of a repeated child's included, and what the areas keep across rebuilds (F-3.4).
+/// Forgets what every owner of state kept by id holds for what the layout no longer places: each instance's stores, the copies of a repeated child's included, and what the areas keep across rebuilds.
 pub(crate) fn forget_gone(gone: &Placed) {
     if gone.is_empty() {
         return;
@@ -304,7 +304,7 @@ pub(crate) fn forget_gone(gone: &Placed) {
     crate::area::forget_gone(gone);
 }
 
-/// The layout an edit lands in: the one being drawn, or, the shipped one being read-only (TA-7), a copy of it under a name of the user's own that is drawn from then on.
+/// The layout an edit lands in: the one being drawn, or, the shipped one being read-only, a copy of it under a name of the user's own that is drawn from then on.
 fn editable(store: &mut LayoutStore) -> Result<LayoutId, Message> {
     let active = store.active_id().clone();
     if active.as_str() != BUILT_IN {
@@ -328,7 +328,7 @@ fn use_and_remember(store: &mut LayoutStore, id: &LayoutId) -> Result<(), Messag
 
 /// Asks for the store to be written once the edits have stopped for [`SETTLE`].
 ///
-/// One timer at a time, re-armed while the layout is still moving: a drag commits a transaction per frame, and a write per frame would put the disk in the middle of the gesture (F-10.5). Outside a driver loop — a test, a CLI process — the timer never runs and [`flush`] on the way out is what writes.
+/// One timer at a time, re-armed while the layout is still moving: a drag commits a transaction per frame, and a write per frame would put the disk in the middle of the gesture. Outside a driver loop — a test, a CLI process — the timer never runs and [`flush`] on the way out is what writes.
 fn write_once_settled() {
     if WAITING.get() {
         return;
@@ -506,7 +506,7 @@ mod tests {
         }
     }
 
-    /// F-3.4: an instance a commit, an undo or a redo takes out of the layout leaves nothing in the stores kept by id, and one that comes back or stays keeps what it had.
+    /// An instance a commit, an undo or a redo takes out of the layout leaves nothing in the stores kept by id, and one that comes back or stays keeps what it had.
     #[test]
     fn whatever_takes_an_instance_out_of_the_layout_forgets_it() {
         let _shell = shell_with("forget", "mine");

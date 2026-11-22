@@ -8,7 +8,7 @@ use ::ui::icon_glyph::{icon_glyph, IconGlyphProps};
 use std::cell::Cell;
 use std::rc::Rc;
 
-/// The mode strip: a grip to drag it out of the way, which layer is being edited — pressed, every layer to switch to — and on which screen, and while edits apply to one workspace alone, which one; the mode's `+`, the history to jump through, the strip's actions, the keys the mode answers and the one explicit way out (TA-4, F-7). Under it, the other modes a press away, then what the last thing asked of the mode did or why it was not done, and, where lock mode cannot offer tools, why it cannot.
+/// The mode strip: a grip to drag it out of the way, which layer is being edited — pressed, every layer to switch to — and on which screen, and while edits apply to one workspace alone, which one; the mode's `+`, the history to jump through, the strip's actions, the keys the mode answers and the one explicit way out. Under it, the other modes a press away, then what the last thing asked of the mode did or why it was not done, and, where lock mode cannot offer tools, why it cannot.
 pub struct Props {
     pub layer: LayerKind = LayerKind::Desktop,
     #[props(into)]

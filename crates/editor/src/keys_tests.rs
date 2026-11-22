@@ -1,4 +1,4 @@
-//! The keyboard path through every session mode, pressed the way the host's window hears it — the dismiss stack first, then the host's keys — against a running shell's store and screen: every pointer gesture of an edit mode has a key, and each keyboard edit is one entry in the history (TA-4, WCAG 2.5.7).
+//! The keyboard path through every session mode, pressed the way the host's window hears it — the dismiss stack first, then the host's keys — against a running shell's store and screen: every pointer gesture of an edit mode has a key, and each keyboard edit is one entry in the history (WCAG 2.5.7).
 //!
 //! The windows of a headless shell are never built, so where the edited layer's areas, groups and instances are on screen is registered by hand, as their windows would register it, and so is the dismiss entry the host's window adds when it builds the host.
 
@@ -801,7 +801,7 @@ mod tests {
         mode::leave();
     }
 
-    /// TA-8: the prompt can be moved and restyled, never removed, by any path.
+    /// The prompt can be moved and restyled, never removed, by any path.
     #[test]
     fn delete_never_takes_the_lock_prompt_away() {
         let rig = rig_with("keys-prompt", |_| {});
@@ -905,10 +905,10 @@ mod tests {
         mode::leave();
     }
 
-    /// Every operation TA-4 and TA-5 name for a mode is a row of its key table, or waits on the task that builds it. As a task lands and registers its keys, its operations come off this list, and this test fails until they do.
+    /// Every operation of a mode, the ones every mode shares and the ones its layer's tools add, is a row of its key table.
     #[test]
-    fn every_ta5_operation_has_a_key_or_waits_on_its_task() {
-        const TA4: &[&str] = &[
+    fn every_edit_operation_has_a_key() {
+        const SHARED: &[&str] = &[
             "select",
             "cycle-areas",
             "customize",
@@ -924,7 +924,7 @@ mod tests {
             "exit",
             "switch-mode",
         ];
-        const TA5: &[(LayerKind, &[&str])] = &[
+        const LAYER_TOOLS: &[(LayerKind, &[&str])] = &[
             (
                 LayerKind::Background,
                 &[
@@ -1004,32 +1004,16 @@ mod tests {
                 ],
             ),
         ];
-        const PENDING: &[(&str, &str)] = &[];
         let _owner = owner();
         let _rig = rig_with("keys-coverage", |_| {});
-        for (layer, operations) in TA5 {
+        for (layer, operations) in LAYER_TOOLS {
             let table = keys::table(*layer);
-            for operation in TA4.iter().chain(operations.iter()) {
-                let row = table.iter().find(|row| row.covers.contains(operation));
-                let pending = PENDING.iter().find(|(name, _)| name == operation);
-                match (row, pending) {
-                    (Some(_), None) | (None, Some(_)) => {}
-                    (Some(row), Some((_, task))) => panic!(
-                        "{layer}: `{operation}` has a key now ({}), so take it off the list waiting on {task}",
-                        row.name
-                    ),
-                    (None, None) => {
-                        panic!("{layer}: `{operation}` has no key and waits on no task")
-                    }
-                }
+            for operation in SHARED.iter().chain(operations.iter()) {
+                assert!(
+                    table.iter().any(|row| row.covers.contains(operation)),
+                    "{layer}: `{operation}` has no key"
+                );
             }
-        }
-        for (operation, task) in PENDING {
-            assert!(
-                TA5.iter()
-                    .any(|(_, operations)| operations.contains(operation)),
-                "`{operation}` waits on {task} but is no TA-5 operation"
-            );
         }
     }
 

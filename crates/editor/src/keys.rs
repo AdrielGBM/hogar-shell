@@ -1,4 +1,4 @@
-//! The keyboard path through an edit mode (TA-4, WCAG 2.5.7): everything a pointer does there, a key does too.
+//! The keyboard path through an edit mode (WCAG 2.5.7): everything a pointer does there, a key does too.
 //!
 //! **What the keys do.** The arrows (and `h` `j` `k` `l` under `[keynav] vim`) move the selection to the nearest thing of the same depth that way, the way [`ui::keynav`] reads a grid; Alt+Down and Alt+Up go into what is selected and out to what holds it; Tab and Shift+Tab cycle the areas. Enter customizes the selection, the menu key (or Shift+F10) opens its context menu, Delete takes it away and Ctrl+D copies it. Ctrl+] and Ctrl+[ bring it forward or send it back one step among what overlaps it, with Shift all the way. Shift+arrows move it one slot, cell or edge over, Ctrl+arrows make it one step bigger or smaller. `m` opens the mode pie, where an arrow picks the mode that lies that way, and `?` lists every key the mode answers.
 //!
@@ -254,10 +254,10 @@ pub enum Run {
     Act(fn(&Selection) -> Result<(), EditError>),
 }
 
-/// A key a per-layer tool adds to its mode (T-7.x), through [`add_key_op`] or [`add_mode_key_op`].
+/// A key a per-layer tool adds to its mode, through [`add_key_op`] or [`add_mode_key_op`].
 #[derive(Clone)]
 pub struct KeyOp {
-    /// The operation it performs, as TA-5 names it (`region-split`, `bar-create`, …): what the coverage table checks and the key list is keyed by.
+    /// The operation it performs (`region-split`, `bar-create`, …): what the coverage table checks and the key list is keyed by.
     pub name: &'static str,
     /// Every chord that runs it.
     pub keys: Vec<Chord>,
@@ -281,7 +281,7 @@ pub enum Scope {
 #[derive(Clone)]
 pub struct Row {
     pub name: &'static str,
-    /// The TA-5 operations it performs in the mode it was listed for, its own name among them.
+    /// The layer operations it performs in the mode it was listed for, its own name among them.
     pub covers: Vec<&'static str>,
     pub keys: Vec<Chord>,
     pub label: fn() -> String,
@@ -785,7 +785,7 @@ fn take_held() -> Option<Held> {
     held
 }
 
-/// Takes the selection away as one entry in the history: an instance the way its menu's Remove does, a group or an area out of the rule that writes it. The lock screen's prompt is refused by the layout itself (TA-8).
+/// Takes the selection away as one entry in the history: an instance the way its menu's Remove does, a group or an area out of the rule that writes it. The lock screen's prompt is refused by the layout itself.
 pub(crate) fn remove(selection: &Selection) -> Result<(), EditError> {
     let name = steps::name_of(selection);
     match selection {
@@ -1072,7 +1072,7 @@ pub(crate) fn table_for(layer: LayerKind, vim: bool) -> Vec<Row> {
     rows
 }
 
-/// A TA-5 operation Enter reaches through an area's popover: on which layer, the kind of area whose popover performs it, and the value its row edits there ([`crate::popover::AreaDraft::value`]) — what the coverage test opens that popover to find.
+/// A layer operation Enter reaches through an area's popover: on which layer, the kind of area whose popover performs it, and the value its row edits there ([`crate::popover::AreaDraft::value`]) — what the coverage test opens that popover to find.
 pub struct Customized {
     pub layer: LayerKind,
     pub operation: &'static str,
@@ -1153,7 +1153,7 @@ pub const CUSTOMIZED: &[Customized] = &[
     customized(LayerKind::Lock, "prompt-style", "prompt", "style.fill"),
 ];
 
-/// The TA-4 names a row stands for besides its own, and the TA-5 operations of `layer` it performs there: the popover's rows are reached with Enter ([`CUSTOMIZED`]), the menu's moves with the menu key, the generic moves and resizes work on every kind of area, and a tool's row is the operation of a layer that borrows the tool — a region split on the lock layer.
+/// The operations every mode shares that a row stands for besides its own, and the layer operations of `layer` it performs there: the popover's rows are reached with Enter ([`CUSTOMIZED`]), the menu's moves with the menu key, the generic moves and resizes work on every kind of area, and a tool's row is the operation of a layer that borrows the tool — a region split on the lock layer.
 fn covered(name: &str, layer: LayerKind) -> Vec<&'static str> {
     if name == "customize" {
         return CUSTOMIZED

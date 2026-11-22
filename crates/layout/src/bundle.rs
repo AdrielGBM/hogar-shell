@@ -1,13 +1,13 @@
 //! Bundles: a layout with everything it needs to draw on another installation, as one plain directory.
 //!
 //! ```text
-//! <bundle>/manifest.toml          name, and optionally description and author; no version (DEC-29)
+//! <bundle>/manifest.toml          name, and optionally description and author; no version
 //! <bundle>/layouts/<name>.toml    the layout, and each layout of its `extends` chain but the built-in one
 //! <bundle>/components/<name>.toml every komponent those layouts draw
 //! <bundle>/assets/<file>          every picture they name, which they name as `assets/<file>`
 //! ```
 //!
-//! A directory rather than an archive: nothing in the workspace reads one, and a directory is what a person can read, diff and audit before importing it — which is the point of a trust prompt. A bundle carries what a layout file holds, its sources and actions with it (F-10.53); rules, `[automation]` limits and variables are the installation's and stay behind. Paths are the only thing rewritten on the way: out to `assets/<file>`, back in to the directory the importing shell keeps that bundle's pictures in.
+//! A directory rather than an archive: nothing in the workspace reads one, and a directory is what a person can read, diff and audit before importing it — which is the point of a trust prompt. A bundle carries what a layout file holds, its sources and actions with it; rules, `[automation]` limits and variables are the installation's and stay behind. Paths are the only thing rewritten on the way: out to `assets/<file>`, back in to the directory the importing shell keeps that bundle's pictures in.
 //!
 //! **A bundle is somebody else's directory**, so it is read as plain files only: a symbolic link anywhere in it, a FIFO, a socket or a device is refused rather than followed or opened, every file has a size it may not pass, every directory a number of entries, and only the pictures its layouts name are read at all. A link would let it carry whatever the importing user can read — a key, a password store — into a directory the next export shares; a FIFO would hold the shell waiting on its other end. Every directory of it is opened once and everything under it relative to that ([`util::beneath::PlainDir`]), so a directory swapped for a link after it was looked at redirects nothing.
 
@@ -332,7 +332,7 @@ impl Bundle {
 
     /// What makes this bundle the bundle it is, as one name the same in every build: its name and the names of the layouts and komponents it writes, which are what an import claims and what every answer about it is keyed by. Recorded at its first import, so a later bundle that borrows its name but writes other files is told apart from a reimport of the same one.
     ///
-    /// Nothing else is part of it. What the files hold, the pictures, the description and the author are what an update changes — a changed command asks again for itself alone (DEC-30) — and nothing in a bundle proves who made it, so an author line would only ever refuse a corrected one.
+    /// Nothing else is part of it. What the files hold, the pictures, the description and the author are what an update changes — a changed command asks again for itself alone — and nothing in a bundle proves who made it, so an author line would only ever refuse a corrected one.
     pub fn identity(&self) -> String {
         let files: Vec<String> = self.files().collect();
         let parts: Vec<&[u8]> = std::iter::once(self.manifest.name.as_bytes())
@@ -359,7 +359,7 @@ fn asset_named(path: &str) -> Option<&str> {
     path.strip_prefix(ASSETS)?.strip_prefix('/')
 }
 
-/// Reads the bundle in the directory `dir`, saying where each thing wrong with it is: a manifest that is missing, does not parse or has a key it does not know (a `version` is one: DEC-29), anything in it that is not a plain file (a link, a FIFO, a device) or is larger than a file of its kind may be, a directory with too many entries, a file name that cannot name a layout or a komponent, a file that does not parse, an id, a name or a key holding a character a person cannot read as itself ([`crate::names`]), a command, an address or an action line holding a character that changes the direction text is shown in, and a picture its layouts name that it does not carry. Only the pictures its layouts name are looked at, and everything is read relative to a directory opened once, never through a link ([`PlainDir`]). What its layouts and komponents say is checked by whoever imports it, against what that shell has.
+/// Reads the bundle in the directory `dir`, saying where each thing wrong with it is: a manifest that is missing, does not parse or has a key it does not know (a `version` is one), anything in it that is not a plain file (a link, a FIFO, a device) or is larger than a file of its kind may be, a directory with too many entries, a file name that cannot name a layout or a komponent, a file that does not parse, an id, a name or a key holding a character a person cannot read as itself ([`crate::names`]), a command, an address or an action line holding a character that changes the direction text is shown in, and a picture its layouts name that it does not carry. Only the pictures its layouts name are looked at, and everything is read relative to a directory opened once, never through a link ([`PlainDir`]). What its layouts and komponents say is checked by whoever imports it, against what that shell has.
 pub fn read(dir: &Path) -> Result<Bundle, Report> {
     let mut report = Report::default();
     let root = match PlainDir::open(dir) {

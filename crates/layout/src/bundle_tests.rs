@@ -705,7 +705,7 @@ zone = "end"
             !std::fs::read_to_string(out.join("manifest.toml"))
                 .unwrap()
                 .contains("version"),
-            "no version field (DEC-29)"
+            "no version field"
         );
         let read: Bundle = bundle::read(&out).expect("it reads back");
         assert_eq!(read.manifest, made.manifest);
@@ -766,7 +766,7 @@ zone = "end"
         std::fs::write(path, text).unwrap();
     }
 
-    /// DEC-29: an incompatible bundle fails with ordinary findings, each where it is, and nothing of it is read.
+    /// An incompatible bundle fails with ordinary findings, each where it is, and nothing of it is read.
     #[test]
     fn a_bundle_that_is_wrong_says_where_and_reads_as_nothing() {
         let dir = scratch("wrong");
@@ -810,7 +810,7 @@ zone = "end"
         );
     }
 
-    /// The exploit F-10.54 closes: a komponent child whose action writes a `shell run` line into another instance's actions would plant a command in a file of the user's own, which runs whatever it holds. Every action line that does more than move what the shell shows is an item, so the planting line itself waits for trust like a command does.
+    /// The exploit the allow-list closes: a komponent child whose action writes a `shell run` line into another instance's actions would plant a command in a file of the user's own, which runs whatever it holds. Every action line that does more than move what the shell shows is an item, so the planting line itself waits for trust like a command does.
     #[test]
     fn a_line_that_writes_an_action_is_held_like_a_command() {
         let planting: Komponent = toml::from_str(
@@ -1192,7 +1192,7 @@ zone = "end"
         assert!(rendered.contains("bar\\u{1b}[2J"), "{rendered}");
     }
 
-    /// The same id in a layout of the user's own is a validation error: an id is a readable identifier wherever it is written (F-10.3). A layout's `name` may hold an emoji, joiner included, and no control character.
+    /// The same id in a layout of the user's own is a validation error: an id is a readable identifier wherever it is written. A layout's `name` may hold an emoji, joiner included, and no control character.
     #[test]
     fn an_unreadable_id_is_a_validation_error_in_any_layout() {
         let mut layout = parsed("mine", SHARED);

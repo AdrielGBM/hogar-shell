@@ -177,7 +177,7 @@ struct PendingSurface {
 
 /// The surfaces opened and not mounted yet.
 ///
-/// Its own drop runs only as the thread ends, when thread-locals are torn down in an order nothing may rely on: a handler still waiting here was built against telar state that can be gone by then, and dropping it would reach for that state. So what is left is let go of without being dropped — it never reached the compositor, and the thread is ending (F-9).
+/// Its own drop runs only as the thread ends, when thread-locals are torn down in an order nothing may rely on: a handler still waiting here was built against telar state that can be gone by then, and dropping it would reach for that state. So what is left is let go of without being dropped — it never reached the compositor, and the thread is ending.
 struct Pending(RefCell<Vec<PendingSurface>>);
 
 impl Drop for Pending {
@@ -1121,7 +1121,7 @@ where
         .bind::<WpSinglePixelBufferManagerV1, Driver, ()>(&qh, 1..=1, ())
         .inspect_err(|e| tracing::info!("wp-single-pixel-buffer-v1 unavailable: {e}"))
         .ok();
-    // Optional, and the request is simply dropped without it: a handle still takes the drag or resize, and the pointer keeps whatever image it entered with (T-2.3, F-2.12).
+    // Optional, and the request is simply dropped without it: a handle still takes the drag or resize, and the pointer keeps whatever image it entered with.
     let cursor_shape_manager = globals
         .bind::<WpCursorShapeManagerV1, Driver, ()>(&qh, 1..=1, ())
         .inspect_err(|e| tracing::info!("wp-cursor-shape-v1 unavailable: {e}"))
@@ -1622,7 +1622,7 @@ pub(crate) fn surface_fonts_for_lock() -> telar::AppConfig {
     surface_fonts()
 }
 
-/// Maps a box's resolved [`Cursor`] (F-5.10 picks one winner per surface) onto the shape `wp-cursor-shape-v1` shows for it. Every variant has a namesake in the protocol's `shape` enum, including the resize and grab shapes an edit-mode handle needs (T-2.3): `EwResize`/`NsResize` for a straight edge, `NwseResize`/`NeswResize` for a corner, `Move` for a handle that moves freely in both axes.
+/// Maps a box's resolved [`Cursor`] (one winner per surface) onto the shape `wp-cursor-shape-v1` shows for it. Every variant has a namesake in the protocol's `shape` enum, including the resize and grab shapes an edit-mode handle needs: `EwResize`/`NsResize` for a straight edge, `NwseResize`/`NeswResize` for a corner, `Move` for a handle that moves freely in both axes.
 fn cursor_shape(cursor: Cursor) -> wp_cursor_shape_device_v1::Shape {
     use wp_cursor_shape_device_v1::Shape;
     match cursor {
@@ -1647,9 +1647,9 @@ fn cursor_shape(cursor: Cursor) -> wp_cursor_shape_device_v1::Shape {
 /// Whether [`request_cursor_shape`] has already logged that it has nowhere to send a shape. Set once per process: the condition (no protocol, or no pointer yet) does not change from one hover to the next, so repeating the line would only bury whatever else is logged at info level.
 static CURSOR_SHAPE_UNAVAILABLE_LOGGED: AtomicBool = AtomicBool::new(false);
 
-/// Asks the seat's pointer to show `cursor`'s shape, through `wp-cursor-shape-v1` (T-2.3). The only caller is [`LayerWindow::set_cursor`](crate::window::LayerWindow::set_cursor), which a box's `.cursor(…)` drives; a `Window` trait method gets nothing but `&self`, so [`CURSOR_SHAPE_DEVICE`] and [`LAST_POINTER_SERIAL`] are how this reaches back into driver state.
+/// Asks the seat's pointer to show `cursor`'s shape, through `wp-cursor-shape-v1`. The only caller is [`LayerWindow::set_cursor`](crate::window::LayerWindow::set_cursor), which a box's `.cursor(…)` drives; a `Window` trait method gets nothing but `&self`, so [`CURSOR_SHAPE_DEVICE`] and [`LAST_POINTER_SERIAL`] are how this reaches back into driver state.
 ///
-/// A no-op, logged once, on a compositor without the global or before a pointer capability has arrived: a handle still takes the drag or resize, and the pointer keeps whatever image it already had (F-2.12).
+/// A no-op, logged once, on a compositor without the global or before a pointer capability has arrived: a handle still takes the drag or resize, and the pointer keeps whatever image it already had.
 pub(crate) fn request_cursor_shape(cursor: Cursor) {
     let shape = cursor_shape(cursor);
     let sent = CURSOR_SHAPE_DEVICE.with(|device| {
@@ -2613,7 +2613,7 @@ mod tests {
         );
     }
 
-    /// The resize and grab shapes an edit-mode handle needs (T-2.3) map onto the protocol's own names for them, with nothing lost or substituted in translation.
+    /// The resize and grab shapes an edit-mode handle needs map onto the protocol's own names for them, with nothing lost or substituted in translation.
     #[test]
     fn every_cursor_maps_to_its_namesake_shape() {
         use wp_cursor_shape_device_v1::Shape;

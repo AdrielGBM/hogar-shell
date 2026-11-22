@@ -1,4 +1,4 @@
-//! Textures in the background mode: what one paints — an image, tiled or cut into nine, or a gradient — edited on the texture itself and in its popover (TA-5, F-5.9, F-10.20).
+//! Textures in the background mode: what one paints — an image, tiled or cut into nine, or a gradient — edited on the texture itself and in its popover.
 //!
 //! **Nine-slice.** Four handles on the texture set where its image is cut, each in the image's own pixels and whole ones, since smooth sampling reads across a cut that falls between pixels. A cut never passes the one opposite it, so what the model writes is what the renderer draws.
 //!
@@ -25,7 +25,7 @@ use crate::written::Written;
 
 use super::gesture;
 
-/// How many color stops the renderer holds (F-5.9).
+/// How many color stops the renderer holds.
 pub const MOST_STOPS: usize = 8;
 /// How few a gradient can be drawn from.
 pub const FEWEST_STOPS: usize = 2;

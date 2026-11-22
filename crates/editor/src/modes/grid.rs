@@ -1,8 +1,8 @@
-//! Where widgets go on a grid (TA-5, F-7): the cells each group covers, the room a grid has, and tolerant reflow.
+//! Where widgets go on a grid: the cells each group covers, the room a grid has, and tolerant reflow.
 //!
 //! **Tolerant reflow, no compaction.** A group put on cells that others cover takes them, and each group it displaced moves to the free cells nearest where it was, one after another in reading order, each around everything already settled. Nothing else moves: a gap left anywhere stays a gap, the way a user left it, rather than the grid closing up as iOS does. Nothing is ever lost either — a group with no free cells inside the grid's room goes below everything instead.
 //!
-//! **Only explicit cells.** The groups placed here are the ones written at a cell (`place = "cell"`). One a layout leaves to auto-placement is the grid's to put in a free cell as it lays out (F-5.8), so it never overlaps one of these and is left alone.
+//! **Only explicit cells.** The groups placed here are the ones written at a cell (`place = "cell"`). One a layout leaves to auto-placement is the grid's to put in a free cell as it lays out, so it never overlaps one of these and is left alone.
 
 use layout::{GroupId, GroupKind, ResolvedArea, ResolvedGroup};
 

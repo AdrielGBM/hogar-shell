@@ -103,7 +103,7 @@ pub struct FieldDef {
 }
 
 impl FieldDef {
-    /// Whether `audience` may read this field under `lock`: the owner every field, anyone else only one its privacy lets them see. The one redaction rule a drawn reading and an expression's reading both follow (TA-8).
+    /// Whether `audience` may read this field under `lock`: the owner every field, anyone else only one its privacy lets them see. The one redaction rule a drawn reading and an expression's reading both follow.
     pub fn shown_to(&self, audience: Audience, lock: &LockConfig) -> bool {
         audience == Audience::Owner || self.privacy.allows_anyone(lock)
     }
@@ -115,7 +115,7 @@ pub type Reading = Arc<[Value]>;
 /// Where a source's readings are delivered, on the UI thread, each time the owning service publishes one.
 pub type Sink = Box<dyn FnMut(Reading)>;
 
-/// Subscribes a [`Sink`] to the service that owns a source, through `platform_wayland::watch`, so the subscription belongs to the reactive owner that asked for it and is taken back with it (F-10.43). The first reading follows as soon as the service has one.
+/// Subscribes a [`Sink`] to the service that owns a source, through `platform_wayland::watch`, so the subscription belongs to the reactive owner that asked for it and is taken back with it. The first reading follows as soon as the service has one.
 pub type Feed = fn(Sink);
 
 /// A typed reading the module exposes to expressions as `$id.field`, fed by the service that owns it.

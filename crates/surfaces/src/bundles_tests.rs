@@ -1,4 +1,4 @@
-//! Importing a bundle into the running shell and answering for what it runs (DEC-30): nothing it brings runs before it is accepted, an answer survives a restart, a broken bundle writes nothing and a name in use is never written over.
+//! Importing a bundle into the running shell and answering for what it runs: nothing it brings runs before it is accepted, an answer survives a restart, a broken bundle writes nothing and a name in use is never written over.
 
 #[cfg(test)]
 mod tests {
@@ -357,7 +357,7 @@ module = "clock"
         files
     }
 
-    /// DEC-29: a bundle that does not check fails with findings that say where, and nothing of it is written anywhere.
+    /// A bundle that does not check fails with findings that say where, and nothing of it is written anywhere.
     #[test]
     fn a_broken_bundle_writes_nothing() {
         let (store, dir) = shell("broken", &[]);

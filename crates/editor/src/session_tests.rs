@@ -117,7 +117,7 @@ mod tests {
         }
     }
 
-    /// F-7's modal-operator rule: Esc mid-drag puts back exactly what was on screen — the very arrangement the last reconcile published, not an equal copy — and records nothing.
+    /// The modal-operator rule: Esc mid-drag puts back exactly what was on screen — the very arrangement the last reconcile published, not an equal copy — and records nothing.
     #[test]
     fn escape_during_a_drag_restores_exactly_what_was_on_screen() {
         let rig = rig("session-escape");
@@ -203,7 +203,7 @@ mod tests {
             .map(|instance| instance.options.clone())
     }
 
-    /// TA-4: an instance's options and where it is placed are undone from one history, in the order they were made.
+    /// An instance's options and where it is placed are undone from one history, in the order they were made.
     #[test]
     fn an_option_change_and_a_move_undo_from_one_stack() {
         let rig = rig("session-one-stack");
@@ -241,7 +241,7 @@ mod tests {
         assert_eq!(clock_zone().as_deref(), Some("end"));
     }
 
-    /// F-7's popover convention through the dismiss stack: Esc reverts to what was there when it opened, and closing it any other way commits.
+    /// The popover convention through the dismiss stack: Esc reverts to what was there when it opened, and closing it any other way commits.
     #[test]
     fn a_popover_reverts_on_escape_and_commits_on_any_other_close() {
         let rig = rig("session-popover");
@@ -389,7 +389,7 @@ mod tests {
 
     static REMEMBERED: ui::host::InstanceStore<u32> = ui::host::InstanceStore::new(|| 0);
 
-    /// F-3.4 from the editor's side: a committed removal, and the redo that repeats it, forget the instance in every store kept by id.
+    /// From the editor's side: a committed removal, and the redo that repeats it, forget the instance in every store kept by id.
     #[test]
     fn a_committed_removal_forgets_the_instance() {
         let _rig = rig("session-forget");
@@ -412,7 +412,7 @@ mod tests {
         assert_eq!(REMEMBERED.get(&clock), 0);
     }
 
-    /// F-10.35: under `--safe-layout` no edit opens, none previews and the history does not move.
+    /// Under `--safe-layout` no edit opens, none previews and the history does not move.
     #[test]
     fn the_safe_layout_refuses_every_edit_and_the_history() {
         let _rig = rig("session-safe");

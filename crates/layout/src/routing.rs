@@ -1,4 +1,4 @@
-//! Which stack a card lands in (F-2.8): the routes of the stacks on its output, matched against what the card is.
+//! Which stack a card lands in: the routes of the stacks on its output, matched against what the card is.
 
 use crate::model::{CardKind, Route, Urgency};
 

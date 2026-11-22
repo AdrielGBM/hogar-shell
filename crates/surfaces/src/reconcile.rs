@@ -4,7 +4,7 @@
 //!
 //! **A reload reuses, it does not replace.** A window's identity is its `(output, layer)` and a strip's is its `(output, edge)`, and both survive an edit — so a layout change reaches the window that is already up and is a rebuild of its tree rather than a new surface. Which is what makes editing a layout with the settings window open bearable, and what keeps a chip's state across the edit that moved the chip beside it.
 //!
-//! **Reservation is an output-level fact, never a workspace one.** A strip's thickness is the deepest reserving area on its edge across every layer of the output's own rules, so switching workspaces can add and remove areas but can never re-tile the user's windows (F-6.7).
+//! **Reservation is an output-level fact, never a workspace one.** A strip's thickness is the deepest reserving area on its edge across every layer of the output's own rules, so switching workspaces can add and remove areas but can never re-tile the user's windows.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
@@ -474,7 +474,7 @@ fn shown_under(reconfigured: &Reconfigured, config: &Arc<Config>) -> Arc<Config>
     })
 }
 
-/// The instance of `module` that what its id opens — a panel, the notification center — speaks for when no chip of it was pressed: the first on `output`, then the first on any output, else none of the layout's, which leaves the module's defaults (TA-2).
+/// The instance of `module` that what its id opens — a panel, the notification center — speaks for when no chip of it was pressed: the first on `output`, then the first on any output, else none of the layout's, which leaves the module's defaults.
 ///
 /// Read without subscribing: it answers a toggle, and a build that asked would be rebuilt by every reconcile after.
 pub fn instance_of(module: &str, output: Option<&str>) -> ui::host::Instance {

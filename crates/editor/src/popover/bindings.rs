@@ -1,6 +1,6 @@
-//! An instance's bindings (TA-6): a row for each option an expression drives, and one more for each the popover adds — what it drives, the expression, and a way to take it off.
+//! An instance's bindings: a row for each option an expression drives, and one more for each the popover adds — what it drives, the expression, and a way to take it off.
 //!
-//! **What a row writes.** Each row asks for its target path alone, by name ([`InstanceDraft::bind`]): the expression where it checks, nothing there where it is emptied, and where it does not check, every path it has touched back as the layout writes it ([`InstanceDraft::keep_binding`]). A row moved to another target takes its expression off the path it started on. So a row never writes what does not check, and a row put back as it was writes nothing. Taking off a row a broader level writes names its path in the instance's `unset` instead (DEC-26).
+//! **What a row writes.** Each row asks for its target path alone, by name ([`InstanceDraft::bind`]): the expression where it checks, nothing there where it is emptied, and where it does not check, every path it has touched back as the layout writes it ([`InstanceDraft::keep_binding`]). A row moved to another target takes its expression off the path it started on. So a row never writes what does not check, and a row put back as it was writes nothing. Taking off a row a broader level writes names its path in the instance's `unset` instead.
 
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -27,7 +27,7 @@ use super::rows::{self, label};
 pub(crate) enum Step {
     Bind(String, String),
     Unbind(String),
-    /// Taken back where the popover writes, the one a broader level gives it as well (DEC-26).
+    /// Taken back where the popover writes, the one a broader level gives it as well.
     TakeBack(String),
     /// As the layout writes it.
     Keep(String),

@@ -109,7 +109,7 @@ nested_stop() {
 trap nested_stop EXIT
 trap 'exit 130' INT TERM
 
-# Starts a nested Hyprland with a minimal config, adds one headless output at the plan's resolution, and
+# Starts a nested Hyprland with a minimal config, adds one headless output at the benchmark's resolution, and
 # waits for it. Hyprland 0.56 always starts its Wayland backend when nested (it is where the allocator's
 # render node comes from), so a small window for its WAYLAND-1 output appears on the desktop; the spike
 # maps only on the headless output, by name.
@@ -117,7 +117,7 @@ nested_start() {
     dir=$1
     config="$dir/hyprland-nested.lua"
     cat >"$config" <<EOF
--- Written by nix/spike.sh for one benchmark phase: one headless output at the plan's resolution, nothing started.
+-- Written by nix/spike.sh for one benchmark phase: one headless output at the benchmark's resolution, nothing started.
 hl.monitor({ output = "$nested_output", mode = "$nested_mode", position = "auto", scale = 1 })
 hl.config({ misc = { disable_hyprland_logo = true, disable_splash_rendering = true } })
 EOF

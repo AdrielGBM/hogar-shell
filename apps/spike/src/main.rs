@@ -1,6 +1,6 @@
 //! A benchmark of the window model: does one fullscreen layer-shell window per layer repaint and present only what changed?
 //!
-//! `run` plays one scripted scene and records what it measured in-process; its stderr, run under `WAYLAND_DEBUG=1`, is the protocol log of what the compositor was actually sent. `report` reads a run and judges it against the plan's criteria. `nix/spike.sh` drives the phases.
+//! `run` plays one scripted scene and records what it measured in-process; its stderr, run under `WAYLAND_DEBUG=1`, is the protocol log of what the compositor was actually sent. `report` reads a run and judges it against the benchmark's criteria. `nix/spike.sh` drives the phases.
 
 mod analysis;
 mod director;
@@ -19,7 +19,7 @@ use std::process::ExitCode;
 use director::RunArgs;
 
 const USAGE: &str = "\
-hogar-shell-spike — the window-model benchmark (T-0.4, re-run under DEC-11 as T-0.5)
+hogar-shell-spike — the window-model benchmark
 
 Usage:
   hogar-shell-spike run --out <dir> [--output <name>] [--clicks] [--note <text>]
@@ -27,7 +27,7 @@ Usage:
       Run it under WAYLAND_DEBUG=1 TELAR_PERF=1 with stderr sent to <dir>/wayland.log: that log is
       the compositor-visible half of the evidence.
   hogar-shell-spike report <run-dir>
-      Judges the run in <run-dir> against the plan's criteria.
+      Judges the run in <run-dir> against the benchmark's criteria.
 
 nix/spike.sh runs the phases end to end.
 ";

@@ -1,6 +1,6 @@
 //! Every reading an expression or a rule can name, behind one producer each.
 //!
-//! A [`SourceSpec`] is the normalized identity of a reading — the command, the way its output is read and how often it runs, with the spelling the user chose taken out — so two places that mean the same source share one producer however they wrote it. Command, address and event sources are filed by spec in one [`util::broadcast::Keyed`] registry: the first subscriber starts the producer, every later one is handed its current reading, and the producer retires once nobody listens (TA-6). Service sources are the module descriptors' own `SourceDef`s, fed by their services; `var` sources are machine state ([`crate::vars`]).
+//! A [`SourceSpec`] is the normalized identity of a reading — the command, the way its output is read and how often it runs, with the spelling the user chose taken out — so two places that mean the same source share one producer however they wrote it. Command, address and event sources are filed by spec in one [`util::broadcast::Keyed`] registry: the first subscriber starts the producer, every later one is handed its current reading, and the producer retires once nobody listens. Service sources are the module descriptors' own `SourceDef`s, fed by their services; `var` sources are machine state ([`crate::vars`]).
 //!
 //! What each producer may cost is `[automation]`'s: a run is killed at the timeout or when it prints past a cap, one run per source is in flight at a time, and a source that keeps failing waits twice as long before each retry. The schedule and the failure streak belong to the spec rather than to one producer, so a source whose consumers come and go runs no more often than one that is always shown. A failure is a [`crate::failures`] site, reported under the name the layout gave the source.
 
@@ -601,7 +601,7 @@ mod tests {
         declare(UserSources::default());
     }
 
-    /// T-8.6's acceptance at the producers: a `poll` an imported layout declares is left out of what is declared until its command is accepted, so nothing ever subscribes to it and its command never runs; once accepted, it runs.
+    /// Trust at the producers: a `poll` an imported layout declares is left out of what is declared until its command is accepted, so nothing ever subscribes to it and its command never runs; once accepted, it runs.
     #[test]
     fn a_source_an_imported_layout_declares_runs_only_once_it_is_accepted() {
         let _declaring = declaring();
@@ -668,7 +668,7 @@ mod tests {
         declare(UserSources::default());
     }
 
-    /// T-8.1's acceptance: twenty instances reading one `poll` are one process per interval, not twenty.
+    /// Twenty instances reading one `poll` are one process per interval, not twenty.
     #[test]
     fn twenty_consumers_of_one_poll_spawn_one_process_per_interval() {
         let file = tally("shared");

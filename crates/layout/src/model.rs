@@ -1803,7 +1803,7 @@ impl Trigger {
 #[serde(transparent)]
 pub struct Action(pub Vec<String>);
 
-/// An expression in the shell's language (TA-6), held as written: `$battery.level < 20`, `mix($theme.accent, #f00, $cpu.usage / 100)`.
+/// An expression in the shell's language, held as written: `$battery.level < 20`, `mix($theme.accent, #f00, $cpu.usage / 100)`.
 ///
 /// The model keeps the text, so a layout round-trips byte for byte and an edit never rewrites what the user typed. Validation compiles it against the names its layer may read and the type it drives, and reports a mistake at its key with the span inside it ([`crate::validate`]); a layer window binds it to live readings for as long as what it drives is built and the window is on screen.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]

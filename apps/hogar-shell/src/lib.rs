@@ -109,7 +109,7 @@ pub fn config_schema(section: Option<&str>) -> Result<String, String> {
 
 /// Which layouts a run starts from.
 ///
-/// `--safe-layout` is for a session the user's own layout has made unusable: the store holds the built-in layout alone, refuses every edit and writes nothing, so the files it was started to rescue are exactly as they were when the shell is restarted without the flag (TA-7).
+/// `--safe-layout` is for a session the user's own layout has made unusable: the store holds the built-in layout alone, refuses every edit and writes nothing, so the files it was started to rescue are exactly as they were when the shell is restarted without the flag.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Layouts {
     /// The ones in `~/.config/hogar-shell/layouts/`, drawing whichever this installation chose.
@@ -243,7 +243,7 @@ fn setup_shell(
                 automation::sources::of_layout(store.active(), store.all(), &config.automation);
             automation::sources::declare(sources);
             report.merge(sourcing);
-            // The pass that proves a layout resolves is the one that keeps the copy to fall back to (TA-7). Nothing is written unless the copy would differ, since this runs on every reload and every monitor change.
+            // The pass that proves a layout resolves is the one that keeps the copy to fall back to. Nothing is written unless the copy would differ, since this runs on every reload and every monitor change.
             if report.is_clean() {
                 let active = store.active_id().clone();
                 if let Err(why) = store.keep_last_good(&active) {
@@ -337,7 +337,7 @@ fn setup_shell(
     services::events::emit(ShellEvent::Started);
 }
 
-/// Whether `layer` is out of sight on `output`: the top layer is, under a fullscreen window (F-6.2), so what hangs off a bar there opens over it instead.
+/// Whether `layer` is out of sight on `output`: the top layer is, under a fullscreen window, so what hangs off a bar there opens over it instead.
 fn hidden_under_fullscreen(output: Option<&str>, layer: layout::LayerKind) -> bool {
     layer == layout::LayerKind::Top
         && platform_wayland::current_managed_toplevels()
@@ -350,7 +350,7 @@ fn hidden_under_fullscreen(output: Option<&str>, layer: layout::LayerKind) -> bo
 
 /// What the compositor says is on `output` right now, as much of it as a workspace rule can match on.
 ///
-/// The name is what `ext-workspace-v1` gives portably; `id:` and `special:` are Hyprland's alone and come through its own socket, so a rule using one on another compositor is reported as inactive rather than quietly never firing (DEC-16).
+/// The name is what `ext-workspace-v1` gives portably; `id:` and `special:` are Hyprland's alone and come through its own socket, so a rule using one on another compositor is reported as inactive rather than quietly never firing.
 fn active_workspace(output: Option<&str>) -> Option<ActiveWorkspace> {
     let on_this_screen = |workspace: &platform_wayland::Workspace| {
         workspace.active
@@ -637,7 +637,7 @@ fn install_hooks() {
     );
     services::lock::set_session_opener(|screen| {
         let config = config::config();
-        // Resolved once, here, as the lock is taken: every surface of this session — the ones created now and any monitor plugged in while the screen is covered — builds from this one snapshot, so a layout edit made while locked applies at the next lock rather than under a user who is typing a password (TA-8).
+        // Resolved once, here, as the lock is taken: every surface of this session — the ones created now and any monitor plugged in while the screen is covered — builds from this one snapshot, so a layout edit made while locked applies at the next lock rather than under a user who is typing a password.
         //
         // Not resolved at all for a lock that asked for the minimal screen, which is a lock taken back after a crash: nothing would read the answer, and working one out would report a fallback to the user for a screen they were never going to get.
         let lock = match screen {
@@ -1285,7 +1285,7 @@ mod lock_layer_tests {
 
     /// **Every way a lock layer can be wrong is the minimal lock**, decided before the compositor is asked for the lock rather than discovered by a screen that is already covering it.
     ///
-    /// Each of these is a layout that parses and resolves: what is wrong with it is a rule about the lock layer, and the rules are load-bearing — a control on a screen anyone can touch, a gesture that runs a command from behind a password prompt, a prompt an expression could hide, a layer with no prompt at all. A half-corrected lock screen is worse than a plain one (TA-8), so none of them is patched up.
+    /// Each of these is a layout that parses and resolves: what is wrong with it is a rule about the lock layer, and the rules are load-bearing — a control on a screen anyone can touch, a gesture that runs a command from behind a password prompt, a prompt an expression could hide, a layer with no prompt at all. A half-corrected lock screen is worse than a plain one, so none of them is patched up.
     #[test]
     fn a_lock_layer_that_breaks_a_rule_is_refused_and_says_why() {
         let _alone = alone();

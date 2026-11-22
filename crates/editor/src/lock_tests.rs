@@ -270,7 +270,7 @@ mod tests {
         );
     }
 
-    /// TA-8: the prompt has no remove affordance that works — Delete is refused, a secondary press opens no menu, the area menu's removal is refused — and each says why in the strip; nothing reaches the history.
+    /// The prompt has no remove affordance that works — Delete is refused, a secondary press opens no menu, the area menu's removal is refused — and each says why in the strip; nothing reaches the history.
     #[test]
     fn the_prompt_cannot_be_deleted_by_the_keyboard_or_the_pointer() {
         let rig = rig_with("lock-prompt-kept", |_| {});
@@ -609,7 +609,7 @@ mod tests {
         assert!(written.contains("media_detail = \"state\""), "{written}");
     }
 
-    /// TA-8: entering lock mode, using every tool it has and leaving it never asks for a session lock.
+    /// Entering lock mode, using every tool it has and leaving it never asks for a session lock.
     #[test]
     fn lock_mode_and_its_tools_never_take_a_session_lock() {
         let _rig = rig_with("lock-no-session", |_| {});
@@ -707,7 +707,7 @@ mod tests {
         assert_eq!(stored(&rig), keyed, "each was one entry");
     }
 
-    /// B6: on the lock screen a widget steps only through the sizes it may be drawn at there, so a control placed on it by hand is offered no size at all — by Ctrl+arrows as by the palette — rather than one the lock would refuse.
+    /// On the lock screen a widget steps only through the sizes it may be drawn at there, so a control placed on it by hand is offered no size at all — by Ctrl+arrows as by the palette — rather than one the lock would refuse.
     #[test]
     fn a_control_on_the_lock_is_offered_no_size() {
         let rig = rig_with("lock-sizes", |layout| {

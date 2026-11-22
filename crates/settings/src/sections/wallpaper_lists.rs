@@ -24,7 +24,7 @@ const WALL_ASPECT: f32 = 9.0 / 16.0;
 /// The same bound, and the same reason, as the launcher's wallpaper grid: `ReactiveList` builds a widget per tile up front, so a library of two thousand would spend the UI thread before the page appeared. The search box is what reaches past it.
 const WALL_TILES: usize = 150;
 
-/// K9: the wallpaper library, grouped by the folder each image was found in.
+/// The wallpaper library, grouped by the folder each image was found in.
 ///
 /// `[background] image` names one file and `[background.monitors]` names one per screen — both of which the forms below already edit. What neither of them is, is a way to *see* the library, and choosing a picture from a list of paths is choosing it by its file name. Pressing a tile sets it on every screen, which is the rule the wallpaper commands already follow: a mutation with no target named means all of them.
 pub(crate) fn wallpaper_browser_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
@@ -255,7 +255,7 @@ fn wallpaper_tile(
 
 /// Every screen a `[background.monitors]` row should exist for: the ones plugged in now, plus any the config already names.
 ///
-/// Both halves matter. Only listing the connected screens would silently drop the override a user wrote for the monitor they left at the office the moment they saved anything; only listing the configured ones would mean a screen can never get its first override from the UI, which is the whole of J9.
+/// Both halves matter. Only listing the connected screens would silently drop the override a user wrote for the monitor they left at the office the moment they saved anything; only listing the configured ones would mean a screen can never get its first override from the UI, which is what the section is for.
 fn monitor_keys(configured: &std::collections::HashMap<String, PathBuf>) -> Vec<String> {
     let mut names: Vec<String> = platform_wayland::outputs()
         .into_iter()
@@ -314,7 +314,7 @@ pub(crate) fn background_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
         )?,
     ];
 
-    // One row per screen, which is what makes a map-valued section editable without K13's generic key/value machinery: the keys are not free text here, they are the monitors that exist.
+    // One row per screen, which is what makes a map-valued section editable without a generic key/value editor: the keys are not free text here, they are the monitors that exist.
     let names = monitor_keys(&b.monitors);
     let mut monitors: Vec<(String, RwSignal<String>)> = Vec::new();
     if !names.is_empty() {

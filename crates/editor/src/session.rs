@@ -1,6 +1,6 @@
 //! What an edit mode works on: the selection, the draft the screen previews an undecided edit in, and the one history every committed edit goes into.
 //!
-//! **The draft.** A signal holding the active layout as the store holds it. An [`Edit`] previews into it through telar's [`Transaction`], so a drag ([`StyledContainer::drag_transaction`](telar::StyledContainer::drag_transaction)) and a popover ([`telar::register_transaction`]) decide it by the one convention every gesture shares (F-7): release, Enter or a click outside commits, Esc or the other button reverts. Whatever the draft holds is what the windows draw ([`surfaces::layouts::preview`]); nothing previewed is written or recorded, and a commit is one transaction in the store and one undo entry. There is one draft, so there is one open edit at a time: a second is refused rather than nested (no savepoints, F-5.10).
+//! **The draft.** A signal holding the active layout as the store holds it. An [`Edit`] previews into it through telar's [`Transaction`], so a drag ([`StyledContainer::drag_transaction`](telar::StyledContainer::drag_transaction)) and a popover ([`telar::register_transaction`]) decide it by the one convention every gesture shares: release, Enter or a click outside commits, Esc or the other button reverts. Whatever the draft holds is what the windows draw ([`surfaces::layouts::preview`]); nothing previewed is written or recorded, and a commit is one transaction in the store and one undo entry. There is one draft, so there is one open edit at a time: a second is refused rather than nested (no savepoints).
 //!
 //! **The selection** is what the tools act on: an area, a group or an instance on the layer and screen being edited. It follows what it names through an edit and clears when that is gone, or when the mode changes.
 
@@ -311,7 +311,7 @@ pub enum EditError {
     NotOpen,
     /// The layout shown is the one from when the mode opened, which nothing can change.
     Peeking,
-    /// The shell was started with `--safe-layout`, which refuses every edit (F-10.35).
+    /// The shell was started with `--safe-layout`, which refuses every edit.
     Safe,
     /// The layout refused the operations, or the store refused the transaction.
     Refused(Message),

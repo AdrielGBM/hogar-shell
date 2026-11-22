@@ -477,9 +477,9 @@ pub(crate) fn theme_presets_section() -> Result<Box<dyn LayoutItem>, LayoutError
     )
 }
 
-/// K13, first half: the maps whose keys are enumerable.
+/// Sections that are maps or lists, first half: the maps whose keys are enumerable.
 ///
-/// `background.monitors` came off this list with J9 by the route that generalizes worst and works best — its keys are not free text, they are the monitors that exist, so the panel names them instead of asking the user to type one. Three of the four remaining maps take the same route, each with its own answer to "what are the keys":
+/// `background.monitors` came off this list first, by the route that generalizes worst and works best — its keys are not free text, they are the monitors that exist, so the panel names them instead of asking the user to type one. Three of the four remaining maps take the same route, each with its own answer to "what are the keys":
 ///
 /// - `[theme.colors]` — the palette's own token names, which are fixed and shipped ([`THEME_TOKENS`]).
 /// - `[modules.<id>]` — every module registered in the shell, so a chip can be restyled before it is on a bar.

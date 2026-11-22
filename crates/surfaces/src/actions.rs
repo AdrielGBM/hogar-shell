@@ -1,6 +1,6 @@
 //! What a layout binds to the gestures on an instance or on an area's empty space, and running it.
 //!
-//! An action is a chain of IPC lines, run through the same command table the socket answers ([`services::command::run_chain`]), so a press, a keybind and `hogar-shell …` reach the same code. A bound trigger takes the place of whatever the shell itself would have done with that gesture — a chip's own press, its wheel — and leaves every other gesture as it was. Nothing is ever bound on the lock layer (TA-8).
+//! An action is a chain of IPC lines, run through the same command table the socket answers ([`services::command::run_chain`]), so a press, a keybind and `hogar-shell …` reach the same code. A bound trigger takes the place of whatever the shell itself would have done with that gesture — a chip's own press, its wheel — and leaves every other gesture as it was. Nothing is ever bound on the lock layer.
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -361,7 +361,7 @@ mod tests {
         assert_eq!(ran(), ["built-in"]);
     }
 
-    /// TA-4: what the layout binds to a secondary press wins, and the context menu opens only where nothing is bound to it.
+    /// What the layout binds to a secondary press wins, and the context menu opens only where nothing is bound to it.
     #[test]
     fn a_bound_secondary_action_wins_over_the_menu_and_the_menu_opens_otherwise() {
         recording();

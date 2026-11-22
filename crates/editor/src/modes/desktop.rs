@@ -1,10 +1,10 @@
-//! The desktop mode's tools (TA-5): grids of widgets placed by explicit cells, a palette to add them from, widgets dragged between cells and onto one another, and sizes stepped S, M, L.
+//! The desktop mode's tools: grids of widgets placed by explicit cells, a palette to add them from, widgets dragged between cells and onto one another, and sizes stepped S, M, L.
 //!
-//! **Tolerant reflow (F-7).** A widget dropped, added or grown onto cells another widget covers never deletes it: the one displaced moves to the free cells nearest where it was, and nothing else moves ([`super::grid`]). The widgets that move slide there (F-5.8), since a change of cells alone keeps the grid's nodes ([`surfaces::area::move_cells`]).
+//! **Tolerant reflow.** A widget dropped, added or grown onto cells another widget covers never deletes it: the one displaced moves to the free cells nearest where it was, and nothing else moves ([`super::grid`]). The widgets that move slide there, since a change of cells alone keeps the grid's nodes ([`surfaces::area::move_cells`]).
 //!
-//! **Smart Stack by dropping onto.** A widget let go over the middle of another joins it in one stack at that widget's cells, a stack there already taking one more; let go nearer an edge it is placed beside instead, on the cells under it. Dragged out of a stack, it leaves as a widget of its own (F-7's drag out to detach), and a stack left with one widget is a widget again.
+//! **Smart Stack by dropping onto.** A widget let go over the middle of another joins it in one stack at that widget's cells, a stack there already taking one more; let go nearer an edge it is placed beside instead, on the cells under it. Dragged out of a stack, it leaves as a widget of its own, and a stack left with one widget is a widget again.
 //!
-//! **Continuity (TA-3).** "From bars…" in the palette, and a chip's menu, move the chip's instance onto a grid as a widget — the same instance, id, options and state, only drawn another way.
+//! **Continuity.** "From bars…" in the palette, and a chip's menu, move the chip's instance onto a grid as a widget — the same instance, id, options and state, only drawn another way.
 //!
 //! **Containers.** A widget let go anywhere over a container joins it where the pointer is, and one dragged out of a container is a widget of its own again ([`super::container`]).
 //!
@@ -436,7 +436,7 @@ pub struct Adding<'a> {
     pub near: (u32, u32),
 }
 
-/// A new instance of `adding.module` on the grid `area` of `layer`: at `adding.at` where that is given, what it covers moved out of its way, else on the free cells nearest `adding.near`. The lock screen takes readings only (TA-8), so a representation that answers the pointer is refused there with the reason.
+/// A new instance of `adding.module` on the grid `area` of `layer`: at `adding.at` where that is given, what it covers moved out of its way, else on the free cells nearest `adding.near`. The lock screen takes readings only, so a representation that answers the pointer is refused there with the reason.
 pub fn added(
     layout: &Layout,
     desktop: &Desktop,
@@ -841,7 +841,7 @@ fn grid_tool(draft: &AreaDraft) -> Result<Inspector, LayoutError> {
     })
 }
 
-/// A widget's popover rows: its size stepped S, M, L through what its module draws, the stepper beside the corner handle (TA-5).
+/// A widget's popover rows: its size stepped S, M, L through what its module draws, the stepper beside the corner handle.
 fn instance_tool(draft: &InstanceDraft) -> Result<Inspector, LayoutError> {
     let rows = match draft.area_kind {
         "grid" if !crate::popover::instance::arranged(draft) => size_rows(draft)?,
@@ -858,7 +858,7 @@ pub(crate) fn sizes_of(module: &str, layer: LayerKind) -> Vec<Representation> {
     ui::descriptor::find(module).map_or_else(Vec::new, |descriptor| sizes_drawn(descriptor, layer))
 }
 
-/// The sizes `descriptor` draws as a widget on `layer`, smallest first: on the lock screen only those that only read (TA-8).
+/// The sizes `descriptor` draws as a widget on `layer`, smallest first: on the lock screen only those that only read.
 pub(crate) fn sizes_drawn(descriptor: &ModuleDescriptor, layer: LayerKind) -> Vec<Representation> {
     SIZES
         .into_iter()
@@ -870,7 +870,7 @@ pub(crate) fn sizes_drawn(descriptor: &ModuleDescriptor, layer: LayerKind) -> Ve
         .collect()
 }
 
-/// Whether a representation that takes `input` may be placed on `layer`: anything on the session's layers, only readings on the lock screen (TA-8).
+/// Whether a representation that takes `input` may be placed on `layer`: anything on the session's layers, only readings on the lock screen.
 fn placeable(input: Input, layer: LayerKind) -> bool {
     layer != LayerKind::Lock || input == Input::ReadOnly
 }
@@ -914,7 +914,7 @@ fn size_rows(draft: &InstanceDraft) -> Rows {
     )?])
 }
 
-/// The instance `node` names moved onto the grid `onto` of `layer` as a widget drawn `representation`, keeping its id, options and state (TA-3): on the cells `at`, what it lands on moved out of its way, else on the free cells nearest the grid's first. A chip's move from its bar is this, and so is "From bars…".
+/// The instance `node` names moved onto the grid `onto` of `layer` as a widget drawn `representation`, keeping its id, options and state: on the cells `at`, what it lands on moved out of its way, else on the free cells nearest the grid's first. A chip's move from its bar is this, and so is "From bars…".
 pub(crate) fn moved_onto(
     layout: &Layout,
     desktop: &Desktop,

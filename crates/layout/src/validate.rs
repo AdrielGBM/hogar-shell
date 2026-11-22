@@ -37,7 +37,7 @@ pub trait Catalog {
     fn option_problems(&self, module: &str, options: &toml::Table) -> Vec<(String, Message)>;
     /// Whether a module already gives a reading called `name`, which a layout's own source would shadow.
     fn is_service_source(&self, name: &str) -> bool;
-    /// Parses and type-checks an expression against every name it may read. `on_lock` reads as whoever is in front of the lock screen: a private field is its type's empty value, and a source that runs a command is refused unless it says `lock_safe = true` (TA-8).
+    /// Parses and type-checks an expression against every name it may read. `on_lock` reads as whoever is in front of the lock screen: a private field is its type's empty value, and a source that runs a command is refused unless it says `lock_safe = true`.
     fn compile(&self, source: &str, on_lock: bool) -> Result<Compiled, Errors> {
         self.compile_with(source, on_lock, &Locals::default())
     }
@@ -2433,7 +2433,7 @@ fn check_instance(
     }
 }
 
-/// Everything wrong with how `layout` uses komponents that only the komponents in `library` can say: a parameter a use sets, checked as the type the komponent declares; a panel owned by a child of a use that the komponent does not hold; and on the lock layer, a komponent holding a control or an action, or an expression the lock screen cannot read (TA-8). A komponent the library does not hold, and a parameter it does not declare, are resolution's to report, where they are drawn as placeholders.
+/// Everything wrong with how `layout` uses komponents that only the komponents in `library` can say: a parameter a use sets, checked as the type the komponent declares; a panel owned by a child of a use that the komponent does not hold; and on the lock layer, a komponent holding a control or an action, or an expression the lock screen cannot read. A komponent the library does not hold, and a parameter it does not declare, are resolution's to report, where they are drawn as placeholders.
 pub fn validate_komponents(layout: &Layout, library: &Library, catalog: &dyn Catalog) -> Report {
     let mut report = komponent_uses(layout, library, catalog, LayerKind::ALL.as_slice());
     check_komponent_owners(layout, library, &mut report);
@@ -2891,7 +2891,7 @@ fn check_workspace_rules(
     }
 }
 
-/// What reserves space under the workspace rules of the output rule `matches` names: that rule and every broader one of the same layout, merged the way resolution merges them. A workspace rule may change what is inside one of these areas, never whether it is there, what it reserves or how big it is (TA-2).
+/// What reserves space under the workspace rules of the output rule `matches` names: that rule and every broader one of the same layout, merged the way resolution merges them. A workspace rule may change what is inside one of these areas, never whether it is there, what it reserves or how big it is.
 pub(crate) fn reserving_under(layout: &Layout, matches: &OutputMatch) -> BTreeSet<AreaId> {
     output_level(layout, matches)
         .each()

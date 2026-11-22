@@ -1,4 +1,4 @@
-//! The mode pie: the other edit modes round a circle, a press or a direction away (F-7 — at most eight petals, and never the only way to another mode).
+//! The mode pie: the other edit modes round a circle, a press or a direction away (at most eight petals, and never the only way to another mode).
 //!
 //! Whether it is open is kept here rather than in the strip that draws it, because the keyboard opens it too: the switcher key opens it, an arrow then picks the petal that lies that way.
 

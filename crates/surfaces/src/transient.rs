@@ -1,4 +1,4 @@
-//! Everything the shell opens over its layout, as a node inside a layer window rather than a surface of its own (DEC-9).
+//! Everything the shell opens over its layout, as a node inside a layer window rather than a surface of its own.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -321,7 +321,7 @@ pub fn demands(output: Option<&str>, layer: LayerKind) -> Option<Rc<Demands>> {
     REGISTRY.with(|registry| registry.borrow().holder.as_ref()?.demands(&key))
 }
 
-/// Sets the areas of the window of `layer` on `output` aside for as long as the token lives: an edit mode drawing them in the overlay window instead, where the compositor cannot raise that window (TA-4, R-6). `None` where that window is not open.
+/// Sets the areas of the window of `layer` on `output` aside for as long as the token lives: an edit mode drawing them in the overlay window instead, where the compositor cannot raise that window. `None` where that window is not open.
 pub fn conceal(output: Option<&str>, layer: LayerKind) -> Option<Concealment> {
     let key = WindowKey {
         output: output.map(str::to_string),
@@ -1495,7 +1495,7 @@ mod tests {
         assert_eq!(rect.height, 1046.0 - 16.0, "never thicker than the screen");
     }
 
-    /// DEC-9: a transient laid over its anchor's whole window is drawn in that window, as one beside it is; only an unanchored one goes to the overlay window.
+    /// A transient laid over its anchor's whole window is drawn in that window, as one beside it is; only an unanchored one goes to the overlay window.
     #[test]
     fn a_transient_over_its_anchor_is_drawn_in_the_anchors_window() {
         close_all();

@@ -167,7 +167,7 @@ impl Config {
             .clone()
     }
 
-    /// How `module` is presented: its `[modules.<id>]` table with an instance's own `options` over it (TA-2), so a chip, the panel it opens and the card it shows on hover are all dressed and sized by one answer.
+    /// How `module` is presented: its `[modules.<id>]` table with an instance's own `options` over it, so a chip, the panel it opens and the card it shows on hover are all dressed and sized by one answer.
     pub fn presentation(&self, module: &str, options: &toml::Table) -> ModuleOverride {
         let defaults = self.modules.get(module).cloned().unwrap_or_default();
         crate::options::overlaid(&defaults, options, crate::fields::presentation_keys())

@@ -452,7 +452,7 @@ mod tests {
         assert_eq!(hidden_by(&area), None, "gone with the last build");
     }
 
-    /// F-10.52's rule for a tool holds for an area its expression hides: tested by a press through the pointer, not by asking the area. Hidden, it draws nothing and nothing in it takes a press or claims the input region; shown again, it is the same nodes, never rebuilt.
+    /// What holds for a hidden tool holds for an area its expression hides: tested by a press through the pointer, not by asking the area. Hidden, it draws nothing and nothing in it takes a press or claims the input region; shown again, it is the same nodes, never rebuilt.
     #[test]
     fn an_area_hidden_by_its_expression_paints_nothing_and_takes_no_press() {
         let mut rig = Rig::new(free(Some("$probe.on"), vec![placed("a", &[])]));
@@ -511,7 +511,7 @@ mod tests {
         assert_eq!(format(), Some(written));
     }
 
-    /// A binding re-evaluates only when what it reads changes, and its instance alone is built again, with what it keeps in its store intact (F-3.4).
+    /// A binding re-evaluates only when what it reads changes, and its instance alone is built again, with what it keeps in its store intact.
     #[test]
     fn a_bound_value_that_changes_rebuilds_its_own_instance_and_nothing_else() {
         let theme = Config::default().resolve_theme();
@@ -652,7 +652,7 @@ mod tests {
         }
     }
 
-    /// F-2.16 keeps a hidden window's tree, so what stops a hidden window's bindings is the window being off screen, not the tree going away.
+    /// A hidden window keeps its tree, so what stops a hidden window's bindings is the window being off screen, not the tree going away.
     #[test]
     fn a_hidden_window_s_bindings_stop_reading_and_start_again_when_it_is_shown() {
         let rig = Rig::new(free(
@@ -714,7 +714,7 @@ mod tests {
         crate::rects::instance(Some(SCREEN), &PlacedId::new(id)).is_some()
     }
 
-    /// DEC-23: a repeated group draws its child once per item, each copy `<id>#<index>` reading its own item and index, and the child as written is never drawn itself.
+    /// A repeated group draws its child once per item, each copy `<id>#<index>` reading its own item and index, and the child as written is never drawn itself.
     #[test]
     fn a_repeated_group_draws_one_copy_per_item_reading_its_item_and_index() {
         let _rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
@@ -793,7 +793,7 @@ mod tests {
         );
     }
 
-    /// DEC-23: each copy keeps its own state, keyed by its index, through rebuilds; forgetting the child forgets every copy of it (F-3.4).
+    /// Each copy keeps its own state, keyed by its index, through rebuilds; forgetting the child forgets every copy of it.
     #[test]
     fn each_copy_keeps_its_own_state_and_forgetting_the_child_forgets_them_all() {
         let _rig = Rig::new(repeating("$probe.names", false, labeled("counter")));
@@ -814,7 +814,7 @@ mod tests {
         assert_eq!(KEPT.get(&second), 0);
     }
 
-    /// DEC-23: a stacked group's copies are its pages, one shown at a time, and a list that changes length keeps the page on show.
+    /// A stacked group's copies are its pages, one shown at a time, and a list that changes length keeps the page on show.
     #[test]
     fn a_stacked_repeated_group_shows_its_copies_one_at_a_time() {
         let mut rig = Rig::new(repeating("$probe.names", true, labeled("counter")));

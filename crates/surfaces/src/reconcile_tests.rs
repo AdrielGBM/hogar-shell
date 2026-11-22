@@ -30,7 +30,7 @@ mod tests {
         }
     }
 
-    /// The config path a plan resolves per-monitor overrides against. Under the scratch root every test gets, never a literal relative path: `Config::for_output` reads and seeds beside whatever it is handed, and a bare `"config.toml"` seeds one into the crate directory (F-1.11).
+    /// The config path a plan resolves per-monitor overrides against. Under the scratch root every test gets, never a literal relative path: `Config::for_output` reads and seeds beside whatever it is handed, and a bare `"config.toml"` seeds one into the crate directory.
     fn config_path() -> std::path::PathBuf {
         util::paths::config_dir().join("config.toml")
     }
@@ -241,7 +241,7 @@ mod tests {
         assert_eq!(desktops[0].reserved.on(Edge::Top), 2.0 + gap);
     }
 
-    /// **A workspace switch may never re-tile the user's windows.** A workspace rule can add and remove areas; the strip each edge commits is still the one the output's own rules asked for (F-6.7).
+    /// **A workspace switch may never re-tile the user's windows.** A workspace rule can add and remove areas; the strip each edge commits is still the one the output's own rules asked for.
     #[test]
     fn no_workspace_rule_changes_what_an_edge_reserves() {
         let quiet = layout_of(
@@ -480,7 +480,7 @@ mod tests {
         assert_eq!(handed.output, desktops[0].output.as_deref());
     }
 
-    /// A rule matching on a Hyprland-only prefix, on a compositor that cannot answer it, is reported as inactive rather than quietly never matching (DEC-16).
+    /// A rule matching on a Hyprland-only prefix, on a compositor that cannot answer it, is reported as inactive rather than quietly never matching.
     #[test]
     fn a_rule_the_compositor_cannot_answer_is_reported_rather_than_silent() {
         let layout = layout_of(
@@ -610,7 +610,7 @@ mod tests {
         }
     }
 
-    /// F-2.8, per output: a card is offered only the stacks of the output it is shown on — the first route there that takes it, else the first stack there that routes nothing — and never one on another screen.
+    /// Per output, a card is offered only the stacks of the output it is shown on — the first route there that takes it, else the first stack there that routes nothing — and never one on another screen.
     #[test]
     fn a_card_lands_in_a_stack_of_its_own_output() {
         let critical = layout::Route {

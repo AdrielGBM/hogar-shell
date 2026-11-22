@@ -203,7 +203,7 @@ impl Resolved {
             .flat_map(|group| group.children.iter())
     }
 
-    /// The bars and docks that reserve their edge, as the output-level arrangement alone draws them — the one every workspace on that screen shares — so switching workspaces can add and remove areas but can never re-tile the user's windows (F-6.7). What is derived from reservation reads these rather than [`Resolved::areas`].
+    /// The bars and docks that reserve their edge, as the output-level arrangement alone draws them — the one every workspace on that screen shares — so switching workspaces can add and remove areas but can never re-tile the user's windows. What is derived from reservation reads these rather than [`Resolved::areas`].
     pub fn reserving(&self) -> impl Iterator<Item = &ResolvedAreaKind> {
         self.reserving.iter()
     }
@@ -461,7 +461,7 @@ pub fn resolve(
         .collect();
 
     let mut layers = Layers::default();
-    // The same arrangement with every workspace rule left out, which is the only thing an exclusive zone may be derived from: a rule that could re-tile the user's windows would do it on every workspace switch (F-6.7). Kept beside rather than recomputed, because it is the same merge and two of them could drift.
+    // The same arrangement with every workspace rule left out, which is the only thing an exclusive zone may be derived from: a rule that could re-tile the user's windows would do it on every workspace switch. Kept beside rather than recomputed, because it is the same merge and two of them could drift.
     let mut without_rules = Layers::default();
     let (mut origins, mut origins_without_rules) = (Origins::default(), Origins::default());
     let mut ruled = false;
@@ -1367,7 +1367,7 @@ fn rules_for<'a>(layout: &'a Layout, screen: &str) -> Vec<&'a OutputRule> {
     rules
 }
 
-/// Whether what `level` writes is laid over what `writer` wrote on a screen called `screen`, whichever workspace is up (TA-2). `level` is a level of `layout`, `writer` one of `layout` or of a layout it extends: every level of a layout it extends is under every level of its own, and within one layout the output rules come first, broadest first, then their workspace rules in the same order. Nothing is laid over what a komponent's own file writes.
+/// Whether what `level` writes is laid over what `writer` wrote on a screen called `screen`, whichever workspace is up. `level` is a level of `layout`, `writer` one of `layout` or of a layout it extends: every level of a layout it extends is under every level of its own, and within one layout the output rules come first, broadest first, then their workspace rules in the same order. Nothing is laid over what a komponent's own file writes.
 pub fn lays_over(layout: &Layout, screen: &str, level: &Level, writer: &Origin) -> bool {
     let Origin::Level(writer) = writer else {
         return false;

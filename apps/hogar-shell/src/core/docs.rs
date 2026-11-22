@@ -520,7 +520,7 @@ fn every_page_names_ids_that_exist() {
     }
 }
 
-/// DEC-14's retired namespaces, minus `hogar-shell-top`, `hogar-shell-overlay` and the bare
+/// The namespaces retired when each layer became one window, minus `hogar-shell-top`, `hogar-shell-overlay` and the bare
 /// `hogar-shell-reserve`, which the new model reuses under a new meaning — a doc that still names
 /// one of *those* is not necessarily wrong, so they are not flagged here.
 const RETIRED_NAMESPACES: &[&str] = &[
@@ -567,10 +567,10 @@ fn line_names_word(line: &str, word: &str) -> bool {
 }
 
 /// No hand-written page under `docs/` names a key [`check::RETIRED`] reports as an error, or
-/// a namespace DEC-14 deleted. Generated pages are skipped — they are walked out of the same build, so a stale
+/// a retired namespace. Generated pages are skipped — they are walked out of the same build, so a stale
 /// one is [`the_committed_reference_matches_what_this_build_generates`]'s failure, not this one's.
 ///
-/// [`compositor_rules_page`] is the one page allowed to name a retired namespace — the migration table (DEC-14)
+/// [`compositor_rules_page`] is the one page allowed to name a retired namespace — the migration table
 /// is exactly the list of them, and a check that forbade naming a namespace anywhere would forbid the page that
 /// exists to explain what moved.
 #[test]
@@ -605,7 +605,7 @@ fn no_hand_written_doc_mentions_a_retired_key_or_namespace() {
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
-/// Whether `path` is `docs/guides/compositor-rules.md`, the DEC-14 migration table.
+/// Whether `path` is `docs/guides/compositor-rules.md`, the namespace migration table.
 fn compositor_rules_page(path: &Path) -> bool {
     path.file_name().and_then(|name| name.to_str()) == Some("compositor-rules.md")
         && path

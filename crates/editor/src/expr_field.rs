@@ -1,12 +1,12 @@
 //! The expression field: one line of the shell's expression language, checked and evaluated as it is typed, inside a popover that previews what it drives.
 //!
-//! **What it shows.** Under the line, the value the expression has right now and its type, read through the same environment the layer window binds it in — the lock screen's view on the lock layer (TA-8) — for as long as the popover is open and its window on screen. A mistake is underlined where it is, with its message under the line; an evaluation error is underlined too, while the last value it had stays shown.
+//! **What it shows.** Under the line, the value the expression has right now and its type, read through the same environment the layer window binds it in — the lock screen's view on the lock layer — for as long as the popover is open and its window on screen. A mistake is underlined where it is, with its message under the line; an evaluation error is underlined too, while the last value it had stays shown.
 //!
 //! **What it writes.** Only what checks: the field hands its owner the text each time it compiles to the type wanted, or `None` while it does not, which the owner reads as "put back what the layout wrote". So the popover's one transaction never holds a broken expression, and the field keeps the text and says what is wrong with it.
 //!
 //! **Typing help.** Completions follow the word at the caret: `$` and a name offer the readings — module sources, the layout's sources, variables, events — and a bare word offers functions and constants as well. The arrows walk them, Enter or Tab takes one, Esc closes them. The source browser under the field lists every reading with what it reads now, and a press puts one in at the caret.
 //!
-//! **Keys.** Enter commits the popover, as it does from any of its controls (F-7). Esc in the field puts its text back as the popover opened it and hands the keyboard back, so the next Esc reverts the popover.
+//! **Keys.** Enter commits the popover, as it does from any of its controls. Esc in the field puts its text back as the popover opened it and hands the keyboard back, so the next Esc reverts the popover.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ pub(crate) struct Field {
     pub(crate) checked: Rc<Checks>,
 }
 
-/// What a layer's expressions read: the running shell's names, and on the lock layer what the lock screen may show (TA-8).
+/// What a layer's expressions read: the running shell's names, and on the lock layer what the lock screen may show.
 pub(crate) fn environment(layer: LayerKind) -> Environment {
     Environment::running().on_layer(layer == LayerKind::Lock)
 }

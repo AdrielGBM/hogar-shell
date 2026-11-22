@@ -388,7 +388,7 @@ mod tests {
         assert_eq!(stored(&rig), before);
     }
 
-    /// The palette lists each category's widgets under its heading, narrowed by what is typed, the bars' chips after them; on the lock screen only readings, and no bars (TA-8).
+    /// The palette lists each category's widgets under its heading, narrowed by what is typed, the bars' chips after them; on the lock screen only readings, and no bars.
     #[test]
     fn the_palette_groups_by_category_narrows_by_what_is_typed_and_offers_readings_on_the_lock() {
         let _rig = rig_with("desktop-palette", |_| {});
@@ -903,7 +903,7 @@ mod tests {
         popover::close();
     }
 
-    /// B7: a size drag Esc called off leaves nothing behind for the next one, which reads the widget where it is then: moved two rows down in between, a small pull on its corner keeps its size.
+    /// A size drag Esc called off leaves nothing behind for the next one, which reads the widget where it is then: moved two rows down in between, a small pull on its corner keeps its size.
     #[test]
     fn a_canceled_size_drag_starts_the_next_one_where_the_widget_is() {
         let rig = rig_with("desktop-size-cancel", |layout| {
@@ -1016,7 +1016,7 @@ mod tests {
         assert_eq!(stored(&rig), moved);
     }
 
-    /// B8: what only a mode can do — the palette, a new grid, a new bar, a new stack — says so when asked outside one, rather than calling it a missing workspace or nothing to customize.
+    /// What only a mode can do — the palette, a new grid, a new bar, a new stack — says so when asked outside one, rather than calling it a missing workspace or nothing to customize.
     #[test]
     fn what_only_a_mode_does_says_so_outside_one() {
         let _rig = rig_with("desktop-no-mode", |_| {});

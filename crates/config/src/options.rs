@@ -13,7 +13,7 @@ pub trait ModuleOptions: Clone + Serialize + DeserializeOwned + 'static {
 
     fn section(config: &Config) -> &Self;
 
-    /// The section with an instance's own `options` over it: TA-2's cascade, module defaults under the instance's. Only the keys the section declares are read, so an instance's presentation keys (`accent`, `drawer_width`, …) are left to [`Config::presentation`].
+    /// The section with an instance's own `options` over it: module defaults under the instance's. Only the keys the section declares are read, so an instance's presentation keys (`accent`, `drawer_width`, …) are left to [`Config::presentation`].
     fn with_options(config: &Config, options: &toml::Table) -> Self {
         let section = Self::section(config);
         if options.is_empty() {

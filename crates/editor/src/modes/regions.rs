@@ -1,4 +1,4 @@
-//! Wallpaper regions as tiles of their screen: one split in two, two that share a whole edge joined back into one, and the edges they share moved so that neighbors stay flush — no gap opens and nothing overlaps (TA-5, F-7).
+//! Wallpaper regions as tiles of their screen: one split in two, two that share a whole edge joined back into one, and the edges they share moved so that neighbors stay flush — no gap opens and nothing overlaps.
 //!
 //! **Exact.** Every position these tools choose is snapped to a grid of 1/4096 of the screen, a fraction `f32` holds exactly, so for regions on that grid — the whole screen, and every region these tools make or move — the sums a split and a join make are exact too: joining the two halves of a split gives back the very rectangle that was split, not one a rounding away from it.
 //!

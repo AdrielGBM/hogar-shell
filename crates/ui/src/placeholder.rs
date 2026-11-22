@@ -43,7 +43,7 @@ const NEUTRAL_GLYPH: f32 = 24.0;
 
 /// What stands where a locked screen cannot draw what the layout asked for: the glyph on the error color, and nothing else.
 ///
-/// No id and no reason, unlike [`placeholder`]. Both would be a line about the shell's internals in front of whoever happens to be standing at the screen, and neither is any use to them — what went wrong is in the report, which the user who can do something about it reads once they are back in (TA-8). It takes no press either, for the same reason the box below does not: on that layer nothing may act.
+/// No id and no reason, unlike [`placeholder`]. Both would be a line about the shell's internals in front of whoever happens to be standing at the screen, and neither is any use to them — what went wrong is in the report, which the user who can do something about it reads once they are back in. It takes no press either, for the same reason the box below does not: on that layer nothing may act.
 pub fn neutral(theme: NordTheme) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let ink = ink(theme);
     let fill = fill(theme);

@@ -6,7 +6,7 @@
 //!
 //! An operation that cannot be carried out — an area that is no longer there, an index past the end of a list — is an [`OpError`], never a panic and never a silent no-op. A caller that got one has a layout it did not expect, and the transaction it belongs to is abandoned whole rather than applied in part.
 //!
-//! Two of the model's rules are refused here as well as reported by validation, because both are about what an edit may *do* rather than what a file may say: the lock layer's prompt is never removed, turned into something else or hidden (TA-8), and a workspace rule never adds, removes or resizes what reserves space (TA-2). Validation catches a file written by hand; this is what keeps an edit from writing one.
+//! Two of the model's rules are refused here as well as reported by validation, because both are about what an edit may *do* rather than what a file may say: the lock layer's prompt is never removed, turned into something else or hidden, and a workspace rule never adds, removes or resizes what reserves space. Validation catches a file written by hand; this is what keeps an edit from writing one.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -236,12 +236,12 @@ pub enum OpError {
         index: usize,
         len: usize,
     },
-    /// The lock layer's prompt, which an edit may move and restyle and nothing else (TA-8).
+    /// The lock layer's prompt, which an edit may move and restyle and nothing else.
     Prompt {
         id: AreaId,
         refused: PromptEdit,
     },
-    /// A workspace rule that would add, remove or resize an area that reserves space (TA-2).
+    /// A workspace rule that would add, remove or resize an area that reserves space.
     Reservation(AreaId),
     Taken(String),
 }
@@ -879,7 +879,7 @@ pub fn sites_mut(layout: &mut Layout) -> Vec<(Site, &mut Layer)> {
     own
 }
 
-/// An id no area of the layer `layer` has anywhere in `layout` or a layout it extends, readable and derived from `stem` (F-10.3): `left`, then `left-2`, `left-3`, a trailing count on `stem` taken off first so a split of `left-2` is `left-3` rather than `left-2-2`.
+/// An id no area of the layer `layer` has anywhere in `layout` or a layout it extends, readable and derived from `stem`: `left`, then `left-2`, `left-3`, a trailing count on `stem` taken off first so a split of `left-2` is `left-3` rather than `left-2-2`.
 pub fn free_area_id(layout: &Layout, known: &Library, layer: LayerKind, stem: &str) -> AreaId {
     let taken: BTreeSet<&str> = crate::resolve::chain_of(layout, known, &mut Default::default())
         .into_iter()
@@ -1051,7 +1051,7 @@ fn reserving_at(layout: &Layout, site: &Site) -> Option<BTreeSet<AreaId>> {
         .then(|| reserving_under(layout, &site.output))
 }
 
-/// Whether a workspace rule's area says anything about reservation: `reserve` at all, or geometry for an area that reserves — the same rule validation holds a written workspace rule to (TA-2).
+/// Whether a workspace rule's area says anything about reservation: `reserve` at all, or geometry for an area that reserves — the same rule validation holds a written workspace rule to.
 fn touches_reservation(area: &Area, reserving: &BTreeSet<AreaId>) -> bool {
     area.reserve.is_some() || (area.kind.is_some() && reserving.contains(&area.id))
 }

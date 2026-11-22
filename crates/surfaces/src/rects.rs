@@ -1,6 +1,6 @@
 //! Where each area, group and instance the layout placed is on its output right now.
 //!
-//! Every window of an output is the whole output (TA-1), so a rect read here is the same rect in whichever window asks — where a transient hangs, an outline is drawn or a handle sits. Entries are keyed by what the model calls things, the output, the layer the area was written on and the ids, rather than by module: two clocks are two instances. An entry is added as its node is built and goes with it, so what this answers is always what is on screen.
+//! Every window of an output is the whole output, so a rect read here is the same rect in whichever window asks — where a transient hangs, an outline is drawn or a handle sits. Entries are keyed by what the model calls things, the output, the layer the area was written on and the ids, rather than by module: two clocks are two instances. An entry is added as its node is built and goes with it, so what this answers is always what is on screen.
 //!
 //! Reactive: read inside an effect or a build, it runs again when an entry comes or goes, and when a rect it read moves.
 

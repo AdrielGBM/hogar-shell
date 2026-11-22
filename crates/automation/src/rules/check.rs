@@ -335,7 +335,7 @@ fn runs_a_rule(line: &str) -> bool {
     words.next() == Some("rule") && words.next() == Some("run")
 }
 
-/// Warns where `store` keeps something the lock screen hides in a variable, which the lock screen reads (TA-8).
+/// Warns where `store` keeps something the lock screen hides in a variable, which the lock screen reads.
 fn warn_of_private_readings(
     store: &RuleStore,
     value: &Compiled,

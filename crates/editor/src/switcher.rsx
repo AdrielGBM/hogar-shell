@@ -7,7 +7,7 @@ use ::ui::icon_glyph::{icon_glyph, IconGlyphProps};
 use std::cell::Cell;
 use std::rc::Rc;
 
-/// Every other edit mode a press away, and the same modes again as a pie: a quicker reach, never the only one (F-7 — a pie holds at most eight and is never the only path). While the pie is open it is on the dismiss stack, so Esc folds it before it reaches the mode; the switcher key opens it as well, and an arrow then picks the mode that lies that way ([`crate::keys`]).
+/// Every other edit mode a press away, and the same modes again as a pie: a quicker reach, never the only one (a pie holds at most eight and is never the only path). While the pie is open it is on the dismiss stack, so Esc folds it before it reaches the mode; the switcher key opens it as well, and an arrow then picks the mode that lies that way ([`crate::keys`]).
 pub struct Props {
     pub current: LayerKind = LayerKind::Desktop,
 }

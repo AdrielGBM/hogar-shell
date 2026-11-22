@@ -420,7 +420,7 @@ mod tests {
         );
     }
 
-    /// Trust decides what runs, not what a file says (DEC-30): splitting a bar of a bundle's file gives the new half the bar's own actions as the file writes them, its held `shell run` line included, and the chips moved onto it keep theirs — still held, rather than erased by the split.
+    /// Trust decides what runs, not what a file says: splitting a bar of a bundle's file gives the new half the bar's own actions as the file writes them, its held `shell run` line included, and the chips moved onto it keep theirs — still held, rather than erased by the split.
     #[test]
     fn a_split_keeps_the_lines_a_bundle_holds_back() {
         const HELD: &str = "shell run date";
@@ -919,7 +919,7 @@ mod tests {
         assert!(history.is_some());
     }
 
-    /// A5: a chip carried into a zone the bar has no group for makes one named after the zone, past every id a level of the layout gives that bar — here one this very entry takes away.
+    /// A chip carried into a zone the bar has no group for makes one named after the zone, past every id a level of the layout gives that bar — here one this very entry takes away.
     #[test]
     fn a_new_zone_group_never_revives_an_id_a_level_took_away() {
         let _owner = owner();
@@ -962,7 +962,7 @@ mod tests {
         assert_eq!(written, ["start", "center", "end-2"]);
     }
 
-    /// A3: the top layer has no workspace variants, since its bars reserve space (TA-2): its mode refuses the switch and its popovers offer none, and a bar edited from another mode with the switch on is refused rather than written into the workspace's rule.
+    /// The top layer has no workspace variants, since its bars reserve space: its mode refuses the switch and its popovers offer none, and a bar edited from another mode with the switch on is refused rather than written into the workspace's rule.
     #[test]
     fn bars_are_never_edited_for_one_workspace() {
         let _owner = owner();

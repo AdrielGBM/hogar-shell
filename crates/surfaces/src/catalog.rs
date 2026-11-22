@@ -292,7 +292,7 @@ mod tests {
         automation::vars::remove("catalog_test_later");
     }
 
-    /// TA-8 at load: on the lock layer a private field still checks — it reads as its type's empty value — while a command source that is not `lock_safe` is refused there and only there.
+    /// At load, on the lock layer a private field still checks — it reads as its type's empty value — while a command source that is not `lock_safe` is refused there and only there.
     #[test]
     fn the_lock_layer_reads_private_fields_as_empty_and_refuses_a_command_that_is_not_lock_safe() {
         let catalog = descriptors();

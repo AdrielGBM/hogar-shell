@@ -1,8 +1,8 @@
-//! The trust dialog (DEC-30): every item of an imported bundle that waits for an answer, with its exact text, where it is written and what it says about the lock screen, each accepted or declined on its own or a bundle's at once.
+//! The trust dialog: every item of an imported bundle that waits for an answer, with its exact text, where it is written and what it says about the lock screen, each accepted or declined on its own or a bundle's at once.
 //!
 //! **Closing decides nothing.** Esc, "Decide later" and the session locking all close it and leave every item waiting, so there is no way out of it that runs something. It has no default button: Enter answers only the control the keyboard was moved to.
 //!
-//! **Where it lives.** An unanchored transient, so it opens in the overlay window of the focused screen only while it is up (DEC-9, F-6.1), takes the keyboard, and holds Tab and the arrows inside itself. It never opens while the session is locked, and the lock closes it (TA-8).
+//! **Where it lives.** An unanchored transient, so it opens in the overlay window of the focused screen only while it is up, takes the keyboard, and holds Tab and the arrows inside itself. It never opens while the session is locked, and the lock closes it.
 //!
 //! **When it opens.** Right after `layout import` brings something to answer for, from the notice's "Review…", and from `hogar-shell layout trust --dialog`. What waits at startup raises the notice alone ([`install`]), which follows how much waits and goes once nothing does.
 

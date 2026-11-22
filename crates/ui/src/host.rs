@@ -64,7 +64,7 @@ impl InstanceId {
 pub struct Instance {
     pub id: InstanceId,
     pub module: Arc<str>,
-    /// The instance's own `options`, laid over its module's by [`Instance::options`] and [`Instance::presentation`] (TA-2).
+    /// The instance's own `options`, laid over its module's by [`Instance::options`] and [`Instance::presentation`].
     pub options: Arc<toml::Table>,
 }
 
@@ -120,7 +120,7 @@ trait Forgets: Sync {
 /// Every [`InstanceStore`] that has kept a value, listed by the store itself on first use, so forgetting an instance needs no list of stores kept by hand.
 static STORES: Mutex<Vec<&'static dyn Forgets>> = Mutex::new(Vec::new());
 
-/// Drops what every [`InstanceStore`] keeps for `instances`: the layout no longer places them, and an instance added later under the same id starts from its module's defaults rather than from a removed one's state (F-3.4).
+/// Drops what every [`InstanceStore`] keeps for `instances`: the layout no longer places them, and an instance added later under the same id starts from its module's defaults rather than from a removed one's state.
 pub fn forget(instances: &[InstanceId]) {
     forget_where(|held| instances.contains(held));
 }
@@ -532,7 +532,7 @@ impl Host {
         }
     }
 
-    /// The module's settings, by the section type that holds them, with the instance's own options over its module's (TA-2).
+    /// The module's settings, by the section type that holds them, with the instance's own options over its module's.
     pub fn options<T: ModuleOptions>(&self) -> T {
         self.instance().options(&self.config)
     }
@@ -696,7 +696,7 @@ mod tests {
         )
     }
 
-    /// TA-2's cascade: what an instance sets wins, what it leaves unset is its module's, and it reaches only its own module's section.
+    /// The cascade: what an instance sets wins, what it leaves unset is its module's, and it reaches only its own module's section.
     #[test]
     fn an_instance_s_options_win_over_its_module_s_and_nothing_else_s() {
         let host = placed(
@@ -849,7 +849,7 @@ mod tests {
 
     static LABELS: InstanceStore<String> = InstanceStore::new(String::new);
 
-    /// F-3.4: an instance the layout stopped placing leaves nothing behind in any store, so one added later under its id starts fresh — and an instance still placed keeps what it had.
+    /// An instance the layout stopped placing leaves nothing behind in any store, so one added later under its id starts fresh — and an instance still placed keeps what it had.
     #[test]
     fn a_forgotten_instance_starts_again_from_init_in_every_store() {
         let (gone, kept) = (InstanceId::new("store-gone"), InstanceId::new("store-kept"));

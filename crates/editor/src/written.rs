@@ -1,8 +1,8 @@
 //! Where a change to something on screen is written in the layout being edited.
 //!
-//! What a screen shows is every output rule of the edited layout that matches it, broadest first, laid over whatever that layout extends (F-10.1), and then the workspace rules of those rules for the workspace that is up. A change is written into the narrowest of those rules that already writes the area, which is where the value it replaces came from. An area only a layout it extends writes gets a partial entry in the narrowest rule that covers the screen, naming just what changed, so the change lies over the inherited area rather than copying the rest of it.
+//! What a screen shows is every output rule of the edited layout that matches it, broadest first, laid over whatever that layout extends, and then the workspace rules of those rules for the workspace that is up. A change is written into the narrowest of those rules that already writes the area, which is where the value it replaces came from. An area only a layout it extends writes gets a partial entry in the narrowest rule that covers the screen, naming just what changed, so the change lies over the inherited area rather than copying the rest of it.
 //!
-//! A change made for one workspace alone ([`crate::variant`]) is written the same way one level further in: into that workspace's rule of the narrowest output rule that covers the screen, which is made for it if the layout has none yet. It then resolves on that workspace and nowhere else, and TA-2 holds because the layout refuses a workspace rule that touches what reserves space.
+//! A change made for one workspace alone ([`crate::variant`]) is written the same way one level further in: into that workspace's rule of the narrowest output rule that covers the screen, which is made for it if the layout has none yet. It then resolves on that workspace and nowhere else, and no workspace switch re-tiles the user's windows, because the layout refuses a workspace rule that touches what reserves space.
 //!
 //! Taking an area away works the same way round: it is deleted from the narrowest rule that writes it, and where a broader level still places it, the narrowest level covering the screen names it in its layer's `remove` ([`area_removal`]).
 
@@ -215,7 +215,7 @@ impl Written {
     }
 }
 
-/// What takes the area `id` off the layer `layer` of the screen `screen` shows, for every workspace or `workspace` alone: out of the narrowest rule that writes it, and — while a broader rule or a layout this one extends still places it there — named in the `remove` of the narrowest level covering the screen, so it goes from this screen and no other. The lock screen's prompt is refused, since a lock with nothing to type a password into is a lockout (TA-8).
+/// What takes the area `id` off the layer `layer` of the screen `screen` shows, for every workspace or `workspace` alone: out of the narrowest rule that writes it, and — while a broader rule or a layout this one extends still places it there — named in the `remove` of the narrowest level covering the screen, so it goes from this screen and no other. The lock screen's prompt is refused, since a lock with nothing to type a password into is a lockout.
 pub fn area_removal(
     layout: &Layout,
     known: &Library,

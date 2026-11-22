@@ -1,12 +1,12 @@
-//! The top mode's tools (TA-5): bars made, moved from edge to edge, split, joined and sent to another screen, and chips carried between zones and bars.
+//! The top mode's tools: bars made, moved from edge to edge, split, joined and sent to another screen, and chips carried between zones and bars.
 //!
 //! **Several bars per edge.** A bar that does not run the whole edge leaves room beside it, and every bar on one edge keeps out of the others' way: a new one fills a free stretch, one moved there fits into one, a slide or a longer length stops at its neighbor ([`room_around`]). Splitting a bar cuts it in two at a point along it, its chips past the cut going to the new bar in the zones they were in; joining two bars that follow each other on an edge makes the first run over both, the second's chips appended zone by zone after its own — so a join undoes a split.
 //!
-//! **Distinct hotspots (F-7).** A bar's split button sits over the middle of its inner side and the join button over the seam between two bars, never in one place; a split button pressed cuts in half, dragged it cuts where it is let go.
+//! **Distinct hotspots.** A bar's split button sits over the middle of its inner side and the join button over the seam between two bars, never in one place; a split button pressed cuts in half, dragged it cuts where it is let go.
 //!
-//! **Chips go where the insertion line is.** A chip dragged over a bar shows the line it would be put at, between two chips of the zone under the pointer, on any bar of any edge ([`ChipLanding`]). Carried off every bar and let go it is taken off the layout (F-7's drag out to detach), which one undo brings back: a chip stays an element of its own layer and never becomes one of another's.
+//! **Chips go where the insertion line is.** A chip dragged over a bar shows the line it would be put at, between two chips of the zone under the pointer, on any bar of any edge ([`ChipLanding`]). Carried off every bar and let go it is taken off the layout, which one undo brings back: a chip stays an element of its own layer and never becomes one of another's.
 //!
-//! **Reservation re-tiles on commit only.** Every drag previews through [`crate::session::Edit`], which the windows draw without re-reserving (`surfaces::reconcile::preview`), so the user's windows re-tile once, when the drag is let go (F-6.7).
+//! **Reservation re-tiles on commit only.** Every drag previews through [`crate::session::Edit`], which the windows draw without re-reserving (`surfaces::reconcile::preview`), so the user's windows re-tile once, when the drag is let go.
 //!
 //! **Every drag has a key (WCAG 2.5.7).** Ctrl+Shift+arrows make a bar on the edge the arrow points at, `s` splits the selected bar in half (or just before the selected chip), Alt+Shift+arrows join it with the bar that way along its edge, `o` sends the bar to the next screen, and Shift+N puts an empty group on a plate in it for chips to be dragged into; the generic Shift+arrows and Ctrl+arrows move and resize bars and chips. A bar's menu has the same rows, and "Move to <screen>" for each other screen: moving a bar between screens is the menu's and the keyboard's until a drag across outputs is checked live on two.
 //!
@@ -313,7 +313,7 @@ pub(crate) fn new_run(desktop: &Desktop, edge: Edge) -> (f32, f32) {
     )
 }
 
-/// A new bar on `edge` of `layer`, as the shipped one is ([`layout::default_bar`]): the whole edge where it is free, else the free stretch the pointer is in or nearest `near` along it. Made for one workspace alone it does not reserve, since a workspace rule never re-tiles windows (TA-2).
+/// A new bar on `edge` of `layer`, as the shipped one is ([`layout::default_bar`]): the whole edge where it is free, else the free stretch the pointer is in or nearest `near` along it. Made for one workspace alone it does not reserve, since a workspace rule never re-tiles windows.
 pub(crate) fn created(
     layout: &Layout,
     desktop: &Desktop,
@@ -706,7 +706,7 @@ pub struct ChipLanding {
     pub index: usize,
 }
 
-/// The chip `node` names carried to `landing`, on any bar of its layer: into the group of that zone the index falls in, or a new one where the zone has none. A group the edited layout only inherits cannot be reordered from here (F-10.51), so a move into or out of one is refused.
+/// The chip `node` names carried to `landing`, on any bar of its layer: into the group of that zone the index falls in, or a new one where the zone has none. A group the edited layout only inherits cannot be reordered from here, so a move into or out of one is refused.
 pub(crate) fn chip_moved(
     layout: &Layout,
     desktop: &Desktop,

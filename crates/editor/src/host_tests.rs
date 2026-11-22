@@ -86,7 +86,7 @@ mod tests {
         assert!(!said.iter().any(|text| text == "a top tool"), "{said:?}");
     }
 
-    /// TA-8: lock mode on a machine that cannot lock opens, and says why where its tools would be, instead of offering tools for a lock screen it could never show.
+    /// Lock mode on a machine that cannot lock opens, and says why where its tools would be, instead of offering tools for a lock screen it could never show.
     #[test]
     fn a_refused_lock_mode_says_why_instead_of_mounting_tools() {
         add_tool(LayerKind::Lock, lock_tool);

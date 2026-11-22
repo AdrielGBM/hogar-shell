@@ -2,7 +2,7 @@
 //!
 //! One fullscreen layer-shell window per `(output, layer)`, anchored to all four edges and ignoring every exclusive zone, so **every window on an output shares one coordinate space**: a rect laid out in the top window is the same rect in the overlay one. [`LayerWindows`] owns them, keyed so that a layout change reaches the window that is already up rather than reopening it — the same identity rule the surface reconcile has always had, now over four windows a screen instead of one a role.
 //!
-//! **A window is on screen only while its layer has something to show**, and how it goes away depends on what it costs to leave it there. Background, desktop and top windows are opened with their output and merely hidden, so coming back is a buffer-less commit rather than a cold map (F-6.11 measured that at ~20 ms to first frame). The overlay window is the exception and is closed outright, because on Hyprland the *surface* is what costs the output direct scanout, from `get_layer_surface` to destroy, whether or not it was ever mapped — see [`WhileEmpty`], which is where that is written down. [`Presence`] holds the rule; the layout and whatever [`Hold`]s a window decide the answer.
+//! **A window is on screen only while its layer has something to show**, and how it goes away depends on what it costs to leave it there. Background, desktop and top windows are opened with their output and merely hidden, so coming back is a buffer-less commit rather than a cold map (measured at ~20 ms to first frame). The overlay window is the exception and is closed outright, because on Hyprland the *surface* is what costs the output direct scanout, from `get_layer_surface` to destroy, whether or not it was ever mapped — see [`WhileEmpty`], which is where that is written down. [`Presence`] holds the rule; the layout and whatever [`Hold`]s a window decide the answer.
 //!
 //! What a bar, a grid or a stack looks like is not here. [`Areas`] is the seam, and it is one call per area per build returning one node — a builder is never asked where it put the area, because where an area ends up is a question layout answers and the window reads off the node afterwards. The host knows which areas live on which layer, whether that layer is on screen, and what it asks of the compositor; it knows nothing about what any of it draws.
 
@@ -458,7 +458,7 @@ impl LiveLayer {
 ///
 /// **This is not a preference, it is a compositor fact.** On Hyprland a layer surface joins its monitor's per-layer list in `CLayerSurface::create`, which runs on `get_layer_surface` — before any buffer, before any map (`src/desktop/view/LayerSurface.cpp:57`) — and leaves it only in the destructor (`:100`). The direct-scanout check is `!m_layerSurfaceLayers[OVERLAY].empty()` (`src/output/Monitor.cpp`), the bare emptiness of that list, with no mapped or alpha test — unlike the `TOP` list right below it, which is walked surface by surface and only counts one whose fade alpha is non-zero.
 ///
-/// So an **overlay** surface costs its output direct scanout from creation to destruction, and `set_mapped(false)` does not give it back: only closing does. Every other layer is safe to leave open and merely hide, and is, because reopening costs a cold map — 8–9 ms of commit and a ~20 ms first frame (F-6.11).
+/// So an **overlay** surface costs its output direct scanout from creation to destruction, and `set_mapped(false)` does not give it back: only closing does. Every other layer is safe to leave open and merely hide, and is, because reopening costs a cold map — 8–9 ms of commit and a ~20 ms first frame.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum WhileEmpty {
     /// Hidden with `set_mapped(false)`: the surface stays, so coming back is a buffer-less commit and the next configure.
@@ -650,7 +650,7 @@ impl ScreenFeed {
     }
 }
 
-/// Whether a window is on screen, as a signal its tree reads: what an expression drawn in it subscribes by, since a hidden window keeps its tree (F-2.16) and tree disposal alone would never stop one. The host writes it as the window is mapped and hidden; a tree built before the host first says reads it as on screen.
+/// Whether a window is on screen, as a signal its tree reads: what an expression drawn in it subscribes by, since a hidden window keeps its tree and tree disposal alone would never stop one. The host writes it as the window is mapped and hidden; a tree built before the host first says reads it as on screen.
 #[derive(Clone)]
 pub(crate) struct MappedFeed {
     now: Rc<Cell<bool>>,
@@ -722,7 +722,7 @@ impl Generation {
     }
 }
 
-/// A window's own areas set aside for as long as this lives: an edit mode on a compositor that cannot raise the window draws the same areas in the overlay window instead (TA-4, R-6), and the window underneath must not draw them a second time. The window keeps its surface, its mapped state and its transients; only its areas are rebuilt, empty now and again once the last token goes.
+/// A window's own areas set aside for as long as this lives: an edit mode on a compositor that cannot raise the window draws the same areas in the overlay window instead, and the window underneath must not draw them a second time. The window keeps its surface, its mapped state and its transients; only its areas are rebuilt, empty now and again once the last token goes.
 pub struct Concealment(Generation);
 
 impl Concealment {
@@ -796,9 +796,9 @@ impl Demands {
             .unwrap_or(KeyboardMode::None)
     }
 
-    /// Moves the window up to `to` for as long as the token lives — an edit mode lifting the desktop above the user's windows (TA-4). The window sits on the highest of its own layer and every live raise, so a raise below where it already is changes nothing, and the last token dropped puts it back where it was opened.
+    /// Moves the window up to `to` for as long as the token lives — an edit mode lifting the desktop above the user's windows. The window sits on the highest of its own layer and every live raise, so a raise below where it already is changes nothing, and the last token dropped puts it back where it was opened.
     ///
-    /// Asked for whether or not the compositor can do it: below `zwlr_layer_shell_v1` version 2 the request is dropped and logged, and the window stays put. [`platform_wayland::layer_restack_supported`] is the question to ask first, for a caller with another way to show the window's content (R-6).
+    /// Asked for whether or not the compositor can do it: below `zwlr_layer_shell_v1` version 2 the request is dropped and logged, and the window stays put. [`platform_wayland::layer_restack_supported`] is the question to ask first, for a caller with another way to show the window's content.
     pub fn raise(self: &Rc<Self>, to: Layer) -> Demand {
         let id = self.token();
         self.raises.borrow_mut().insert(id, to);
@@ -951,9 +951,9 @@ fn interactivity(mode: KeyboardMode) -> KeyboardInteractivity {
     }
 }
 
-/// The layer-shell layer and namespace one model layer's window opens on, or `None` for the lock layer, which is the same model on a different protocol role and has no layer window at all (TA-8).
+/// The layer-shell layer and namespace one model layer's window opens on, or `None` for the lock layer, which is the same model on a different protocol role and has no layer window at all.
 ///
-/// `desktop` is layer-shell's `bottom`, and is not named after it: `hogar-shell-bottom` would read as "the bottom bar" to a user writing their own compositor rules (DEC-14).
+/// `desktop` is layer-shell's `bottom`, and is not named after it: `hogar-shell-bottom` would read as "the bottom bar" to a user writing their own compositor rules.
 fn window_layer(kind: LayerKind) -> Option<(Layer, &'static str)> {
     let layer = match kind {
         LayerKind::Background => Layer::Background,
@@ -985,7 +985,7 @@ pub fn area_draws(area: &ResolvedArea, config: &Config) -> bool {
 
 /// Whether a window has anything to show, which is whether it is on screen at all.
 ///
-/// An area above fullscreen holds the overlay window open for as long as it exists, drawing or not (DEC-17): it is the one kind of overlay content the user asked to keep, and the scanout it costs is what `layout check` warns about.
+/// An area above fullscreen holds the overlay window open for as long as it exists, drawing or not: it is the one kind of overlay content the user asked to keep, and the scanout it costs is what `layout check` warns about.
 pub fn window_draws(window: &WindowAreas, config: &Config) -> bool {
     window
         .areas
@@ -993,7 +993,7 @@ pub fn window_draws(window: &WindowAreas, config: &Config) -> bool {
         .any(|(_, area)| area.above_fullscreen || area_draws(area, config))
 }
 
-/// The window an area is drawn in: its own layer's, except that an area above fullscreen is drawn in the overlay window, the one layer a fullscreen window leaves on screen (DEC-17, F-6.2). The lock layer has no window, and is above everything already.
+/// The window an area is drawn in: its own layer's, except that an area above fullscreen is drawn in the overlay window, the one layer a fullscreen window leaves on screen. The lock layer has no window, and is above everything already.
 pub fn window_of(home: LayerKind, area: &ResolvedArea) -> LayerKind {
     match area.above_fullscreen && home != LayerKind::Lock {
         true => LayerKind::Overlay,
@@ -1031,7 +1031,7 @@ impl WindowAreas {
 
 /// What turns one resolved area into the node its layer's window mounts.
 ///
-/// The node places itself: every window on an output is the whole output and shares one coordinate space (TA-1), so an area is positioned absolutely within it rather than flowed, and the order areas are built in is their z-order within the layer.
+/// The node places itself: every window on an output is the whole output and shares one coordinate space, so an area is positioned absolutely within it rather than flowed, and the order areas are built in is their z-order within the layer.
 ///
 /// A builder is not asked where it put the area. Where it ended up is a question layout answers, and the window reads it off the node afterwards for the one thing that needs it — see [`blur_of`]. A builder that had to report its own rectangle would be restating something it often cannot know: a bar running [`Extent::Fill`](layout::Extent::Fill) is as long as its neighbors leave it.
 pub trait Areas {
@@ -1043,13 +1043,13 @@ pub trait Areas {
 pub enum Blur {
     /// What is behind it is drawn by the same surface — the pictures of the background layer, the lock screen's own background — so the shell blurs it itself, and it works on every compositor.
     InSurface,
-    /// What is behind it is other surfaces — application windows, the layers below — which only the compositor can blur, through `ext-background-effect-v1`. Without the protocol the area draws translucent and unblurred, and `layout check` and its popover say so (F-10.49).
+    /// What is behind it is other surfaces — application windows, the layers below — which only the compositor can blur, through `ext-background-effect-v1`. Without the protocol the area draws translucent and unblurred, and `layout check` and its popover say so.
     Compositor,
 }
 
 /// Who blurs behind `area`, written on the layer `home`, or `None` where it asks for no blur.
 ///
-/// A window tracks the laid-out rect of the areas the compositor blurs behind and no others: the blur region is the only thing it needs an area's geometry *for*, since everything else about where an area sits is settled by the node placing itself. Rectangle, not rounded rectangle: `ext-background-effect-v1` takes a `wl_region`, so at the corners of a rounded translucent area the blur runs past the paint. Nothing is under the background layer's window, and the lock surfaces get no effect object at all (F-2.12), so an area on either blurs what its own surface drew beneath it instead.
+/// A window tracks the laid-out rect of the areas the compositor blurs behind and no others: the blur region is the only thing it needs an area's geometry *for*, since everything else about where an area sits is settled by the node placing itself. Rectangle, not rounded rectangle: `ext-background-effect-v1` takes a `wl_region`, so at the corners of a rounded translucent area the blur runs past the paint. Nothing is under the background layer's window, and the lock surfaces get no effect object at all, so an area on either blurs what its own surface drew beneath it instead.
 pub fn blur_of(home: LayerKind, area: &ResolvedArea) -> Option<Blur> {
     (area.style.backdrop == Some(Backdrop::Blur)).then_some(match home {
         LayerKind::Background | LayerKind::Lock => Blur::InSurface,
@@ -1367,7 +1367,7 @@ pub struct Building<'a> {
 
 /// One node per area of `drawn`, in z-order. An area that fails to build is logged and left out, so the rest still draw.
 ///
-/// What an edit mode builds a layer it cannot raise with, into the overlay window instead (TA-4, R-6): the builder a layer window builds each of its own areas with, so one renderer, whichever window the areas land in. Nothing is asked of the compositor's blur: the region belongs to the window drawing these.
+/// What an edit mode builds a layer it cannot raise with, into the overlay window instead: the builder a layer window builds each of its own areas with, so one renderer, whichever window the areas land in. Nothing is asked of the compositor's blur: the region belongs to the window drawing these.
 pub fn build_window_areas(
     areas: &dyn Areas,
     drawn: &WindowAreas,
@@ -2158,7 +2158,7 @@ mod tests {
         assert!(window_layer(LayerKind::Lock).is_none());
     }
 
-    /// `desktop` is layer-shell's `bottom` — the one place the model's name and the protocol's differ, and the whole of DEC-14's rename.
+    /// `desktop` is layer-shell's `bottom` — the one place the model's name and the protocol's differ.
     #[test]
     fn the_desktop_layer_is_layer_shells_bottom() {
         assert_eq!(
@@ -2285,7 +2285,7 @@ mod tests {
         );
     }
 
-    /// F-10.42 for komponents: a komponent file that changes changes the arrangement of the areas whose groups draw it and of no other, so a reload builds those again and keeps every other node.
+    /// A komponent file that changes changes the arrangement of the areas whose groups draw it and of no other, so a reload builds those again and keeps every other node.
     #[test]
     fn a_changed_komponent_rebuilds_only_the_areas_that_draw_it() {
         telar::reset_layout_runtime();
@@ -2397,7 +2397,7 @@ mod tests {
             .collect()
     }
 
-    /// `wallpaper set --region left` is a layout edit that changes the left region alone, so the window builds that region again — fading from the picture it showed to the new one — and keeps the right region's node, its picture and whatever fade it is in; the frame after the edit repaints nothing outside the left region's box (F-5.1, F-5.2).
+    /// `wallpaper set --region left` is a layout edit that changes the left region alone, so the window builds that region again — fading from the picture it showed to the new one — and keeps the right region's node, its picture and whatever fade it is in; the frame after the edit repaints nothing outside the left region's box.
     #[test]
     fn a_new_picture_for_one_region_repaints_that_region_and_nothing_beside_it() {
         const WIDE: u32 = 400;
@@ -2604,7 +2604,7 @@ mod tests {
         );
     }
 
-    /// TA-4's fallback draws a layer's areas in the overlay window, so the window they came from must stop drawing them for exactly as long as that lasts — and must go back to drawing them without anyone rebuilding it by hand.
+    /// The edit mode's fallback draws a layer's areas in the overlay window, so the window they came from must stop drawing them for exactly as long as that lasts — and must go back to drawing them without anyone rebuilding it by hand.
     #[test]
     fn a_concealed_window_builds_none_of_its_areas_until_the_last_token_goes() {
         telar::reset_layout_runtime();
@@ -2987,7 +2987,7 @@ mod tests {
         }
     }
 
-    /// DEC-17: an area above fullscreen is drawn in its output's overlay window, under the overlay layer's own areas, and holds that window open for as long as it exists — drawing or not. Its reservation is still the model's, and taking it away closes the window, since the output cannot scan out while the surface exists.
+    /// An area above fullscreen is drawn in its output's overlay window, under the overlay layer's own areas, and holds that window open for as long as it exists — drawing or not. Its reservation is still the model's, and taking it away closes the window, since the output cannot scan out while the surface exists.
     #[test]
     fn an_area_above_fullscreen_is_drawn_in_the_overlay_window_and_holds_it_open() {
         let config = config();
@@ -3175,7 +3175,7 @@ mod tests {
         }
     }
 
-    /// A bar above fullscreen still works on every edge, hidden or not: it is built into the overlay window, registered under the layer it was written on, and what its chips open hangs off them in the overlay window, the window they are in (DEC-9).
+    /// A bar above fullscreen still works on every edge, hidden or not: it is built into the overlay window, registered under the layer it was written on, and what its chips open hangs off them in the overlay window, the window they are in.
     #[test]
     fn a_bar_above_fullscreen_is_built_in_the_overlay_window_on_every_edge() {
         for edge in Edge::ALL {
@@ -3329,7 +3329,7 @@ mod grid_tests {
         )
     }
 
-    /// F-5.8: a layout change that only moves a grid's widgets to other cells keeps the grid's nodes and moves them, which is what lets `animate_layout` slide them there; a change to what a group holds builds the grid again.
+    /// A layout change that only moves a grid's widgets to other cells keeps the grid's nodes and moves them, which is what lets `animate_layout` slide them there; a change to what a group holds builds the grid again.
     #[test]
     fn a_widget_moved_to_another_cell_keeps_its_node_and_moves() {
         telar::reset_layout_runtime();

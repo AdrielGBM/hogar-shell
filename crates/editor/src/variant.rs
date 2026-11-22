@@ -1,4 +1,4 @@
-//! Editing one workspace's variant of the edited screen (TA-2, TA-5): with it switched on, every edit of the mode is written into the workspace rule of the workspace that is up, and resolves on that workspace alone.
+//! Editing one workspace's variant of the edited screen: with it switched on, every edit of the mode is written into the workspace rule of the workspace that is up, and resolves on that workspace alone.
 //!
 //! It is a setting of the mode, not of one tool, so a region split, a popover row and a keyboard move all land in the same place while it is on, and the strip says which workspace that is. It follows the workspace that is up — what is being edited is always what is on screen — and goes off with the mode. Only some layers have it ([`allowed`]).
 
@@ -68,7 +68,7 @@ pub fn active() -> Option<WorkspaceMatch> {
     up_on(mode::active().get(), reconcile::desktop)
 }
 
-/// Whether `layer` has workspace variants. Top has none because its bars are what reserves space, and a workspace rule may not add, remove or resize a reserving area (TA-2); the lock has none because no workspace is shown over it.
+/// Whether `layer` has workspace variants. Top has none because its bars are what reserves space, and a workspace rule may not add, remove or resize a reserving area; the lock has none because no workspace is shown over it.
 pub fn allowed(layer: LayerKind) -> bool {
     refusal(layer).is_none()
 }

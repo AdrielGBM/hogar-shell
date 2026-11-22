@@ -2,7 +2,7 @@
 //!
 //! Three things shape every decision here. The surface covers the whole output and the compositor gives it the keyboard — there is no scrim, no dismiss, no way out but authenticating. That way out has to survive everything else on the screen failing, so the prompt is built first, from code that depends on nothing but [`LockState`], the theme and i18n, and a screen that cannot be built at all mounts the minimal lock instead of taking the process down while the compositor keeps the session locked. And what is on the screen besides the prompt is **the layout's**, drawn through the same area builders the desktop's layers use ([`surfaces::area`]) rather than a second set that could disagree with them.
 //!
-//! **Readings, never controls** (TA-8). Every area but the prompt is [`inert`](telar::StyledContainer::inert), so no pointer or key event reaches it whatever it was built from; every instance is built for [`Audience::Anyone`], so a field its module declares private on a locked screen draws as empty rather than as itself; and a representation that answers the pointer is drawn as a neutral placeholder, which is the last of three lines — validation refuses one on load and `layout add` refuses to place one.
+//! **Readings, never controls.** Every area but the prompt is [`inert`](telar::StyledContainer::inert), so no pointer or key event reaches it whatever it was built from; every instance is built for [`Audience::Anyone`], so a field its module declares private on a locked screen draws as empty rather than as itself; and a representation that answers the pointer is drawn as a neutral placeholder, which is the last of three lines — validation refuses one on load and `layout add` refuses to place one.
 //!
 //! **The layer is frozen when the lock is taken** ([`LockLayout`]). A layout edit made while the screen is covered applies at the next lock, so the tree a user is typing a password into cannot change under them, and a monitor plugged in mid-lock is covered with what the others show.
 
@@ -46,7 +46,7 @@ impl LockLayout {
         }
     }
 
-    /// The lock layer of `layout` when a locked screen may be drawn from it, or everything that rules it out — which is the minimal lock (TA-8).
+    /// The lock layer of `layout` when a locked screen may be drawn from it, or everything that rules it out — which is the minimal lock.
     ///
     /// Every rule has to hold on each of `outputs` (every screen there is, or the nominal one where none is known): every instance a reading — a komponent's children included — no action bound, a prompt that cannot be hidden, covered, faded or left unreadable, and a layer that resolves. Only the lock layer is judged, so a mistyped bar never costs the user the lock screen they configured. `file` is where the findings say the layout lives.
     pub fn checked(
@@ -163,14 +163,14 @@ pub(crate) fn screen_preview() -> Result<Box<dyn LayoutItem>, LayoutError> {
     )
 }
 
-/// What the prompt on a screen does: take a password on a real lock, or stand in for one on the edit mode's preview of the lock layer (TA-8), where it takes nothing, submits nothing and says it is a preview.
+/// What the prompt on a screen does: take a password on a real lock, or stand in for one on the edit mode's preview of the lock layer, where it takes nothing, submits nothing and says it is a preview.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Prompting {
     Live,
     Preview,
 }
 
-/// The lock layer as lock mode previews it on an unlocked screen: the same areas, built the same way and for the same audience, over the same opaque background a lock surface clears to, with a prompt that takes nothing (TA-8). Building it takes no lock and touches no lock session.
+/// The lock layer as lock mode previews it on an unlocked screen: the same areas, built the same way and for the same audience, over the same opaque background a lock surface clears to, with a prompt that takes nothing. Building it takes no lock and touches no lock session.
 ///
 /// `lock` is the layer as [`LockLayout::checked`] answered for it: one it refused, with why, previews as the minimal lock a real lock would fall back to, and says why over it — as does a layer that cannot be built. The whole box claims the pointer, as a lock surface would: nothing under the preview answers while it is up.
 pub fn preview(
@@ -270,7 +270,7 @@ fn screen(
         output,
         layer: LayerKind::Lock,
         bounds: telar::Rect::new(0.0, 0.0, size.0, size.1),
-        // Nothing reserves while the screen is locked: there are no windows to keep out of an edge, and a lock surface has no exclusive zone to ask for (TA-8).
+        // Nothing reserves while the screen is locked: there are no windows to keep out of an edge, and a lock surface has no exclusive zone to ask for.
         reserved: Reserved::default(),
         audience: Audience::Anyone,
     };
@@ -307,7 +307,7 @@ fn screen(
 
 /// One area of readings: built the way the desktop's layers build the same kinds, and then made inert.
 ///
-/// Inert rather than merely unwired: a reading that registered a target despite its module declaring none — a card's own chrome, a placeholder, a scroll area — would otherwise take a press on a screen where nothing may be pressed. The gate is read on every event and every region query, so nothing inside can act however it was built (F-5.4).
+/// Inert rather than merely unwired: a reading that registered a target despite its module declaring none — a card's own chrome, a placeholder, a scroll area — would otherwise take a press on a screen where nothing may be pressed. The gate is read on every event and every region query, so nothing inside can act however it was built.
 ///
 /// The box it goes in is the whole surface, laid over the boxes of the areas before it rather than after them, because the area inside positions itself absolutely against it; a wrapper the size of its content, or one in the flow, would move the area it wraps.
 fn reading_area(
@@ -341,7 +341,7 @@ fn reading_area(
             }
         },
         move |failure| {
-            // The reason stays in the log and the report: a message about the shell's internals in front of whoever is standing at the screen is not a thing the lock promised (TA-8).
+            // The reason stays in the log and the report: a message about the shell's internals in front of whoever is standing at the screen is not a thing the lock promised.
             tracing::error!("the lock area '{id}' failed to build: {failure}");
             ui::placeholder::neutral(theme)
         },
@@ -385,7 +385,7 @@ fn prompt_area(
 
 /// The minimal lock: the prompt alone, centered, on the surface's own background.
 ///
-/// Built from code rather than from a layout, and depending on nothing but [`LockState`], the theme and i18n. It is what a lock taken back after a crash mounts, and what every failure below falls back to (TA-8).
+/// Built from code rather than from a layout, and depending on nothing but [`LockState`], the theme and i18n. It is what a lock taken back after a crash mounts, and what every failure below falls back to.
 pub(crate) fn minimal_screen(prompting: Prompting) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let theme = use_theme::<NordTheme>();
     let card = card(prompt(theme, prompting)?, theme, &Style::default())?;
@@ -1015,7 +1015,7 @@ mod tests {
         ui::descriptor::input_answer(item, SCREEN.0, SCREEN.1).expect("it lays out")
     }
 
-    /// **Nothing on the lock layer but the prompt may act.** Every area is built behind an inert gate, which is read on every event and every region query — so a control that reached the layer despite validation and `layout add` refusing it still cannot be pressed, scrolled or hovered (TA-8).
+    /// **Nothing on the lock layer but the prompt may act.** Every area is built behind an inert gate, which is read on every event and every region query — so a control that reached the layer despite validation and `layout add` refusing it still cannot be pressed, scrolled or hovered.
     #[test]
     fn no_area_but_the_prompt_answers_the_pointer() {
         ui::descriptor::install(PROBES);
@@ -1095,7 +1095,7 @@ mod tests {
 
     /// A reading that cannot be built costs its own area and nothing else — least of all the prompt, which is why it is built first and outside every boundary.
     ///
-    /// A panic as well as an error, because the boundary is what makes the two the same news: a reading that panics inside a locked session would otherwise take the process with it, and the compositor would keep the screen covered with nothing on it (T-1.14).
+    /// A panic as well as an error, because the boundary is what makes the two the same news: a reading that panics inside a locked session would otherwise take the process with it, and the compositor would keep the screen covered with nothing on it.
     #[test]
     fn a_reading_that_fails_to_build_leaves_the_prompt_standing() {
         ui::descriptor::install(PROBES);
@@ -1190,7 +1190,7 @@ mod tests {
         assert!(minimal_screen(Prompting::Live).is_ok());
     }
 
-    /// Lock mode's preview draws the lock layer with a prompt that says what it is and takes nothing: a keystroke that reaches the real prompt reaches nothing here, so nothing typed into the preview can be submitted (TA-8).
+    /// Lock mode's preview draws the lock layer with a prompt that says what it is and takes nothing: a keystroke that reaches the real prompt reaches nothing here, so nothing typed into the preview can be submitted.
     #[test]
     fn the_preview_prompt_says_so_and_takes_no_password() {
         ui::descriptor::install(PROBES);

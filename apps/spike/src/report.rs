@@ -13,7 +13,7 @@ pub fn render(phase: &Path) -> Result<String, String> {
 
     let mut out = String::new();
     let title = format!(
-        "T-0.5 benchmark (DEC-11) — {}",
+        "Window-model benchmark — {}",
         phase
             .file_name()
             .and_then(|n| n.to_str())
@@ -75,7 +75,7 @@ fn context(out: &mut String, run: &Run) {
     }
     let _ = writeln!(
         out,
-        "  run          one fullscreen Top window per output (DEC-1), as the shell's layer windows are"
+        "  run          one fullscreen Top window per output, as the shell's layer windows are"
     );
     let name = "window";
     {
@@ -160,11 +160,11 @@ fn caveats(out: &mut String, run: &Run) {
     let lines = [
         "Damage is what this client SENT: the wl_surface.damage_buffer / damage rects accumulated before each wl_surface.commit, read from libwayland's own WAYLAND_DEBUG output of the spike process. It is what the compositor was told to repaint, not what it repainted or scanned out — a compositor may widen it (a blur rule behind the layer does).",
         "Percentages are of the buffer that commit showed. 'Expected rects' are read back from telar's layout 250 ms after each change; damage outside them counts as excess only past a ±2 px margin for whole-pixel rounding and antialiasing.",
-        "'simultaneous' makes a clock tick, a card arrival and a clip resize in one turn, so one frame carries all three; its expected rects are the union of each change's own. Each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds: damage must fill it) or bound-only (a clock tick's chip: damage may lie anywhere inside and need not fill it). Criteria 1, 2, 2s and 3 share that representation. For 2, 2s and 3 (user decision after DEC-11): excess that lies only between neighboring expected rects under 16 px apart — the 8 px gaps between stacked cards that a folded region spans — passes and is still reported in px; stray excess reaching across the window, or damage that misses a must-cover pixel, fails. 'Damage rects per frame' is how many damage_buffer rects one commit carried; telar folds the cheapest pair past 4 (T-1.18).",
+        "'simultaneous' makes a clock tick, a card arrival and a clip resize in one turn, so one frame carries all three; its expected rects are the union of each change's own. Each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds: damage must fill it) or bound-only (a clock tick's chip: damage may lie anywhere inside and need not fill it). Criteria 1, 2, 2s and 3 share that representation. For 2, 2s and 3: excess that lies only between neighboring expected rects under 16 px apart — the 8 px gaps between stacked cards that a folded region spans — passes and is still reported in px; stray excess reaching across the window, or damage that misses a must-cover pixel, fails. 'Damage rects per frame' is how many damage_buffer rects one commit carried; telar folds the cheapest pair past 4.",
         "Frame timings are telar's TELAR_PERF counters. They are process-wide 60-frame windows, so only windows that filled entirely inside one scenario are used; 'slowest' is the slowest single frame in those windows, 'average' the window averages weighted by frame count. Software 'interpret' includes 'mask'. The discrete 1 Hz / 0.9 s scenarios rarely fill a window, so frame cost comes mostly from the *-rate variants and the drawer, which repeat the same change every frame.",
-        "NOT comparable with F-5.13's plan/interpret: since T-1.19 the software scroll blit is timed in 'interpret' rather than 'plan', and where the frame is drawn straight into the shm buffer there is no 'convert' and a new 'acquire' (waiting for a released buffer and copying into it what changed since it was last filled) runs ahead of 'interpret'.",
+        "NOT comparable with earlier runs' plan/interpret: the software scroll blit is now timed in 'interpret' rather than 'plan', and where the frame is drawn straight into the shm buffer there is no 'convert' and a new 'acquire' (waiting for a released buffer and copying into it what changed since it was last filled) runs ahead of 'interpret'.",
         "RSS is this process's /proc/self/status: its shm buffers (RssShmem), the renderer's pixmap where it still has one, masks and caches, fonts, and the binary's resident pages. It does not include what the compositor holds for these surfaces. 'steady' is read after 3 s of idle, past telar's 2 s release of a window's second shm buffer. The click catcher is opened only after the last memory reading, so no reading includes it.",
-        "The software renderer keeps clip/damage masks of ≈2 bytes per window pixel (15.8 MiB at 3840×2160), up to ≈3 bytes (23.7 MiB) when a rounded clip nests inside another and a descendant reaches its corner — figures from the T-1.17 work. The window pays that at full-window size.",
+        "The software renderer keeps clip/damage masks of ≈2 bytes per window pixel (15.8 MiB at 3840×2160), up to ≈3 bytes (23.7 MiB) when a rounded clip nests inside another and a descendant reaches its corner. The window pays that at full-window size.",
         "CPU is getrusage for the spike (every thread) and the sum of the compositor's threads' schedstat, as a share of one core over each scenario. On a live session the compositor is also serving every other client; a nested compositor's GPU work lands on the parent session, which is not counted.",
         "WAYLAND_DEBUG and TELAR_PERF were on: each protocol message costs a write to stderr.",
         "The scene is synthetic — telar primitives, the default font, none of the shell's modules or services — so absolute numbers are this scene's, not the shell's.",

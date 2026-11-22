@@ -505,7 +505,7 @@ module = "clock"
         );
     }
 
-    /// TA-8: nothing opens it while the session is locked, and the lock closes it.
+    /// Nothing opens it while the session is locked, and the lock closes it.
     #[test]
     fn nothing_opens_the_dialog_while_the_session_is_locked() {
         let _store = shell("locked");

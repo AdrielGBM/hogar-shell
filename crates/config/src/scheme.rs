@@ -693,7 +693,7 @@ pub fn choices() -> Vec<(Choice, String)> {
     options
 }
 
-/// Writes the resolved palette out for the applications that are not this shell (J4).
+/// Writes the resolved palette out for the applications that are not this shell.
 ///
 /// The point of a dynamic scheme is a desktop that agrees with itself, and nothing else on it reads `config.toml`. Each format is a flat list of the same tokens, so adding a consumer is a template here rather than a second place the palette is decided.
 ///

@@ -354,7 +354,7 @@ mod tests {
         .expect("the menu opens");
     }
 
-    /// DEC-3 end to end, through the hooks a window's tree calls: a secondary press on the bar's empty space opens its menu, "Customize bar…" opens its popover, the corner handle rounds the real bar live, Esc puts back exactly what was on screen — and the same way round again, a click outside keeps it as one entry in the history.
+    /// Customizing the bar end to end, through the hooks a window's tree calls: a secondary press on the bar's empty space opens its menu, "Customize bar…" opens its popover, the corner handle rounds the real bar live, Esc puts back exactly what was on screen — and the same way round again, a click outside keeps it as one entry in the history.
     #[test]
     fn a_secondary_press_on_the_bar_customizes_it_live_and_escape_or_a_click_outside_decides() {
         let rig = rig("menu-dec3");
@@ -374,7 +374,7 @@ mod tests {
             assert_eq!(
                 transient::drawn_in(context::ID).map(|window| window.layer),
                 Some(LayerKind::Top),
-                "in the bar's own window (DEC-9)"
+                "in the bar's own window"
             );
             let mut menu = window.menu();
             let customize = row(&menu, "Customize bar…");
@@ -462,7 +462,7 @@ mod tests {
         }
     }
 
-    /// TA-4: right-click reaches every chip of a bar on every edge and in every shape mode, and opens that chip's menu on the screen; the bar's own empty space opens the bar's where the strip is painted.
+    /// Right-click reaches every chip of a bar on every edge and in every shape mode, and opens that chip's menu on the screen; the bar's own empty space opens the bar's where the strip is painted.
     #[test]
     fn right_click_opens_a_chips_menu_on_every_edge_and_in_every_shape_mode() {
         let _rig = rig("menu-edges");
@@ -623,7 +623,7 @@ mod tests {
         assert_eq!(written(&rig, "clock"), before);
     }
 
-    /// TA-7: a placeholder's menu fixes the layout rather than config — remove, and reset to what the layout it extends (here the built-in one) has there.
+    /// A placeholder's menu fixes the layout rather than config — remove, and reset to what the layout it extends (here the built-in one) has there.
     #[test]
     fn a_placeholders_menu_removes_it_or_resets_it_from_the_base_layout() {
         let rig = rig_with("menu-fix", |layout| {
@@ -648,7 +648,7 @@ mod tests {
         assert_eq!(rig.undo_label().as_deref(), Some("Reset clokc"));
     }
 
-    /// TA-8: nothing on the lock layer offers a menu — not an item, not an area, not the lock preview an edit mode draws.
+    /// Nothing on the lock layer offers a menu — not an item, not an area, not the lock preview an edit mode draws.
     #[test]
     fn nothing_on_the_lock_layer_offers_a_menu() {
         let _rig = rig("menu-lock");
@@ -743,7 +743,7 @@ mod tests {
         mode::leave();
     }
 
-    /// B10, TA-4: an area's menu offers what acts on the area itself in and out of edit mode, and what acts on the mode — a new bar, stack or grid, the palette — only in that area's own mode on its screen.
+    /// An area's menu offers what acts on the area itself in and out of edit mode, and what acts on the mode — a new bar, stack or grid, the palette — only in that area's own mode on its screen.
     #[test]
     fn a_menu_offers_the_modes_own_rows_only_in_that_mode() {
         let _rig = rig_with("menu-modes", with_desktop_grid);
@@ -1148,7 +1148,7 @@ mod tests {
         assert!(!context::rows().contains(&"Add komponent".to_string()));
     }
 
-    /// Trust follows the text (DEC-30): detaching a komponent a bundle brought writes its children into the user's own layout, so a `shell run` line of theirs nobody trusted would become the user's. Through the pointer the row is refused, saying why, with nothing changed and nothing to undo — until the line is trusted, when the same row detaches.
+    /// Trust follows the text: detaching a komponent a bundle brought writes its children into the user's own layout, so a `shell run` line of theirs nobody trusted would become the user's. Through the pointer the row is refused, saying why, with nothing changed and nothing to undo — until the line is trusted, when the same row detaches.
     #[test]
     fn detaching_a_bundles_komponent_never_makes_its_held_line_the_users() {
         let pill = layout::Komponent {
@@ -1254,7 +1254,7 @@ mod tests {
             .unwrap_or_default()
     }
 
-    /// Trust decides what runs, not what a file says (DEC-30): a bundle's chip moved to a grid of its layer, inside the bundle's own file, is written there with its held line — still held where it lands, and still listed for the user to trust — rather than the move erasing it.
+    /// Trust decides what runs, not what a file says: a bundle's chip moved to a grid of its layer, inside the bundle's own file, is written there with its held line — still held where it lands, and still listed for the user to trust — rather than the move erasing it.
     #[test]
     fn moving_a_bundles_instance_inside_its_file_keeps_its_held_line() {
         let rig = rig_prepared("held-move", with_held_clock, |store| {

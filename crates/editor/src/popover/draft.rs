@@ -1100,7 +1100,7 @@ impl InstanceDraft {
         });
     }
 
-    /// Takes the binding at `path` back where the popover writes (DEC-26): its own expression off, and the one a broader level gives it named in its `unset`, so the option shows its value again.
+    /// Takes the binding at `path` back where the popover writes: its own expression off, and the one a broader level gives it named in its `unset`, so the option shows its value again.
     pub fn take_back(&self, path: &str) {
         let (at, unset) = (path.to_string(), Unset::binding(path));
         self.update(binding_change(path), move |held| {

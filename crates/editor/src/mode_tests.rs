@@ -168,7 +168,7 @@ mod tests {
         every_window_comes_back_from(LayerKind::Lock);
     }
 
-    /// One mode at a time (DEC-2): a switch gives back what the mode it left held before the next takes anything, so what is left after the last one ends is what was there before the first.
+    /// One mode at a time: a switch gives back what the mode it left held before the next takes anything, so what is left after the last one ends is what was there before the first.
     #[test]
     fn switching_modes_holds_only_what_the_last_one_asked_for() {
         let shell = shell_on(&[LEFT]);
@@ -240,7 +240,7 @@ mod tests {
         mode::leave();
     }
 
-    /// TA-8: lock mode is a preview of an unlocked session, so it is refused outright while the session is locked — and nothing is held for the attempt.
+    /// Lock mode is a preview of an unlocked session, so it is refused outright while the session is locked — and nothing is held for the attempt.
     #[test]
     fn lock_mode_is_refused_while_the_session_is_locked() {
         let shell = shell_on(&[LEFT]);
@@ -299,7 +299,7 @@ mod tests {
         assert!(!services::lock::is_locked());
     }
 
-    /// F-10.35: `--safe-layout` refuses every edit, and a mode is an edit waiting to happen.
+    /// `--safe-layout` refuses every edit, and a mode is an edit waiting to happen.
     #[test]
     fn no_mode_opens_under_the_safe_layout() {
         let shell = shell_on(&[LEFT]);

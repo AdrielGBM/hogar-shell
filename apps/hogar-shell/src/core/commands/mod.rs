@@ -66,7 +66,7 @@ pub(crate) static TARGETS: &[Target] = &[
     shell::MAN,
 ];
 
-/// The commands an action line of an imported bundle's file may run before the user has trusted it (DEC-30, F-10.54): each only moves what the shell shows or plays — a panel, the launcher, the dashboard, the notification center, the toasts on screen, the volume, the player, the backlight, the keyboard layout, the lock going on — and none runs a program, fetches anything, writes a layout, the config, machine state or a file, sets a variable, runs a rule, changes the network or the session beyond locking it, unmutes a microphone, puts a stranger's words on screen, or grants trust. Every other line of a bundle's file is an item that waits for the user's answer.
+/// The commands an action line of an imported bundle's file may run before the user has trusted it: each only moves what the shell shows or plays — a panel, the launcher, the dashboard, the notification center, the toasts on screen, the volume, the player, the backlight, the keyboard layout, the lock going on — and none runs a program, fetches anything, writes a layout, the config, machine state or a file, sets a variable, runs a rule, changes the network or the session beyond locking it, unmutes a microphone, puts a stranger's words on screen, or grants trust. Every other line of a bundle's file is an item that waits for the user's answer.
 const RUNS_UNASKED: &[(&str, &[&str])] = &[
     ("panel", &["toggle", "open", "close"]),
     ("launcher", &["toggle", "close"]),

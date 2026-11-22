@@ -4,7 +4,7 @@
 //!
 //! **The output and workspace rules a layout writes are left where they are**: they are the shape of the file rather than something placed in it. What their layers hold is reset like the rest, and a base with no rule of the same match has nothing to say about one, so what such a rule placed is taken away.
 //!
-//! **The lock screen's prompt is put back, never taken away** (TA-8): it is replaced by the base's where it stands, and one the base has no counterpart for is left as it is.
+//! **The lock screen's prompt is put back, never taken away**: it is replaced by the base's where it stands, and one the base has no counterpart for is left as it is.
 
 use util::report::Report;
 

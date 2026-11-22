@@ -1,8 +1,8 @@
-//! Which layer of which screen is being edited: at most one of them, process-wide, because layers are never edited together (DEC-2).
+//! Which layer of which screen is being edited: at most one of them, process-wide, because layers are never edited together.
 //!
 //! Every way in — `hogar-shell layout edit`, a keybind bound to it, the strip's own switcher — goes through [`enter`], and every way out — Esc, Done, `layout edit off`, the screen being unplugged — through [`leave`]. What the host holds on the compositor for the session is released on the way out, so leaving puts every window's layer, keyboard and mapped state back exactly as they were.
 //!
-//! **Lock mode is a preview** (TA-8). It is refused while the session is locked, it never takes or touches a session lock, and on a machine that cannot lock it still opens, saying why in the strip instead of offering tools.
+//! **Lock mode is a preview.** It is refused while the session is locked, it never takes or touches a session lock, and on a machine that cannot lock it still opens, saying why in the strip instead of offering tools.
 
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
@@ -20,13 +20,13 @@ use crate::host::{self, Session};
 pub struct Mode {
     pub layer: LayerKind,
     pub output: String,
-    /// Why this mode offers no tools: lock mode on a machine that cannot lock (TA-8). The strip says it instead.
+    /// Why this mode offers no tools: lock mode on a machine that cannot lock. The strip says it instead.
     pub refused: Option<Message>,
 }
 
 /// What the compositor and the session say about entering a mode, read at the moment of entering.
 pub(crate) struct Compositor {
-    /// Whether a layer window can be moved to another layer (`zwlr_layer_shell_v1` version 2); without it the host draws the edited layer in the overlay window instead (TA-4, R-6).
+    /// Whether a layer window can be moved to another layer (`zwlr_layer_shell_v1` version 2); without it the host draws the edited layer in the overlay window instead.
     pub(crate) restack: bool,
     pub(crate) locked: bool,
     /// Whether this machine can lock at all, and why not when it cannot.
@@ -138,7 +138,7 @@ pub(crate) fn required() -> Result<Mode, crate::session::EditError> {
         .ok_or_else(|| crate::session::EditError::Refused(util::message!("editor.refused.no_mode")))
 }
 
-/// Whether `node`'s layer is the one being edited on its screen. A context menu offers an item's own actions in and out of edit mode (TA-4) and adds the entries that act on the mode — a new stack, a new grid — only where this holds.
+/// Whether `node`'s layer is the one being edited on its screen. A context menu offers an item's own actions in and out of edit mode and adds the entries that act on the mode — a new stack, a new grid — only where this holds.
 pub fn editing(node: &surfaces::rects::Node) -> bool {
     current().is_some_and(|mode| {
         mode.layer == node.layer && node.output.as_deref() == Some(mode.output.as_str())

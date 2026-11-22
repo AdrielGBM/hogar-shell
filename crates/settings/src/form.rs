@@ -42,7 +42,7 @@ pub(crate) const REDUCED_MOTION: &[&str] = &["auto", "on", "off"];
 /// How long after the last keystroke a live-preview form applies itself. Long enough that typing a font name is one apply rather than nine, short enough to read as a preview rather than as a delay.
 const LIVE_DEBOUNCE: std::time::Duration = std::time::Duration::from_millis(700);
 
-/// Wires the form just built — the fields [`recorder::take`] hands over — to `apply`, debounced: the second half of K14.
+/// Wires the form just built — the fields [`recorder::take`] hands over — to `apply`, debounced: the apply half of apply-on-change.
 ///
 /// The reload its own write causes passes the window by (see [`persist`]), so what the user is typing into is the same field it was before the change landed.
 pub(crate) fn live_apply(apply: Rc<dyn Fn()>) {
@@ -160,7 +160,7 @@ fn shows(content: Fingerprint) {
     surfaces::transient::stamp(MODULE, content);
 }
 
-/// Puts `config.toml` back to how it was when this settings window opened, and lets the config watcher apply it — the Revert half of K14.
+/// Puts `config.toml` back to how it was when this settings window opened, and lets the config watcher apply it — the Revert half of apply-on-change.
 ///
 /// The whole file rather than a per-section undo stack: with apply-on-change there is no single edit to undo, and "how it was when I opened this" is the state a user actually means. It therefore also discards a change made to the file by hand while the window was open, which is why it is a button and not automatic.
 pub(crate) fn revert_to_opened(path: &Path) {

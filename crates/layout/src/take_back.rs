@@ -1,4 +1,4 @@
-//! Where taking an expression back is written: at a level laid over every level that writes it on the screens the edit is for (DEC-26, TA-2), so the `unset` it writes takes back what is drawn there rather than something under it.
+//! Where taking an expression back is written: at a level laid over every level that writes it on the screens the edit is for, so the `unset` it writes takes back what is drawn there rather than something under it.
 
 use util::report::Message;
 

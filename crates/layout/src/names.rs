@@ -1,4 +1,4 @@
-//! Ids, names and keys as a person reads them (F-10.3): an id is what IPC, a finding and the trust prompt name a thing by, so it holds nothing that draws as something else.
+//! Ids, names and keys as a person reads them: an id is what IPC, a finding and the trust prompt name a thing by, so it holds nothing that draws as something else.
 //!
 //! A file can write any character into a TOML string or a quoted key, and an id that holds a terminal escape, a bidirectional control or an invisible character reads as another id — in a finding on a terminal, in the editor, in a list of what a bundle runs. Every id, name and key a layout or a komponent writes is checked here, wherever the file came from: [`crate::validate`] runs it on every layout, and [`crate::bundle::read`] on a bundle before anything else looks at it. The id of an area, a group or an instance is held to [`id_refusal`] as well, the rule a rename is held to, since each is a part of an address.
 

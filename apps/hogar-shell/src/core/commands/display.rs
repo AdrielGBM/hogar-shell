@@ -440,7 +440,7 @@ pub(crate) const WALLPAPER: Target = Target {
     ],
 };
 
-/// A screen's picture is state the shell owns, so a plain `set` stays a config action; a region's `source` is written in the layout, so `--region` is a layout edit that `layout undo` takes back (F-10.22).
+/// A screen's picture is state the shell owns, so a plain `set` stays a config action; a region's `source` is written in the layout, so `--region` is a layout edit that `layout undo` takes back.
 fn set_wallpaper(args: &[&str]) -> Result<String, String> {
     let path = util::paths::expand_tilde(std::path::Path::new(arg(args, 0, "path")?));
     // Checked here rather than left to the surface: a `set` that answered `ok` and changed nothing because the file is gone is the one reply a script cannot act on.

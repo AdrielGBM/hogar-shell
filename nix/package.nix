@@ -19,7 +19,7 @@
 let
   # rustc no longer expands a `.rsx`, so nothing builds until the CLI has transpiled every package into `.telar/`.
   #
-  # Built from the same checkout `[patch.crates-io]` points the library at (DEC-10), not from the published crate. The two have to move together: a CLI older than the library does not reject an attribute it has never heard of, it writes `compile_error!` into `.telar/` — so the tree stops compiling at a file nobody edited, and the real cause is a version mismatch in a tool. That happened once with `input_opaque`. This goes back to `fetchCrate` when telar is released and the patch comes out.
+  # Built from the same checkout `[patch.crates-io]` points the library at, not from the published crate. The two have to move together: a CLI older than the library does not reject an attribute it has never heard of, it writes `compile_error!` into `.telar/` — so the tree stops compiling at a file nobody edited, and the real cause is a version mismatch in a tool. That happened once with `input_opaque`. This goes back to `fetchCrate` when telar is released and the patch comes out.
   cargo-telar = rustPlatform.buildRustPackage {
     pname = "cargo-telar";
     version = (lib.importTOML ../Cargo.toml).workspace.dependencies.telar.version;
@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage {
 
   cargoLock.lockFile = "${src}/Cargo.lock";
 
-  # `[patch.crates-io]` names `../telar` (DEC-10), so the checkout has to sit beside the unpacked source; writable, since the transpiler may write into it.
+  # `[patch.crates-io]` names `../telar`, so the checkout has to sit beside the unpacked source; writable, since the transpiler may write into it.
   postUnpack = ''
     cp -r --no-preserve=mode ${telarSrc} "$NIX_BUILD_TOP/telar"
   '';

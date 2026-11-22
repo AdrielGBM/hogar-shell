@@ -1,6 +1,6 @@
 //! The context menu a secondary press asks for, on an item or on an area's empty space: what it is about, which window it was asked in and where — or, on a screen's empty background, the shell's own menu.
 //!
-//! What a menu holds and what its rows do is the editor's, which this crate cannot depend on, so the editor installs the opener at startup and everything here only asks for one. Nothing is ever asked for on the lock layer (TA-8).
+//! What a menu holds and what its rows do is the editor's, which this crate cannot depend on, so the editor installs the opener at startup and everything here only asks for one. Nothing is ever asked for on the lock layer.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -21,7 +21,7 @@ use crate::rects::Node;
 pub struct Asked {
     /// An instance, or an area for its empty space.
     pub node: Node,
-    /// The window it was asked in, which is the one it opens in (DEC-9).
+    /// The window it was asked in, which is the one it opens in.
     pub window: LayerKind,
     /// Where, in that window's coordinates; `None` from the keyboard, which opens it on the node itself.
     pub at: Option<(f32, f32)>,

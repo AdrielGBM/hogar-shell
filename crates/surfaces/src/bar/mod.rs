@@ -455,7 +455,7 @@ fn inner_fill(config: &Config, paint: StripPaint, token: Color) -> Color {
 
 /// How an autohiding bar is away: how far it is moved off its edge, and how far on screen it is (0 away, 1 shown).
 ///
-/// **The bar moves by transform, not by layout.** A translate is a `PushMatrix` change, which telar's diff scopes to the subtree that moved (F-5.2), where moving it by layout would re-measure three zones on every frame of the slide. The input region follows the transform — `interactive_rects` lifts every claim through its node's placements — so the only part of the bar the compositor is handed while it is away is the `peek` that is still on screen. That is the whole of the hot rect: there is no second strip to keep in step with the bar, which is what the surface-moving version had to do.
+/// **The bar moves by transform, not by layout.** A translate is a `PushMatrix` change, which telar's diff scopes to the subtree that moved, where moving it by layout would re-measure three zones on every frame of the slide. The input region follows the transform — `interactive_rects` lifts every claim through its node's placements — so the only part of the bar the compositor is handed while it is away is the `peek` that is still on screen. That is the whole of the hot rect: there is no second strip to keep in step with the bar, which is what the surface-moving version had to do.
 ///
 /// **What brings it back.** With `on_hover` the pointer reaching the peek does, and leaving the bar sends it away. Without it only a deliberate gesture does: a pull from the peek, inward across the edge, at least [`PULL`] px — travel along the edge brings nothing back, so a pointer sliding down the side of the screen cannot. The pull is taken by a band laid over the peek alone, since a bar's own chrome claims the pointer and would keep a drag from anything around it; the band gives the pointer back to the bar's chips once the bar is on its way in. The bar then stays until the pointer leaves it, at once if the pull was let go past it.
 #[derive(Clone, Copy)]
@@ -776,7 +776,7 @@ fn notch_item(
 ///
 /// A chip is routinely a shade wider than the strip its zone was given — a padded box is narrower than the bar and a square chip is sized from the bar itself — and while a bar had a surface of its own, the surface cut that overhang off for nothing. With one window per layer there is no surface to cut it: the overhang lands on the desktop, drawn but claimed by nothing, so a press on it reaches the application underneath. The clip is at the bar's root rather than at a zone for exactly that reason: what a zone cuts is one run running into another, and what this cuts is the bar running off its own edge.
 ///
-/// The cut is inside what hides the bar, so it travels with it: a chip overhanging a vertical bar's inner edge stays cut while the bar is away, instead of the overhang sliding into a cut that stayed where the bar was shown and claiming more of the screen than its peek (F-10.30).
+/// The cut is inside what hides the bar, so it travels with it: a chip overhanging a vertical bar's inner edge stays cut while the bar is away, instead of the overhang sliding into a cut that stayed where the bar was shown and claiming more of the screen than its peek.
 fn strip_clipped(chrome: &BarFrame, bar: StyledContainer) -> Built {
     let hiding = Hiding::of(chrome);
     let size = telar::Rect::new(0.0, 0.0, chrome.strip.width, chrome.strip.height);
@@ -1179,7 +1179,7 @@ fn axis(style: LayoutStyle, edge: Edge) -> LayoutStyle {
 
 /// What a chip speaks for: its state keyed by the module, and its entry's own options under what its bindings say over them (`overlay`).
 ///
-/// Keyed by the module rather than by the placed instance's own id: a chip's press, a keybind and `hogar-shell panel toggle` all name a module, so a chip that kept its state under a layout id would stop sharing it with the three ways the same instance is reached from outside the bar. The options are the entry's own, so what it draws and what it opens follow what the layout says about it (TA-2).
+/// Keyed by the module rather than by the placed instance's own id: a chip's press, a keybind and `hogar-shell panel toggle` all name a module, so a chip that kept its state under a layout id would stop sharing it with the three ways the same instance is reached from outside the bar. The options are the entry's own, so what it draws and what it opens follow what the layout says about it.
 fn chip_instance(instance: &ResolvedInstance, overlay: Option<&Overlay>) -> Instance {
     Instance::new(
         InstanceId::of_module(&instance.module),
@@ -2239,7 +2239,7 @@ mod tests {
         }
     }
 
-    /// F-10.38 on a bar: the area's `fill` is the strip's color in every mode and its `opacity` stands in for `[theme] opacity` on everything the bar paints — with the strip the one rect that carries it, rounded by the bar's own shape rather than by the `style.radius` beside it.
+    /// On a bar, the area's `fill` is the strip's color in every mode and its `opacity` stands in for `[theme] opacity` on everything the bar paints — with the strip the one rect that carries it, rounded by the bar's own shape rather than by the `style.radius` beside it.
     #[test]
     fn a_bars_own_style_is_its_strip_painted_once() {
         let theme = NordTheme::new();
@@ -2963,7 +2963,7 @@ mod tests {
         );
     }
 
-    /// DEC-18 took `[shape]` away as a fallback, so the built-in layout carries what those defaults gave: the shipped bar is the one solid, edge-hugging strip a fresh install always drew, rounded and spaced by the theme — and a config still writing the retired keys changes nothing about it.
+    /// `[shape]` is no fallback for a bar any more, so the built-in layout carries what those defaults gave: the shipped bar is the one solid, edge-hugging strip a fresh install always drew, rounded and spaced by the theme — and a config still writing the retired keys changes nothing about it.
     #[test]
     fn the_built_in_bar_keeps_the_shape_the_old_defaults_gave() {
         let theme = Config::starter().resolve_theme();
@@ -3089,7 +3089,7 @@ mod tests {
     ///
     /// Autohide's contract on all four edges: the bar is off its edge but for `peek`, and what the window claims along that edge is what is left on screen — so a press anywhere else reaches the application underneath rather than a bar nobody can see. Asserted through `interactive_rects`, which is what the driver actually hands the compositor, rather than through the transform, which would be restating the arithmetic.
     ///
-    /// **It asks about the bar's own chrome, not about every claim.** A chip inside a hidden vertical bar still overshoots the strip by a couple of pixels (F-10.30); narrowing the question is what keeps this test guarding the part that works instead of failing for a reason it does not describe.
+    /// **It asks about the bar's own chrome, not about every claim.** A chip inside a hidden vertical bar still overshoots the strip by a couple of pixels; narrowing the question is what keeps this test guarding the part that works instead of failing for a reason it does not describe.
     #[test]
     fn a_hidden_bar_claims_its_peek_strip_and_no_more() {
         const PEEK: f32 = 1.0;
@@ -3162,7 +3162,7 @@ mod tests {
             for claim in &claimed {
                 assert!(
                     across(claim) <= PEEK + 0.5,
-                    "{edge:?}: {claim:?} reaches past the {PEEK}px peek, which is all of the bar left on screen (F-10.30)"
+                    "{edge:?}: {claim:?} reaches past the {PEEK}px peek, which is all of the bar left on screen"
                 );
             }
         }
@@ -3272,7 +3272,7 @@ mod tests {
         }
     }
 
-    /// **A bar that hovering does not bring back comes back for a pull** (F-10.30): pressed on its peek strip and pulled inward across its edge it slides on screen and stays while the pointer is over it; resting on the strip, or sliding along it, brings nothing back. On all four edges, read through `interactive_rects` as the hidden bar's own test reads it.
+    /// **A bar that hovering does not bring back comes back for a pull**: pressed on its peek strip and pulled inward across its edge it slides on screen and stays while the pointer is over it; resting on the strip, or sliding along it, brings nothing back. On all four edges, read through `interactive_rects` as the hidden bar's own test reads it.
     #[test]
     fn a_bar_shown_only_by_a_pull_comes_back_for_a_pull_inward_and_for_nothing_else() {
         const PEEK: f32 = 2.0;

@@ -1,4 +1,4 @@
-//! The per-layer tools of the edit modes (TA-5, A-7): what each mode adds over its layer, to the popovers of the areas it edits, to their context menus and to the key table — all registered by [`install`], from [`crate::install`].
+//! The per-layer tools of the edit modes: what each mode adds over its layer, to the popovers of the areas it edits, to their context menus and to the key table — all registered by [`install`], from [`crate::install`].
 
 pub(crate) mod background;
 pub(crate) mod bars;

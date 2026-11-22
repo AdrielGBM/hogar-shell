@@ -33,7 +33,7 @@ pub struct ShellState {
     pub layout: Option<String>,
     /// Typed values the user's layouts, rules and scripts set and read by name (`$name` in an expression), kept across restarts.
     pub vars: BTreeMap<String, Var>,
-    /// The bundles `layout import` brought in, by the name their manifest gives: which files each wrote, and what the user decided about what those files run (DEC-30).
+    /// The bundles `layout import` brought in, by the name their manifest gives: which files each wrote, and what the user decided about what those files run.
     pub bundles: BTreeMap<String, BundleRecord>,
 }
 
@@ -201,7 +201,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
     }
 
-    /// DEC-30: what a bundle wrote and each answer about what it runs, bound to the text answered for, come back from the file as they went in.
+    /// What a bundle wrote and each answer about what it runs, bound to the text answered for, come back from the file as they went in.
     #[test]
     fn a_bundles_files_and_answers_survive_the_file() {
         let mut state = ShellState::default();

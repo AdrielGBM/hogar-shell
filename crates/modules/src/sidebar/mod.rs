@@ -38,7 +38,7 @@ pub fn is_open() -> bool {
     transient::is_open(ID)
 }
 
-/// The module whose center this is: its `center` action opens it, so how deep it is (`sidebar_size`) is one of that module's options, read off its first instance on the screen it opens on (TA-2).
+/// The module whose center this is: its `center` action opens it, so how deep it is (`sidebar_size`) is one of that module's options, read off its first instance on the screen it opens on.
 const OWNER: &str = "notifications";
 
 fn spec() -> Spec {

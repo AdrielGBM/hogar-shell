@@ -226,7 +226,7 @@ mod tests {
         assert_eq!(axis.project((150.0, 90.0)), (0.75, 40.0));
     }
 
-    /// F-10.20, F-5.9: a cut is whole pixels, inside the image and short of the cut opposite it; where the image's size is not known yet it is only whole and not negative.
+    /// A cut is whole pixels, inside the image and short of the cut opposite it; where the image's size is not known yet it is only whole and not negative.
     #[test]
     fn nine_slice_insets_are_whole_pixels_inside_the_image() {
         assert_eq!(
@@ -967,7 +967,7 @@ mod tests {
         mode::leave();
     }
 
-    /// A4: dragging an edge grip previews each move once. Planning the edge from the screen the preview redraws would run the preview again for every redraw it made itself, until the runtime gives up.
+    /// Dragging an edge grip previews each move once. Planning the edge from the screen the preview redraws would run the preview again for every redraw it made itself, until the runtime gives up.
     #[test]
     fn an_edge_drag_previews_each_move_once() {
         let rig = rig_with("background-edge-drag", columns);
@@ -1039,7 +1039,7 @@ mod tests {
         mode::leave();
     }
 
-    /// B7: a stop drag Esc called off puts the stop back and leaves nothing behind for the next one, which reads the stop where it is then: with the texture moved down in between, a small pull on the middle stop keeps it near the middle. The stops, laid over the axis, leave its dots to the pointer.
+    /// A stop drag Esc called off puts the stop back and leaves nothing behind for the next one, which reads the stop where it is then: with the texture moved down in between, a small pull on the middle stop keeps it near the middle. The stops, laid over the axis, leave its dots to the pointer.
     #[test]
     fn a_canceled_stop_drag_starts_the_next_one_where_the_stop_is() {
         let _rig = rig_with("background-stop-cancel", |layout| {

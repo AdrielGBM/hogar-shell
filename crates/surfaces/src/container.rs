@@ -150,7 +150,7 @@ fn fraction_of(rect: Rect, inner: telar::Rect) -> telar::Rect {
     )
 }
 
-/// On the lock screen only representations that only read count as declared (TA-8).
+/// On the lock screen only representations that only read count as declared.
 pub fn fitted(module: &str, share: Size, grid: (f32, f32), audience: Audience) -> Placed {
     let descriptor = ui::descriptor::find(module);
     fitting(share, grid, |placed| {

@@ -1,6 +1,6 @@
 //! `hogar-shell layout` — reading the layouts on disk, choosing which one the shell draws, and editing it.
 //!
-//! `list`, `show` and `check` answer in the CLI process, because a layout that stops the shell from starting is exactly the one a user needs to be able to look at (F-10.5). Everything else goes to the shell, which is what owns the store: `use` writes the active name to machine state and asks for a reload, and the verbs that change a layout commit a transaction against the store the shell is drawing from (`surfaces::layouts`).
+//! `list`, `show` and `check` answer in the CLI process, because a layout that stops the shell from starting is exactly the one a user needs to be able to look at. Everything else goes to the shell, which is what owns the store: `use` writes the active name to machine state and asks for a reload, and the verbs that change a layout commit a transaction against the store the shell is drawing from (`surfaces::layouts`).
 //!
 //! **Every edit here is one transaction**, so `layout undo` takes back one command whatever else made the edit before it — a gesture, a popover or another line of this. The layout an edit lands in is the one being drawn, except that the first edit to the built-in layout forks it: the shipped one is read-only so that a user who has broken theirs always has one that works.
 //!
@@ -158,7 +158,7 @@ pub(crate) const LAYOUT: Target = Target {
     ],
 };
 
-/// Switches the edit mode of one layer on, on the screen named or the focused one, or switches whichever is up off. One mode at a time (DEC-2): entering one leaves the last. Lock mode is a preview, refused while the session is locked (TA-8), and every mode is refused under `--safe-layout` (F-10.35).
+/// Switches the edit mode of one layer on, on the screen named or the focused one, or switches whichever is up off. One mode at a time: entering one leaves the last. Lock mode is a preview, refused while the session is locked, and every mode is refused under `--safe-layout`.
 fn edit(args: &[&str]) -> Result<String, String> {
     let which = arg(args, 0, "background|desktop|top|overlay|lock|off")?;
     if which == "off" {
@@ -184,7 +184,7 @@ fn edit(args: &[&str]) -> Result<String, String> {
 
 /// Makes `name` the layout the shell draws, and asks whatever is running to pick it up.
 ///
-/// Which layout is active is machine state, not a config key (TA-2): it is a choice about this installation rather than a description of one. So this writes `state.json` and reloads, and the running shell reads the name back on the next pass — one direction, no second copy of the answer in the shell's memory to fall out of step.
+/// Which layout is active is machine state, not a config key: it is a choice about this installation rather than a description of one. So this writes `state.json` and reloads, and the running shell reads the name back on the next pass — one direction, no second copy of the answer in the shell's memory to fall out of step.
 fn use_layout(name: Option<&str>) -> Result<String, String> {
     let name = name.filter(|name| !name.trim().is_empty()).ok_or_else(|| {
         format!(
@@ -280,7 +280,7 @@ fn check_in(
     }
 }
 
-/// What each area above fullscreen costs its output, said once per area (DEC-17): it lives in the overlay window, and an output with an overlay surface cannot scan a fullscreen window out directly (F-6.1). A warning rather than an error, because it is a cost the user chose.
+/// What each area above fullscreen costs its output, said once per area: it lives in the overlay window, and an output with an overlay surface cannot scan a fullscreen window out directly. A warning rather than an error, because it is a cost the user chose.
 ///
 /// Resolved against [`NOMINAL_OUTPUT`] it is every output a `*` rule reaches; the running shell says it again for each output it draws.
 pub(crate) fn scanout(resolved: &layout::Resolved, file: &str) -> util::report::Report {
@@ -403,7 +403,7 @@ fn add(args: &[&str]) -> Result<String, String> {
 
 /// Takes a placed module out of the layout, or the whole area when the id names one.
 ///
-/// Both, because both are addressed by id and a user who asks to remove `bar-top` means the bar. Which it was is in the reply, so an id that happens to name both kinds of thing does not act silently on the wrong one. The lock screen's prompt is the one area it refuses, since a lock with nothing to type a password into is a lockout (TA-8).
+/// Both, because both are addressed by id and a user who asks to remove `bar-top` means the bar. Which it was is in the reply, so an id that happens to name both kinds of thing does not act silently on the wrong one. The lock screen's prompt is the one area it refuses, since a lock with nothing to type a password into is a lockout.
 fn remove(id: &str) -> Result<String, String> {
     let instance = InstanceId::new(id);
     let area = AreaId::new(id);
@@ -605,7 +605,7 @@ fn set_instance(instance: InstanceId, key: String, value: String) -> Result<Stri
     })
 }
 
-/// Takes the binding at `path` of `target`, an instance this layout or one it extends places, back where that is laid over whatever writes it ([`taking_back`]), as an area's `visible` and a group's `repeat` are taken back (DEC-26).
+/// Takes the binding at `path` of `target`, an instance this layout or one it extends places, back where that is laid over whatever writes it ([`taking_back`]), as an area's `visible` and a group's `repeat` are taken back.
 fn unset_binding(target: &str, path: String) -> Result<String, String> {
     let known = layouts::read(|store| store.all().clone()).unwrap_or_default();
     let instance = InstanceId::new(target);
@@ -1281,7 +1281,7 @@ fn drawable(module: &str, representation: Representation) -> Result<(), String> 
     ))
 }
 
-/// The lock layer's own rule, enforced where an edit is made as well as where a file is validated: only a representation that registers nothing may go on a screen anyone in the room can touch (TA-8).
+/// The lock layer's own rule, enforced where an edit is made as well as where a file is validated: only a representation that registers nothing may go on a screen anyone in the room can touch.
 fn allowed_on(
     layer: LayerKind,
     module: &str,
@@ -1397,7 +1397,7 @@ mod tests {
             .expect("the group writes the clock")
     }
 
-    /// `layout set <instance> unset bindings.<path>` takes a binding back where that is laid over whatever writes it (DEC-26), as `visible` and `repeat` are: a binding the rule writes itself is deleted there and nothing is named in `unset` while nothing under it gives one, and binding the path again drops the `unset`.
+    /// `layout set <instance> unset bindings.<path>` takes a binding back where that is laid over whatever writes it, as `visible` and `repeat` are: a binding the rule writes itself is deleted there and nothing is named in `unset` while nothing under it gives one, and binding the path again drops the `unset`.
     #[test]
     fn a_binding_the_layout_writes_itself_is_taken_back_where_it_is_written() {
         let store = shell_holding("binding-own", "mine", &clock_bound("mine"), &[]);
@@ -1513,7 +1513,7 @@ mod tests {
         );
     }
 
-    /// DEC-17's cost note: one warning per area above fullscreen and per output it lands on, naming the output — every output a `*` rule reaches when `check` resolves without a compositor — and none for an area without the flag.
+    /// The cost of an area above fullscreen: one warning per area above fullscreen and per output it lands on, naming the output — every output a `*` rule reaches when `check` resolves without a compositor — and none for an area without the flag.
     #[test]
     fn an_area_above_fullscreen_is_said_to_keep_its_output_off_direct_scanout() {
         let mut mine = layout::built_in();
@@ -1648,7 +1648,7 @@ mod tests {
         assert_eq!(refused, "err missing argument <area> after --region");
     }
 
-    /// The sprint's own criterion: a layout is editable end to end over IPC, and one undo takes back the last edit whatever made it.
+    /// A layout is editable end to end over IPC, and one undo takes back the last edit whatever made it.
     ///
     /// Through the verbs rather than through the store, because what this has to prove is the whole path — the id a verb picks, the size it chooses for the area, the transaction it commits and the reply it sends — and each of those is a place the store's own tests cannot see.
     #[test]
@@ -2066,7 +2066,7 @@ mod tests {
         );
     }
 
-    /// `layout edit` is the mode switch (F-10.33): a line the shell answers, which names what it takes, refuses what is not a layer or not a screen, and says so when there was nothing to switch off.
+    /// `layout edit` is the mode switch: a line the shell answers, which names what it takes, refuses what is not a layer or not a screen, and says so when there was nothing to switch off.
     #[test]
     fn the_edit_verb_reads_a_layer_and_a_screen() {
         for line in [
@@ -2090,7 +2090,7 @@ mod tests {
         assert!(nowhere.contains("'VGA-9' is not a screen"), "{nowhere}");
     }
 
-    /// F-10.35: the recovery flag refuses every edit, and a mode is one waiting to happen, so no layer's mode opens under it.
+    /// The recovery flag refuses every edit, and a mode is one waiting to happen, so no layer's mode opens under it.
     #[test]
     fn the_edit_verb_is_refused_under_the_safe_layout() {
         let dir = util::paths::isolated_root()
@@ -2167,7 +2167,7 @@ mod tests {
         );
     }
 
-    /// The lock layer's rule is enforced where the edit is made, not only where the file is read back: `layout add` refuses a control on it (TA-8).
+    /// The lock layer's rule is enforced where the edit is made, not only where the file is read back: `layout add` refuses a control on it.
     ///
     /// The tray is the example because its own build is what takes the presses — one pressable box per application — where a chip that merely *opens* a panel is read-only, since the press belongs to the bar that placed it.
     #[test]
@@ -2187,7 +2187,7 @@ mod tests {
         );
     }
 
-    /// **The controls ban, every way in** (TA-8): every module this binary ships, drawn every way it declares that answers the pointer, is refused on the lock layer by the edit mode's palette, by a drop onto a lock grid, by `layout add`, and by the check a lock is taken with — which names it, so the minimal lock it falls back to is explained after unlocking.
+    /// **The controls ban, every way in**: every module this binary ships, drawn every way it declares that answers the pointer, is refused on the lock layer by the edit mode's palette, by a drop onto a lock grid, by `layout add`, and by the check a lock is taken with — which names it, so the minimal lock it falls back to is explained after unlocking.
     #[test]
     fn no_control_reaches_the_lock_layer_by_any_way_in() {
         let store = shell_with("controls-ban", "mine");
@@ -2371,7 +2371,7 @@ mod tests {
             .collect()
     }
 
-    /// The lock screen's prompt is the one area `layout remove` refuses, and the refusal says what it is rather than failing as though it were not there (TA-8).
+    /// The lock screen's prompt is the one area `layout remove` refuses, and the refusal says what it is rather than failing as though it were not there.
     #[test]
     fn the_lock_prompt_cannot_be_removed_over_ipc() {
         let store = shell_with("prompt", "mine");

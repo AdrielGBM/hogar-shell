@@ -694,7 +694,7 @@ pub struct ClockConfig {
 
 /// The desktop clock's own look (`[clock.face]`), for the face a layout places on the desktop grid — as against the chip on a bar, which `[clock]`'s other keys dress.
 ///
-/// Where the face sits is not here: a grid area's `anchor` says which of the nine places it is pinned to and the area's `padding` how far it is held off them, because those are facts about an arrangement rather than about a clock. What is here is what a second face placed beside the first would want to differ in, which is what makes these the module's options and an instance's overrides (TA-2).
+/// Where the face sits is not here: a grid area's `anchor` says which of the nine places it is pinned to and the area's `padding` how far it is held off them, because those are facts about an arrangement rather than about a clock. What is here is what a second face placed beside the first would want to differ in, which is what makes these the module's options and an instance's overrides.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct ClockFaceConfig {

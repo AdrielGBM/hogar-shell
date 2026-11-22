@@ -1,4 +1,4 @@
-//! `hogar-shell layout export|import|trust` — a layout shared as a bundle, and what an imported one may run (DEC-30).
+//! `hogar-shell layout export|import|trust` — a layout shared as a bundle, and what an imported one may run.
 //!
 //! `export` reads the files and answers in the CLI process, like `layout show`: it writes nothing the shell owns, and a bundle is worth making from a layout whether or not a shell is drawing it. `import` and `trust` go to the shell, which owns the store an import writes into and the trust resolution reads. An import is read on the shell's import worker, off the driver thread, and its reply waits for the outcome — what was written and what waits for trust — with the trust dialog open where there is something to answer; only where nobody waits for that reply is the outcome a notice.
 //!
@@ -419,7 +419,7 @@ mod tests {
         let _ = std::fs::remove_file(layouts::dir().join(format!("{name}.toml")));
     }
 
-    /// DEC-30's dialog is reached three ways: an import that brings something to answer opens it, the notice it raises names the request line that opens it again, and so does `layout trust --dialog`; once nothing waits, the notice is down and the dialog is refused.
+    /// The trust dialog is reached three ways: an import that brings something to answer opens it, the notice it raises names the request line that opens it again, and so does `layout trust --dialog`; once nothing waits, the notice is down and the dialog is refused.
     #[test]
     fn an_import_the_notice_and_the_command_line_open_the_trust_dialog() {
         let name = "bundle-dialog";

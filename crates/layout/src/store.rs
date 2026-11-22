@@ -8,7 +8,7 @@
 //!
 //! Writes go through `util::writer`, the shell's one ordered writer, so a flush that overtakes another cannot land out of order. A layout that resolved and validated cleanly is also copied to `layouts/.last-good/`, which is what a startup whose own file has gone missing or stopped parsing falls back to.
 //!
-//! **Trust follows the text.** A write that would put in a file of the user's own a line, a command or an address that a bundle brought and the user has not trusted is refused whole, whatever made it — a gesture, a menu row, a komponent saved or detached, an IPC verb — since that file runs whatever it holds ([`crate::trust::carried`], DEC-30).
+//! **Trust follows the text.** A write that would put in a file of the user's own a line, a command or an address that a bundle brought and the user has not trusted is refused whole, whatever made it — a gesture, a menu row, a komponent saved or detached, an IPC verb — since that file runs whatever it holds ([`crate::trust::carried`]).
 //!
 //! **A reload keeps whatever the files do not contradict.** [`LayoutStore::reload`] compares each file against what the store last read from it or last wrote to it, so the shell's own flush coming back through the watcher is not read as somebody else's edit: that layout keeps the edits it has not written yet and the history that would take them back. Only a layout somebody rewrote is taken from the file, and that layout's undo entries go with the bytes they described — operations replayed against content that has since been rewritten would restore something that no longer means what it meant.
 
@@ -509,7 +509,7 @@ impl LayoutStore {
         Ok(())
     }
 
-    /// Takes back the last committed transaction. Refused on the recovery store like every other edit (F-10.35), rather than answered as an empty history.
+    /// Takes back the last committed transaction. Refused on the recovery store like every other edit, rather than answered as an empty history.
     pub fn undo(&mut self) -> Result<String, StoreError> {
         if self.safe {
             return Err(StoreError::Safe);
@@ -793,7 +793,7 @@ fn refuse_new_grants(
     }
 }
 
-/// Where the komponents live for layouts kept in `layouts`: `components/` beside it, as TA-2 lays the config directory out.
+/// Where the komponents live for layouts kept in `layouts`: `components/` beside it, as the config directory is laid out.
 pub fn components_beside(layouts: &Path) -> PathBuf {
     layouts.with_file_name("components")
 }
@@ -822,7 +822,7 @@ pub fn read_komponent(path: &Path) -> Result<(Komponent, u64), Box<Finding>> {
     Ok((komponent, held(text.as_bytes())))
 }
 
-/// Every layout in `dir` with the id it answers to, in the order the file names sort, and a finding for the one file the store never reads: one named after the built-in layout, which is code and read-only (F-10.2), so no file stands in for it — `extends = "default"`, `layout use default` and `--safe-layout` always mean the layout that ships, and the first edit to it forks a copy under another name.
+/// Every layout in `dir` with the id it answers to, in the order the file names sort, and a finding for the one file the store never reads: one named after the built-in layout, which is code and read-only, so no file stands in for it — `extends = "default"`, `layout use default` and `--safe-layout` always mean the layout that ships, and the first edit to it forks a copy under another name.
 fn layout_files(dir: &Path, report: &mut Report) -> Vec<(PathBuf, LayoutId)> {
     let mut files = Vec::new();
     for path in config::fingerprint::layout_files(dir) {

@@ -1056,7 +1056,7 @@ mod tests {
         moves
     }
 
-    /// TA-1, T-7.4: focus moving to another screen, as Hyprland's event socket says it, moves the column there. The screen focus left is at once what it is with no column — no card plays its exit there — and the screen focus reached draws the column exactly as a settled one is drawn — no card plays its entrance; a line that is not a focus move moves nothing.
+    /// Focus moving to another screen, as Hyprland's event socket says it, moves the column there. The screen focus left is at once what it is with no column — no card plays its exit there — and the screen focus reached draws the column exactly as a settled one is drawn — no card plays its entrance; a line that is not a focus move moves nothing.
     #[test]
     fn following_focus_moves_the_column_without_an_exit_or_an_entrance() {
         telar::reset_layout_runtime();

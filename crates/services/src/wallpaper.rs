@@ -24,7 +24,7 @@ pub struct Entry {
     pub path: PathBuf,
     /// The file name without its extension — what a grid puts under the thumbnail.
     pub name: String,
-    /// The folder it was found in, relative to the library root; empty at the top level. What a "browse by folder" view groups on (K9).
+    /// The folder it was found in, relative to the library root; empty at the top level. What a "browse by folder" view groups on.
     pub folder: String,
 }
 

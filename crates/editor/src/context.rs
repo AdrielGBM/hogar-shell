@@ -1,8 +1,8 @@
-//! Context menus on every item and area (TA-4): a secondary press on a chip, a widget, a card or an area's empty space opens one, and so does the menu key (or Shift+F10) on what has the focus, in an edit mode and outside one.
+//! Context menus on every item and area: a secondary press on a chip, a widget, a card or an area's empty space opens one, and so does the menu key (or Shift+F10) on what has the focus, in an edit mode and outside one.
 //!
 //! **What is in it.** An instance's module's own actions, "Customize…", "Duplicate", "Order ▸" in a `free` container ([`crate::stacking`]), for a child of a container "Customize the container…" and "Take out of the container" ([`crate::modes::container`]), a move to an area that draws it the other way (chip ↔ widget, keeping its id, options and state), saving its group as a komponent, "Remove" and "Edit <layer>…" — or, for a child of a komponent a group draws, its module's actions, the use's parameters, "Detach" and "Edit <layer>…" ([`crate::komponent`]); an area's own bound actions, "Customize…", "Duplicate" where its kind can be copied ([`crate::duplicate`]), "Order ▸", what the tools for its kind add ([`add_area_rows`]) and "Edit <layer>…". A placeholder — a module this build does not have, or cannot draw the way the layout asks — gets the "Fix…" rows instead, remove and reset, which act on the layout rather than on config. On the layer an edit mode is editing, every menu ends with undo, redo, the history to jump through ([`crate::history`]) and the strip's actions. Nothing is offered on the lock layer.
 //!
-//! **Where.** A menu is a transient laid over the whole window it was asked in (F-2.3, DEC-9): the item's own, or the overlay window where that layer is hidden or an edit mode's host is over it. It opens at the pointer, or on the item when the keyboard asked, and never past an edge of the screen.
+//! **Where.** A menu is a transient laid over the whole window it was asked in: the item's own, or the overlay window where that layer is hidden or an edit mode's host is over it. It opens at the pointer, or on the item when the keyboard asked, and never past an edge of the screen.
 //!
 //! **One undo entry a row.** A row that changes the layout is one edit through [`session`], so a remove, a reset and a move to another area are each taken back by one undo.
 
@@ -479,7 +479,7 @@ pub fn reset(node: &Node, id: &InstanceId, name: &str) -> Result<(), EditError> 
     commit(telar::t!("editor.menu.instance_reset", name = name), ops)
 }
 
-/// Moves the instance `node` names into `to`, drawn the way `to` draws it, keeping its id, options and bindings: a chip becomes a widget and back without becoming another instance (TA-3). One undo entry.
+/// Moves the instance `node` names into `to`, drawn the way `to` draws it, keeping its id, options and bindings: a chip becomes a widget and back without becoming another instance. One undo entry.
 fn convert(node: &Node, name: &str, to: &Destination) -> Result<(), EditError> {
     let desktop =
         reconcile::desktop_now(node.output.as_deref()).ok_or_else(EditError::no_output)?;

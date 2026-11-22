@@ -727,7 +727,7 @@ width = 320
         );
     }
 
-    /// DEC-18's keys: a panel's and a hover card's sizes are each module's presentation now, the center's depth an option of the notifications module, and `[shape]` no fallback for any bar — so each is an error naming the option that took its place, placed where the file wrote it.
+    /// The keys that became module presentation: a panel's and a hover card's sizes are each module's presentation now, the center's depth an option of the notifications module, and `[shape]` no fallback for any bar — so each is an error naming the option that took its place, placed where the file wrote it.
     #[test]
     fn a_size_or_shape_key_that_moved_into_the_layout_names_where_it_lives_now() {
         let layout = surfaces::layouts::file_for_edits().display().to_string();
@@ -791,7 +791,7 @@ width = 320
         );
     }
 
-    /// D-37: `[shape] inactive_size` was read by nothing, so it has no new home to point at — it is reported as gone, where it is written, and `frame` beside it stays quiet.
+    /// `[shape] inactive_size` was read by nothing, so it has no new home to point at — it is reported as gone, where it is written, and `frame` beside it stays quiet.
     #[test]
     fn a_key_nothing_read_is_reported_as_gone_rather_than_moved() {
         let text = "[shape]\nframe = true\ninactive_size = 6\n";
@@ -810,7 +810,7 @@ width = 320
         );
     }
 
-    /// D-22: the export's own command list is gone, and what it did is a rule on `colors_changed` — so writing it is an error that says how to write that rule.
+    /// The export's own command list is gone, and what it did is a rule on `colors_changed` — so writing it is an error that says how to write that rule.
     #[test]
     fn the_export_hooks_point_at_a_rule_on_colors_changed() {
         let text = "[theme.export]\nenabled = true\nhooks = [\"makoctl reload\"]\n";
@@ -892,7 +892,7 @@ run = ["toast show x"]
         );
     }
 
-    /// TA-8: a `store` that keeps what the lock screen hides in a variable, which the lock screen reads, is warned of — under the file's own `[lock]`, which decides what the lock screen hides.
+    /// A `store` that keeps what the lock screen hides in a variable, which the lock screen reads, is warned of — under the file's own `[lock]`, which decides what the lock screen hides.
     #[test]
     fn keeping_a_reading_the_lock_screen_hides_follows_the_file_s_lock_section() {
         let rule = r#"[[rules]]
@@ -1502,7 +1502,7 @@ comand = "hogar-shell lock lock"
         telar::set_locale(telar::locale_tag!("en"));
     }
 
-    /// DEC-27: one finding, two readers. `config check` answers in English whatever language the shell speaks, and the notice the running shell raises says the same finding in the user's language.
+    /// One finding, two readers. `config check` answers in English whatever language the shell speaks, and the notice the running shell raises says the same finding in the user's language.
     #[test]
     fn a_finding_is_english_on_the_command_line_and_the_user_s_language_on_the_notice() {
         let dir = util::paths::isolated_root()

@@ -2,7 +2,7 @@
 //!
 //! **What is edited is what the lock draws.** The preview runs the lock's own check ([`LockLayout::checked`]) and, where a real lock would fall back to the minimal one, shows that and says why. An edit that would make it fall back is refused before it is previewed ([`kept`]), with the lock's reason, so the lock layer an edit leaves is one the lock draws.
 //!
-//! **The privacy keys are config, not layout.** `[lock] notification_detail` and `media_detail` live in `config.toml`, which has one owner apart from the layout's (TA-7): their popover previews a choice live on the readings, Esc puts it back, and any other way of closing it writes it through the same format-preserving save the settings window uses. They are outside the layout's undo history.
+//! **The privacy keys are config, not layout.** `[lock] notification_detail` and `media_detail` live in `config.toml`, which has one owner apart from the layout's: their popover previews a choice live on the readings, Esc puts it back, and any other way of closing it writes it through the same format-preserving save the settings window uses. They are outside the layout's undo history.
 
 use std::cell::{Cell, RefCell};
 use std::path::Path;
@@ -254,7 +254,7 @@ fn lock_of(layout: &Layout) -> (Option<&LayoutId>, Vec<(&OutputMatch, &layout::L
     )
 }
 
-/// The lock layer previewed over the whole screen `output` (TA-8): the draft's, so an undecided edit shows as the lock would draw it, with the privacy the popover has chosen — built again whenever either, or the screen, changes.
+/// The lock layer previewed over the whole screen `output`: the draft's, so an undecided edit shows as the lock would draw it, with the privacy the popover has chosen — built again whenever either, or the screen, changes.
 pub(crate) fn preview(output: &str) -> Built {
     let output = output.to_string();
     let draft = session::draft();
@@ -400,7 +400,7 @@ pub fn contrast_of(style: &Style, theme: &NordTheme) -> String {
     }
 }
 
-/// How much a locked screen may reveal: `[lock] notification_detail` and `media_detail` (TA-8).
+/// How much a locked screen may reveal: `[lock] notification_detail` and `media_detail`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Privacy {
     pub notifications: NotificationDetail,

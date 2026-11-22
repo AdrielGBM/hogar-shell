@@ -1,4 +1,4 @@
-//! Data and automation: the readings an expression can name, the variables a user sets, the shell's function families and the rules that act on them, over the `telar-expression` language (TA-6, DEC-22).
+//! Data and automation: the readings an expression can name, the variables a user sets, the shell's function families and the rules that act on them, over the `telar-expression` language.
 //!
 //! - [`sources`]: every reading behind one producer each — module readings, the commands and addresses a layout declares, variables and events — with `[automation]`'s limits and backoff.
 //! - [`env`]: the [`Environment`] expressions are checked against and the [`Readings`] they evaluate through, for the signed-in user or for the lock screen.

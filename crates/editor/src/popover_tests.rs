@@ -1,4 +1,4 @@
-//! DEC-3's example end to end, short of the right-click that opens it: the bar's popover opens, its corner handle rounds the real bar live, Esc puts it back exactly and a click outside keeps it as one entry in the history — and the popover is drawn where its item is.
+//! Customizing the bar end to end, short of the right-click that opens it: the bar's popover opens, its corner handle rounds the real bar live, Esc puts it back exactly and a click outside keeps it as one entry in the history — and the popover is drawn where its item is.
 //!
 //! The windows of a headless shell are never built, so the bar's place on screen is registered by hand and the popover's tree is built as its window would build it.
 
@@ -229,7 +229,7 @@ mod tests {
         assert_eq!(offered.len(), 8, "{offered:?}");
     }
 
-    /// DEC-3: dragging the corner handle rounds the real bar as it moves, stopping at half the bar's short side with the handle saying so, and Esc puts back exactly what was on screen and records nothing.
+    /// Dragging the corner handle rounds the real bar as it moves, stopping at half the bar's short side with the handle saying so, and Esc puts back exactly what was on screen and records nothing.
     #[test]
     fn the_corner_handle_rounds_the_real_bar_live_clamps_and_escape_puts_it_back_exactly() {
         let rig = rig("popover-escape");
@@ -267,7 +267,7 @@ mod tests {
         assert!(!transient::is_open(popover::ID));
     }
 
-    /// TA-4: Alt isolates the corner being dragged, and Esc mid-drag puts every corner back as it was — the ones the drag moved without being dragged too.
+    /// Alt isolates the corner being dragged, and Esc mid-drag puts every corner back as it was — the ones the drag moved without being dragged too.
     #[test]
     fn alt_isolates_one_corner_and_escape_mid_drag_puts_all_four_back() {
         let _rig = rig("popover-alt");
@@ -370,7 +370,7 @@ mod tests {
         assert_eq!(rig.undo_label(), None, "nothing is recorded");
     }
 
-    /// F-7: a click outside keeps what the popover changed as one entry in the history, and undoing it puts the bar back.
+    /// A click outside keeps what the popover changed as one entry in the history, and undoing it puts the bar back.
     #[test]
     fn a_click_outside_keeps_the_change_as_one_undo_entry() {
         let rig = rig("popover-commit");
@@ -400,7 +400,7 @@ mod tests {
         assert_eq!(reconcile::desktops()[0].resolved, before[0].resolved);
     }
 
-    /// F-7: Enter keeps the change as well, and a popover that changed nothing records nothing.
+    /// Enter keeps the change as well, and a popover that changed nothing records nothing.
     #[test]
     fn enter_keeps_the_change_and_an_unchanged_popover_records_nothing() {
         let rig = rig("popover-enter");
@@ -420,7 +420,7 @@ mod tests {
         assert_eq!(rig.undo_label().as_deref(), Some("Customize bar-top"));
     }
 
-    /// DEC-9: outside an edit mode the popover is drawn in the window its item is, the top window for a bar; inside one it is drawn in the mode's host window, above the host.
+    /// Outside an edit mode the popover is drawn in the window its item is, the top window for a bar; inside one it is drawn in the mode's host window, above the host.
     #[test]
     fn a_popover_is_drawn_in_its_items_window_and_over_the_host_in_an_edit_mode() {
         let _rig = rig("popover-window");

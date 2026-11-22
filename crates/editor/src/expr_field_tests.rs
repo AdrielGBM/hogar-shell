@@ -351,7 +351,7 @@ mod tests {
         );
     }
 
-    /// F-7: Enter in the field commits the popover as one entry, and Ctrl+Z takes it back.
+    /// Enter in the field commits the popover as one entry, and Ctrl+Z takes it back.
     #[test]
     fn enter_keeps_the_expression_as_one_entry_and_ctrl_z_takes_it_back() {
         let rig = rig("expr-enter");
@@ -387,7 +387,7 @@ mod tests {
         assert_eq!(rig.undo_label(), None);
     }
 
-    /// F-7: the first Esc puts the field back as the popover opened it and leaves it; the second reverts the popover, which records nothing.
+    /// The first Esc puts the field back as the popover opened it and leaves it; the second reverts the popover, which records nothing.
     #[test]
     fn escape_puts_the_field_back_and_then_reverts_the_popover() {
         let rig = rig("expr-escape");
@@ -495,7 +495,7 @@ mod tests {
             .map(|repeat| repeat.expr.clone())
     }
 
-    /// DEC-23: a bar's zone repeats its children over a list typed into its row, which refuses anything but a list; a grid's cells, whose footprint is fixed, have no such row.
+    /// A bar's zone repeats its children over a list typed into its row, which refuses anything but a list; a grid's cells, whose footprint is fixed, have no such row.
     #[test]
     fn a_group_repeats_over_a_list_typed_into_its_row_and_never_on_a_cell() {
         let rig = rig("expr-repeat");
@@ -523,7 +523,7 @@ mod tests {
         assert_eq!(rig.undo_label().as_deref(), Some("Customize bar-top"));
     }
 
-    /// DEC-23: a child of a repeated group is customized through any of its copies, and its bindings are checked and completed with what a copy reads of its own.
+    /// A child of a repeated group is customized through any of its copies, and its bindings are checked and completed with what a copy reads of its own.
     #[test]
     fn a_copys_binding_reads_its_item_and_index() {
         let rig = rig_with("expr-copy", |layout| {
@@ -755,7 +755,7 @@ mod tests {
         automation::vars::remove("expr_test_later");
     }
 
-    /// TA-8: what a lock-layer popover checks and shows is what the lock screen may read, and every other layer reads as the signed-in user.
+    /// What a lock-layer popover checks and shows is what the lock screen may read, and every other layer reads as the signed-in user.
     #[test]
     fn a_lock_layer_field_reads_what_the_lock_screen_may_show() {
         let _scope = scope();
@@ -854,7 +854,7 @@ mod tests {
         assert_eq!(expr_field::shown(&Value::Number(2.5)), "2.5");
     }
 
-    /// DEC-27: the field speaks the shell's language. What is wrong with an expression, and the type of what it gives, are in Spanish in a Spanish session, and the mistake stays underlined where it is.
+    /// The field speaks the shell's language. What is wrong with an expression, and the type of what it gives, are in Spanish in a Spanish session, and the mistake stays underlined where it is.
     #[test]
     fn a_mistake_is_said_in_the_language_the_shell_speaks() {
         let _rig = rig("expr-spanish");

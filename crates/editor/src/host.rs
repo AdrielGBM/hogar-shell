@@ -1,8 +1,8 @@
 //! The edit mode's host: what it holds on the compositor while a mode is up, and the tree it draws over the edited screen.
 //!
-//! The host is one unanchored transient on the edited output's overlay window, taking the keyboard exclusively so Esc and modifiers arrive without a click (TA-4, F-6.9). Being a transient is also what puts it on the dismiss stack: Esc closes whatever opened after it first — a popover, a menu, a tool's own transaction registered there, a keyboard edit still held, the selection — and closes the host only once nothing is above it.
+//! The host is one unanchored transient on the edited output's overlay window, taking the keyboard exclusively so Esc and modifiers arrive without a click. Being a transient is also what puts it on the dismiss stack: Esc closes whatever opened after it first — a popover, a menu, a tool's own transaction registered there, a keyboard edit still held, the selection — and closes the host only once nothing is above it.
 //!
-//! **The edited layer is shown for real, not as a proxy.** The background and desktop windows are raised above the user's windows for the session; where the compositor cannot move a layer window, the same areas are built into the host instead and the window underneath sets its own aside (R-6). The top and overlay windows are above application windows already. The lock layer has no window of its own on an unlocked session, so its mode draws a preview of it (TA-8).
+//! **The edited layer is shown for real, not as a proxy.** The background and desktop windows are raised above the user's windows for the session; where the compositor cannot move a layer window, the same areas are built into the host instead and the window underneath sets its own aside. The top and overlay windows are above application windows already. The lock layer has no window of its own on an unlocked session, so its mode draws a preview of it.
 //!
 //! Everything the host takes is a token held by its [`Session`], and dropping the session gives every one of them back.
 
@@ -268,7 +268,7 @@ pub(crate) fn transient_id(output: &str) -> String {
     format!("edit:{output}")
 }
 
-/// R-6: said once, because it is a fact about the compositor rather than about any one session.
+/// That the host stands in for a layer the compositor cannot raise, said once, because it is a fact about the compositor rather than about any one session.
 fn say_standing_in(layer: LayerKind) {
     if STAND_IN_SAID.with(|said| said.replace(true)) {
         return;
@@ -341,7 +341,7 @@ pub(crate) fn arrangement(desktop: &Desktop) -> String {
     )
 }
 
-/// Every area of the layers not being edited, as a dimmed outline where it is on screen: there for reference, and never in the way of the pointer (F-7).
+/// Every area of the layers not being edited, as a dimmed outline where it is on screen: there for reference, and never in the way of the pointer.
 fn outlines(mode: &Mode, theme: NordTheme) -> Built {
     let (output, layer) = (mode.output.clone(), mode.layer);
     let list = ReactiveList::with_style(
@@ -433,7 +433,7 @@ fn toolbar(mode: &Mode) -> Built {
     ))
 }
 
-/// The 2 px accent border around the edited screen, the half of the indicator nobody has to read (F-7).
+/// The 2 px accent border around the edited screen, the half of the indicator nobody has to read.
 fn border(theme: NordTheme) -> Built {
     Ok(Box::new(
         StyledContainer::new(
@@ -495,7 +495,7 @@ pub(crate) fn centered(
     })
 }
 
-/// A split or join button on the screen itself (F-7): a disk with `mark` drawn in it, its middle wherever `at` answers.
+/// A split or join button on the screen itself: a disk with `mark` drawn in it, its middle wherever `at` answers.
 pub(crate) fn hotspot(
     mark: Box<dyn LayoutItem>,
     at: impl Fn() -> Option<(f32, f32)> + 'static,
@@ -543,7 +543,7 @@ fn mark(width: f32, height: f32, radius: f32) -> Built {
     )?))
 }
 
-/// A box that paints nothing and takes nothing from the pointer, so the windows and layers under the host still answer wherever nothing in it does (F-10.41).
+/// A box that paints nothing and takes nothing from the pointer, so the windows and layers under the host still answer wherever nothing in it does.
 pub(crate) fn passthrough(
     style: LayoutStyle,
     children: Vec<Box<dyn LayoutItem>>,

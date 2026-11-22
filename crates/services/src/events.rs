@@ -1,4 +1,4 @@
-//! What happened to the shell, as one typed stream: the `features.md` §9.7 vocabulary a rule can trigger on.
+//! What happened to the shell, as one typed stream: every event a rule can trigger on ([`EventKind::ALL`]).
 //!
 //! Each event is emitted by the service that owns it — the battery performer, the lock performer, the session actions, the wallpaper store, the radios, the power-profile watcher, the startup path and the scheme export — so there is one place that decides each one rather than a poller per consumer guessing from readings. A listener is another producer thread (the rules engine, an `event` source), so the stream is a plain channel rather than a surface subscription.
 //!
@@ -23,7 +23,7 @@ pub enum ShellEvent {
         /// The image that screen now shows, or `None` for the theme's base color.
         path: Option<PathBuf>,
     },
-    /// The palette the shell paints with changed, whatever changed it (DEC-24): a built-in theme switched, colors edited, or a wallpaper-derived palette published — in which case the files `[theme.export]` writes for it are on disk by now.
+    /// The palette the shell paints with changed, whatever changed it: a built-in theme switched, colors edited, or a wallpaper-derived palette published — in which case the files `[theme.export]` writes for it are on disk by now.
     ColorsChanged,
     /// The palette the shell paints with switched between dark and light.
     ThemeModeChanged {

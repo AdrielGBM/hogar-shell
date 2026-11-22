@@ -13,7 +13,7 @@ use ui::form::text_row::{TextRowProps, text_row};
 use ui::form::toggle_row::{ToggleRowProps, toggle_row};
 use ui::icon::icon_view;
 
-/// K13, second half: a `[[list]]` of config tables, edited as rows with an Add button and a remove control on each — `[[battery.warn_levels]]` and `[[idle.stages]]`.
+/// Sections that are maps or lists, second half: a `[[list]]` of config tables, edited as rows with an Add button and a remove control on each — `[[battery.warn_levels]]` and `[[idle.stages]]`.
 ///
 /// Two pieces of state, deliberately. The *order* is a signal, so adding or removing a row redraws the list. The *values* are a plain map behind an `Rc`, because a row's fields change on every keystroke and a signal there would rebuild the row being typed into — the trap every keyed list in this shell documents.
 ///

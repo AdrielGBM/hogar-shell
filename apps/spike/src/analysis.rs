@@ -710,7 +710,7 @@ fn damage_containment(
         ),
     )
     .note(format!(
-        "rule (DEC-11 follow-up): each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds) or bound-only (a clock tick's chip, where only the changed glyphs repaint). A change passes when its damage covers every must-cover pixel and lies within the expected rects (±{TOLERANCE_PX} px) or the bounding box of expected rects less than {NEIGHBORHOOD_PX:.0} px apart (the gaps a folded region spans); stray damage beyond those, reaching across the window, or a missed must-cover pixel fails"
+        "rule: each expected rect is must-cover (a card that arrived or moved, a clip's old and new bounds) or bound-only (a clock tick's chip, where only the changed glyphs repaint). A change passes when its damage covers every must-cover pixel and lies within the expected rects (±{TOLERANCE_PX} px) or the bounding box of expected rects less than {NEIGHBORHOOD_PX:.0} px apart (the gaps a folded region spans); stray damage beyond those, reaching across the window, or a missed must-cover pixel fails"
     ));
     if observed.len() < checks.len() {
         verdict = verdict.note(format!(

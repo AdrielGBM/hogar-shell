@@ -1,4 +1,4 @@
-//! DEC-26 in the popover: an expression a broader level writes — an area's `visible`, a group's `repeat`, an instance's binding — has a Remove that takes it back where the popover writes, pressed through the pointer, kept as one entry in the history and put back by one undo; an expression the popover's own level writes is still only deleted.
+//! Taking an expression back in the popover: an expression a broader level writes — an area's `visible`, a group's `repeat`, an instance's binding — has a Remove that takes it back where the popover writes, pressed through the pointer, kept as one entry in the history and put back by one undo; an expression the popover's own level writes is still only deleted.
 
 #[cfg(test)]
 mod tests {

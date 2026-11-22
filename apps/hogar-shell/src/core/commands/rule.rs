@@ -1,4 +1,4 @@
-//! `hogar-shell rule` — the `[[rules]]` the running shell has loaded from `config.toml` (TA-6).
+//! `hogar-shell rule` — the `[[rules]]` the running shell has loaded from `config.toml`.
 
 use automation::rules;
 

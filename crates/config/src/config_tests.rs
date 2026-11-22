@@ -337,7 +337,7 @@ mod tests {
         assert_eq!(parsed.media.seek_seconds, starter.media.seek_seconds);
     }
 
-    /// A6: every section that can start a background producer carries `enabled`, defaults it to on, and reads it back off a written config. A section that gained a service but not the flag would have no way to be switched off short of removing the module from the bar.
+    /// Every section that can start a background producer carries `enabled`, defaults it to on, and reads it back off a written config. A section that gained a service but not the flag would have no way to be switched off short of removing the module from the bar.
     #[test]
     fn every_service_section_can_be_switched_off() {
         // Each section's own `Default`, not `Config::default()` — the latter is all-empty by design, since it is what backs serde's missing-field fill.
