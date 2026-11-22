@@ -57,7 +57,9 @@ pub struct NordTheme {
     pub surface: Color,
     #[token(surface_alt)]
     pub overlay: Color,
+    /// Secondary text: the palette's own quiet tone, kept at its hue and moved in lightness away from the background only until it reads at 4.5:1 on `base`, `surface` and `overlay`.
     pub muted: Color,
+    /// Labels and captions: the palette's own tone, kept at its hue and moved in lightness so it reads at 4.5:1 on every surface and keeps the place its design gave it between `muted` and `text` on `overlay`, or is `text` where the two are too close for a level between them.
     pub subtle: Color,
     #[token(ink)]
     pub text: Color,
@@ -73,6 +75,7 @@ pub struct NordTheme {
     pub purple: Color,
     pub success: Color,
     pub warning: Color,
+    /// The error ink, read as text: the palette's red moved in lightness the same way as [`muted`](Self::muted), while `red` keeps the hue as drawn.
     pub error: Color,
     pub info: Color,
     pub highlight_low: Color,
@@ -349,8 +352,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(25, 23, 36),
             surface: Color::from_rgb_u8(31, 29, 46),
             overlay: Color::from_rgb_u8(38, 35, 58),
-            muted: Color::from_rgb_u8(110, 106, 134),
-            subtle: Color::from_rgb_u8(144, 140, 170),
+            muted: Color::from_rgb_u8(141, 137, 166),
+            subtle: Color::from_rgb_u8(163, 159, 190),
             text: Color::from_rgb_u8(224, 222, 244),
             accent: Color::from_rgb_u8(156, 207, 216),
             blue: Color::from_rgb_u8(49, 116, 143),
@@ -383,8 +386,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(35, 33, 54),
             surface: Color::from_rgb_u8(42, 39, 63),
             overlay: Color::from_rgb_u8(57, 53, 82),
-            muted: Color::from_rgb_u8(110, 106, 134),
-            subtle: Color::from_rgb_u8(144, 140, 170),
+            muted: Color::from_rgb_u8(162, 158, 188),
+            subtle: Color::from_rgb_u8(178, 174, 205),
             text: Color::from_rgb_u8(224, 222, 244),
             accent: Color::from_rgb_u8(156, 207, 216),
             blue: Color::from_rgb_u8(62, 143, 176),
@@ -397,7 +400,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(196, 167, 231),
             success: Color::from_rgb_u8(62, 143, 176),
             warning: Color::from_rgb_u8(246, 193, 119),
-            error: Color::from_rgb_u8(235, 111, 146),
+            error: Color::from_rgb_u8(246, 121, 155),
             info: Color::from_rgb_u8(62, 143, 176),
             highlight_low: Color::from_rgb_u8(42, 40, 62),
             highlight_med: Color::from_rgb_u8(68, 65, 90),
@@ -417,8 +420,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(250, 244, 237),
             surface: Color::from_rgb_u8(255, 250, 243),
             overlay: Color::from_rgb_u8(242, 233, 225),
-            muted: Color::from_rgb_u8(152, 147, 165),
-            subtle: Color::from_rgb_u8(121, 117, 147),
+            muted: Color::from_rgb_u8(108, 103, 120),
+            subtle: Color::from_rgb_u8(99, 95, 124),
             text: Color::from_rgb_u8(87, 82, 121),
             accent: Color::from_rgb_u8(86, 148, 159),
             blue: Color::from_rgb_u8(40, 105, 131),
@@ -431,7 +434,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(144, 122, 169),
             success: Color::from_rgb_u8(40, 105, 131),
             warning: Color::from_rgb_u8(234, 157, 52),
-            error: Color::from_rgb_u8(180, 99, 122),
+            error: Color::from_rgb_u8(160, 81, 105),
             info: Color::from_rgb_u8(40, 105, 131),
             highlight_low: Color::from_rgb_u8(244, 237, 232),
             highlight_med: Color::from_rgb_u8(223, 218, 217),
@@ -451,8 +454,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(30, 30, 46),
             surface: Color::from_rgb_u8(49, 50, 68),
             overlay: Color::from_rgb_u8(69, 71, 90),
-            muted: Color::from_rgb_u8(108, 112, 134),
-            subtle: Color::from_rgb_u8(166, 173, 200),
+            muted: Color::from_rgb_u8(177, 181, 205),
+            subtle: Color::from_rgb_u8(191, 199, 226),
             text: Color::from_rgb_u8(205, 214, 244),
             accent: Color::from_rgb_u8(203, 166, 247),
             blue: Color::from_rgb_u8(137, 180, 250),
@@ -465,7 +468,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(203, 166, 247),
             success: Color::from_rgb_u8(166, 227, 161),
             warning: Color::from_rgb_u8(249, 226, 175),
-            error: Color::from_rgb_u8(243, 139, 168),
+            error: Color::from_rgb_u8(255, 152, 181),
             info: Color::from_rgb_u8(137, 180, 250),
             highlight_low: Color::from_rgb_u8(49, 50, 68),
             highlight_med: Color::from_rgb_u8(69, 71, 90),
@@ -479,8 +482,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(36, 39, 58),
             surface: Color::from_rgb_u8(54, 58, 79),
             overlay: Color::from_rgb_u8(73, 77, 100),
-            muted: Color::from_rgb_u8(110, 115, 141),
-            subtle: Color::from_rgb_u8(165, 173, 203),
+            muted: Color::from_rgb_u8(184, 190, 218),
+            subtle: Color::from_rgb_u8(193, 202, 232),
             text: Color::from_rgb_u8(202, 211, 245),
             accent: Color::from_rgb_u8(198, 160, 246),
             blue: Color::from_rgb_u8(138, 173, 244),
@@ -493,7 +496,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(198, 160, 246),
             success: Color::from_rgb_u8(166, 218, 149),
             warning: Color::from_rgb_u8(238, 212, 159),
-            error: Color::from_rgb_u8(237, 135, 150),
+            error: Color::from_rgb_u8(255, 167, 179),
             info: Color::from_rgb_u8(138, 173, 244),
             highlight_low: Color::from_rgb_u8(54, 58, 79),
             highlight_med: Color::from_rgb_u8(73, 77, 100),
@@ -508,8 +511,9 @@ impl NordTheme {
             base: Color::from_rgb_u8(48, 52, 70),
             surface: Color::from_rgb_u8(65, 69, 89),
             overlay: Color::from_rgb_u8(81, 87, 109),
-            muted: Color::from_rgb_u8(115, 121, 148),
-            subtle: Color::from_rgb_u8(165, 173, 206),
+            muted: Color::from_rgb_u8(198, 204, 234),
+            // Frappé's body text reads at only 4.68:1 on `overlay`, too close to secondary text's 4.5:1 for a third level between them, so labels take the body color.
+            subtle: Color::from_rgb_u8(198, 208, 245),
             text: Color::from_rgb_u8(198, 208, 245),
             accent: Color::from_rgb_u8(202, 158, 230),
             blue: Color::from_rgb_u8(140, 170, 238),
@@ -522,7 +526,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(202, 158, 230),
             success: Color::from_rgb_u8(166, 209, 137),
             warning: Color::from_rgb_u8(229, 200, 144),
-            error: Color::from_rgb_u8(231, 130, 132),
+            error: Color::from_rgb_u8(255, 189, 188),
             info: Color::from_rgb_u8(140, 170, 238),
             highlight_low: Color::from_rgb_u8(65, 69, 89),
             highlight_med: Color::from_rgb_u8(81, 87, 109),
@@ -537,8 +541,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(239, 241, 245),
             surface: Color::from_rgb_u8(230, 233, 239),
             overlay: Color::from_rgb_u8(204, 208, 218),
-            muted: Color::from_rgb_u8(156, 160, 176),
-            subtle: Color::from_rgb_u8(108, 111, 133),
+            muted: Color::from_rgb_u8(85, 89, 103),
+            subtle: Color::from_rgb_u8(82, 84, 105),
             text: Color::from_rgb_u8(76, 79, 105),
             accent: Color::from_rgb_u8(136, 57, 239),
             blue: Color::from_rgb_u8(30, 102, 245),
@@ -551,7 +555,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(136, 57, 239),
             success: Color::from_rgb_u8(64, 160, 43),
             warning: Color::from_rgb_u8(223, 142, 29),
-            error: Color::from_rgb_u8(210, 15, 57),
+            error: Color::from_rgb_u8(181, 0, 44),
             info: Color::from_rgb_u8(30, 102, 245),
             highlight_low: Color::from_rgb_u8(230, 233, 239),
             highlight_med: Color::from_rgb_u8(204, 208, 218),
@@ -572,8 +576,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(40, 40, 40),
             surface: Color::from_rgb_u8(60, 56, 54),
             overlay: Color::from_rgb_u8(80, 73, 69),
-            muted: Color::from_rgb_u8(146, 131, 116),
-            subtle: Color::from_rgb_u8(168, 153, 132),
+            muted: Color::from_rgb_u8(199, 183, 167),
+            subtle: Color::from_rgb_u8(206, 191, 169),
             text: Color::from_rgb_u8(235, 219, 178),
             accent: Color::from_rgb_u8(254, 128, 25),
             blue: Color::from_rgb_u8(131, 165, 152),
@@ -586,7 +590,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(211, 134, 155),
             success: Color::from_rgb_u8(184, 187, 38),
             warning: Color::from_rgb_u8(250, 189, 47),
-            error: Color::from_rgb_u8(251, 73, 52),
+            error: Color::from_rgb_u8(255, 161, 144),
             info: Color::from_rgb_u8(131, 165, 152),
             highlight_low: Color::from_rgb_u8(60, 56, 54),
             highlight_med: Color::from_rgb_u8(80, 73, 69),
@@ -600,8 +604,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(251, 241, 199),
             surface: Color::from_rgb_u8(235, 219, 178),
             overlay: Color::from_rgb_u8(213, 196, 161),
-            muted: Color::from_rgb_u8(146, 131, 116),
-            subtle: Color::from_rgb_u8(124, 111, 100),
+            muted: Color::from_rgb_u8(94, 80, 66),
+            subtle: Color::from_rgb_u8(88, 75, 65),
             text: Color::from_rgb_u8(60, 56, 54),
             accent: Color::from_rgb_u8(175, 58, 3),
             blue: Color::from_rgb_u8(7, 102, 120),
@@ -635,8 +639,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(26, 27, 38),
             surface: Color::from_rgb_u8(36, 40, 59),
             overlay: Color::from_rgb_u8(41, 46, 66),
-            muted: Color::from_rgb_u8(86, 95, 137),
-            subtle: Color::from_rgb_u8(169, 177, 214),
+            muted: Color::from_rgb_u8(137, 148, 193),
+            subtle: Color::from_rgb_u8(180, 188, 225),
             text: Color::from_rgb_u8(192, 202, 245),
             accent: Color::from_rgb_u8(122, 162, 247),
             blue: Color::from_rgb_u8(122, 162, 247),
@@ -669,8 +673,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(45, 53, 59),
             surface: Color::from_rgb_u8(52, 63, 68),
             overlay: Color::from_rgb_u8(61, 72, 77),
-            muted: Color::from_rgb_u8(133, 146, 137),
-            subtle: Color::from_rgb_u8(157, 169, 160),
+            muted: Color::from_rgb_u8(169, 183, 173),
+            subtle: Color::from_rgb_u8(178, 190, 181),
             text: Color::from_rgb_u8(211, 198, 170),
             accent: Color::from_rgb_u8(167, 192, 128),
             blue: Color::from_rgb_u8(127, 187, 179),
@@ -683,7 +687,7 @@ impl NordTheme {
             purple: Color::from_rgb_u8(214, 153, 182),
             success: Color::from_rgb_u8(167, 192, 128),
             warning: Color::from_rgb_u8(219, 188, 127),
-            error: Color::from_rgb_u8(230, 126, 128),
+            error: Color::from_rgb_u8(255, 150, 151),
             info: Color::from_rgb_u8(127, 187, 179),
             highlight_low: Color::from_rgb_u8(52, 63, 68),
             highlight_med: Color::from_rgb_u8(61, 72, 77),
@@ -703,7 +707,6 @@ impl NordTheme {
             base: Color::from_rgb_u8(46, 52, 64),
             surface: Color::from_rgb_u8(59, 66, 82),
             overlay: Color::from_rgb_u8(67, 76, 94),
-            // Nord has no mid tone between its dark and light ramps, and its comment gray reads at 1.4:1 on these surfaces; this is that gray at the same hue, lightened until it reads at 4.5:1 on `overlay`.
             muted: Color::from_rgb_u8(176, 188, 211),
             subtle: Color::from_rgb_u8(216, 222, 233),
             text: Color::from_rgb_u8(236, 239, 244),
@@ -718,7 +721,6 @@ impl NordTheme {
             purple: Color::from_rgb_u8(180, 142, 173),
             success: Color::from_rgb_u8(163, 190, 140),
             warning: Color::from_rgb_u8(235, 203, 139),
-            // Nord's red as text reads at 2.5:1 on `surface`; the error ink is that red lightened until it reads at 4.5:1 on `overlay`, and `red` stays the hue.
             error: Color::from_rgb_u8(255, 162, 169),
             info: Color::from_rgb_u8(94, 129, 172),
             highlight_low: Color::from_rgb_u8(67, 76, 94),
@@ -1260,24 +1262,87 @@ mod tests {
         assert_eq!(big.font(FontRole::Display), 48.0);
     }
 
-    /// Secondary text, an error and the edge of a control at rest are what the shell draws in `muted`, `error` and the boundary telar derives from `muted`, so in the default palette each has to stand the minimum the accessibility audit holds a preview to against the surfaces they sit on.
+    /// What `theme` falls short on among what the shell draws in `muted`, `subtle`, `error` and the control boundary telar derives from `muted`: telar's own table, which judges them on `surface` and `overlay`; the two inks it knows on `base`, which the bar and every field are filled with; and `subtle`, which telar does not know, on all three, where it has to read and to stand above `muted` without standing above `text`.
+    fn secondary_shortfalls(theme: NordTheme) -> Vec<String> {
+        use telar::{ColorToken, ContrastLevel, ContrastUse};
+        let mut shown: Vec<String> = telar::contrast_shortfalls(theme)
+            .into_iter()
+            .filter(|shortfall| {
+                shortfall.level == ContrastLevel::Standard
+                    && matches!(
+                        shortfall.pair.drawn,
+                        ColorToken::Muted | ColorToken::Error | ColorToken::ControlBorder
+                    )
+            })
+            .map(|shortfall| shortfall.to_string())
+            .collect();
+        let minimum = ContrastUse::Text.minimum(ContrastLevel::Standard);
+        for (name, ink) in [("muted", theme.muted), ("error", theme.error)] {
+            let ratio = ink.contrast_ratio(theme.base);
+            if ratio < minimum {
+                shown.push(format!(
+                    "{name} on base is {ratio:.2}:1, Text needs {minimum}:1"
+                ));
+            }
+        }
+        for (ground_name, ground) in [
+            ("base", theme.base),
+            ("surface", theme.surface),
+            ("overlay", theme.overlay),
+        ] {
+            let [muted, subtle, text] =
+                [theme.muted, theme.subtle, theme.text].map(|ink| ink.contrast_ratio(ground));
+            if subtle < minimum {
+                shown.push(format!(
+                    "subtle on {ground_name} is {subtle:.2}:1, Text needs {minimum}:1"
+                ));
+            }
+            if !(muted < subtle && subtle <= text) {
+                shown.push(format!(
+                    "on {ground_name}, muted {muted:.2}:1, subtle {subtle:.2}:1 and text {text:.2}:1 are out of order"
+                ));
+            }
+        }
+        shown
+    }
+
+    /// Secondary text, an error and the edge of a control at rest have to stand the minimum the accessibility audit holds a preview to against every surface they sit on, in every palette the shell ships and in whatever a wallpaper derives.
     #[test]
-    fn nord_draws_secondary_text_errors_and_control_edges_legibly() {
-        let shortfalls: Vec<telar::ContrastShortfall> =
-            telar::contrast_shortfalls(NordTheme::nord())
-                .into_iter()
-                .filter(|shortfall| {
-                    shortfall.level == telar::ContrastLevel::Standard
-                        && matches!(
-                            shortfall.pair.drawn,
-                            telar::ColorToken::Muted
-                                | telar::ColorToken::Error
-                                | telar::ColorToken::ControlBorder
-                        )
-                })
-                .collect();
-        let shown: Vec<String> = shortfalls.iter().map(ToString::to_string).collect();
-        assert!(shown.is_empty(), "{shown:#?}");
+    fn every_palette_draws_secondary_text_errors_and_control_edges_legibly() {
+        use crate::scheme::{Mode, Scheme, Variant, palette};
+        let mut themes: Vec<(String, NordTheme)> = BUILT_IN_THEMES
+            .iter()
+            .map(|name| (name.to_string(), NordTheme::named(name)))
+            .collect();
+        for seed in [
+            Color::from_rgb_u8(200, 90, 40),
+            Color::from_rgb_u8(20, 30, 90),
+            Color::from_rgb_u8(250, 245, 200),
+            Color::from_rgb_u8(10, 10, 10),
+        ] {
+            for mode in Mode::ALL {
+                for variant in Variant::ALL {
+                    let scheme = Scheme {
+                        source: std::path::PathBuf::new(),
+                        seed: hex(seed),
+                        mode,
+                        variant,
+                        colors: palette(seed, mode, variant),
+                    };
+                    let name = format!("dynamic {} {}/{}", hex(seed), mode.id(), variant.id());
+                    themes.push((name, scheme.theme()));
+                }
+            }
+        }
+        let shortfalls: Vec<String> = themes
+            .into_iter()
+            .flat_map(|(name, theme)| {
+                secondary_shortfalls(theme)
+                    .into_iter()
+                    .map(move |shortfall| format!("{name}: {shortfall}"))
+            })
+            .collect();
+        assert!(shortfalls.is_empty(), "{shortfalls:#?}");
     }
 
     /// The decorative hairline is not the secondary ink: `muted` reads as text, and a divider or a panel's edge drawn in it would stand out as much as a caption.

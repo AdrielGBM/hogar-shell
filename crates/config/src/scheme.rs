@@ -322,8 +322,8 @@ fn neutrals(mode: Mode) -> [(&'static str, f32); 9] {
             ("highlight_low", 0.28),
             ("highlight_med", 0.36),
             ("highlight_high", 0.44),
-            ("muted", 0.56),
-            ("subtle", 0.80),
+            ("muted", 0.72),
+            ("subtle", 0.85),
             ("text", 0.94),
         ],
         // Not the dark ramp inverted: a light theme raises a panel by *darkening* it, so surface and overlay step down from the base rather than up (the same rule Catppuccin Latte follows).
@@ -334,8 +334,8 @@ fn neutrals(mode: Mode) -> [(&'static str, f32); 9] {
             ("highlight_low", 0.93),
             ("highlight_med", 0.86),
             ("highlight_high", 0.78),
-            ("muted", 0.62),
-            ("subtle", 0.46),
+            ("muted", 0.47),
+            ("subtle", 0.41),
             ("text", 0.35),
         ],
     }
@@ -399,9 +399,15 @@ pub fn palette(seed: Color, mode: Mode, variant: Variant) -> Vec<(String, String
     colors
 }
 
-/// Darkens (or lightens) body text until it clears [`MIN_TEXT_CONTRAST`] against the base.
+/// The tokens the shell draws as text, each held to [`MIN_TEXT_CONTRAST`] on its own; `subtle` is then placed between `muted` and `text`.
+const INKS: [&str; 3] = ["text", "muted", "error"];
+
+/// The surfaces the shell draws text on.
+const GROUNDS: [&str; 3] = ["base", "surface", "overlay"];
+
+/// Moves each of [`INKS`] in lightness, away from the background, until it clears [`MIN_TEXT_CONTRAST`] on every one of [`GROUNDS`], then moves `subtle` back to where the ramp put it between `muted` and `text` on `overlay`.
 ///
-/// The ramp above is chosen to clear it already; this is the guard for the case it cannot — a `fidelity` scheme off a very light or very saturated wallpaper, where the neutral tint pushes the two ends together. Unreadable text is the one failure a generated palette must not be allowed to ship.
+/// The ramp above is chosen so the text tokens clear it already; this is the guard for the case it cannot — a `fidelity` scheme off a very light or very saturated wallpaper, where the neutral tint pushes the two ends together — and what keeps `error`, which starts as `red` at the accents' lightness, readable on a light scheme while `red` itself stays the hue. Unreadable text is the one failure a generated palette must not be allowed to ship.
 fn readable(colors: &mut [(String, String)], mode: Mode) {
     let value = |colors: &[(String, String)], name: &str| {
         colors
@@ -409,24 +415,102 @@ fn readable(colors: &mut [(String, String)], mode: Mode) {
             .find(|(token, _)| token == name)
             .and_then(|(_, hex)| Color::from_hex(hex))
     };
-    let (Some(base), Some(text)) = (value(colors, "base"), value(colors, "text")) else {
-        return;
-    };
-    let (mut lightness, chroma, hue, _) = text.to_oklcha();
-    let mut corrected = text;
-    for _ in 0..24 {
-        if is_readable(corrected, base) {
-            break;
+    let set = |colors: &mut [(String, String)], name: &str, color: Color| {
+        if let Some(entry) = colors.iter_mut().find(|(token, _)| token == name) {
+            entry.1 = hex(color);
         }
-        lightness = match mode {
-            Mode::Dark => (lightness + 0.02).min(1.0),
-            Mode::Light => (lightness - 0.02).max(0.0),
-        };
-        corrected = in_gamut(lightness, chroma, hue);
+    };
+    let grounds: Vec<Color> = GROUNDS
+        .iter()
+        .filter_map(|name| value(colors, name))
+        .collect();
+    let ladder = |colors: &[(String, String)]| {
+        Some((
+            value(colors, "muted")?,
+            value(colors, "subtle")?,
+            value(colors, "text")?,
+            value(colors, "overlay")?,
+        ))
+    };
+    let position = ladder(colors)
+        .map(|(muted, subtle, text, overlay)| position_between(subtle, muted, text, overlay));
+    for ink in INKS {
+        if let Some(color) = value(colors, ink) {
+            set(colors, ink, readable_on(color, &grounds, mode));
+        }
     }
-    if let Some(entry) = colors.iter_mut().find(|(token, _)| token == "text") {
-        entry.1 = hex(corrected);
+    if let (Some(position), Some((muted, subtle, text, overlay))) = (position, ladder(colors)) {
+        let placed = between(subtle, muted, text, position, overlay, &grounds, mode);
+        set(colors, "subtle", placed);
     }
+}
+
+/// The colors `ink` passes through as its lightness steps away from the background to the end of the range, at its hue and chroma and as `#rrggbb` stores them, starting with `ink` itself.
+fn away_from_background(ink: Color, mode: Mode) -> impl Iterator<Item = Color> {
+    const STEP: f32 = 0.01;
+    let stored = |color: Color| {
+        let [r, g, b, _] = color.to_rgba8();
+        Color::from_rgb_u8(r, g, b)
+    };
+    let (lightness, chroma, hue, _) = ink.to_oklcha();
+    let (direction, end) = match mode {
+        Mode::Dark => (1.0, 1.0),
+        Mode::Light => (-1.0, 0.0),
+    };
+    let steps = ((end - lightness).abs() / STEP).ceil() as u32;
+    std::iter::once(ink).chain((1..=steps).map(move |step| {
+        let moved = (lightness + direction * STEP * step as f32).clamp(0.0, 1.0);
+        stored(in_gamut(moved, chroma, hue))
+    }))
+}
+
+/// The first of [`away_from_background`] that reads on every ground, or the farthest when none does.
+fn readable_on(ink: Color, grounds: &[Color], mode: Mode) -> Color {
+    let mut farthest = ink;
+    for candidate in away_from_background(ink, mode) {
+        if grounds.iter().all(|ground| is_readable(candidate, *ground)) {
+            return candidate;
+        }
+        farthest = candidate;
+    }
+    farthest
+}
+
+/// Where `ink` stands between `low`, at 0, and `high`, at 1, by its contrast on `ground`.
+fn position_between(ink: Color, low: Color, high: Color, ground: Color) -> f32 {
+    let (from, to) = (low.contrast_ratio(ground), high.contrast_ratio(ground));
+    if to <= from {
+        return 1.0;
+    }
+    ((ink.contrast_ratio(ground) - from) / (to - from)).clamp(0.0, 1.0)
+}
+
+/// The first of [`away_from_background`] from `subtle` that stands at least at `position` between `muted` and `text` on `overlay`, reads on every ground and stands above `muted` on each; `text` itself when no such step comes before one that would stand above `text`.
+fn between(
+    subtle: Color,
+    muted: Color,
+    text: Color,
+    position: f32,
+    overlay: Color,
+    grounds: &[Color],
+    mode: Mode,
+) -> Color {
+    let (from, to) = (muted.contrast_ratio(overlay), text.contrast_ratio(overlay));
+    let target = from + position * (to - from);
+    away_from_background(subtle, mode)
+        .take_while(|candidate| {
+            grounds
+                .iter()
+                .all(|ground| candidate.contrast_ratio(*ground) <= text.contrast_ratio(*ground))
+        })
+        .find(|candidate| {
+            candidate.contrast_ratio(overlay) >= target
+                && grounds.iter().all(|ground| {
+                    is_readable(*candidate, *ground)
+                        && candidate.contrast_ratio(*ground) > muted.contrast_ratio(*ground)
+                })
+        })
+        .unwrap_or(text)
 }
 
 /// Derives a scheme from an image file. Decoding and quantizing is tens of milliseconds on a large wallpaper, so every caller runs it off the UI thread.
@@ -507,9 +591,15 @@ fn cache_path(source: &Path, mode: Mode, variant: Variant) -> PathBuf {
     ))
 }
 
+/// The cached scheme for `source`, its colors derived again from the cached seed: quantizing the image is what the cache saves, and a palette stored by an earlier derivation would otherwise outlive a fix to it until the wallpaper changed.
 fn load_cached(source: &Path, mode: Mode, variant: Variant) -> Option<Scheme> {
     let text = std::fs::read_to_string(cache_path(source, mode, variant)).ok()?;
-    serde_json::from_str(&text).ok()
+    let cached: Scheme = serde_json::from_str(&text).ok()?;
+    let seed = Color::from_hex(&cached.seed)?;
+    Some(Scheme {
+        colors: palette(seed, mode, variant),
+        ..cached
+    })
 }
 
 /// Queues the palette for [`load_cached`] to find on the next start. Through [`writer`] like every file the shell rewrites; an entry that has not landed yet when something looks for it only costs a re-derivation.
@@ -927,6 +1017,66 @@ mod tests {
         );
     }
 
+    /// A dark ramp of grays at the given lightnesses, as a generated palette stores it before its correction.
+    fn grays(muted: f32, subtle: f32, text: f32) -> Vec<(String, String)> {
+        [
+            ("base", 0.24),
+            ("surface", 0.30),
+            ("overlay", 0.35),
+            ("muted", muted),
+            ("subtle", subtle),
+            ("text", text),
+            ("error", 0.94),
+        ]
+        .into_iter()
+        .map(|(name, lightness)| {
+            (
+                name.to_string(),
+                hex(Color::from_oklch(lightness, 0.0, 0.0)),
+            )
+        })
+        .collect()
+    }
+
+    fn token(colors: &[(String, String)], name: &str) -> Color {
+        colors
+            .iter()
+            .find(|(token, _)| token == name)
+            .and_then(|(_, hex)| Color::from_hex(hex))
+            .expect("token present")
+    }
+
+    /// **Labels keep their place between secondary and body text.** When `muted` has to rise to be read, `subtle` rises with it rather than being left level with it or under it.
+    #[test]
+    fn subtle_keeps_its_place_between_muted_and_text_when_muted_rises() {
+        let mut colors = grays(0.56, 0.80, 0.94);
+        let overlay = token(&colors, "overlay");
+        let [muted, subtle, text] = ["muted", "subtle", "text"].map(|name| token(&colors, name));
+        assert!(
+            !is_readable(muted, overlay),
+            "the fixture's muted has to rise"
+        );
+        let designed = position_between(subtle, muted, text, overlay);
+
+        readable(&mut colors, Mode::Dark);
+        let [muted, subtle, text] = ["muted", "subtle", "text"].map(|name| token(&colors, name));
+        assert!(is_readable(muted, overlay));
+        assert!(position_between(subtle, muted, text, overlay) >= designed);
+        assert!(subtle.contrast_ratio(overlay) < text.contrast_ratio(overlay));
+    }
+
+    /// **With no room between secondary and body text, labels are body text.** A third level squeezed in between would be one neither could be told from.
+    #[test]
+    fn subtle_is_text_when_muted_rises_to_text() {
+        let mut colors = grays(0.56, 0.80, 0.72);
+        readable(&mut colors, Mode::Dark);
+        assert!(is_readable(
+            token(&colors, "muted"),
+            token(&colors, "overlay")
+        ));
+        assert_eq!(token(&colors, "subtle"), token(&colors, "text"));
+    }
+
     #[test]
     fn a_generated_palette_is_readable_in_both_modes() {
         // The guard that matters: nothing else checks a wallpaper-derived palette before it is on screen.
@@ -1181,6 +1331,45 @@ mod tests {
         );
 
         std::fs::remove_file(&path).ok();
+    }
+
+    /// **A cached palette is the seed's palette as the shell derives it now.** The cache saves quantizing the image, not deciding the colors, so one written by an earlier derivation comes back with today's.
+    #[test]
+    fn a_cached_scheme_comes_back_with_the_colors_its_seed_derives_now() {
+        let source = util::paths::isolated_root()
+            .expect("a test process resolves under its scratch root")
+            .join("scheme-cache")
+            .join("wall.png");
+        std::fs::create_dir_all(source.parent().expect("a directory")).unwrap();
+        std::fs::write(&source, b"").unwrap();
+        let (seed, mode, variant) = (
+            Color::from_rgb_u8(200, 90, 40),
+            Mode::Light,
+            Variant::Vibrant,
+        );
+        let current = palette(seed, mode, variant);
+        let stale: Vec<(String, String)> = current
+            .iter()
+            .map(|(name, value)| match name.as_str() {
+                "muted" => (name.clone(), "#9a8075".to_string()),
+                _ => (name.clone(), value.clone()),
+            })
+            .collect();
+        assert_ne!(stale, current, "the fixture is an outdated palette");
+
+        store_cached(&Scheme {
+            source: source.clone(),
+            seed: hex(seed),
+            mode,
+            variant,
+            colors: stale,
+        });
+        writer::flush();
+
+        let loaded = load_cached(&source, mode, variant).expect("the cache is read back");
+        assert_eq!(loaded.seed, hex(seed));
+        assert_eq!(loaded.source, source);
+        assert_eq!(loaded.colors, current);
     }
 
     #[test]
