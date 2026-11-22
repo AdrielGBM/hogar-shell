@@ -3,8 +3,8 @@
 //! What is left here is the forms this area cannot say in `.rsx`: the ones whose rows are a list the machine decides the length of. The static-shape forms are `.rsx` components beside this file.
 
 use telar::{
-    AlignItems, Container, Input, LayoutError, LayoutItem, LayoutStyle, Reactive, ReactiveList,
-    RwSignal, SizeDimension, StyledContainer, Text, VirtualList, box_item, signal,
+    Accessible, AlignItems, Container, Input, LayoutError, LayoutItem, LayoutStyle, Reactive,
+    ReactiveList, RwSignal, SizeDimension, StyledContainer, Text, VirtualList, box_item, signal,
 };
 use ui::scale::{paint, space};
 
@@ -176,8 +176,9 @@ fn app_row(
     )?);
 
     let name = row.app.name.clone();
+    let shown_name = name.clone();
     let name_text = Text::declaring(
-        move || name.clone(),
+        move || shown_name.clone(),
         LayoutStyle::new(),
         move |inherited| theme.text_over(inherited, FontRole::Body, theme.text),
     )?;
@@ -231,12 +232,20 @@ fn app_row(
                     .height(theme.font(FontRole::Body) * 1.6),
                 move |inherited| theme.text_over(inherited, FontRole::Caption, theme.text),
             )?
-            .placeholder(placeholder),
+            .placeholder(placeholder)
+            .a11y_label({
+                let name = name.clone();
+                move || telar::t!("settings.apps.icon", name = name.clone())
+            }),
         )],
     )?;
 
     let star = toggle_pill(
         "star",
+        {
+            let name = name.clone();
+            move || telar::t!("settings.apps.favorite", name = name.clone())
+        },
         row.favorite,
         theme.yellow,
         theme,
@@ -244,6 +253,7 @@ fn app_row(
     )?;
     let eye = toggle_pill(
         "eye-off",
+        move || telar::t!("settings.apps.hide", name = name.clone()),
         row.hidden,
         theme.red,
         theme,

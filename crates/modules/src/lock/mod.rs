@@ -11,9 +11,9 @@ use std::sync::Arc;
 use ui::scale::space;
 
 use telar::{
-    AlignItems, App, BorderRadius, Color, Container, Input, JustifyContent, LayoutError,
-    LayoutItem, LayoutStyle, RectStyle, SizeDimension, StyledContainer, Text, WindowConfig,
-    box_item, reset_layout_runtime, set_theme, signal, use_theme,
+    Accessible, AlignItems, App, BorderRadius, Color, Container, Input, JustifyContent,
+    LayoutError, LayoutItem, LayoutStyle, RectStyle, SizeDimension, StyledContainer, Text,
+    WindowConfig, box_item, reset_layout_runtime, set_theme, signal, use_theme,
 };
 
 use config::Config;
@@ -522,6 +522,7 @@ fn field(
     // The one surface where focus-on-tap is not good enough: a lock screen that needs a click before it takes a password reads as a frozen machine.
     .autofocus()
     .placeholder(telar::t!("lock.password"))
+    .a11y_label(|| telar::t!("lock.password"))
     .on_submit(submit);
 
     let rounded = rounding();

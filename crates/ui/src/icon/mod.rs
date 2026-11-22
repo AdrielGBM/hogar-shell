@@ -7,9 +7,9 @@ use std::time::Duration;
 
 use serde::Deserialize;
 use telar::{
-    AlignItems, AssetError, AssetState, Color, Container, IntoReading, JustifyContent, LayoutError,
-    LayoutItem, LayoutStyle, ObjectFit, ReactiveList, ReadSignal, RectStyle, StyledContainer, Svg,
-    SvgData, Tone, use_theme,
+    Accessible, AlignItems, AssetError, AssetState, Color, Container, IntoReading, JustifyContent,
+    LayoutError, LayoutItem, LayoutStyle, ObjectFit, ReactiveList, ReadSignal, RectStyle,
+    StyledContainer, Svg, SvgData, Tone, use_theme,
 };
 use telar_components::{SpinnerProps, spinner};
 use util::asset::{Load, Loader, Retry};
@@ -25,7 +25,7 @@ pub use freedesktop::{AppIcon, IconTheme, installed_icon_themes, resolve_app_ico
 pub(crate) use picker::grid_preview;
 pub use picker::icon_picker_overlay;
 
-/// An **application's own** icon at `size`, cut to `[icons] mask`, or `None` when `reference` resolves to nothing.
+/// An **application's own** icon at `size`, cut to `[icons] mask`, or `None` when `reference` resolves to nothing. A reader skips it as decoration until whoever places it names it with `a11y_label`.
 ///
 /// Distinct from [`icon_view`], which fetches a themable Iconify glyph and tints it: this renders the app's artwork untinted and at its own colors, which is what a notification card, a window chip and a launcher row all want. Resolution follows the freedesktop icon spec via [`resolve_app_icon`] and is memoized per surface.
 pub fn app_icon_view(
@@ -61,7 +61,7 @@ pub fn masked_app_icon(
     icon: Box<dyn LayoutItem>,
     size: f32,
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
-    mask::masked(icon, size, configured_mask())
+    mask::masked(icon, size, configured_mask()).map(Accessible::a11y_decorative)
 }
 
 fn app_icon_masked(
@@ -88,7 +88,7 @@ fn app_icon_masked(
             || ObjectFit::Contain,
         )?),
     };
-    mask::masked(widget, size, mask).map(Some)
+    mask::masked(widget, size, mask).map(|icon| Some(icon.a11y_decorative()))
 }
 
 /// Whether `reference` names a symbolic icon: a one-color glyph drawn to be tinted, which a mask would only clip.
@@ -228,7 +228,7 @@ fn with_store<R>(read: impl FnOnce(&IconStore) -> R) -> R {
     })
 }
 
-/// A reactive icon widget: shows the self-animating [`spinner`] while the glyph downloads, then swaps to the tinted SVG once it lands. `name`, `tint` and `size` are reactive, so the icon re-resolves when any changes (e.g. battery ↔ charging, or a host laid out at another size).
+/// A reactive icon widget: shows the self-animating [`spinner`] while the glyph downloads, then swaps to the tinted SVG once it lands. `name`, `tint` and `size` are reactive, so the icon re-resolves when any changes (e.g. battery ↔ charging, or a host laid out at another size). A reader skips it, spinner included, as decoration until whoever places it names it with `a11y_label`.
 pub fn icon_view(
     name: impl Fn() -> String + 'static,
     tint: impl Fn() -> Color + Clone + 'static,
@@ -287,7 +287,9 @@ pub fn icon_view(
             }
         }
     };
-    Ok(Box::new(ReactiveList::new(source, key, build, 0.0)?))
+    Ok(Box::new(
+        ReactiveList::new(source, key, build, 0.0)?.a11y_decorative(),
+    ))
 }
 
 /// Whether `name` has been requested from the icon store yet — i.e. some widget read it via [`icon_view`]. Test-only, so a picker test can assert a cell actually became visible and asked for its glyph.

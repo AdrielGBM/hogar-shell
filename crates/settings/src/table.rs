@@ -4,8 +4,8 @@ use std::rc::Rc;
 use ui::scale::{corner, paint, space};
 
 use telar::{
-    AlignItems, Color, Container, JustifyContent, LayoutError, LayoutItem, LayoutStyle, Reactive,
-    ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, signal,
+    Accessible, AlignItems, Color, Container, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
+    Reactive, ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, signal,
 };
 
 use config::theme::NordTheme;
@@ -158,7 +158,14 @@ pub(crate) fn entry_card<T: Clone + 'static>(
 ) -> Result<Box<dyn LayoutItem>, LayoutError> {
     let remove = {
         let list = list.clone_handle();
-        toggle_pill("trash-2", false, theme.red, theme, move || list.remove(id))?
+        toggle_pill(
+            "trash-2",
+            || telar::t!("settings.entry.remove"),
+            false,
+            theme.red,
+            theme,
+            move || list.remove(id),
+        )?
     };
     fields.push(Box::new(Container::new(
         LayoutStyle::new()
@@ -193,9 +200,10 @@ pub(crate) fn toggle_membership(list: RwSignal<Vec<String>>, id: String) -> impl
     }
 }
 
-/// A square icon button that reads as on or off — the row-sized form of [`toggle_row`], which is a labeled row and far too wide to put two of on every application.
+/// A square icon button that reads as on or off — the row-sized form of [`toggle_row`], which is a labeled row and far too wide to put two of on every application. Its glyph is decoration, so `name` is what a reader calls it.
 pub(crate) fn toggle_pill(
     glyph: &'static str,
+    name: impl Fn() -> String + 'static,
     on: bool,
     tint: Color,
     theme: NordTheme,
@@ -217,7 +225,8 @@ pub(crate) fn toggle_pill(
             },
             vec![icon],
         )?
-        .on_press(on_press),
+        .on_press(on_press)
+        .a11y_label(name),
     ))
 }
 

@@ -2,8 +2,8 @@ use std::path::Path;
 use std::sync::Arc;
 
 use telar::{
-    AlignItems, Color, ImageData, JustifyContent, LayoutError, LayoutItem, LayoutStyle, ObjectFit,
-    PointerButton, Raster, ReadSignal, Rect, RectStyle, StyledContainer, track_layout,
+    Accessible, AlignItems, Color, ImageData, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
+    ObjectFit, PointerButton, Raster, ReadSignal, Rect, RectStyle, StyledContainer, track_layout,
 };
 
 mod menu;
@@ -148,6 +148,7 @@ pub fn tray_icon(props: TrayIconProps) -> Result<Box<dyn LayoutItem>, LayoutErro
         .padding_all(pad)
         .flex_shrink(0.0);
 
+    let name = item.label().to_string();
     let press_item = item.clone();
     let site = Site::of_host(&host);
     let alt_site = site.clone();
@@ -182,7 +183,8 @@ pub fn tray_icon(props: TrayIconProps) -> Result<Box<dyn LayoutItem>, LayoutErro
                     horizontal,
                 );
             }
-        });
+        })
+        .a11y_label(move || name.clone());
     Ok(Box::new(container))
 }
 

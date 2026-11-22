@@ -12,7 +12,8 @@ pub struct Props {
 let value = props.value;
 record_field(&value);
 let label = props.label;
+let name = label.clone();
 
 [view]
 field_row label:label
-    toggle checked:value color:$theme.accent
+    toggle checked:value color:$theme.accent a11y_label:"{name.get()}"

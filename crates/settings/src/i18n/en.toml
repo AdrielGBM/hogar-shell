@@ -6,6 +6,12 @@ revert = "Revert"
 [settings.apps]
 count = "Showing {shown} of {total} applications"
 no_icon = "(no icon)"
+icon = "Icon for {name}"
+favorite = "Favorite {name}"
+hide = "Hide {name}"
+
+[settings.entry]
+remove = "Remove"
 
 [settings.wallpaper]
 empty = "No images in the wallpaper library."

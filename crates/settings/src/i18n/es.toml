@@ -6,6 +6,12 @@ revert = "Deshacer"
 [settings.apps]
 count = "Mostrando {shown} de {total} aplicaciones"
 no_icon = "(sin icono)"
+icon = "Icono de {name}"
+favorite = "Marcar {name} como favorita"
+hide = "Ocultar {name}"
+
+[settings.entry]
+remove = "Quitar"
 
 [settings.wallpaper]
 empty = "No hay imágenes en la biblioteca de fondos."

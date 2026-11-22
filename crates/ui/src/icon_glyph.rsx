@@ -28,13 +28,14 @@ let size_fn = props.size;
 // Every prop goes through a memo so the arms below can read them as `$signal`s: each arm is its own closure, and a signal read is what the view's clone prelude knows how to hand to every one of them. The size is in the arm's key, so a glyph whose host is laid out at another size is drawn again at it.
 let state = memo(move || (icon_state(&name.get()), size_fn.get()));
 let tint = memo(move || tint_fn.get());
+// A glyph is decoration, so neither it nor the spinner holding its place is read: a chip says what it is by its own name.
 
 [view]
 match $state as s key (s.0.as_ready().map(|svg| svg.id()), s.1.to_bits())
     (AssetState::Ready(svg), size)
-        svg src:svg color:$tint stroke:stroke width:size height:size
+        svg src:svg color:$tint stroke:stroke width:size height:size a11y:hidden
     (AssetState::Failed(_), size)
         box width:(side(size)) height:(side(size)) margin_start:(inset(size)) margin_end:(inset(size)) fill:$tint radius:(side(size))
     (_, size)
         row width:size height:size align:center justify:center
-            spinner tone:$tint
+            spinner tone:$tint a11y:hidden

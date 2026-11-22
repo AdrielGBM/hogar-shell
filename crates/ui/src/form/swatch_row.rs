@@ -1,8 +1,9 @@
 use std::rc::Rc;
 
 use telar::{
-    AlignItems, BorderRadius, Color, Container, Input, LayoutStyle, Reactive, RectStyle, RwSignal,
-    ShapeStyle, StyledContainer, TextStyle, box_item, children, effect, signal,
+    Accessible, AlignItems, BorderRadius, Color, Container, Input, LayoutStyle, Reactive,
+    RectStyle, RwSignal, ShapeStyle, StyledContainer, TextStyle, box_item, children, effect,
+    signal,
 };
 
 use config::theme::{FontRole, NordTheme, hex, parse_hex};
@@ -77,7 +78,11 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
                     .with_color(live.get().text)
             },
         )?
-        .placeholder(placeholder.get());
+        .placeholder(placeholder.get())
+        .a11y_label({
+            let label = label.clone();
+            move || label.get()
+        });
         let radius = crate::scale::corner::md();
         StyledContainer::new(
             LayoutStyle::new()
@@ -98,6 +103,7 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
         telar_components::SwatchesProps::props()
             .colors(tokens.iter().map(|token| theme.token(token)).collect())
             .names(tokens.iter().map(|token| token.to_string()).collect())
+            .label(label.clone())
             .selected(selected)
             .on_select(move |at: u32| {
                 if let Some(name) = picking.get(at as usize)

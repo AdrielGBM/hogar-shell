@@ -3,7 +3,7 @@ use std::sync::Arc;
 use ui::scale::{corner, paint, space};
 
 use telar::{
-    AlignItems, Container, Input, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
+    Accessible, AlignItems, Container, Input, JustifyContent, LayoutError, LayoutItem, LayoutStyle,
     ReactiveList, RectStyle, RwSignal, SizeDimension, StyledContainer, Text, box_item, signal,
     use_theme,
 };
@@ -107,7 +107,8 @@ fn header(
             .height(theme.font(FontRole::Body) * 1.6),
         move |inherited| theme.text_over(inherited, FontRole::Body, theme.text),
     )?
-    .placeholder(telar::t!("settings.search"));
+    .placeholder(telar::t!("settings.search"))
+    .a11y_label(|| telar::t!("settings.search"));
     let boxed = StyledContainer::new(
         LayoutStyle::new()
             .width(SEARCH_WIDTH)
