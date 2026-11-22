@@ -114,12 +114,12 @@ fn header(
             .width(SEARCH_WIDTH)
             .padding_horizontal(space::md())
             .padding_vertical(space::sm()),
-        paint::md(theme.base),
+        paint::field(theme.base),
         vec![box_item(input)],
     )?;
 
     // Not a `save_button`: that one now records the form it belongs to, and Revert belongs to no form.
-    let revert_ink = theme.red;
+    let revert_ink = theme.error;
     let revert = StyledContainer::new(
         LayoutStyle::new()
             .padding_horizontal(space::lg())

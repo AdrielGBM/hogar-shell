@@ -34,7 +34,7 @@ pub mod corner {
 ///
 /// These exist so the radius is resolved *once*, when the box is built, and captured. A style closure runs on every paint and the lookup behind [`corner`] walks the surface context and can rebuild the palette — so `move |_| RectStyle::filled(c, corner::md())` is a correctness trap that only shows up as a slow frame. Taking the color and handing back the closure makes the resolved-once version the easy one to write.
 pub mod paint {
-    use telar::{Color, Rect, RectStyle};
+    use telar::{Border, Color, Rect, RectStyle};
 
     /// A surface's own corner: a panel, a card that *is* the panel, a window.
     pub fn xl(color: Color) -> impl Fn(Rect) -> RectStyle + 'static {
@@ -49,6 +49,25 @@ pub mod paint {
     /// The small pressable things inside those: a hover pill on a menu row, an accent stripe.
     pub fn xs(color: Color) -> impl Fn(Rect) -> RectStyle + 'static {
         at(color, super::corner::xs())
+    }
+
+    /// A field typed into, at the [`md`] corner: `color` inside the theme's control boundary, since a fill a shade off the panel does not show where the field is.
+    pub fn field(color: Color) -> impl Fn(Rect) -> RectStyle + 'static {
+        let edge = field_edge();
+        let radius = super::corner::md();
+        move |_| RectStyle::filled(color, radius).with_border(edge)
+    }
+
+    /// The frame of a field at rest: the boundary the theme in force draws round a control.
+    pub fn field_edge() -> Border {
+        let (color, width) = field_frame();
+        Border::uniform(color, width)
+    }
+
+    /// [`field_edge`]'s color and width, for a view that frames its box with `stroke` and `stroke_width`.
+    pub fn field_frame() -> (Color, f32) {
+        let tokens = telar::use_theme_tokens();
+        (tokens.control_border(), tokens.border_width())
     }
 
     fn at(color: Color, radius: f32) -> impl Fn(Rect) -> RectStyle + 'static {

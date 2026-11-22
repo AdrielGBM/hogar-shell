@@ -223,7 +223,7 @@ fn app_row(
             .flex_shrink(0.0)
             .padding_horizontal(space::md())
             .padding_vertical(space::sm()),
-        paint::md(theme.base),
+        paint::field(theme.base),
         vec![box_item(
             Input::declaring(
                 icon_field,

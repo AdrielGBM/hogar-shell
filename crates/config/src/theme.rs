@@ -57,7 +57,6 @@ pub struct NordTheme {
     pub surface: Color,
     #[token(surface_alt)]
     pub overlay: Color,
-    #[token(scrollbar, border)]
     pub muted: Color,
     pub subtle: Color,
     #[token(ink)]
@@ -78,6 +77,8 @@ pub struct NordTheme {
     pub info: Color,
     pub highlight_low: Color,
     pub highlight_med: Color,
+    // The decorative hairline and the scrollbar take the palette's strongest raised tone rather than `muted`, which is text and has to read at 4.5:1.
+    #[token(scrollbar, border)]
     pub highlight_high: Color,
 }
 
@@ -702,7 +703,8 @@ impl NordTheme {
             base: Color::from_rgb_u8(46, 52, 64),
             surface: Color::from_rgb_u8(59, 66, 82),
             overlay: Color::from_rgb_u8(67, 76, 94),
-            muted: Color::from_rgb_u8(76, 86, 106),
+            // Nord has no mid tone between its dark and light ramps, and its comment gray reads at 1.4:1 on these surfaces; this is that gray at the same hue, lightened until it reads at 4.5:1 on `overlay`.
+            muted: Color::from_rgb_u8(176, 188, 211),
             subtle: Color::from_rgb_u8(216, 222, 233),
             text: Color::from_rgb_u8(236, 239, 244),
             accent: Color::from_rgb_u8(136, 192, 208),
@@ -716,7 +718,8 @@ impl NordTheme {
             purple: Color::from_rgb_u8(180, 142, 173),
             success: Color::from_rgb_u8(163, 190, 140),
             warning: Color::from_rgb_u8(235, 203, 139),
-            error: Color::from_rgb_u8(191, 97, 106),
+            // Nord's red as text reads at 2.5:1 on `surface`; the error ink is that red lightened until it reads at 4.5:1 on `overlay`, and `red` stays the hue.
+            error: Color::from_rgb_u8(255, 162, 169),
             info: Color::from_rgb_u8(94, 129, 172),
             highlight_low: Color::from_rgb_u8(67, 76, 94),
             highlight_med: Color::from_rgb_u8(76, 86, 106),
@@ -1257,16 +1260,48 @@ mod tests {
         assert_eq!(big.font(FontRole::Display), 48.0);
     }
 
+    /// Secondary text, an error and the edge of a control at rest are what the shell draws in `muted`, `error` and the boundary telar derives from `muted`, so in the default palette each has to stand the minimum the accessibility audit holds a preview to against the surfaces they sit on.
+    #[test]
+    fn nord_draws_secondary_text_errors_and_control_edges_legibly() {
+        let shortfalls: Vec<telar::ContrastShortfall> =
+            telar::contrast_shortfalls(NordTheme::nord())
+                .into_iter()
+                .filter(|shortfall| {
+                    shortfall.level == telar::ContrastLevel::Standard
+                        && matches!(
+                            shortfall.pair.drawn,
+                            telar::ColorToken::Muted
+                                | telar::ColorToken::Error
+                                | telar::ColorToken::ControlBorder
+                        )
+                })
+                .collect();
+        let shown: Vec<String> = shortfalls.iter().map(ToString::to_string).collect();
+        assert!(shown.is_empty(), "{shown:#?}");
+    }
+
+    /// The decorative hairline is not the secondary ink: `muted` reads as text, and a divider or a panel's edge drawn in it would stand out as much as a caption.
+    #[test]
+    fn the_hairline_is_quieter_than_secondary_text() {
+        for name in BUILT_IN_THEMES {
+            let theme = NordTheme::named(name);
+            assert!(
+                ThemeTokens::border(&theme).contrast_ratio(theme.surface)
+                    < theme.muted.contrast_ratio(theme.surface),
+                "{name}: the hairline stands back from the surface further than secondary text does"
+            );
+        }
+    }
+
     #[test]
     fn semantic_tokens_map_to_nord_palette() {
         let t = NordTheme::new();
         assert_eq!(t.success, t.green);
         assert_eq!(t.warning, t.yellow);
-        assert_eq!(t.error, t.red);
         assert_eq!(t.info, t.blue);
         // The catalog reads them through the ThemeTokens contract.
         assert_eq!(ThemeTokens::success(&t), t.green);
-        assert_eq!(ThemeTokens::error(&t), t.red);
+        assert_eq!(ThemeTokens::error(&t), t.error);
         assert_eq!(ThemeTokens::info(&t), t.blue);
         assert_ne!(t.highlight_low, t.highlight_med);
         assert_ne!(t.highlight_med, t.highlight_high);

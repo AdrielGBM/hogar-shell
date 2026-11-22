@@ -84,6 +84,7 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
             move || label.get()
         });
         let radius = crate::scale::corner::md();
+        let edge = crate::scale::paint::field_edge();
         StyledContainer::new(
             LayoutStyle::new()
                 .flex_column()
@@ -93,6 +94,7 @@ pub fn swatch_row(props: SwatchRowProps) -> Built {
                 RectStyle::default()
                     .with_fill(live.get().base)
                     .with_radius(BorderRadius::all(radius))
+                    .with_border(edge)
             },
             children![input],
         )?
