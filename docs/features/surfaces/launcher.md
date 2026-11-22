@@ -53,7 +53,7 @@ launching what you were trying to switch to.
 ## Ranking
 
 Applications are ranked by **how often you have launched them**, which is state the shell keeps in
-`state.json`. `[launcher] favourites` pins entries above that; `hidden` removes them.
+`state.json`. `[launcher] favorites` pins entries above that; `hidden` removes them.
 
 `fuzzy` switches matching between fuzzy and substring. It is one global switch — there is no per-mode setting.
 
@@ -78,7 +78,7 @@ dates; without it those queries simply do not resolve. `[launcher] calculator` a
 ## Configuring
 
 `[launcher]` — `width`, `height`, `max_results`, `fuzzy`, `calculator`, `qalc`, `actions`,
-`favourites`, `hidden`, `enable_dangerous_actions`, plus `[launcher.icons]`.
+`favorites`, `hidden`, `enable_dangerous_actions`, plus `[launcher.icons]`.
 
 ## Where it lives
 

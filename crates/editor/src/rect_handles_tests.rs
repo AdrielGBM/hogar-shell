@@ -386,7 +386,7 @@ mod tests {
     }
 
     fn anchor_of(rig: &Rig) -> Anchor {
-        match stored_kind(rig, LayerKind::Desktop, "centre") {
+        match stored_kind(rig, LayerKind::Desktop, "center") {
             ResolvedAreaKind::Free { anchor, .. } => anchor,
             other => panic!("not a free area: {other:?}"),
         }
@@ -398,7 +398,7 @@ mod tests {
         let rig = rig_with("rect-free-anchor", quartered);
         let _owner = owner();
         let _host = enter(LayerKind::Desktop);
-        let node = area(LayerKind::Desktop, "centre");
+        let node = area(LayerKind::Desktop, "center");
         let mut screen = desktop_screen();
         assert_eq!(anchor_of(&rig), Anchor::Center);
         let inside = (700.0, 400.0);
@@ -421,7 +421,7 @@ mod tests {
         );
         assert_eq!(
             rig.undo_label().as_deref(),
-            Some("Anchor what centre holds")
+            Some("Anchor what center holds")
         );
 
         select(&node);
@@ -430,7 +430,7 @@ mod tests {
         assert_eq!(anchor_of(&rig), Anchor::BottomRight);
         assert_eq!(
             rig.undo_label().as_deref(),
-            Some("Pin what centre holds to the bottom right")
+            Some("Pin what center holds to the bottom right")
         );
     }
 
@@ -440,7 +440,7 @@ mod tests {
         let rig = rig_with("rect-free-corner", quartered);
         let _owner = owner();
         let _host = enter(LayerKind::Desktop);
-        let node = area(LayerKind::Desktop, "centre");
+        let node = area(LayerKind::Desktop, "center");
         select(&node);
         let mut screen = desktop_screen();
         let from = corner_of(&node, Corner::BottomRight);
@@ -449,7 +449,7 @@ mod tests {
         screen.drag(from, (from.0 + 96.0, from.1 + 54.0));
         hold_alt(false);
 
-        let now = stored_rect(&rig, LayerKind::Desktop, "centre");
+        let now = stored_rect(&rig, LayerKind::Desktop, "center");
         assert!(close_rect(now, rect(0.25, 0.25, 0.55, 0.55)), "{now:?}");
     }
 
@@ -580,10 +580,10 @@ mod tests {
             mode::leave();
         }
         let _host = enter(LayerKind::Desktop);
-        select(&area(LayerKind::Desktop, "centre"));
+        select(&area(LayerKind::Desktop, "center"));
         arrow_right(SHIFT);
         arrow_right(CTRL);
-        let now = stored_rect(&rig, LayerKind::Desktop, "centre");
+        let now = stored_rect(&rig, LayerKind::Desktop, "center");
         assert!(close_rect(now, rect(0.26, 0.25, 0.51, 0.5)), "{now:?}");
     }
 
@@ -593,19 +593,19 @@ mod tests {
         let rig = rig_with("rect-corners-tool", quartered);
         let _owner = owner();
         let _host = enter(LayerKind::Desktop);
-        let node = area(LayerKind::Desktop, "centre");
+        let node = area(LayerKind::Desktop, "center");
         select(&node);
         let mut screen = desktop_screen();
         let from = corner_of(&node, Corner::BottomRight);
         let to = (from.0 + 96.0, from.1 + 54.0);
-        let before = stored_rect(&rig, LayerKind::Desktop, "centre");
+        let before = stored_rect(&rig, LayerKind::Desktop, "center");
 
         for tool in [crate::tools::Tool::Radius, crate::tools::Tool::Padding] {
             crate::tools::toggle(tool).expect("the tool is offered");
             assert_eq!(crate::tools::active(), Some(tool));
             screen.drag(from, to);
             assert_eq!(
-                stored_rect(&rig, LayerKind::Desktop, "centre"),
+                stored_rect(&rig, LayerKind::Desktop, "center"),
                 before,
                 "{tool:?} is up"
             );
@@ -613,7 +613,7 @@ mod tests {
         }
 
         screen.drag(from, to);
-        assert_ne!(stored_rect(&rig, LayerKind::Desktop, "centre"), before);
+        assert_ne!(stored_rect(&rig, LayerKind::Desktop, "center"), before);
     }
 
     /// Esc before a texture's corner or body is let go puts the texture back exactly and records nothing.

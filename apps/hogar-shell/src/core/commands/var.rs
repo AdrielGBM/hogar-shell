@@ -19,7 +19,7 @@ pub(crate) const VAR: Target = Target {
         Command {
             name: "set",
             args: "<name> <value...> [--type <t>]",
-            help: "set a variable to the rest of the line, keeping its type; a new one is text unless --type says number, bool, colour, image, font or list:<type>",
+            help: "set a variable to the rest of the line, keeping its type; a new one is text unless --type says number, bool, color, image, font or list:<type>",
             run: set,
         },
         Command {

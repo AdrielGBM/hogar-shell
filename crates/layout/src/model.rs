@@ -2064,7 +2064,7 @@ pub struct Komponent {
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Parameter {
-    /// What it holds: `text`, `number`, `bool`, `colour` (or `color`), or `list:<one of those>`. A picture's path and a font's family are text.
+    /// What it holds: `text`, `number`, `bool`, `color`, or `list:<one of those>`. A picture's path and a font's family are text.
     #[serde(rename = "type")]
     pub ty: ParameterType,
     /// What it reads where a use does not set it: an expression of that type, read where the group is drawn — `'Battery'`, `20`, `#88c0d0`, or a reading such as `$battery.level`.
@@ -2083,7 +2083,7 @@ impl ParameterType {
             "text" => Some(Type::Text),
             "number" => Some(Type::Number),
             "bool" => Some(Type::Bool),
-            "colour" | "color" => Some(Type::Color),
+            "color" => Some(Type::Color),
             _ => None,
         };
         let spelled = spelled.trim();
@@ -2102,7 +2102,7 @@ impl fmt::Display for ParameterType {
             match ty {
                 Type::Number => "number",
                 Type::Bool => "bool",
-                Type::Color => "colour",
+                Type::Color => "color",
                 _ => "text",
             }
         }
@@ -2124,7 +2124,7 @@ impl<'de> Deserialize<'de> for ParameterType {
         let spelled = String::deserialize(input)?;
         Self::parse(&spelled).ok_or_else(|| {
             serde::de::Error::custom(format!(
-                "`{spelled}` is not a type: text, number, bool, colour, or list:<one of those>"
+                "`{spelled}` is not a type: text, number, bool, color, or list:<one of those>"
             ))
         })
     }

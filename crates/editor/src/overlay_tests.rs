@@ -555,12 +555,12 @@ mod tests {
         };
         let stacks = vec![
             (AreaId::new("corner"), Vec::new()),
-            (AreaId::new("centre"), vec![critical, overlay::osd_route()]),
+            (AreaId::new("center"), vec![critical, overlay::osd_route()]),
             (AreaId::new("spare"), Vec::new()),
             (AreaId::new("mail"), vec![mail]),
         ];
         assert_eq!(
-            overlay::takes(&stacks, &AreaId::new("centre")),
+            overlay::takes(&stacks, &AreaId::new("center")),
             "Takes critical notifications, volume and brightness"
         );
         assert_eq!(

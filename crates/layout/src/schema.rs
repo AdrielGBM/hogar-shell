@@ -175,7 +175,7 @@ pub fn reference() -> Layout {
         Area {
             reserve: Some(false),
             ..area(
-                "visualiser",
+                "visualizer",
                 AreaKind::Dock {
                     edge: Some(config::Edge::Bottom),
                     thickness: Some(96.0),

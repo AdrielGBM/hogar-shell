@@ -1128,7 +1128,7 @@ fn containers() -> Vec<layout::ResolvedGroup> {
         .into_iter()
         .zip(0u32..)
         .map(|(arrange, at)| {
-            let children = [("clock", Placed::WidgetM), ("visualiser", Placed::WidgetL)]
+            let children = [("clock", Placed::WidgetM), ("visualizer", Placed::WidgetL)]
                 .into_iter()
                 .zip(0u32..)
                 .map(
@@ -1168,7 +1168,7 @@ fn pages_container() -> layout::ResolvedGroup {
             },
             vec![
                 instance("clock", Placed::WidgetM),
-                instance("visualiser", Placed::WidgetL),
+                instance("visualizer", Placed::WidgetL),
             ],
         )
     }
@@ -2224,7 +2224,7 @@ fn styled_bar(edge: Edge, mode: Shape) -> layout::ResolvedArea {
             ..instance("clock", Placed::Chip)
         }],
     );
-    center.id = layout::GroupId::new("centre");
+    center.id = layout::GroupId::new("center");
     let mut empty = group(GroupKind::Zone { zone: Zone::Center }, Vec::new());
     empty.id = layout::GroupId::new("empty");
     empty.style = layout::Style {

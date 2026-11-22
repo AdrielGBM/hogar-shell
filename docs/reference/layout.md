@@ -452,6 +452,6 @@ One value a komponent's use can set.
 
 | Key | What it is |
 | --- | --- |
-| `type` | What it holds: `text`, `number`, `bool`, `colour` (or `color`), or `list:<one of those>`. A picture's path and a font's family are text. |
+| `type` | What it holds: `text`, `number`, `bool`, `color`, or `list:<one of those>`. A picture's path and a font's family are text. |
 | `default` | What it reads where a use does not set it: an expression of that type, read where the group is drawn — `'Battery'`, `20`, `#88c0d0`, or a reading such as `$battery.level`. |
 

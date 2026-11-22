@@ -35,7 +35,7 @@ pub fn app_icon_view(
     app_icon_view_tinted(reference, size, None)
 }
 
-/// [`app_icon_view`] with an optional flat tint (the tray's `recolour`): only vector artwork takes one, since decoded pixels have no "shape" to repaint, and a tinted icon is a silhouette of its own that is never cut to the mask.
+/// [`app_icon_view`] with an optional flat tint (the tray's `recolor`): only vector artwork takes one, since decoded pixels have no "shape" to repaint, and a tinted icon is a silhouette of its own that is never cut to the mask.
 pub fn app_icon_view_tinted(
     reference: &str,
     size: f32,

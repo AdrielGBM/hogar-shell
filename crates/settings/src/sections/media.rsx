@@ -1,13 +1,13 @@
 [logic]
-use crate::form_section::{form_section, FormSectionProps};
-use ::ui::form::text_row::{text_row, TextRowProps};
-use ::ui::form::enum_row::{enum_row, EnumRowProps};
-use ::ui::form::toggle_row::{toggle_row, ToggleRowProps};
-use crate::save_row::{save_row, SaveRowProps};
 use crate::form::{
     MEDIA_SCROLLS, media_scroll_str, parse_media_scroll, parse_u32, persist, source,
 };
+use crate::form_section::{FormSectionProps, form_section};
+use crate::save_row::{SaveRowProps, save_row};
 use ::config::MediaConfig;
+use ::ui::form::enum_row::{EnumRowProps, enum_row};
+use ::ui::form::text_row::{TextRowProps, text_row};
+use ::ui::form::toggle_row::{ToggleRowProps, toggle_row};
 
 let (config, path) = source();
 let m = &config.media;
@@ -19,7 +19,7 @@ let scroll = signal(media_scroll_str(m.scroll).to_string());
 let marquee = signal(m.marquee);
 let marquee_speed = signal(m.marquee_speed_ms.to_string());
 let seek_seconds = signal(m.seek_seconds.to_string());
-let visualizer = signal(m.visualiser);
+let visualizer = signal(m.visualizer);
 
 let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
     let (preferred, max_chars, scroll) = (preferred.clone(), max_chars.clone(), scroll.clone());
@@ -33,7 +33,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
             marquee: marquee.peek(),
             marquee_speed_ms: parse_u32(&marquee_speed.peek(), base.marquee_speed_ms),
             seek_seconds: parse_u32(&seek_seconds.peek(), base.seek_seconds),
-            visualiser: visualizer.peek(),
+            visualizer: visualizer.peek(),
             aliases: base.aliases.clone(),
         };
         persist(&path, "media", &value);

@@ -432,7 +432,7 @@ impl LauncherAction {
     }
 }
 
-/// `fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop-entry ids to keep out of the results entirely, and `favourites` lists ids to pin above the ranking, in the order given. `actions` are the `>`-prefixed commands of the action mode.
+/// `fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop-entry ids to keep out of the results entirely, and `favorites` lists ids to pin above the ranking, in the order given. `actions` are the `>`-prefixed commands of the action mode.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct LauncherConfig {
@@ -444,7 +444,7 @@ pub struct LauncherConfig {
     pub calculator: bool,
     /// Fall back to `qalc` (Qalculate) for an explicit `=` query the built-in evaluator cannot answer — currencies, constants, dates. Silently does nothing when qalc is not installed.
     pub qalc: bool,
-    pub favourites: Vec<String>,
+    pub favorites: Vec<String>,
     pub hidden: Vec<String>,
     /// Off by default: an action that can destroy something should take a deliberate opt-in, not arrive with a config someone pasted from the internet.
     pub enable_dangerous_actions: bool,
@@ -464,7 +464,7 @@ impl Default for LauncherConfig {
             fuzzy: true,
             calculator: true,
             qalc: true,
-            favourites: Vec::new(),
+            favorites: Vec::new(),
             hidden: Vec::new(),
             enable_dangerous_actions: false,
             actions: Vec::new(),

@@ -249,7 +249,7 @@ mod tests {
         let _scope = scope();
         let _mode = enter(LayerKind::Desktop);
         let id = InstanceId::new("clock-2");
-        let owner = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"))
+        let owner = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("center"))
             .instance(&GroupId::new("clock"), &id);
         crate::panel::give(&owner, crate::panel::Shape::Beside).expect("the widget gets a panel");
         let panel = Node::area(

@@ -314,7 +314,7 @@ status mirrors that — see [Scripting](../guides/scripting.md).
 | Command | Arguments | What it does |
 | --- | --- | --- |
 | `get` | `<name>` | a variable's value |
-| `set` | `<name> <value...> [--type <t>]` | set a variable to the rest of the line, keeping its type; a new one is text unless --type says number, bool, colour, image, font or list:<type> |
+| `set` | `<name> <value...> [--type <t>]` | set a variable to the rest of the line, keeping its type; a new one is text unless --type says number, bool, color, image, font or list:<type> |
 | `list` |  | every variable: name, type and value, tab-separated |
 | `remove` | `<name>` | forget a variable |
 

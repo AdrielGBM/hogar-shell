@@ -96,7 +96,7 @@ mod tests {
         };
         assert_eq!(
             modules(LayerKind::Desktop),
-            ["weather", "media", "cpu", "clock", "visualiser"]
+            ["weather", "media", "cpu", "clock", "visualizer"]
         );
         assert_eq!(
             modules(LayerKind::Top),

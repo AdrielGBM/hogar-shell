@@ -46,7 +46,7 @@ pub struct Config {
     pub dock: DockConfig,
     pub launcher: LauncherConfig,
     pub audio: AudioConfig,
-    pub visualiser: VisualizerConfig,
+    pub visualizer: VisualizerConfig,
     pub brightness: BrightnessConfig,
     pub temperature: TemperatureConfig,
     pub battery: BatteryConfig,

@@ -29,12 +29,12 @@ fn row_pitch(theme: NordTheme) -> f32 {
 
 /// K7: the installed applications, as the launcher sees them.
 ///
-/// `[launcher] favourites` and `hidden` are lists of desktop-entry ids, and a user does not know their software by desktop-entry id — the CSV fields these replace asked them to type `org.gnome.Nautilus` from memory. Here the list is the control: every application it found, each with the two switches and the icon override that are the only per-app settings there are.
+/// `[launcher] favorites` and `hidden` are lists of desktop-entry ids, and a user does not know their software by desktop-entry id — the CSV fields these replace asked them to type `org.gnome.Nautilus` from memory. Here the list is the control: every application it found, each with the two switches and the icon override that are the only per-app settings there are.
 pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
     let (config, path) = crate::form::source();
     let theme = telar::use_theme::<NordTheme>();
     let query = signal(String::new());
-    let favorites = signal(config.launcher.favourites.clone());
+    let favorites = signal(config.launcher.favorites.clone());
     let hidden = signal(config.launcher.hidden.clone());
     let icons = signal(config.launcher.icons.clone());
 
@@ -112,7 +112,7 @@ pub(crate) fn apps_section() -> Result<Box<dyn LayoutItem>, LayoutError> {
             .label(telar::Reactive::of(|| telar::t!("settings.save.apps")))
             .on_press(std::rc::Rc::new(move || {
                 persist_with(&path, "launcher", |current| LauncherConfig {
-                    favourites: favorites.peek(),
+                    favorites: favorites.peek(),
                     hidden: hidden.peek(),
                     icons: icons.peek(),
                     ..current.launcher.clone()

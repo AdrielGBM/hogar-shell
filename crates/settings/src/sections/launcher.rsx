@@ -1,10 +1,10 @@
 [logic]
-use crate::form_section::{form_section, FormSectionProps};
-use ::ui::form::text_row::{text_row, TextRowProps};
-use ::ui::form::toggle_row::{toggle_row, ToggleRowProps};
-use crate::save_row::{save_row, SaveRowProps};
 use crate::form::{parse_u32, persist_with, source};
+use crate::form_section::{FormSectionProps, form_section};
+use crate::save_row::{SaveRowProps, save_row};
 use ::config::LauncherConfig;
+use ::ui::form::text_row::{TextRowProps, text_row};
+use ::ui::form::toggle_row::{ToggleRowProps, toggle_row};
 
 let (config, path) = source();
 let l = &config.launcher;
@@ -35,7 +35,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
             calculator: calculator.peek(),
             qalc: qalc.peek(),
             enable_dangerous_actions: dangerous.peek(),
-            favourites: current.launcher.favourites.clone(),
+            favorites: current.launcher.favorites.clone(),
             hidden: current.launcher.hidden.clone(),
             icons: current.launcher.icons.clone(),
             actions: current.launcher.actions.clone(),

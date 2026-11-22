@@ -304,10 +304,10 @@ fn track_heading(
 }
 
 pub(super) fn ring_bands(media: &MediaConfig, visualizer: &VisualizerConfig) -> Option<usize> {
-    media.visualiser.then(|| visualizer.band_count())
+    media.visualizer.then(|| visualizer.band_count())
 }
 
-/// The ring is drawn behind the art in a box the art is centered in, so switching it on moves the title and the picture alike; nothing subscribes to the spectrum while `[media] visualiser` is off.
+/// The ring is drawn behind the art in a box the art is centered in, so switching it on moves the title and the picture alike; nothing subscribes to the spectrum while `[media] visualizer` is off.
 fn cover(
     player: RwSignal<Player>,
     ring: Option<usize>,
@@ -734,10 +734,10 @@ mod tests {
             telar::reset_layout_runtime();
             telar::set_theme(NordTheme::new());
             let mut config = Config::starter();
-            config.media.visualiser = visualizer;
+            config.media.visualizer = visualizer;
             let cover = cover(
                 signal(Player::default()),
-                ring_bands(&config.media, &config.visualiser),
+                ring_bands(&config.media, &config.visualizer),
                 NordTheme::new(),
             )
             .expect("the cover builds");

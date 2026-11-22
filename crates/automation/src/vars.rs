@@ -150,7 +150,7 @@ pub fn parse(ty: &VarType, text: &str) -> Result<Var, Message> {
     })
 }
 
-/// A type by the name `var set` takes: `text`, `number`, `bool`, `colour` (or `color`), `image`, `font`, or `list:<type>` of one of those.
+/// A type by the name `var set` takes: `text`, `number`, `bool`, `color`, `image`, `font`, or `list:<type>` of one of those.
 pub fn parse_type(name: &str) -> Result<VarType, Message> {
     let name = name.trim();
     if let Some(element) = name.strip_prefix("list:") {
@@ -170,7 +170,7 @@ fn scalar_type(name: &str) -> Option<VarType> {
         "text" => VarType::Text,
         "number" => VarType::Number,
         "bool" => VarType::Bool,
-        "colour" | "color" => VarType::Color,
+        "color" => VarType::Color,
         "image" => VarType::Image,
         "font" => VarType::Font,
         _ => return None,
@@ -396,9 +396,23 @@ mod tests {
                 .contains("`date` is not a type")
         );
         assert_eq!(
-            parse_type(" list: colour "),
+            parse_type(" list: color "),
             Ok(VarType::List(Box::new(VarType::Color)))
         );
+    }
+
+    #[test]
+    fn a_color_is_typed_color_and_colour_names_no_type() {
+        assert_eq!(parse_type("color"), Ok(VarType::Color));
+        for spelled in ["colour", "list:colour"] {
+            assert!(
+                parse_type(spelled)
+                    .unwrap_err()
+                    .english()
+                    .contains("`colour` is not a type"),
+                "{spelled}"
+            );
+        }
     }
 
     #[test]

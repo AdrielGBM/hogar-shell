@@ -1,4 +1,4 @@
-//! The audio visualizer: a ring in a small widget, a row on `[widgets.visualiser] edge` in a wider one. The bars hide by opacity, never by leaving the tree: rebuilding children on a value that changes with the music is a re-layout per frame.
+//! The audio visualizer: a ring in a small widget, a row on its dock area's `edge` in a wider one. The bars hide by opacity, never by leaving the tree: rebuilding children on a value that changes with the music is a re-layout per frame.
 
 use telar::{
     Container, LayoutError, LayoutItem, LayoutStyle, RectStyle, SizeDimension, StyledContainer,
@@ -147,12 +147,12 @@ mod tests {
                         telar::reset_layout_runtime();
                         let _scope = telar::owner_scope();
                         let mut config = Config::starter();
-                        config.visualiser.face.hide_when_silent = hide;
+                        config.visualizer.face.hide_when_silent = hide;
                         config.animation.enabled = animated;
                         telar::set_theme(config.resolve_theme());
                         let host = ui::preview::host_facing(
                             Arc::new(config),
-                            "visualiser",
+                            "visualizer",
                             Representation::Widget(size),
                             size.extent(),
                             edge,

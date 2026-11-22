@@ -2105,7 +2105,7 @@ mod tests {
     /// Reservation is gathered across every layer, which is exactly what one window cannot see for itself: a reserving dock on the desktop shortens a bar in the top window.
     #[test]
     fn what_is_reserved_is_gathered_across_the_layers_a_window_cannot_see() {
-        let mut dock = bar("dock", &["visualiser"]);
+        let mut dock = bar("dock", &["visualizer"]);
         dock.kind = ResolvedAreaKind::Dock {
             edge: Edge::Left,
             thickness: 60.0,

@@ -2648,7 +2648,7 @@ mod tests {
             cell(0, 0),
             vec![
                 instance("clock", Placed::WidgetM),
-                instance("visualiser", Placed::WidgetL),
+                instance("visualizer", Placed::WidgetL),
             ],
         ));
         assert_eq!(
@@ -2670,7 +2670,7 @@ mod tests {
             },
             vec![
                 group(cell(0, 0), vec![instance("clock", Placed::WidgetM)]),
-                group(cell(4, 2), vec![instance("visualiser", Placed::WidgetS)]),
+                group(cell(4, 2), vec![instance("visualizer", Placed::WidgetS)]),
             ],
         );
         let span = covered(&placed);

@@ -29,7 +29,7 @@ auditable.
 
 ## Readings
 
-`$name` and `$source.field` name a reading. A reading has a type: `number`, `text`, `bool`, `colour`, or a list of one
+`$name` and `$source.field` name a reading. A reading has a type: `number`, `text`, `bool`, `color`, or a list of one
 of them. An expression is checked against those types before it runs, so a mistake is reported where it is written.
 
 ### The shell's own

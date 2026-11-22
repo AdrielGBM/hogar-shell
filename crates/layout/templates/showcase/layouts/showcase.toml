@@ -48,7 +48,7 @@ module = "cpu"
 representation = "widget_s"
 
 [[outputs.layers.desktop.areas]]
-id = "centre"
+id = "center"
 kind = "free"
 rect = { x = 0, y = 0, w = 1, h = 1 }
 anchor = "center"
@@ -73,13 +73,13 @@ within = "usable"
 style = { padding = 32 }
 
 [[outputs.layers.desktop.areas.groups]]
-id = "visualiser"
+id = "visualizer"
 place = "zone"
 zone = "center"
 
 [[outputs.layers.desktop.areas.groups.children]]
-id = "visualiser"
-module = "visualiser"
+id = "visualizer"
+module = "visualizer"
 representation = "widget_m"
 
 [[outputs.layers.top.areas]]

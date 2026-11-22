@@ -333,7 +333,7 @@ pub fn results(apps: Vec<App>, query: &str, config: &LauncherConfig) -> Vec<App>
         },
     );
     // Pinned before the cap, so a favorite the ranking put 20th still makes a 12-row list. `sort_by_key` is stable, so everything else keeps the order the ranking gave it.
-    let favorites = &config.favourites;
+    let favorites = &config.favorites;
     ranked.sort_by_key(|app| {
         favorites
             .iter()
@@ -1278,7 +1278,7 @@ mod tests {
     #[test]
     fn favorites_are_pinned_above_the_ranking_in_the_order_listed() {
         let config = LauncherConfig {
-            favourites: vec!["files".to_string(), "code".to_string()],
+            favorites: vec!["files".to_string(), "code".to_string()],
             ..LauncherConfig::default()
         };
         let ids: Vec<String> = results(catalog(), "", &config)
@@ -1296,7 +1296,7 @@ mod tests {
     #[test]
     fn a_favorite_that_does_not_match_stays_out_of_the_results() {
         let config = LauncherConfig {
-            favourites: vec!["code".to_string()],
+            favorites: vec!["code".to_string()],
             ..LauncherConfig::default()
         };
         let found = results(catalog(), "firefox", &config);
@@ -1311,7 +1311,7 @@ mod tests {
     fn a_favorite_survives_the_result_cap() {
         // Ranked last but pinned first: the cap must not be what decides whether a favorite is shown.
         let config = LauncherConfig {
-            favourites: vec!["files".to_string()],
+            favorites: vec!["files".to_string()],
             max_results: 1,
             ..LauncherConfig::default()
         };

@@ -905,7 +905,7 @@ mod tests {
             |layer, id: &str| Selection::Area(Node::area(Some(SCREEN), layer, &AreaId::new(id)));
         for (layer, id, padding) in [
             (LayerKind::Desktop, "widgets", true),
-            (LayerKind::Desktop, "centre", true),
+            (LayerKind::Desktop, "center", true),
             (LayerKind::Background, "background", false),
             (LayerKind::Top, "bar-top", true),
             (LayerKind::Overlay, "stack", false),
@@ -916,7 +916,7 @@ mod tests {
             assert!(tools::offers(&selection, Tool::Radius), "{id}");
             assert_eq!(tools::offers(&selection, Tool::Padding), padding, "{id}");
         }
-        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
+        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("center"));
         let run = center.group(&GroupId::new("clock"));
         assert!(tools::offers(&Selection::Group(run.clone()), Tool::Radius));
         assert!(

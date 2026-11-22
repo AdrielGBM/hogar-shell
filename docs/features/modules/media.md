@@ -40,7 +40,7 @@ hogar-shell media loop cycle
 
 `[media]` — `preferred_player`, `marquee`, `marquee_speed_ms`, `max_chars` (the marquee's window, in
 characters, since it steps in characters — the resting label is bounded by the room it has, not by a count),
-`scroll`, `seek_seconds`, `visualiser`, plus `[media.aliases]` for renaming a player's bus name to something
+`scroll`, `seek_seconds`, `visualizer`, plus `[media.aliases]` for renaming a player's bus name to something
 readable.
 
 `[lyrics]` — `enabled`, `online`. A `.lrc` next to the track always wins over the network: it is what you

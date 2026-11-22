@@ -52,7 +52,7 @@ picker, and a cursor theme, are not offered.
 | `squircle` | A superellipse: a square whose sides curve continuously into its corners. |
 
 It is never applied to what is not an application's artwork: a symbolic icon (its name ends in `-symbolic`), an
-icon beside a menu entry, and a tray icon recolored to the bar's ink with `[tray] recolour` are drawn whole.
+icon beside a menu entry, and a tray icon recolored to the bar's ink with `[tray] recolor` are drawn whole.
 
 ## Live preview
 

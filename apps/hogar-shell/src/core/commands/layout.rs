@@ -1478,6 +1478,41 @@ mod tests {
         assert!(verdict.is_ok(), "{}", verdict.unwrap_err());
     }
 
+    #[test]
+    fn a_layout_placing_the_visualizer_as_visualiser_fails_the_check_as_an_unknown_module() {
+        let dir = util::paths::isolated_root()
+            .expect("a test process resolves under its scratch root")
+            .join("layout-check-visualiser");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("a layouts directory");
+        std::fs::write(
+            dir.join("mine.toml"),
+            r#"
+            [[outputs]]
+            match = "*"
+            [[outputs.layers.desktop.areas]]
+            id = "foot"
+            kind = "free"
+            rect = { x = 0, y = 0, w = 1, h = 1 }
+            [[outputs.layers.desktop.areas.groups]]
+            id = "bars"
+            place = "zone"
+            zone = "center"
+            [[outputs.layers.desktop.areas.groups.children]]
+            id = "bars"
+            module = "visualiser"
+            representation = "widget_m"
+            "#,
+        )
+        .expect("the layout is written");
+        let (store, report) = LayoutStore::load(&dir);
+        let refused = check_in(store, report, Some("mine")).expect_err("no module has that id");
+        assert!(
+            refused.contains("there is no module called `visualiser`"),
+            "{refused}"
+        );
+    }
+
     /// DEC-17's cost note: one warning per area above fullscreen and per output it lands on, naming the output — every output a `*` rule reaches when `check` resolves without a compositor — and none for an area without the flag.
     #[test]
     fn an_area_above_fullscreen_is_said_to_keep_its_output_off_direct_scanout() {
@@ -2770,7 +2805,7 @@ mod tests {
         );
         assert_eq!(
             desktop_ids(&store.borrow()),
-            ["widgets", "pad-b", "centre", "pad-a"]
+            ["widgets", "pad-b", "center", "pad-a"]
         );
 
         on_screen(&store.borrow());
@@ -2787,12 +2822,12 @@ mod tests {
         );
         assert_eq!(
             desktop_ids(&store.borrow()),
-            ["widgets", "centre", "pad-b", "pad-a"]
+            ["widgets", "center", "pad-b", "pad-a"]
         );
         verbs::undo(&Args::of("2")).expect("both edits");
         assert_eq!(
             desktop_ids(&store.borrow()),
-            ["widgets", "centre", "pad-a", "pad-b"]
+            ["widgets", "center", "pad-a", "pad-b"]
         );
     }
 
@@ -3401,16 +3436,16 @@ mod tests {
         set(&Args::of("bar-top thickness 40")).expect("a bar's thickness");
         set(&Args::of("bar-top shape.gap 6")).expect("its float");
         set(&Args::of("bar-top reserve false")).expect("whether it reserves");
-        set(&Args::of("centre rect.x 0.25")).expect("a free area's place");
+        set(&Args::of("center rect.x 0.25")).expect("a free area's place");
         set(&Args::of("widgets.box col_span 2")).expect("a cell group's span");
-        set(&Args::of("centre.clock zone end")).expect("a zone group's zone");
+        set(&Args::of("center.clock zone end")).expect("a zone group's zone");
         let bar = written_area(&store.borrow(), "bar-top");
         assert_eq!(bar.reserve, Some(false));
         assert!(
             matches!(bar.kind, Some(AreaKind::Bar { thickness: Some(40.0), shape, .. }) if shape.gap == Some(6.0))
         );
         assert!(matches!(
-            written_area(&store.borrow(), "centre").kind,
+            written_area(&store.borrow(), "center").kind,
             Some(AreaKind::Free { rect: Some(rect), .. }) if rect.x == 0.25 && rect.w == 1.0
         ));
         assert_eq!(
@@ -3423,7 +3458,7 @@ mod tests {
             })
         );
         assert_eq!(
-            written_group(&store.borrow(), "centre", "clock").kind,
+            written_group(&store.borrow(), "center", "clock").kind,
             Some(GroupKind::Zone {
                 zone: layout::Zone::End
             })

@@ -1,4 +1,4 @@
-//! `[audio]`, `[visualiser]`, `[media]` and `[lyrics]`.
+//! `[audio]`, `[visualizer]`, `[media]` and `[lyrics]`.
 //!
 //! One type per `[toml]` table, each with the defaults the shell falls back to. The doc comment on a field is what `hogar-shell config schema` prints for it, so it is written for a user reading the reference.
 
@@ -36,7 +36,7 @@ impl AudioConfig {
     }
 }
 
-/// The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
+/// The audio visualizer's *source* (`[visualizer]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
 ///
 /// Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug)]
@@ -58,7 +58,7 @@ pub struct VisualizerConfig {
     pub frame_rate: u32,
 }
 
-/// How a visualizer placed on the desktop is drawn (`[visualiser.face]`), as against what the bars *are* — how many, how smooth, how loud — which is `[visualiser]`'s other keys and is shared with every consumer.
+/// How a visualizer placed on the desktop is drawn (`[visualizer.face]`), as against what the bars *are* — how many, how smooth, how loud — which is `[visualizer]`'s other keys and is shared with every consumer.
 ///
 /// Which edge the bars stand on, how far the tallest reaches and how far the row is held off that edge are not here: they are a dock area's `edge`, its `thickness` and its `padding`, because they describe an arrangement rather than a visualizer.
 #[derive(Deserialize, Serialize, Clone, Copy, Debug)]
@@ -191,8 +191,8 @@ pub struct MediaConfig {
     pub marquee_speed_ms: u32,
     /// Seconds the wheel moves the playhead per notch, when `scroll = "seek"`.
     pub seek_seconds: u32,
-    /// Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
-    pub visualiser: bool,
+    /// Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualizer]` for what the bars are made of.
+    pub visualizer: bool,
     pub aliases: HashMap<String, String>,
 }
 
@@ -205,7 +205,7 @@ impl Default for MediaConfig {
             marquee: false,
             marquee_speed_ms: 220,
             seek_seconds: 5,
-            visualiser: false,
+            visualizer: false,
             aliases: HashMap::new(),
         }
     }

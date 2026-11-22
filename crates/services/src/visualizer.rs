@@ -44,7 +44,7 @@ const REATTACH: Duration = Duration::from_secs(3);
 /// One transform's worth of sound.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Spectrum {
-    /// One normalized 0–1 magnitude per band, low frequencies first. As many entries as `[visualiser] bars`.
+    /// One normalized 0–1 magnitude per band, low frequencies first. As many entries as `[visualizer] bars`.
     pub bars: Arc<[f32]>,
     /// Overall loudness, 0–1, on the same curve the bars use. What a single meter draws.
     pub level: f32,
@@ -79,7 +79,7 @@ pub fn current() -> Option<Spectrum> {
 
 fn settings() -> VisualizerConfig {
     config::shared_config()
-        .map(|config| config.visualiser)
+        .map(|config| config.visualizer)
         .unwrap_or_default()
 }
 
@@ -475,11 +475,11 @@ mod tests {
 mod live {
     use super::*;
 
-    /// Captures whatever the speakers are playing and prints the bars, to check the three things a unit test cannot: that the format negotiates at all, that `stream.capture.sink` really turns the stream around onto the sink's monitor rather than onto a microphone, and that a buffer read as `f32` is one. Play something, then: `TELAR_LIVE_VISUALISER=1 cargo test -p hogar-shell --lib live_capture -- --nocapture`
+    /// Captures whatever the speakers are playing and prints the bars, to check the three things a unit test cannot: that the format negotiates at all, that `stream.capture.sink` really turns the stream around onto the sink's monitor rather than onto a microphone, and that a buffer read as `f32` is one. Play something, then: `TELAR_LIVE_VISUALIZER=1 cargo test -p hogar-shell --lib live_capture -- --nocapture`
     #[test]
     fn live_capture() {
-        if std::env::var("TELAR_LIVE_VISUALISER").is_err() {
-            eprintln!("set TELAR_LIVE_VISUALISER to capture real audio; skipping");
+        if std::env::var("TELAR_LIVE_VISUALIZER").is_err() {
+            eprintln!("set TELAR_LIVE_VISUALIZER to capture real audio; skipping");
             return;
         }
         let config = VisualizerConfig::default();

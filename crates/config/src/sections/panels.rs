@@ -636,7 +636,7 @@ impl Default for LockStatusConfig {
 ///
 /// `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 ///
-/// `recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
+/// `recolor` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
 #[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(default)]
 pub struct TrayConfig {
@@ -644,7 +644,7 @@ pub struct TrayConfig {
     pub enabled: bool,
     /// Drop the spacing between icons, for a bar with many of them.
     pub compact: bool,
-    pub recolour: bool,
+    pub recolor: bool,
     /// Give every icon its own chip background instead of one shared strip.
     pub background: bool,
     pub hidden: Vec<String>,
@@ -656,7 +656,7 @@ impl Default for TrayConfig {
         Self {
             enabled: true,
             compact: false,
-            recolour: false,
+            recolor: false,
             background: false,
             hidden: Vec::new(),
             icon_subs: HashMap::new(),

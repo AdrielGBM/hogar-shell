@@ -33,10 +33,10 @@ implement no `Activate` at all and expose only a menu, so without it their icon 
 
 ## Configuring
 
-`[tray]` — `enabled`, `compact`, `background`, `recolour`, `hidden` (ids to leave out), plus `[tray.icon_subs]`
+`[tray]` — `enabled`, `compact`, `background`, `recolor`, `hidden` (ids to leave out), plus `[tray.icon_subs]`
 for substituting an icon by glob pattern, most-specific-pattern-wins.
 
-`recolour` is what makes a tray of mismatched vendor icons look like part of your bar.
+`recolor` is what makes a tray of mismatched vendor icons look like part of your bar.
 
 ## What it needs
 

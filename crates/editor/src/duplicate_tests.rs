@@ -491,7 +491,7 @@ mod tests {
         let rig = rig_with("duplicate-free-zone", |_| {});
         let _owner = owner();
         let _mode = enter(LayerKind::Desktop);
-        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("centre"));
+        let center = Node::area(Some(SCREEN), LayerKind::Desktop, &AreaId::new("center"));
         select(center.group(&GroupId::new("clock")));
         assert!(ctrl_d());
         let area = stored(&rig).outputs[0]
@@ -499,7 +499,7 @@ mod tests {
             .desktop
             .areas
             .iter()
-            .find(|area| area.id.as_str() == "centre")
+            .find(|area| area.id.as_str() == "center")
             .cloned()
             .expect("the free area");
         let names: Vec<&str> = area.groups.iter().map(|group| group.id.as_str()).collect();

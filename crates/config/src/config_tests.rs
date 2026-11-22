@@ -764,7 +764,7 @@ mod tests {
         assert!(d.tray.enabled);
         assert!(d.tray.hidden.is_empty() && d.tray.icon_subs.is_empty());
         assert!(
-            !d.tray.recolour,
+            !d.tray.recolor,
             "tinting every icon would flatten an application that reports state in color"
         );
         assert!(!d.tray.compact && !d.tray.background);

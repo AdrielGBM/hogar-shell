@@ -1,12 +1,12 @@
 [logic]
-use crate::form_section::{form_section, FormSectionProps};
-use ::ui::form::text_row::{text_row, TextRowProps};
-use crate::save_row::{save_row, SaveRowProps};
 use crate::form::{parse_f32, parse_u32, persist, source};
+use crate::form_section::{FormSectionProps, form_section};
+use crate::save_row::{SaveRowProps, save_row};
 use ::config::VisualizerConfig;
+use ::ui::form::text_row::{TextRowProps, text_row};
 
 let (config, path) = source();
-let v = config.visualiser;
+let v = config.visualizer;
 let bars = signal(v.bars.to_string());
 let smoothing = signal(v.smoothing.to_string());
 let floor_db = signal(v.floor_db.to_string());
@@ -27,7 +27,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
             beat_sensitivity: parse_f32(&beat.peek(), v.beat_sensitivity),
             frame_rate: parse_u32(&frame_rate.peek(), v.frame_rate),
         };
-        persist(&path, "visualiser", &value);
+        persist(&path, "visualizer", &value);
     }
 });
 

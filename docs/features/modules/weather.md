@@ -18,7 +18,7 @@ see_also: [weather, dashboard]
 
 Nothing places this widget on screen yet: there is no config key that puts it on the desktop or the lock
 screen, and the desktop's widget surface draws only the [clock](clock.md) and the
-[visualizer](visualiser.md). Placing widgets arrives with the layout model.
+[visualizer](visualizer.md). Placing widgets arrives with the layout model.
 
 The reading it draws is the one on the [dashboard](dashboard.md)'s Weather page, which is built from the same
 parts: the place, the sky, the temperature, what it feels like, the humidity and the wind.

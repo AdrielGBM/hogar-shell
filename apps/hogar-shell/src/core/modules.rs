@@ -664,7 +664,7 @@ pub static MODULES: &[ModuleDescriptor] = &[
         sources: &[],
     },
     ModuleDescriptor {
-        id: "visualiser",
+        id: "visualizer",
         name: "Visualizer",
         icon: "audio-lines",
         category: Category::Media,
@@ -1046,7 +1046,7 @@ mod tests {
             };
             for area in [
                 desktop_grid(anchor, "clock"),
-                desktop_dock(edge, "visualiser"),
+                desktop_dock(edge, "visualizer"),
             ] {
                 match surfaces::area::build(&area, surround) {
                     Some(Err(e)) => {

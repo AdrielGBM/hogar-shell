@@ -38,7 +38,7 @@ fn section_structs() -> HashMap<&'static str, &'static str> {
         ("dock", "DockConfig"),
         ("launcher", "LauncherConfig"),
         ("audio", "AudioConfig"),
-        ("visualiser", "VisualizerConfig"),
+        ("visualizer", "VisualizerConfig"),
         ("brightness", "BrightnessConfig"),
         ("temperature", "TemperatureConfig"),
         ("battery", "BatteryConfig"),

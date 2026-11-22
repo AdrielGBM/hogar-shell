@@ -1,11 +1,11 @@
 ---
-id: visualiser
+id: visualizer
 kind: module
 title: Visualizer
 summary: Bars that follow the music, stood along an edge of the desktop.
 status: partial
 compositor: any
-config: [visualiser]
+config: [visualizer]
 commands: []
 deps: [libpipewire]
 see_also: [widgets, media]
@@ -27,8 +27,8 @@ The audio spectrum, one bar per band.
 
 ## Configuring
 
-`[visualiser]` is what the bars are — how many, how smooth — and is shared with every consumer, the media
-card's ring included. `[visualiser.face]` is how a placed row looks: gap, radius, opacity, accent and whether
+`[visualizer]` is what the bars are — how many, how smooth — and is shared with every consumer, the media
+card's ring included. `[visualizer.face]` is how a placed row looks: gap, radius, opacity, accent and whether
 they fade out when nothing plays.
 
 ## What it needs

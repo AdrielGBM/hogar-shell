@@ -255,7 +255,7 @@ id = "widgets"
 remove = ["clock"]
 
 [[outputs.workspaces.layers.desktop.areas.groups]]
-id = "visualiser"
+id = "visualizer"
 place = "cell"
 col = 3
 row = 2
@@ -263,8 +263,8 @@ col_span = 4
 row_span = 3
 
 [[outputs.workspaces.layers.desktop.areas.groups.children]]
-id = "visualiser"
-module = "visualiser"
+id = "visualizer"
+module = "visualizer"
 representation = "widget_l"
 ```
 

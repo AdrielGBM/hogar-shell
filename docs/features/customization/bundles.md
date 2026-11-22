@@ -42,7 +42,7 @@ representation = "chip"
 accent = "if($battery.level < $threshold, #bf616a, $theme.accent)"
 ```
 
-- **`parameters`** — each has a `type` (`text`, `number`, `bool`, `colour` or `list:<one of those>`) and a `default`, an expression of that type.
+- **`parameters`** — each has a `type` (`text`, `number`, `bool`, `color` or `list:<one of those>`) and a `default`, an expression of that type.
   The name is what the komponent's expressions read as `$threshold`, before any of the shell's own names; it is letters, digits and `_`,
   and neither `item` nor `index` (which a copy of a [repeated group](data-and-rules.md#repeat) reads) nor the name of a module's reading.
   A picture's path and a font's family are `text`.

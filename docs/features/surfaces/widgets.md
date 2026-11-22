@@ -5,7 +5,7 @@ title: Desktop widgets
 summary: The clock face and audio visualizer drawn on the desktop, placed by the layout.
 status: stable
 compositor: any
-config: [visualiser, clock]
+config: [visualizer, clock]
 commands: [layout]
 deps: [wlr-layer-shell, libpipewire]
 see_also: [wallpaper, clock, dynamic-scheme, compositor-rules]
@@ -90,9 +90,9 @@ area asks the compositor, through `backdrop = "blur"` and `ext-background-effect
 
 <a id="visualizer"></a>
 
-`[visualiser.face]` is how a placed row is drawn: `gap`, `radius`, `opacity`, `accent`, `hide_when_silent`.
+`[visualizer.face]` is how a placed row is drawn: `gap`, `radius`, `opacity`, `accent`, `hide_when_silent`.
 
-`[visualiser]` tunes the analysis itself — `bars`, `frame_rate`, `gain`, `smoothing`, `floor_db`,
+`[visualizer]` tunes the analysis itself — `bars`, `frame_rate`, `gain`, `smoothing`, `floor_db`,
 `beat_sensitivity` — and is shared with every other consumer, the media card's ring included.
 
 It needs **`libpipewire`**, opened at runtime and read as the default sink's *monitor* — what is being played,

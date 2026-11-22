@@ -363,7 +363,7 @@ Keyboard navigation shared by every list surface (`[keynav]`).
 
 ## `[launcher]`
 
-`fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop-entry ids to keep out of the results entirely, and `favourites` lists ids to pin above the ranking, in the order given. `actions` are the `>`-prefixed commands of the action mode.
+`fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop-entry ids to keep out of the results entirely, and `favorites` lists ids to pin above the ranking, in the order given. `actions` are the `>`-prefixed commands of the action mode.
 
 - **`actions`** · default `[]`
 - **`calculator`** · default `true`
@@ -374,7 +374,7 @@ Keyboard navigation shared by every list surface (`[keynav]`).
 
   Off by default: an action that can destroy something should take a deliberate opt-in, not arrive with a config someone pasted from the internet.
 
-- **`favourites`** · default `[]`
+- **`favorites`** · default `[]`
 - **`fuzzy`** · default `true`
 - **`height`** · default `420`
 - **`hidden`** · default `[]`
@@ -480,9 +480,9 @@ The `media` module. `preferred_player` names an MPRIS bus suffix (`spotify`, `mp
 
   Seconds the wheel moves the playhead per notch, when `scroll = "seek"`.
 
-- **`visualiser`** · default `false`
+- **`visualizer`** · default `false`
 
-  Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualiser]` for what the bars are made of.
+  Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open — see `[visualizer]` for what the bars are made of.
 
 ### `[media.aliases]`
 
@@ -925,7 +925,7 @@ The system tray (`[tray]`).
 
 `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 
-`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
+`recolor` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state — a sync client going red — so it stays off unless asked for.
 
 - **`background`** · default `false`
 
@@ -940,7 +940,7 @@ The system tray (`[tray]`).
   Off costs nothing: the module draws nothing and the service — three threads and a D-Bus name — is never started.
 
 - **`hidden`** · default `[]`
-- **`recolour`** · default `false`
+- **`recolor`** · default `false`
 
 ### `[tray.icon_subs]`
 
@@ -967,9 +967,9 @@ The utilities panel (`[utilities]`): the quick toggles it lists, and in which or
 
   How often the window info panel re-captures its preview, in ms. `0` takes one still and leaves it, which is what a machine on battery wants — the preview is a screen capture per refresh.
 
-## `[visualiser]`
+## `[visualizer]`
 
-The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
+The audio visualizer's *source* (`[visualizer]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it — the desktop background, the media card — so the analysis is described once and the look belongs to each consumer's own section.
 
 Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 
@@ -997,7 +997,7 @@ Nothing here starts a capture on its own: the service behind it runs only while 
 
   How much of the previous frame each bar keeps, 0–1. Higher is smoother and slower; `0` follows the transform exactly and shimmers.
 
-### `[visualiser.face]`
+### `[visualizer.face]`
 
 How a row of these bars placed on the desktop is drawn.
 

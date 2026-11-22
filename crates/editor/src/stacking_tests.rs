@@ -137,7 +137,7 @@ mod tests {
         let _mode = enter(LayerKind::Desktop);
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "centre", "note"]
+            ["widgets", "center", "note"]
         );
         assert!(session::select(Selection::Area(area(
             LayerKind::Desktop,
@@ -147,11 +147,11 @@ mod tests {
         assert!(tap(Key::Char('['), CTRL));
         assert_eq!(
             order_of(&rig, LayerKind::Desktop),
-            ["widgets", "note", "centre"]
+            ["widgets", "note", "center"]
         );
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "note", "centre"]
+            ["widgets", "note", "center"]
         );
         assert_eq!(rig.undo_label().as_deref(), Some("Send backward: note"));
         assert!(tap(Key::Char('['), CTRL_SHIFT));
@@ -164,13 +164,13 @@ mod tests {
         assert!(tap(Key::Char(']'), CTRL_SHIFT));
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "centre", "note"]
+            ["widgets", "center", "note"]
         );
         assert_eq!(rig.undo_label().as_deref(), Some("Bring to front: note"));
         assert!(tap(Key::Char('{'), CTRL_SHIFT));
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "note", "centre"]
+            ["widgets", "note", "center"]
         );
         assert_eq!(rig.undo_label().as_deref(), Some("Send to back: note"));
         assert!(tap(Key::Char('}'), CTRL_SHIFT));
@@ -184,7 +184,7 @@ mod tests {
         assert_eq!(session::undo().as_deref(), Ok("Bring to front: note"));
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "note", "centre"]
+            ["widgets", "note", "center"]
         );
 
         assert!(session::select(Selection::Area(area(
@@ -243,7 +243,7 @@ mod tests {
         context::pick("Send to back");
         assert_eq!(
             drawn_order(LayerKind::Desktop),
-            ["widgets", "note", "centre"]
+            ["widgets", "note", "center"]
         );
         assert_eq!(rig.undo_label().as_deref(), Some("Send to back: note"));
 
@@ -293,12 +293,12 @@ mod tests {
         let before = stored(&rig);
         assert!(session::select(Selection::Area(area(
             LayerKind::Desktop,
-            "centre"
+            "center"
         ))));
         assert!(tap(Key::Char(']'), CTRL));
         assert_eq!(
             refusal(),
-            "'centre' is written by a layout this one extends, so its order cannot be changed here"
+            "'center' is written by a layout this one extends, so its order cannot be changed here"
         );
         assert_eq!(stored(&rig), before);
     }

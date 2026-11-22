@@ -212,7 +212,7 @@ pub const PAGES: &[Page] = &[
             section!("audio", ["audio"], || crate::sections::audio::audio(
                 crate::sections::audio::AudioProps::props().build(),
             )),
-            section!("visualizer", ["visualiser"], || {
+            section!("visualizer", ["visualizer"], || {
                 crate::sections::visualizer::visualizer(
                     crate::sections::visualizer::VisualizerProps::props().build(),
                 )

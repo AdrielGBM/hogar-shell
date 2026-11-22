@@ -4525,7 +4525,7 @@ mod tests {
         let osd = route(Some(CardKind::Osd), None, None);
         let stacks: Vec<(&str, Vec<Route>)> = vec![
             ("corner", Vec::new()),
-            ("centre", vec![critical.clone()]),
+            ("center", vec![critical.clone()]),
             ("spare", Vec::new()),
             ("bottom", vec![osd, critical]),
         ];
@@ -4537,7 +4537,7 @@ mod tests {
                 Some("mail"),
                 Some(Urgency::Critical)
             )),
-            Some("centre"),
+            Some("center"),
             "the first route that takes it, though a stack with none comes before it"
         );
         assert_eq!(landing(routed(CardKind::Osd, None, None)), Some("bottom"));
@@ -5880,6 +5880,21 @@ mod tests {
                 .is_err(),
             "a type the language has no name for"
         );
+    }
+
+    #[test]
+    fn a_color_parameter_is_written_color_and_colour_names_no_type() {
+        let typed = |spelled: &str| {
+            PILL.replace("type = \"number\"", &format!("type = \"{spelled}\""))
+                .replace("default = \"20\"", "default = \"#ff0000\"")
+        };
+        let komponent = toml::from_str::<Komponent>(&typed("color")).expect("color is a type");
+        let text = toml::to_string_pretty(&komponent).expect("it serializes");
+        assert!(text.contains("type = \"color\""), "{text}");
+        let refused = toml::from_str::<Komponent>(&typed("colour"))
+            .expect_err("colour is not a type")
+            .to_string();
+        assert!(refused.contains("`colour` is not a type"), "{refused}");
     }
 
     /// The store reads komponents from `components/` beside the layouts, takes a rewritten one from its file and keeps one whose file holds what it last read or wrote, writes a saved one on the next flush, and refuses a second of the same name.

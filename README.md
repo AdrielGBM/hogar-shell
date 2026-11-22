@@ -17,7 +17,7 @@ grouped `sections`, or individual `chips` — arranged per output in a layout fi
 
 **Modules.** `activewindow` `battery` `bluetooth` `brightness` `clock` `cpu` `dashboard` `gpu` `kblayout`
 `launcher` `lockstatus` `logo` `media` `memory` `mic` `mixer` `netspeed` `network` `notes` `notifications` `session`
-`settings` `spacer` `statusicons` `temperature` `tray` `user` `utilities` `visualiser` `volume` `weather` `windowinfo`
+`settings` `spacer` `statusicons` `temperature` `tray` `user` `utilities` `visualizer` `volume` `weather` `windowinfo`
 `windows` `workspaces`.
 
 **Surfaces.** Drawers anchored to the chip that opened them, floats centered on screen, hover popouts, OSDs, a
@@ -207,7 +207,7 @@ Anything with a look is a `[preview]`, so it renders on every run rather than wh
 cargo telar preview                          # every preview, in a window
 cargo telar test                             # every preview built and laid out once
 cargo test -p hogar-shell --lib layout_sweep   # all 12 edge × shape combinations, measured
-TELAR_LIVE_VISUALISER=1 cargo test -p hogar-shell-services --lib live_capture -- --nocapture
+TELAR_LIVE_VISUALIZER=1 cargo test -p hogar-shell-services --lib live_capture -- --nocapture
 TELAR_PERF=1 hogar-shell                       # per-phase frame timing
 ```
 

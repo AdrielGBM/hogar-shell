@@ -17,7 +17,7 @@ see_also: [dashboard, lock]
 
 Nothing places this module on screen yet: there is no config key that puts it on the desktop or the lock
 screen, and the desktop's widget surface draws only the [clock](clock.md) and the
-[visualizer](visualiser.md). Placing widgets arrives with the layout model.
+[visualizer](visualizer.md). Placing widgets arrives with the layout model.
 
 What you see today is the same picture and name the module draws, on the [lock screen](../system/lock.md) and on the
 [dashboard](dashboard.md)'s user card — all three are built by this module, so they never disagree.

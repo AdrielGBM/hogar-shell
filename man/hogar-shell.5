@@ -423,7 +423,7 @@ Keyboard navigation shared by every list surface (`[keynav]`).
 .B vim
 Default: \fBfalse\fR
 .SS [launcher]
-`fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop\-entry ids to keep out of the results entirely, and `favourites` lists ids to pin above the ranking, in the order given. `actions` are the `>`\-prefixed commands of the action mode.
+`fuzzy` off makes the query a plain substring match, for users who find fuzzy matching too loose. `hidden` lists desktop\-entry ids to keep out of the results entirely, and `favorites` lists ids to pin above the ranking, in the order given. `actions` are the `>`\-prefixed commands of the action mode.
 .TP
 .B actions
 Default: \fB[]\fR
@@ -438,7 +438,7 @@ Off by default: an action that can destroy something should take a deliberate op
 .sp
 Default: \fBfalse\fR
 .TP
-.B favourites
+.B favorites
 Default: \fB[]\fR
 .TP
 .B fuzzy
@@ -576,8 +576,8 @@ Seconds the wheel moves the playhead per notch, when `scroll = "seek"`.
 .sp
 Default: \fB5\fR
 .TP
-.B visualiser
-Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open \(em see `[visualiser]` for what the bars are made of.
+.B visualizer
+Ring the dashboard's cover art with the audio visualizer. Costs an audio capture for as long as the media page is open \(em see `[visualizer]` for what the bars are made of.
 .sp
 Default: \fBfalse\fR
 .SS [media.aliases]
@@ -1139,7 +1139,7 @@ The system tray (`[tray]`).
 .sp
 `hidden` drops an application's icon by its `Id`, and `icon_subs` swaps one for an Iconify glyph so an application shipping a mismatched icon can be made to sit with the rest of the bar. Both match the id as a `*` pattern rather than a literal, because a good number of applications bury a PID in theirs.
 .sp
-`recolour` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state \(em a sync client going red \(em so it stays off unless asked for.
+`recolor` tints every icon to the bar's foreground. Coherent, but it flattens an application that uses color to report state \(em a sync client going red \(em so it stays off unless asked for.
 .TP
 .B background
 Give every icon its own chip background instead of one shared strip.
@@ -1159,7 +1159,7 @@ Default: \fBtrue\fR
 .B hidden
 Default: \fB[]\fR
 .TP
-.B recolour
+.B recolor
 Default: \fBfalse\fR
 .SS [tray.icon_subs]
 .SS [utilities]
@@ -1189,8 +1189,8 @@ Default: \fB["wifi", "bluetooth", "mic", "dnd", "game_mode", "vpn", "idle_inhibi
 How often the window info panel re\-captures its preview, in ms. `0` takes one still and leaves it, which is what a machine on battery wants \(em the preview is a screen capture per refresh.
 .sp
 Default: \fB1000\fR
-.SS [visualiser]
-The audio visualizer's *source* (`[visualiser]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it \(em the desktop background, the media card \(em so the analysis is described once and the look belongs to each consumer's own section.
+.SS [visualizer]
+The audio visualizer's *source* (`[visualizer]`): how the sound coming out of the speakers is turned into bars. Shared by everything that draws it \(em the desktop background, the media card \(em so the analysis is described once and the look belongs to each consumer's own section.
 .sp
 Nothing here starts a capture on its own: the service behind it runs only while something is subscribed, so a shell with no visualizer switched on never opens a stream.
 .TP
@@ -1223,7 +1223,7 @@ Default: \fB1.0\fR
 How much of the previous frame each bar keeps, 0\(en1. Higher is smoother and slower; `0` follows the transform exactly and shimmers.
 .sp
 Default: \fB0.6\fR
-.SS [visualiser.face]
+.SS [visualizer.face]
 How a row of these bars placed on the desktop is drawn.
 .TP
 .B accent
@@ -1971,7 +1971,7 @@ The instances it holds, written as a group's are. What each one may do is what t
 One value a komponent's use can set.
 .TP
 .B type
-What it holds: `text`, `number`, `bool`, `colour` (or `color`), or `list:<one of those>`. A picture's path and a font's family are text.
+What it holds: `text`, `number`, `bool`, `color`, or `list:<one of those>`. A picture's path and a font's family are text.
 .TP
 .B default
 What it reads where a use does not set it: an expression of that type, read where the group is drawn \(em `'Battery'`, `20`, `#88c0d0`, or a reading such as `$battery.level`.

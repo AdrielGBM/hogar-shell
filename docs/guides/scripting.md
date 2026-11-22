@@ -169,7 +169,7 @@ hogar-shell var list                                         # name, type and va
 hogar-shell var remove accent_override
 ```
 
-A type is `text`, `number`, `bool`, `colour`, `image`, `font` or `list:<type>`, a list being its items separated by
+A type is `text`, `number`, `bool`, `color`, `image`, `font` or `list:<type>`, a list being its items separated by
 commas. A new variable is text unless `--type` says otherwise, and a value that does not fit the type it already
 has is refused: `var remove` it first to change its type. The value is the rest of the line as written, so a text keeps
 its spacing.

@@ -69,7 +69,7 @@ fn icon_widget(
         let glyph = glyph.to_string();
         return icon_view(move || glyph.clone(), move || tint, size);
     }
-    let recolor = config.recolour.then_some(tint);
+    let recolor = config.recolor.then_some(tint);
     if let Some(path) = private_icon(item)
         && let Some(widget) = app_icon_view_tinted(&path, size, recolor)?
     {

@@ -1,17 +1,17 @@
 [logic]
-use crate::form_section::{form_section, FormSectionProps};
-use ::ui::form::toggle_row::{toggle_row, ToggleRowProps};
-use ::ui::form::text_row::{text_row, TextRowProps};
-use crate::save_row::{save_row, SaveRowProps};
 use crate::form::{persist, source, split_csv};
+use crate::form_section::{FormSectionProps, form_section};
+use crate::save_row::{SaveRowProps, save_row};
 use ::config::TrayConfig;
+use ::ui::form::text_row::{TextRowProps, text_row};
+use ::ui::form::toggle_row::{ToggleRowProps, toggle_row};
 
 let (config, path) = source();
 let t = &config.tray;
 let base = t.clone();
 let enabled = signal(t.enabled);
 let compact = signal(t.compact);
-let recolor = signal(t.recolour);
+let recolor = signal(t.recolor);
 let background = signal(t.background);
 let hidden = signal(t.hidden.join(", "));
 
@@ -22,7 +22,7 @@ let save: std::rc::Rc<dyn Fn()> = std::rc::Rc::new({
         let value = TrayConfig {
             enabled: enabled.peek(),
             compact: compact.peek(),
-            recolour: recolor.peek(),
+            recolor: recolor.peek(),
             background: background.peek(),
             hidden: split_csv(&hidden.peek()),
             // Map-valued, so it stays hand-edited in the TOML like `theme.colors`; carrying it through means saving here does not silently drop the user's icon substitutions.
