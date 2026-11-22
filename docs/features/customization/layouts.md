@@ -345,8 +345,8 @@ The running shell does the same on every reload and shows what is wrong in one n
 when the layout is clean. An item that cannot be drawn does not take the rest with it: an unknown module becomes a
 visible placeholder where you put it, whose menu has Remove and Reset, and an area missing a required key is left
 out with a finding that names the key. An `above_fullscreen` area gets a warning that it keeps its screen off direct
-scanout. `hogar-shell config check` is the same idea for `config.toml`, and it also names a retired config key and
-where its setting lives now.
+scanout. `hogar-shell config check` is the same idea for `config.toml`: it names a key the config does not have, and
+a retired config key with where its setting lives now.
 
 ## When a layout goes wrong
 

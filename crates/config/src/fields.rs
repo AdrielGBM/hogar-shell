@@ -211,6 +211,118 @@ fn walk(
     }
 }
 
+/// A key a config file writes that the table it is written in does not have.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UnknownKey {
+    /// Dotted from the top of the file, with list positions in brackets: `media.visualiser`, `rules[0].wen`.
+    pub key: String,
+    pub name: String,
+    /// The header that opens the table it is in — `[media]`, `[modules.clock]`, `[[rules]]` — or `None` at the top of the file, where every key is a section.
+    pub table: Option<String>,
+    pub known: Vec<&'static str>,
+}
+
+/// Every key `file` writes that no field of its table's struct has: serde passes over such a key, and a map keyed by names of the user's choosing takes any name, its entries looked into only when each is a table of a struct, as every `[modules.<id>]` is.
+pub fn unknown_keys(file: &toml::Table) -> Vec<UnknownKey> {
+    let mut found = Vec::new();
+    unknown_in("Config", file, &Place::default(), &mut found);
+    found
+}
+
+fn unknown_in(structure: &str, table: &toml::Table, at: &Place, found: &mut Vec<UnknownKey>) {
+    let known = fields(structure);
+    for (name, value) in table {
+        if !known.contains(&name.as_str()) {
+            found.push(UnknownKey {
+                key: dotted(&at.key, name),
+                name: name.clone(),
+                table: at.header.clone(),
+                known: known.clone(),
+            });
+            continue;
+        }
+        let Some(declared) = declared_type(structure, name) else {
+            continue;
+        };
+        let held = wrapped(declared, "Option").unwrap_or(declared);
+        match value {
+            toml::Value::Table(inner) if is_struct(held) => {
+                unknown_in(held, inner, &at.table(name), found);
+            }
+            toml::Value::Table(entries) => {
+                let Some(entry) = map_value(held).filter(|entry| is_struct(entry)) else {
+                    continue;
+                };
+                let map = at.table(name);
+                for (id, value) in entries {
+                    if let toml::Value::Table(inner) = value {
+                        unknown_in(entry, inner, &map.table(id), found);
+                    }
+                }
+            }
+            toml::Value::Array(elements) => {
+                let Some(element) = wrapped(held, "Vec").filter(|element| is_struct(element))
+                else {
+                    continue;
+                };
+                for (index, value) in elements.iter().enumerate() {
+                    if let toml::Value::Table(inner) = value {
+                        unknown_in(element, inner, &at.element(name, index), found);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Where a table sits: the key path to it, its name without list positions, and its header.
+#[derive(Default)]
+struct Place {
+    key: String,
+    name: String,
+    header: Option<String>,
+}
+
+impl Place {
+    fn table(&self, segment: &str) -> Place {
+        let name = dotted(&self.name, segment);
+        Place {
+            key: dotted(&self.key, segment),
+            header: Some(format!("[{name}]")),
+            name,
+        }
+    }
+
+    fn element(&self, segment: &str, index: usize) -> Place {
+        let name = dotted(&self.name, segment);
+        Place {
+            key: format!("{}[{index}]", dotted(&self.key, segment)),
+            header: Some(format!("[[{name}]]")),
+            name,
+        }
+    }
+}
+
+fn dotted(prefix: &str, segment: &str) -> String {
+    match prefix.is_empty() {
+        true => segment.to_string(),
+        false => format!("{prefix}.{segment}"),
+    }
+}
+
+fn declared_type(structure: &str, field: &str) -> Option<&'static str> {
+    CONFIG_FIELD_RUST
+        .iter()
+        .find(|(owner, name, _)| *owner == structure && *name == field)
+        .map(|(_, _, declared)| *declared)
+}
+
+fn map_value(declared: &str) -> Option<&str> {
+    let entries = wrapped(declared, "HashMap").or_else(|| wrapped(declared, "BTreeMap"))?;
+    entries.split_once(',').map(|(_, value)| value.trim())
+}
+
 /// The top-level keys of `[section]`'s struct, which is what an instance's options are read against for that section.
 pub(crate) fn keys_of(section: &str) -> &'static [&'static str] {
     static KEYS: OnceLock<HashMap<&'static str, Vec<&'static str>>> = OnceLock::new();
@@ -283,10 +395,8 @@ fn control_of(declared: &'static str) -> Control {
     if let Some(element) = wrapped(declared, "Vec") {
         return Control::List(Box::new(control_of(element)));
     }
-    if let Some(entries) = wrapped(declared, "HashMap").or_else(|| wrapped(declared, "BTreeMap"))
-        && let Some((_, value)) = entries.split_once(',')
-    {
-        return Control::Map(Box::new(control_of(value.trim())));
+    if let Some(value) = map_value(declared) {
+        return Control::Map(Box::new(control_of(value)));
     }
     let number = |integer: bool, min: Option<f64>| {
         Control::Number(Number {

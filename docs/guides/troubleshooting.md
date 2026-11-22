@@ -85,14 +85,16 @@ holding what they held reloads nothing. If a change did not show:
   loads again. `hogar-shell config check` gives the line.
 - **Check the file being read** — `hogar-shell config path`. A per-monitor file at
   `monitors/<output>/config.toml` overrides the global one for that screen.
-- **Check the key exists** — `hogar-shell config schema <section>` prints every real key. An unknown key is
-  ignored silently.
+- **Check the key exists** — an unknown key changes nothing, and the problems notice and
+  `hogar-shell config check` name it with the keys its table has; `hogar-shell config schema <section>` prints
+  every real key with what it means.
 - **Force it** — `hogar-shell shell reload` rebuilds everything whatever the files hold, which is also how a
   font or an icon theme installed since reaches the shell.
 
 `hogar-shell config check` reports the *ids* and names the shell does not have — modules, dashboard pages,
-utilities toggles, status icons, themes, accents and color tokens — a corner module no bar is there to draw, and
-a section a monitor override may not set, but not an unknown *key* yet: a misspelled key is still ignored silently.
+utilities toggles, status icons, themes, accents and color tokens — a corner module no bar is there to draw, a
+section a monitor override may not set, and every section or key it does not have, a misspelled or renamed one
+included.
 
 ## An external monitor's brightness is out of step
 

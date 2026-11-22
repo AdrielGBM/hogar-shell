@@ -71,12 +71,13 @@ hogar-shell config check
 
 Reads `config.toml` and every monitor override beside it, and names — by file, line and key — what they ask for
 that the shell cannot do: a module, dashboard page, utilities toggle or status icon it has no such id for; a
-theme, accent or `[theme.colors]` token it has no such name for; a section an override may not set; and a key
-that moved to the layout — the old `bars`, `corners` and `widgets` sections, `general`'s old
+theme, accent or `[theme.colors]` token it has no such name for; a section an override may not set; a key that
+moved to the layout — the old `bars`, `corners` and `widgets` sections, `general`'s old
 `show_over_fullscreen` switch, and the stack's old `edge`/`align`/`width` — naming the layout file to write it
-in instead. It exits non-zero when there
-is an error, so a script can run it before putting a config in place, and it works whether or not the shell is
-running. `hogar-shell layout check [name]` is the same idea for a layout file.
+in instead; and a section or key the config does not have, naming the table it is in and the keys that table
+does have. It exits non-zero when there is an error, so a script can run it before putting a config in place,
+and it works whether or not the shell is running. `hogar-shell layout check [name]` is the same idea for a
+layout file.
 
 The running shell keeps a notice up while a problem lasts: one card listing what is wrong with the files now,
 redrawn in place when that changes and withdrawn once nothing is left. A file that does not load is one of the
@@ -85,8 +86,8 @@ read. The shell also draws an unknown module or toggle as a placeholder where it
 leaving it out.
 
 `config check` fails only on an error — something asked for that the shell cannot do: a module, dashboard page,
-utilities toggle, status icon or color token it has no such name for, a key that moved to the layout, or a
-file that does not load. What the shell does *instead* of what was asked is a warning: `nord` for an unknown
+utilities toggle, status icon or color token it has no such name for, a key that moved to the layout, a section
+or key it does not have, or a file that does not load. What the shell does *instead* of what was asked is a warning: `nord` for an unknown
 theme, the palette's own accent for an unknown accent, every dashboard page when no page listed is one it has,
 and a section an override may not set.
 
@@ -116,5 +117,11 @@ every page; an unknown status icon is left out of the cluster, an unknown theme 
 unknown accent to the palette's own, and an unknown `[theme.colors]` token is not applied.
 `hogar-shell config check` names each of them with its file and line.
 
-An unknown *key* is still ignored silently: checking keys against the schema is a different feature, not yet
-built.
+An unknown *key* — a typo, or a key spelled the way an older build spelled it — changes nothing and is an error
+`config check` and the problems notice name, with the table it is written in and the keys that table has.
+There are no migrations: a key that was renamed is reported under its old name until the file says the new
+one. A retired key is reported once, with where its setting lives now. A table whose keys are names of your
+choosing — `[theme.colors]`, `[background.monitors]`, `[media.aliases]`, `[workspaces.special_icons]`,
+`[tray.icon_subs]`, `[launcher.icons]` and the module id of each `[modules.<id>]` — takes any name, while the
+keys inside each `[modules.<id>]` are checked like any other table's. A section a monitor override may not set is
+dropped whole, so the keys inside it are not checked there.

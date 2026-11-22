@@ -147,14 +147,61 @@ fn written_as(document: &DeValue, pattern: &str) -> Vec<String> {
         .collect()
 }
 
-fn retired_in(file: &Path, text: &str) -> Report {
+/// The keys `text` writes that are not config, each placed where it is written: every retired one, naming where its setting lives now, and every other one its table does not have. `global` is the `config.toml` that `file` overrides, for a monitor override, whose global-only sections the loader drops unread.
+fn keys_in(file: &Path, text: &str, global: Option<&Path>) -> Report {
     let Ok(document) = DeTable::parse(text) else {
         return Report::default();
     };
     let document = DeValue::Table(document.into_inner());
     let mut report = retired(&document, file);
-    for finding in report.findings_mut() {
+    let mut unknown = match toml::from_str::<toml::Table>(text) {
+        Ok(mut table) => {
+            if global.is_some() {
+                for section in GLOBAL_ONLY_SECTIONS {
+                    table.remove(*section);
+                }
+            }
+            unknown_keys(&table, &report, file)
+        }
+        Err(_) => Report::default(),
+    };
+    for finding in report.findings_mut().chain(unknown.findings_mut()) {
         finding.span = span_of(&document, &finding.key).map(|bytes| Span::locate(text, bytes));
+    }
+    // A parsed table holds its keys sorted, so the order they are written in is read back off where each one is.
+    unknown
+        .errors
+        .sort_by_key(|finding| finding.span.as_ref().map(|span| span.bytes.start));
+    report.merge(unknown);
+    report
+}
+
+/// Every key `table` writes that the config does not read, other than one `retired` already names with where its setting went.
+fn unknown_keys(table: &toml::Table, retired: &Report, file: &Path) -> Report {
+    let mut report = Report::default();
+    for unknown in config::fields::unknown_keys(table) {
+        let inside = format!("{}.", unknown.key);
+        if retired
+            .findings()
+            .any(|finding| finding.key == unknown.key || finding.key.starts_with(&inside))
+        {
+            continue;
+        }
+        let known = unknown.known.join(", ");
+        let message = match &unknown.table {
+            Some(table) => util::message!(
+                "finding.unknown_key",
+                key = unknown.name.as_str(),
+                table = table.as_str(),
+                known = known.as_str()
+            ),
+            None => util::message!(
+                "finding.unknown_section",
+                key = unknown.name.as_str(),
+                known = known.as_str()
+            ),
+        };
+        report.error(Finding::new(file, unknown.key, message));
     }
     report
 }
@@ -176,7 +223,7 @@ pub(crate) fn rules_environment(lock: &config::LockConfig) -> automation::Enviro
     automation::Environment::of_rules(crate::core::modules::MODULES, lock)
 }
 
-/// What is wrong with the `[[rules]]` `config` writes: each rule against the readings, variables and commands the shell has, and every key no rule has. With the file's `text`, a mistake inside an expression or a schedule is placed on the part of it that is wrong.
+/// What is wrong with the `[[rules]]` `config` writes: each rule against the readings, variables and commands the shell has. With the file's `text`, a mistake inside an expression or a schedule is placed on the part of it that is wrong.
 fn rules(config: &Config, file: &Path, text: Option<&str>) -> Report {
     let problems = automation::rules::check(
         &config.rules,
@@ -201,59 +248,7 @@ fn rules(config: &Config, file: &Path, text: Option<&str>) -> Report {
             false => report.error(finding),
         }
     }
-    if let Some(document) = &document {
-        report.merge(unknown_rule_keys(document, file));
-    }
     report
-}
-
-/// Every key a `[[rules]]` entry, its `trigger` or its `store` writes that none of them has: a misspelled `when` would otherwise leave the rule firing every time, without a word.
-fn unknown_rule_keys(document: &DeValue, file: &Path) -> Report {
-    let mut report = Report::default();
-    let Some(DeValue::Array(rules)) = document.get("rules").map(|rules| rules.get_ref()) else {
-        return report;
-    };
-    for (index, rule) in rules.iter().enumerate() {
-        let DeValue::Table(table) = rule.get_ref() else {
-            continue;
-        };
-        let at = format!("rules[{index}]");
-        unknown_keys(table, "RuleConfig", &at, file, &mut report);
-        for (nested, structure) in [("trigger", "RuleTrigger"), ("store", "RuleStore")] {
-            if let Some(DeValue::Table(inner)) = table.get(nested).map(|value| value.get_ref()) {
-                unknown_keys(
-                    inner,
-                    structure,
-                    &format!("{at}.{nested}"),
-                    file,
-                    &mut report,
-                );
-            }
-        }
-    }
-    report
-}
-
-fn unknown_keys(table: &DeTable, structure: &str, at: &str, file: &Path, report: &mut Report) {
-    let known: Vec<&str> = config::schema::CONFIG_FIELDS
-        .iter()
-        .filter(|(owner, _)| *owner == structure)
-        .map(|(_, field)| *field)
-        .collect();
-    for key in table.keys() {
-        let key = key.get_ref();
-        if !known.contains(&key.as_ref()) {
-            report.error(Finding::new(
-                file,
-                format!("{at}.{key}"),
-                util::message!(
-                    "finding.unknown_rule_key",
-                    key = key.as_ref(),
-                    known = known.join(", ")
-                ),
-            ));
-        }
-    }
 }
 
 /// The sections a monitor override sets that only `config.toml` may. The loader drops them without a word; the report is where the user hears that it did.
@@ -287,9 +282,9 @@ fn check_text(file: &Path, text: &str, global: Option<&Path>) -> Report {
     if global.is_none() {
         report.merge(rules(&config, file, Some(text)));
     }
+    report.merge(keys_in(file, text, global));
     if let Ok(document) = DeTable::parse(text) {
         let document = DeValue::Table(document.into_inner());
-        report.merge(retired(&document, file));
         if global.is_some()
             && let DeValue::Table(table) = &document
         {
@@ -380,7 +375,7 @@ pub fn running(config: &Config, path: &Path, failed: Option<&LoadError>) -> Repo
             let text = std::fs::read_to_string(path).ok();
             report.merge(rules(config, path, text.as_deref()));
             if let Some(text) = text {
-                report.merge(retired_in(path, &text));
+                report.merge(keys_in(path, &text, None));
             }
         }
     }
@@ -892,7 +887,7 @@ run = ["toast show x"]
             "{rendered}"
         );
         assert!(
-            rendered.contains("`wen` is not something a rule has"),
+            rendered.contains("`wen` is not a key of [[rules]]"),
             "{rendered}"
         );
     }
@@ -959,6 +954,213 @@ store = { var = "evening_from", value = "$clock.time" }
 "#;
         let report = check_text(Path::new("config.toml"), text, None);
         assert!(report.is_clean(), "{}", report.render());
+    }
+
+    fn said(report: &Report) -> Vec<(String, String)> {
+        report
+            .findings()
+            .map(|finding| (finding.key.clone(), finding.message.english()))
+            .collect()
+    }
+
+    #[test]
+    fn a_misspelled_key_is_an_error_naming_its_table_and_the_keys_it_has() {
+        let text = "[media]\nvisualiser = true\n\n[clock.face]\nscael = 2.0\n\n\
+                    [launcher]\nfavourites = [\"firefox\"]\n\n[tray]\nrecolour = true\n";
+        let report = check_text(Path::new("config.toml"), text, None);
+
+        assert!(report.warnings.is_empty(), "{}", report.render());
+        let placed: Vec<(String, String)> = report
+            .errors
+            .iter()
+            .map(|finding| (finding.location(), finding.key.clone()))
+            .collect();
+        assert_eq!(
+            placed,
+            [
+                (
+                    "config.toml:2:14".to_string(),
+                    "media.visualiser".to_string()
+                ),
+                (
+                    "config.toml:5:9".to_string(),
+                    "clock.face.scael".to_string()
+                ),
+                (
+                    "config.toml:8:14".to_string(),
+                    "launcher.favourites".to_string()
+                ),
+                ("config.toml:11:12".to_string(), "tray.recolour".to_string()),
+            ],
+            "{}",
+            report.render()
+        );
+        let messages = said(&report);
+        for (key, table, written) in [
+            ("visualiser", "[media]", "visualizer"),
+            ("scael", "[clock.face]", "scale"),
+            ("favourites", "[launcher]", "favorites"),
+            ("recolour", "[tray]", "recolor"),
+        ] {
+            let (_, message) = messages
+                .iter()
+                .find(|(at, _)| at.ends_with(key))
+                .unwrap_or_else(|| panic!("no finding for `{key}`"));
+            assert!(
+                message.starts_with(&format!(
+                    "`{key}` is not a key of {table}, so it is ignored: write one of "
+                )) && message.contains(written),
+                "{message}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_section_the_config_does_not_have_is_an_error_listing_the_ones_it_does() {
+        let report = check_text(Path::new("config.toml"), "[visualiser]\nbars = 32\n", None);
+
+        assert_eq!(report.errors.len(), 1, "{}", report.render());
+        let finding = &report.errors[0];
+        assert_eq!(finding.location(), "config.toml:1:1");
+        assert_eq!(finding.key, "visualiser");
+        let message = finding.message.english();
+        assert!(
+            message.starts_with(
+                "`visualiser` is not a section of the config, so it is ignored: write one of "
+            ) && message.contains("visualizer"),
+            "{message}"
+        );
+    }
+
+    /// A table keyed by names of the user's choosing takes any name, while a key inside one entry of `[modules]` or of a list of tables is still checked against what that entry is.
+    #[test]
+    fn names_of_the_user_s_choosing_are_not_unknown_keys() {
+        let text = r##"[theme.colors]
+base = "#2e3440"
+
+[background.monitors]
+DP-1 = "~/Pictures/wall.png"
+
+[media.aliases]
+"org.mpris.MediaPlayer2.spotify" = "Spotify"
+
+[workspaces.special_icons]
+scratch = "terminal"
+
+[tray.icon_subs]
+steam = "steam-symbolic"
+
+[launcher.icons]
+firefox = "web-browser"
+
+[modules.clock]
+open = "float"
+
+[modules.my-own-clock]
+accnt = "red"
+
+[[launcher.actions]]
+name = "Lock"
+comand = "hogar-shell lock lock"
+"##;
+        let report = check_text(Path::new("config.toml"), text, None);
+
+        assert_eq!(
+            report
+                .findings()
+                .map(|finding| finding.key.as_str())
+                .collect::<Vec<_>>(),
+            ["modules.my-own-clock.accnt", "launcher.actions[0].comand"],
+            "{}",
+            report.render()
+        );
+        let messages = said(&report);
+        assert!(
+            messages[0]
+                .1
+                .starts_with("`accnt` is not a key of [modules.my-own-clock]"),
+            "{}",
+            messages[0].1
+        );
+        assert!(
+            messages[1]
+                .1
+                .starts_with("`comand` is not a key of [[launcher.actions]]"),
+            "{}",
+            messages[1].1
+        );
+    }
+
+    #[test]
+    fn a_retired_key_is_reported_as_retired_and_not_also_as_unknown() {
+        let layout = surfaces::layouts::file_for_edits().display().to_string();
+        let text = "[stack]\nedge = \"top\"\nmax_visibel = 3\n\n[panels.drawer]\nwidth = 400\n";
+        let report = check_text(Path::new("config.toml"), text, None);
+        let messages = said(&report);
+
+        assert_eq!(
+            messages
+                .iter()
+                .map(|(key, _)| key.as_str())
+                .collect::<Vec<_>>(),
+            ["stack.edge", "panels.drawer.width", "stack.max_visibel"],
+            "{}",
+            report.render()
+        );
+        assert_eq!(
+            messages[0].1,
+            util::message!(
+                "finding.moved_to_layout",
+                key = "stack.edge",
+                layout = layout.as_str()
+            )
+            .english()
+        );
+        assert_eq!(
+            messages[1].1,
+            util::message!(
+                "finding.moved_to_instance",
+                key = "panels.drawer.width",
+                option = "drawer_width",
+                layout = layout.as_str()
+            )
+            .english()
+        );
+        assert!(
+            messages[2]
+                .1
+                .starts_with("`max_visibel` is not a key of [stack]"),
+            "{}",
+            messages[2].1
+        );
+    }
+
+    /// A monitor override is checked against the same tables, except a section only `config.toml` may set: the loader drops it unread, which its warning already says.
+    #[test]
+    fn a_monitor_override_s_unknown_keys_are_reported_outside_the_sections_it_may_not_set() {
+        let report = check_text(
+            Path::new("monitors/DP-1/config.toml"),
+            "[general]\nlangauge = \"es\"\n\n[dashboard]\ntabz = [\"dash\"]\n",
+            Some(Path::new("config.toml")),
+        );
+
+        assert_eq!(
+            report
+                .findings()
+                .map(|finding| finding.key.as_str())
+                .collect::<Vec<_>>(),
+            ["dashboard.tabz", "general"],
+            "{}",
+            report.render()
+        );
+        assert!(
+            report.errors[0]
+                .message
+                .english()
+                .starts_with("`tabz` is not a key of [dashboard]"),
+            "{}",
+            report.render()
+        );
     }
 
     /// A file that never wrote any of the retired keys reports none of them.
