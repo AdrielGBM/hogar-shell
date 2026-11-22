@@ -1,0 +1,35 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              rect 306,273 380x86 fill=#3b4252ff
+              element group
+                rect 324,291 344x38 fill=#2e3440ff
+                element group
+                  matrix 1,0,0,1,336,297
+                    clip 0,0 320x26
+                      text 0,5 320x16.8 "Password" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                      rect 0,5 1.5x16.8 fill=#eceff4ff
+                    end
+                  end
+                end
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,496,340
+                    text 0,0 0x0 "" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

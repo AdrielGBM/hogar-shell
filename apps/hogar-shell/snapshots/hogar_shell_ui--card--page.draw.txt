@@ -1,0 +1,70 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 420x240 fill=#2e3440ff
+            element group
+              element group
+                element group
+                  element progressbar
+                    element group
+                      matrix 1,0,0,1,0,0
+                        rect 25,25 24x24
+                        element group
+                          matrix 1,0,0,1,26,26
+                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#d8dee9ff
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,52,28
+                    text 0,0 330.09x18 "Volume" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                  end
+                end
+              end
+              element group
+                matrix 1,0,0,1,388,28
+                  text 0,0 36x18 "64%" size=15 family=sans-serif weight=700 color=#88c0d0ff lang=en
+                end
+              end
+            end
+            element group
+              rect 28,56 396x8 fill=#434c5eff radius=4
+              element group
+                matrix 0.64,0,0,1,10.08,0
+                  rect 28,56 396x8 fill=#88c0d0ff radius=4
+                end
+              end
+            end
+            element group
+              element group
+                matrix 1,0,0,1,28,74
+                  text 0,0 41.05x14.4 "Device" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                end
+              end
+              element group
+                matrix 1,0,0,1,344,74
+                  text 0,0 80.41x14.4 "Built-in Audio" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                end
+              end
+            end
+            element group
+              matrix 1,0,0,1,28,98
+                text 0,0 396x14.4 "Muted on headphones" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

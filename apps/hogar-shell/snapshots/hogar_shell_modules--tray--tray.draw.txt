@@ -1,0 +1,28 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element button
+            rect 16,16 36x36 fill=#00000000
+            element group
+              matrix 1,0,0,1,21,21
+                image 0,0 26x26 source=24x24
+              end
+            end
+          end
+          element button
+            rect 56,16 36x36 fill=#00000000
+            element group
+              matrix 1,0,0,1,61,21
+                image 0,0 26x26 source=24x24
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

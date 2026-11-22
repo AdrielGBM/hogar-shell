@@ -1,0 +1,35 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 320x420 fill=#3b4252ff
+            element scrollarea
+              clip 28,28 296x280
+                matrix 1,0,0,1,28,28
+                  element group
+                    element group
+                      element group
+                        matrix 1,0,0,1,0,0
+                          text 0,0 296x40.8 "10:09:00" size=34 family=sans-serif weight=400 color=#eceff4ff align=center lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,0,47
+                          text 0,0 296x16.8 "Thursday, 15 January 2026" size=14 family=sans-serif weight=400 color=#d8dee9ff align=center lang=en
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

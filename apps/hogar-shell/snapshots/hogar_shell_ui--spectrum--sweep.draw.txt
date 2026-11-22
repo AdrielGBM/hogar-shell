@@ -1,0 +1,358 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              matrix 1,0,0,1,156,16
+                matrix 1,0,0,1,0,0
+                  rect 119.04,48.39 1.93x11.61 fill=#eceff4ff radius=0.96
+                end
+                matrix 1,0.07,-0.07,1,8.11,-7.59
+                  rect 119.04,46.57 1.93x13.43 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.99,0.13,-0.13,0.99,16.69,-14.64
+                  rect 119.04,44.46 1.93x15.54 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.98,0.2,-0.2,0.98,25.72,-21.11
+                  rect 119.04,42.08 1.93x17.92 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.97,0.26,-0.26,0.97,35.15,-26.97
+                  rect 119.04,39.45 1.93x20.55 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.95,0.32,-0.32,0.95,44.94,-32.2
+                  rect 119.04,36.58 1.93x23.42 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.92,0.38,-0.38,0.92,55.06,-36.79
+                  rect 119.04,33.53 1.93x26.47 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.9,0.44,-0.44,0.9,65.45,-40.7
+                  rect 119.04,30.36 1.93x29.64 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.87,0.5,-0.5,0.87,76.08,-43.92
+                  rect 119.04,27.15 1.93x32.85 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.83,0.56,-0.56,0.83,86.89,-46.44
+                  rect 119.04,23.98 1.93x36.02 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.79,0.61,-0.61,0.79,97.85,-48.25
+                  rect 119.04,20.95 1.93x39.05 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.75,0.66,-0.66,0.75,108.9,-49.34
+                  rect 119.04,18.17 1.93x41.83 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.71,0.71,-0.71,0.71,120,-49.71
+                  rect 119.04,15.73 1.93x44.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.66,0.75,-0.75,0.66,131.1,-49.34
+                  rect 119.04,13.73 1.93x46.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.61,0.79,-0.79,0.61,142.15,-48.25
+                  rect 119.04,12.23 1.93x47.77 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.56,0.83,-0.83,0.56,153.11,-46.44
+                  rect 119.04,11.31 1.93x48.69 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.5,0.87,-0.87,0.5,163.92,-43.92
+                  rect 119.04,11 1.93x49 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.44,0.9,-0.9,0.44,174.55,-40.7
+                  rect 119.04,11.31 1.93x48.69 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.38,0.92,-0.92,0.38,184.94,-36.79
+                  rect 119.04,12.23 1.93x47.77 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.32,0.95,-0.95,0.32,195.06,-32.2
+                  rect 119.04,13.73 1.93x46.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.26,0.97,-0.97,0.26,204.85,-26.97
+                  rect 119.04,15.73 1.93x44.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.2,0.98,-0.98,0.2,214.28,-21.11
+                  rect 119.04,18.17 1.93x41.83 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.13,0.99,-0.99,0.13,223.31,-14.64
+                  rect 119.04,20.95 1.93x39.05 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.07,1,-1,0.07,231.89,-7.59
+                  rect 119.04,23.98 1.93x36.02 fill=#eceff4ff radius=0.96
+                end
+                matrix 0,1,-1,0,240,0
+                  rect 119.04,27.15 1.93x32.85 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.07,1,-1,-0.07,247.59,8.11
+                  rect 119.04,30.36 1.93x29.64 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.13,0.99,-0.99,-0.13,254.64,16.69
+                  rect 119.04,33.53 1.93x26.47 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.2,0.98,-0.98,-0.2,261.11,25.72
+                  rect 119.04,36.58 1.93x23.42 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.26,0.97,-0.97,-0.26,266.97,35.15
+                  rect 119.04,39.45 1.93x20.55 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.32,0.95,-0.95,-0.32,272.2,44.94
+                  rect 119.04,42.08 1.93x17.92 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.38,0.92,-0.92,-0.38,276.79,55.06
+                  rect 119.04,44.46 1.93x15.54 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.44,0.9,-0.9,-0.44,280.7,65.45
+                  rect 119.04,46.57 1.93x13.43 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.5,0.87,-0.87,-0.5,283.92,76.08
+                  rect 119.04,48.39 1.93x11.61 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.56,0.83,-0.83,-0.56,286.44,86.89
+                  rect 119.04,49.95 1.93x10.05 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.61,0.79,-0.79,-0.61,288.25,97.85
+                  rect 119.04,51.26 1.93x8.74 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.66,0.75,-0.75,-0.66,289.34,108.9
+                  rect 119.04,52.33 1.93x7.67 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.71,0.71,-0.71,-0.71,289.71,120
+                  rect 119.04,53.2 1.93x6.8 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.75,0.66,-0.66,-0.75,289.34,131.1
+                  rect 119.04,53.9 1.93x6.1 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.79,0.61,-0.61,-0.79,288.25,142.15
+                  rect 119.04,54.44 1.93x5.56 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.83,0.56,-0.56,-0.83,286.44,153.11
+                  rect 119.04,54.86 1.93x5.14 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.87,0.5,-0.5,-0.87,283.92,163.92
+                  rect 119.04,55.18 1.93x4.82 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.9,0.44,-0.44,-0.9,280.7,174.55
+                  rect 119.04,55.41 1.93x4.59 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.92,0.38,-0.38,-0.92,276.79,184.94
+                  rect 119.04,55.59 1.93x4.41 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.95,0.32,-0.32,-0.95,272.2,195.06
+                  rect 119.04,55.72 1.93x4.28 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.97,0.26,-0.26,-0.97,266.97,204.85
+                  rect 119.04,55.81 1.93x4.19 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.98,0.2,-0.2,-0.98,261.11,214.28
+                  rect 119.04,55.87 1.93x4.13 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.99,0.13,-0.13,-0.99,254.64,223.31
+                  rect 119.04,55.91 1.93x4.09 fill=#eceff4ff radius=0.96
+                end
+                matrix -1,0.07,-0.07,-1,247.59,231.89
+                  rect 119.04,55.94 1.93x4.06 fill=#eceff4ff radius=0.96
+                end
+                matrix -1,0,0,-1,240,240
+                  rect 119.04,55.94 1.93x4.06 fill=#eceff4ff radius=0.96
+                end
+                matrix -1,-0.07,0.07,-1,231.89,247.59
+                  rect 119.04,55.91 1.93x4.09 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.99,-0.13,0.13,-0.99,223.31,254.64
+                  rect 119.04,55.87 1.93x4.13 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.98,-0.2,0.2,-0.98,214.28,261.11
+                  rect 119.04,55.81 1.93x4.19 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.97,-0.26,0.26,-0.97,204.85,266.97
+                  rect 119.04,55.72 1.93x4.28 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.95,-0.32,0.32,-0.95,195.06,272.2
+                  rect 119.04,55.59 1.93x4.41 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.92,-0.38,0.38,-0.92,184.94,276.79
+                  rect 119.04,55.41 1.93x4.59 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.9,-0.44,0.44,-0.9,174.55,280.7
+                  rect 119.04,55.18 1.93x4.82 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.87,-0.5,0.5,-0.87,163.92,283.92
+                  rect 119.04,54.86 1.93x5.14 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.83,-0.56,0.56,-0.83,153.11,286.44
+                  rect 119.04,54.44 1.93x5.56 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.79,-0.61,0.61,-0.79,142.15,288.25
+                  rect 119.04,53.9 1.93x6.1 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.75,-0.66,0.66,-0.75,131.1,289.34
+                  rect 119.04,53.2 1.93x6.8 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.71,-0.71,0.71,-0.71,120,289.71
+                  rect 119.04,52.33 1.93x7.67 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.66,-0.75,0.75,-0.66,108.9,289.34
+                  rect 119.04,51.26 1.93x8.74 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.61,-0.79,0.79,-0.61,97.85,288.25
+                  rect 119.04,49.95 1.93x10.05 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.56,-0.83,0.83,-0.56,86.89,286.44
+                  rect 119.04,48.39 1.93x11.61 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.5,-0.87,0.87,-0.5,76.08,283.92
+                  rect 119.04,46.57 1.93x13.43 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.44,-0.9,0.9,-0.44,65.45,280.7
+                  rect 119.04,44.46 1.93x15.54 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.38,-0.92,0.92,-0.38,55.06,276.79
+                  rect 119.04,42.08 1.93x17.92 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.32,-0.95,0.95,-0.32,44.94,272.2
+                  rect 119.04,39.45 1.93x20.55 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.26,-0.97,0.97,-0.26,35.15,266.97
+                  rect 119.04,36.58 1.93x23.42 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.2,-0.98,0.98,-0.2,25.72,261.11
+                  rect 119.04,33.53 1.93x26.47 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.13,-0.99,0.99,-0.13,16.69,254.64
+                  rect 119.04,30.36 1.93x29.64 fill=#eceff4ff radius=0.96
+                end
+                matrix -0.07,-1,1,-0.07,8.11,247.59
+                  rect 119.04,27.15 1.93x32.85 fill=#eceff4ff radius=0.96
+                end
+                matrix 0,-1,1,0,0,240
+                  rect 119.04,23.98 1.93x36.02 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.07,-1,1,0.07,-7.59,231.89
+                  rect 119.04,20.95 1.93x39.05 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.13,-0.99,0.99,0.13,-14.64,223.31
+                  rect 119.04,18.17 1.93x41.83 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.2,-0.98,0.98,0.2,-21.11,214.28
+                  rect 119.04,15.73 1.93x44.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.26,-0.97,0.97,0.26,-26.97,204.85
+                  rect 119.04,13.73 1.93x46.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.32,-0.95,0.95,0.32,-32.2,195.06
+                  rect 119.04,12.23 1.93x47.77 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.38,-0.92,0.92,0.38,-36.79,184.94
+                  rect 119.04,11.31 1.93x48.69 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.44,-0.9,0.9,0.44,-40.7,174.55
+                  rect 119.04,11 1.93x49 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.5,-0.87,0.87,0.5,-43.92,163.92
+                  rect 119.04,11.31 1.93x48.69 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.56,-0.83,0.83,0.56,-46.44,153.11
+                  rect 119.04,12.23 1.93x47.77 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.61,-0.79,0.79,0.61,-48.25,142.15
+                  rect 119.04,13.73 1.93x46.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.66,-0.75,0.75,0.66,-49.34,131.1
+                  rect 119.04,15.73 1.93x44.27 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.71,-0.71,0.71,0.71,-49.71,120
+                  rect 119.04,18.17 1.93x41.83 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.75,-0.66,0.66,0.75,-49.34,108.9
+                  rect 119.04,20.95 1.93x39.05 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.79,-0.61,0.61,0.79,-48.25,97.85
+                  rect 119.04,23.98 1.93x36.02 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.83,-0.56,0.56,0.83,-46.44,86.89
+                  rect 119.04,27.15 1.93x32.85 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.87,-0.5,0.5,0.87,-43.92,76.08
+                  rect 119.04,30.36 1.93x29.64 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.9,-0.44,0.44,0.9,-40.7,65.45
+                  rect 119.04,33.53 1.93x26.47 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.92,-0.38,0.38,0.92,-36.79,55.06
+                  rect 119.04,36.58 1.93x23.42 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.95,-0.32,0.32,0.95,-32.2,44.94
+                  rect 119.04,39.45 1.93x20.55 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.97,-0.26,0.26,0.97,-26.97,35.15
+                  rect 119.04,42.08 1.93x17.92 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.98,-0.2,0.2,0.98,-21.11,25.72
+                  rect 119.04,44.46 1.93x15.54 fill=#eceff4ff radius=0.96
+                end
+                matrix 0.99,-0.13,0.13,0.99,-14.64,16.69
+                  rect 119.04,46.57 1.93x13.43 fill=#eceff4ff radius=0.96
+                end
+                matrix 1,-0.07,0.07,1,-7.59,8.11
+                  rect 119.04,48.39 1.93x11.61 fill=#eceff4ff radius=0.96
+                end
+              end
+            end
+            element group
+              matrix 1,0,0,1,16,274
+                rect 2,122.86 6.83x37.14 fill=#88c0d0ff radius=3
+                rect 12.83,117.02 6.83x42.98 fill=#88c0d0ff radius=3
+                rect 23.67,110.28 6.83x49.72 fill=#88c0d0ff radius=3
+                rect 34.5,102.67 6.83x57.33 fill=#88c0d0ff radius=3
+                rect 45.33,94.23 6.83x65.77 fill=#88c0d0ff radius=3
+                rect 56.17,85.05 6.83x74.95 fill=#88c0d0ff radius=3
+                rect 67,75.29 6.83x84.71 fill=#88c0d0ff radius=3
+                rect 77.83,65.15 6.83x94.85 fill=#88c0d0ff radius=3
+                rect 88.67,54.87 6.83x105.13 fill=#88c0d0ff radius=3
+                rect 99.5,44.73 6.83x115.27 fill=#88c0d0ff radius=3
+                rect 110.33,35.05 6.83x124.95 fill=#88c0d0ff radius=3
+                rect 121.17,26.15 6.83x133.85 fill=#88c0d0ff radius=3
+                rect 132,18.34 6.83x141.66 fill=#88c0d0ff radius=3
+                rect 142.83,11.92 6.83x148.08 fill=#88c0d0ff radius=3
+                rect 153.67,7.14 6.83x152.86 fill=#88c0d0ff radius=3
+                rect 164.5,4.2 6.83x155.8 fill=#88c0d0ff radius=3
+                rect 175.33,3.2 6.83x156.8 fill=#88c0d0ff radius=3
+                rect 186.17,4.2 6.83x155.8 fill=#88c0d0ff radius=3
+                rect 197,7.14 6.83x152.86 fill=#88c0d0ff radius=3
+                rect 207.83,11.92 6.83x148.08 fill=#88c0d0ff radius=3
+                rect 218.67,18.34 6.83x141.66 fill=#88c0d0ff radius=3
+                rect 229.5,26.15 6.83x133.85 fill=#88c0d0ff radius=3
+                rect 240.33,35.05 6.83x124.95 fill=#88c0d0ff radius=3
+                rect 251.17,44.73 6.83x115.27 fill=#88c0d0ff radius=3
+                rect 262,54.87 6.83x105.13 fill=#88c0d0ff radius=3
+                rect 272.83,65.15 6.83x94.85 fill=#88c0d0ff radius=3
+                rect 283.67,75.29 6.83x84.71 fill=#88c0d0ff radius=3
+                rect 294.5,85.05 6.83x74.95 fill=#88c0d0ff radius=3
+                rect 305.33,94.23 6.83x65.77 fill=#88c0d0ff radius=3
+                rect 316.17,102.67 6.83x57.33 fill=#88c0d0ff radius=3
+                rect 327,110.28 6.83x49.72 fill=#88c0d0ff radius=3
+                rect 337.83,117.02 6.83x42.98 fill=#88c0d0ff radius=3
+                rect 348.67,122.86 6.83x37.14 fill=#88c0d0ff radius=3
+                rect 359.5,127.85 6.83x32.15 fill=#88c0d0ff radius=3
+                rect 370.33,132.02 6.83x27.98 fill=#88c0d0ff radius=3
+                rect 381.17,135.46 6.83x24.54 fill=#88c0d0ff radius=3
+                rect 392,138.25 6.83x21.75 fill=#88c0d0ff radius=3
+                rect 402.83,140.47 6.83x19.53 fill=#88c0d0ff radius=3
+                rect 413.67,142.2 6.83x17.8 fill=#88c0d0ff radius=3
+                rect 424.5,143.54 6.83x16.46 fill=#88c0d0ff radius=3
+                rect 435.33,144.56 6.83x15.44 fill=#88c0d0ff radius=3
+                rect 446.17,145.32 6.83x14.68 fill=#88c0d0ff radius=3
+                rect 457,145.88 6.83x14.12 fill=#88c0d0ff radius=3
+                rect 467.83,146.29 6.83x13.71 fill=#88c0d0ff radius=3
+                rect 478.67,146.58 6.83x13.42 fill=#88c0d0ff radius=3
+                rect 489.5,146.78 6.83x13.22 fill=#88c0d0ff radius=3
+                rect 500.33,146.92 6.83x13.08 fill=#88c0d0ff radius=3
+                rect 511.17,147.02 6.83x12.98 fill=#88c0d0ff radius=3
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

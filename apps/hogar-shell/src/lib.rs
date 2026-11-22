@@ -76,6 +76,20 @@ fn preview_window() -> telar::AppConfig {
         },
         ..telar::AppConfig::default()
     }
+    .with_fonts(preview_faces())
+}
+
+/// The faces a preview sets its text in: the sans-serif the shell draws in while `[theme] font_family` is unset, checked in so a snapshot reads the same on every machine; declared here because `[[telar.fonts]]` reaches only an app built by `telar::app!`, and this one runs its own platform.
+fn preview_faces() -> [telar::FontAsset; 2] {
+    const FAMILY: &str = "DejaVu Sans";
+    let bold = telar::FontWeight::fixed(700).expect("700 is a font weight");
+    [
+        telar::FontAsset::embedded(include_bytes!("../fixtures/fonts/DejaVuSans.ttf"))
+            .named(FAMILY),
+        telar::FontAsset::embedded(include_bytes!("../fixtures/fonts/DejaVuSans-Bold.ttf"))
+            .named(FAMILY)
+            .with_weight(bold),
+    ]
 }
 
 /// The family every surface this shell opens starts in, before its own tree sets it from the config it is drawn with and follows that config's reloads and previews from then on.
@@ -90,6 +104,7 @@ fn surface_fonts(config: &Config) -> telar::AppConfig {
 fn seed_preview_world() {
     let config = Arc::new(Config::load_or_default(&Config::default_path()));
     services::locale::init(config.language());
+    services::clock::hold_for_previews();
     platform_wayland::set_surface_fonts(surface_fonts(&config));
     ui::icon::init_store(&config.icons);
     telar::set_theme(config.resolve_theme());
@@ -104,7 +119,6 @@ pub fn config_schema(section: Option<&str>) -> Result<String, String> {
     match section {
         Some("layout") => layout::schema::render(),
         named => config::schema::render(named),
-    services::clock::hold_for_previews();
     }
 }
 

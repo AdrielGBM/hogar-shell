@@ -1,0 +1,19 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+          end
+          element group
+            matrix 1,0,0,1,16,16
+              text 0,0 112.06x16.8 "Preview window" size=14 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+            end
+          end
+        end
+      end
+    end
+  end
+end

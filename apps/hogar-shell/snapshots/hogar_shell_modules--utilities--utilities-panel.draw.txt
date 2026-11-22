@@ -1,0 +1,409 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 420x520 fill=#3b4252ff
+            element group
+              element group
+                matrix 1,0,0,1,28,28
+                  text 0,0 396x18 "Utilities" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                end
+              end
+              element group
+                element group
+                  element button
+                    rect 28,58 93x60 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 62,66 24x24
+                                element group
+                                  matrix 1,0,0,1,63,67
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,60,92
+                          text 0,0 29x14.4 "Wi-Fi" size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,60,109
+                          text 0,0 29x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 129,58 93x60 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 163,66 24x24
+                                element group
+                                  matrix 1,0,0,1,164,67
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,146,92
+                          text 0,0 59x14.4 "Bluetooth" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,146,109
+                          text 0,0 59x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 230,58 93x60 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 265,66 24x24
+                                element group
+                                  matrix 1,0,0,1,266,67
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,249,92
+                          text 0,0 55.48x14.4 "Mic mute" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,249,109
+                          text 0,0 55.48x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 331,58 93x60 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 366,66 24x24
+                                element group
+                                  matrix 1,0,0,1,367,67
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,351,92
+                          text 0,0 53.42x14.4 "Do Not Disturb" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,351,109
+                          text 0,0 53.42x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                end
+                element group
+                  element button
+                    rect 28,126 93x61 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 63,134 24x24
+                                element group
+                                  matrix 1,0,0,1,64,135
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,38,160
+                          text 0,0 73.58x14.4 "Game mode" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,38,177
+                          text 0,0 73.58x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 129,126 93x61 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 163,134 24x24
+                                element group
+                                  matrix 1,0,0,1,164,135
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,163,160
+                          text 0,0 25x14.4 "VPN" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,163,177
+                          text 0,0 25x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 230,126 93x61 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 265,134 24x24
+                                element group
+                                  matrix 1,0,0,1,266,135
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,242,160
+                          text 0,0 69.03x14.4 "Stay awake" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,242,177
+                          text 0,0 69.03x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                  element button
+                    rect 331,126 93x61 fill=#2e3440ff radius=12
+                    element group
+                      element group
+                        element group
+                          element progressbar
+                            element group
+                              matrix 1,0,0,1,0,0
+                                rect 366,134 24x24
+                                element group
+                                  matrix 1,0,0,1,367,135
+                                    path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,353,160
+                          text 0,0 49.22x14.4 "Settings" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                      element group
+                        matrix 1,0,0,1,353,177
+                          text 0,0 49.22x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+              element group
+                rect 28,199 396x109 fill=#2e3440ff
+                element group
+                  matrix 1,0,0,1,37,208
+                    text 0,0 378x16.8 "Capture" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                  end
+                end
+                element group
+                  element button
+                    rect 37,231 78x28 fill=#434c5eff radius=10
+                    element group
+                      element group
+                        element progressbar
+                          element group
+                            matrix 1,0,0,1,0,0
+                              rect 42,233 24x24
+                              element group
+                                matrix 1,0,0,1,43,234
+                                  path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      matrix 1,0,0,1,65,237
+                        text 0,1 41.27x14.4 "Screen" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                  element button
+                    rect 121,231 106x28 fill=#434c5eff radius=10
+                    element group
+                      element group
+                        element progressbar
+                          element group
+                            matrix 1,0,0,1,0,0
+                              rect 126,233 24x24
+                              element group
+                                matrix 1,0,0,1,127,234
+                                  path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      matrix 1,0,0,1,149,237
+                        text 0,1 69x14.4 "This screen" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                  element button
+                    rect 233,231 78x28 fill=#434c5eff radius=10
+                    element group
+                      element group
+                        element progressbar
+                          element group
+                            matrix 1,0,0,1,0,0
+                              rect 238,233 24x24
+                              element group
+                                matrix 1,0,0,1,239,234
+                                  path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      matrix 1,0,0,1,261,237
+                        text 0,1 41.09x14.4 "Region" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                end
+                element group
+                  element button
+                    rect 37,265 78x28 fill=#434c5eff radius=10
+                    element group
+                      element group
+                        element progressbar
+                          element group
+                            matrix 1,0,0,1,0,0
+                              rect 42,267 24x24
+                              element group
+                                matrix 1,0,0,1,43,268
+                                  path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      matrix 1,0,0,1,65,271
+                        text 0,1 41.47x14.4 "Record" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,121,265
+                      text 0,15 294x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                    end
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,37,299
+                    text 0,0 378x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+              end
+              element group
+                rect 28,320 396x61 fill=#2e3440ff
+                element group
+                  matrix 1,0,0,1,37,329
+                    text 0,0 378x16.8 "Recordings" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                  end
+                end
+                element group
+                end
+                element group
+                  matrix 1,0,0,1,37,358
+                    text 0,0 378x14.4 "No recordings yet." size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

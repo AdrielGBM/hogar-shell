@@ -1,0 +1,94 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 264x300 fill=#00000000
+            element group
+              element group
+                rect 16,16 264x148 fill=#3b4252ff
+                element group
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 29,34 24x24
+                            element group
+                              matrix 1,0,0,1,30,35
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    element group
+                      matrix 1,0,0,1,63,28
+                        text 0,0 205x18 "Volume" size=15 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                    element group
+                      matrix 1,0,0,1,63,48
+                        text 0,0 205x16.8 "64%" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                      end
+                    end
+                  end
+                end
+                element group
+                  rect 28,70 240x6 fill=#434c5eff radius=3
+                  element group
+                    matrix 0.43,0,0,1,16.05,0
+                      rect 28,70 240x6 fill=#88c0d0ff radius=3
+                    end
+                  end
+                end
+                element group
+                  element group
+                    matrix 1,0,0,1,28,82
+                      text 0,8 41.05x14.4 "Device" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,78,82
+                      text 0,0 190x28.8 "Family 17h/19h HD Audio Controller Analog Stereo" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element group
+                  element group
+                    matrix 1,0,0,1,28,117
+                      text 0,0 38x14.4 "Muted" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,250,117
+                      text 0,0 18x14.4 "Off" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element group
+                  element group
+                    matrix 1,0,0,1,28,138
+                      text 0,0 44x14.4 "Playing" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,173,138
+                      text 0,0 95x14.4 "Nothing playing" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,45 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 940x940
+            element group
+              rect 16,16 940x940 fill=#2e3440ff
+              element group
+                clip 16,16 940x940
+                  element group
+                    layer opacity=0
+                      rect 16,16 940x940
+                      element group
+                        matrix 1,0,0,1,16,16
+                          image 0,0 940x940 source=1x1
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    layer opacity=0
+                      rect 16,16 940x940
+                      element group
+                        matrix 1,0,0,1,16,16
+                          image 0,0 940x940 source=1x1
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            element group
+              rect 16,16 940x940
+            end
+          end
+        end
+      end
+    end
+  end
+end

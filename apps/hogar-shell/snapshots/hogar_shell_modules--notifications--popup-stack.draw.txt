@@ -1,0 +1,175 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element button
+              rect 16,16 380x79 fill=#3b4252ff radius=12
+              element group
+                rect 28,28 8x8 fill=#88c0d0ff
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,45,28
+                    text 0,0 313x16.8 "Ada Lovelace" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,45,46
+                    text 0,0 313x14.4 "Still on for the review at 3pm? & bring notes" size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=4 ellipsis=true lang=en span=27..30[weight=700]
+                  end
+                end
+                element group
+                  element button
+                    rect 45,62 51x21 fill=#434c5eff
+                    element group
+                      matrix 1,0,0,1,54,65
+                        text 0,0 33.23x14.4 "Reply" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                  element button
+                    rect 102,62 63x21 fill=#434c5eff
+                    element group
+                      matrix 1,0,0,1,111,65
+                        text 0,0 45x14.4 "Archive" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                      end
+                    end
+                  end
+                end
+              end
+              element button
+                rect 367,28 17x17 fill=#00000000 radius=7
+                element group
+                  element group
+                    element progressbar
+                      element group
+                        matrix 1,0,0,1,0,0
+                          rect 364,25 24x24
+                          element group
+                            matrix 1,0,0,1,365,26
+                              path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            element button
+              rect 16,101 380x56 fill=#3b4252ff radius=12
+              element group
+                rect 28,113 8x8 fill=#88c0d0ff
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,45,113
+                    text 0,0 313x16.8 "Grace Hopper" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,45,131
+                    text 0,0 313x14.4 "Pushed the fix." size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=4 ellipsis=true lang=en
+                  end
+                end
+              end
+              element button
+                rect 367,113 17x17 fill=#00000000 radius=7
+                element group
+                  element group
+                    element progressbar
+                      element group
+                        matrix 1,0,0,1,0,0
+                          rect 364,110 24x24
+                          element group
+                            matrix 1,0,0,1,365,111
+                              path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            element button
+              rect 16,163 380x57 fill=#3b4252ff radius=12
+              element group
+                rect 28,175 8x8 fill=#bf616aff
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,45,175
+                    text 0,0 313x16.8 "Battery low" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,45,193
+                    text 0,0 313x14.4 "12% remaining — plug in soon." size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=4 ellipsis=true lang=en
+                  end
+                end
+              end
+              element button
+                rect 367,175 17x17 fill=#00000000 radius=7
+                element group
+                  element group
+                    element progressbar
+                      element group
+                        matrix 1,0,0,1,0,0
+                          rect 364,172 24x24
+                          element group
+                            matrix 1,0,0,1,365,173
+                              path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            element button
+              rect 16,226 380x41 fill=#3b4252ff radius=12
+              element group
+                rect 28,238 8x8 fill=#b0bcd3ff
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,45,238
+                    text 0,0 313x16.8 "Standup in 5 minutes" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+              end
+              element button
+                rect 367,238 17x17 fill=#00000000 radius=7
+                element group
+                  element group
+                    element progressbar
+                      element group
+                        matrix 1,0,0,1,0,0
+                          rect 364,235 24x24
+                          element group
+                            matrix 1,0,0,1,365,236
+                              path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

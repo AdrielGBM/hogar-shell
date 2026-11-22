@@ -1,0 +1,33 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              element progressbar
+                element group
+                  matrix 1,0,0,1,0,0
+                    rect 17,17 24x24
+                    element group
+                      matrix 1,0,0,1,18,18
+                        path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+          element group
+            matrix 1,0,0,1,48,16
+              text 0,5 14x16.8 "—" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+            end
+          end
+        end
+      end
+    end
+  end
+end

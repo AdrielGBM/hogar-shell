@@ -1,0 +1,232 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 640x320 fill=#3b4252ff
+            element scrollarea
+              clip 28,28 616x260
+                matrix 1,0,0,1,28,28
+                  element group
+                    element group
+                      element button
+                        rect 0,4 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 4,8 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 11,15 24x24
+                                      element group
+                                        matrix 1,0,0,1,12,16
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,4,120
+                            text 0,3 192x14.4 "sunset" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                      element button
+                        rect 208,4 200x139 fill=#434c5eff
+                        element group
+                          element group
+                            rect 212,8 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 219,15 24x24
+                                      element group
+                                        matrix 1,0,0,1,220,16
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,212,120
+                            text 0,3 192x14.4 "forest" size=12 family=sans-serif weight=400 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                      element button
+                        rect 416,4 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 420,8 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 427,15 24x24
+                                      element group
+                                        matrix 1,0,0,1,428,16
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,420,120
+                            text 0,3 192x14.4 "city" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element button
+                        rect 0,151 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 4,155 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 11,162 24x24
+                                      element group
+                                        matrix 1,0,0,1,12,163
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,4,267
+                            text 0,3 192x14.4 "harbor" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                      element button
+                        rect 208,151 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 212,155 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 219,162 24x24
+                                      element group
+                                        matrix 1,0,0,1,220,163
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,212,267
+                            text 0,3 192x14.4 "dunes" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                      element button
+                        rect 416,151 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 420,155 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 427,162 24x24
+                                      element group
+                                        matrix 1,0,0,1,428,163
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,420,267
+                            text 0,3 192x14.4 "rain" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element button
+                        rect 0,298 200x139 fill=#00000000
+                        element group
+                          element group
+                            rect 4,302 192x108 fill=#434c5eff radius=6
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 11,309 24x24
+                                      element group
+                                        matrix 1,0,0,1,12,310
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,4,414
+                            text 0,3 192x14.4 "pier" size=12 family=sans-serif weight=400 color=#d8dee9ff clamp=1 ellipsis=true lang=en
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,61 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              matrix 1,0,0,1,16,16
+                rect 42,0 34x34 fill=#88c0d0ff
+              end
+            end
+            element group
+              element button
+                rect 16,16 34x34 fill=#00000000
+                element group
+                  matrix 1,0,0,1,29,16
+                    text 0,10 8x14.4 "1" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                  end
+                end
+              end
+              element button
+                rect 58,16 34x34 fill=#00000000
+                element group
+                  matrix 1,0,0,1,71,16
+                    text 0,10 8x14.4 "2" size=12 family=sans-serif weight=400 color=#2e3440ff lang=en
+                  end
+                end
+              end
+              element button
+                rect 100,16 34x34 fill=#00000000
+                element group
+                  matrix 1,0,0,1,113,16
+                    text 0,10 8x14.4 "3" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                  end
+                end
+              end
+              element button
+                rect 142,16 34x34 fill=#00000000
+                element group
+                  matrix 1,0,0,1,155,16
+                    text 0,10 8x14.4 "4" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                  end
+                end
+              end
+              element button
+                rect 184,16 34x34 fill=#00000000
+                element group
+                  matrix 1,0,0,1,197,16
+                    text 0,10 8x14.4 "5" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,1862 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              element group
+                matrix 1,0,0,1,16,16
+                  text 0,5 619x18 "Settings" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                end
+              end
+              element group
+                rect 644,16 220x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                element group
+                  matrix 1,0,0,1,650,19
+                    clip 0,0 208x22
+                      text 0,3 208x16.8 "Search settings" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                    end
+                  end
+                end
+              end
+              element button
+                rect 873,17 63x26 fill=#2e3440ff
+                element group
+                  matrix 1,0,0,1,882,23
+                    text 0,0 45x14.4 "Revert" size=12 family=sans-serif weight=700 color=#ffa2a9ff lang=en
+                  end
+                end
+              end
+            end
+            element group
+              element group
+                element button
+                  rect 16,56 190x29 fill=#88c0d0ff
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,58 24x24
+                            element group
+                              matrix 1,0,0,1,22,59
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#2e3440ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,62
+                      text 0,0 147x16.8 "Appearance" size=14 family=sans-serif weight=400 color=#2e3440ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,86 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,88 24x24
+                            element group
+                              matrix 1,0,0,1,22,89
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,92
+                      text 0,0 147x16.8 "Modules & panels" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,117 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,119 24x24
+                            element group
+                              matrix 1,0,0,1,22,120
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,123
+                      text 0,0 147x16.8 "Audio & media" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,147 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,149 24x24
+                            element group
+                              matrix 1,0,0,1,22,150
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,153
+                      text 0,0 147x16.8 "Network" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,177 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,179 24x24
+                            element group
+                              matrix 1,0,0,1,22,180
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,183
+                      text 0,0 147x16.8 "Bluetooth" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,208 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,210 24x24
+                            element group
+                              matrix 1,0,0,1,22,211
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,214
+                      text 0,0 147x16.8 "Applications" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,238 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,240 24x24
+                            element group
+                              matrix 1,0,0,1,22,241
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,244
+                      text 0,0 147x16.8 "Notifications" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,268 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,270 24x24
+                            element group
+                              matrix 1,0,0,1,22,271
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,274
+                      text 0,0 147x16.8 "Lock & idle" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,298 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,300 24x24
+                            element group
+                              matrix 1,0,0,1,22,301
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,304
+                      text 0,0 147x16.8 "Wallpaper & style" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,329 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,331 24x24
+                            element group
+                              matrix 1,0,0,1,22,332
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,335
+                      text 0,0 147x16.8 "Language & region" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,359 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,361 24x24
+                            element group
+                              matrix 1,0,0,1,22,362
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,365
+                      text 0,0 147x16.8 "Services" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,389 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,391 24x24
+                            element group
+                              matrix 1,0,0,1,22,392
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,395
+                      text 0,0 147x16.8 "About" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+              end
+              element scrollarea
+                clip 230,56 706x572
+                  matrix 1,0,0,1,230,56
+                    element group
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,0
+                            text 0,0 706x16.8 "Theme" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,23
+                              text 0,3 120x16.8 "Palette" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element group
+                              rect 126,23 22x22 fill=#2e3440ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 154,23 22x22 fill=#3b4252ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 182,23 22x22 fill=#434c5eff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 210,23 22x22 fill=#eceff4ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 238,23 22x22 fill=#d8dee9ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 266,23 22x22 fill=#88c0d0ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 294,23 22x22 fill=#bf616aff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 322,23 22x22 fill=#d08770ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 350,23 22x22 fill=#ebcb8bff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 378,23 22x22 fill=#a3be8cff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 406,23 22x22 fill=#88c0d0ff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 434,23 22x22 fill=#5e81acff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 462,23 22x22 fill=#8fbcbbff border=1 border-color=#434c5eff radius=6
+                            end
+                            element group
+                              rect 490,23 22x22 fill=#b48eadff border=1 border-color=#434c5eff radius=6
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,51
+                              text 0,35 120x16.8 "Name" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element button
+                              rect 126,51 76x40 fill=#3b4252ff border=2 border-color=#88c0d0ff radius=6
+                              element group
+                                element group
+                                  rect 132,53 10x10 fill=#88c0d0ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,145,51
+                                    text 0,0 27.3x14.4 "nord" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 208,51 76x40 fill=#1f1d2eff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 214,60 10x10 fill=#9ccfd8ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,227,51
+                                    text 0,0 51x28.8 "rose-pine" size=12 family=sans-serif weight=400 color=#e0def4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 290,51 76x40 fill=#2a273fff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 296,68 10x10 fill=#9ccfd8ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,309,51
+                                    text 0,0 51x43.2 "rose-pine-moon" size=12 family=sans-serif weight=400 color=#e0def4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 372,51 76x40 fill=#fffaf3ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 378,68 10x10 fill=#56949fff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,391,51
+                                    text 0,0 51x43.2 "rose-pine-dawn" size=12 family=sans-serif weight=400 color=#575279ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 454,51 76x40 fill=#313244ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 460,60 10x10 fill=#89dcebff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,473,51
+                                    text 0,0 70x28.8 "catppuccin-mocha" size=12 family=sans-serif weight=400 color=#cdd6f4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 536,51 76x40 fill=#363a4fff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 542,60 10x10 fill=#91d7e3ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,555,51
+                                    text 0,0 70x28.8 "catppuccin-macchiato" size=12 family=sans-serif weight=400 color=#cad3f5ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 618,51 76x40 fill=#414559ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 624,60 10x10 fill=#99d1dbff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,637,51
+                                    text 0,0 70x28.8 "catppuccin-frappe" size=12 family=sans-serif weight=400 color=#c6d0f5ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 126,97 76x40 fill=#e6e9efff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 132,106 10x10 fill=#04a5e5ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,145,97
+                                    text 0,0 70x28.8 "catppuccin-latte" size=12 family=sans-serif weight=400 color=#4c4f69ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 208,97 76x40 fill=#3c3836ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 214,99 10x10 fill=#8ec07cff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,227,97
+                                    text 0,0 49x14.4 "gruvbox" size=12 family=sans-serif weight=400 color=#ebdbb2ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 290,97 76x40 fill=#ebdbb2ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 296,106 10x10 fill=#427b58ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,309,97
+                                    text 0,0 53.28x28.8 "gruvbox-light" size=12 family=sans-serif weight=400 color=#3c3836ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 372,97 76x40 fill=#24283bff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 378,106 10x10 fill=#7dcfffff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,391,97
+                                    text 0,0 51x28.8 "tokyo-night" size=12 family=sans-serif weight=400 color=#c0caf5ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 454,97 76x40 fill=#343f44ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 460,99 10x10 fill=#83c092ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,473,97
+                                    text 0,0 61.39x14.4 "everforest" size=12 family=sans-serif weight=400 color=#d3c6aaff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 536,97 76x40 fill=#3b4252ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 542,99 10x10 fill=#88c0d0ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,555,97
+                                    text 0,0 44.2x14.4 "custom" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 618,97 76x40 fill=#3b4252ff border=1 border-color=#434c5eff radius=6
+                              element group
+                                element group
+                                  rect 624,99 10x10 fill=#88c0d0ff radius=5
+                                end
+                                element group
+                                  matrix 1,0,0,1,637,97
+                                    text 0,0 51.31x14.4 "dynamic" size=12 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,143
+                              text 0,39 120x16.8 "Accent" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element group
+                              rect 126,143 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,132,146
+                                  clip 0,0 568x20
+                                    text 0,2 568x16.8 "cyan" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element radiogroup
+                              element radio
+                                rect 126,172 27x27
+                                element group
+                                  rect 126,172 27x27 fill=#5e81acff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 156,172 27x27
+                                element group
+                                  rect 156,172 27x27 fill=#88c0d0ff border=1.5 border-color=#eceff4ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 186,172 27x27
+                                element group
+                                  rect 186,172 27x27 fill=#8fbcbbff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 216,172 27x27
+                                element group
+                                  rect 216,172 27x27 fill=#bf616aff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 246,172 27x27
+                                element group
+                                  rect 246,172 27x27 fill=#d08770ff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 276,172 27x27
+                                element group
+                                  rect 276,172 27x27 fill=#ebcb8bff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 306,172 27x27
+                                element group
+                                  rect 306,172 27x27 fill=#a3be8cff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                              element radio
+                                rect 336,172 27x27
+                                element group
+                                  rect 336,172 27x27 fill=#b48eadff border=1 border-color=#97a2b8ff radius=13.5
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                element spinbutton
+                                  rect 126,202 45x36 fill=#434c5eff border=1 border-color=#97a2b8ff
+                                  element group
+                                    matrix 1,0,0,1,126,202
+                                      text 0,0 0x0 "" size=14 family=sans-serif weight=400 color=#eceff4b3 lang=en
+                                    end
+                                  end
+                                  element group
+                                    matrix 1,0,0,1,135,202
+                                      text 0,10 27x16.8 "136" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                    end
+                                  end
+                                end
+                                element group
+                                  rect 126,202 0x0
+                                  element group
+                                    matrix 1,0,0,1,126,202
+                                      clip 0,0 0x0
+                                        text 0,0 0x16.8 "" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                              element group
+                                element spinbutton
+                                  rect 174,202 44x36 fill=#434c5eff border=1 border-color=#97a2b8ff
+                                  element group
+                                    matrix 1,0,0,1,174,202
+                                      text 0,0 0x0 "" size=14 family=sans-serif weight=400 color=#eceff4b3 lang=en
+                                    end
+                                  end
+                                  element group
+                                    matrix 1,0,0,1,183,202
+                                      text 0,10 26.73x16.8 "192" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                    end
+                                  end
+                                end
+                                element group
+                                  rect 174,202 0x0
+                                  element group
+                                    matrix 1,0,0,1,174,202
+                                      clip 0,0 0x0
+                                        text 0,0 0x16.8 "" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                              element group
+                                element spinbutton
+                                  rect 221,202 45x36 fill=#434c5eff border=1 border-color=#97a2b8ff
+                                  element group
+                                    matrix 1,0,0,1,221,202
+                                      text 0,0 0x0 "" size=14 family=sans-serif weight=400 color=#eceff4b3 lang=en
+                                    end
+                                  end
+                                  element group
+                                    matrix 1,0,0,1,230,202
+                                      text 0,10 27x16.8 "208" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                    end
+                                  end
+                                end
+                                element group
+                                  rect 221,202 0x0
+                                  element group
+                                    matrix 1,0,0,1,221,202
+                                      clip 0,0 0x0
+                                        text 0,0 0x16.8 "" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,243
+                              text 0,10 120x16.8 "Light/dark mode" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,243 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 32x2000000
+                                  matrix 1,0,0,1,135,243
+                                    text 0,10 32x16.8 "auto" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,257
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,285
+                              text 0,10 120x16.8 "Scheme variant" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,285 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 50x2000000
+                                  matrix 1,0,0,1,135,285
+                                    text 0,10 50x16.8 "vibrant" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,299
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,327
+                              text 0,10 120x16.8 "Fallback palette" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,327 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 32x2000000
+                                  matrix 1,0,0,1,135,327
+                                    text 0,10 32x16.8 "nord" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,341
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,369
+                              text 0,4 120x16.8 "Font family" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,369 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,372
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "(default)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,401
+                              text 0,5 120x16.8 "Radius" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,401 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,404
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "(theme)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,433
+                              text 0,5 120x16.8 "Spacing" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,433 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,436
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "(theme)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,464
+                              text 0,4 120x16.8 "Font size" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,464 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,467
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "(theme)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,496
+                              text 0,5 120x16.8 "Panel opacity" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,496 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,499
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,527
+                              text 0,4 120x16.8 "Icon size" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,527 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,530
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "(theme)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,559
+                              text 0,5 120x16.8 "Icon stroke" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,559 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,562
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "(glyph)" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,591
+                              text 0,5 120x16.8 "Rounding scale" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,591 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,594
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,622
+                              text 0,4 120x16.8 "Spacing scale" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,622 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,625
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,654
+                              text 0,5 120x16.8 "Font scale" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,654 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,657
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,685
+                              text 0,4 120x16.8 "Icon scale" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,685 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,688
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,717
+                              text 0,10 120x16.8 "Display weight" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,717 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 102x2000000
+                                  matrix 1,0,0,1,135,717
+                                    text 0,10 102x16.8 "The role's own" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,731
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,759
+                              text 0,10 120x16.8 "Title weight" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,759 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 102x2000000
+                                  matrix 1,0,0,1,135,759
+                                    text 0,10 102x16.8 "The role's own" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,773
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,801
+                              text 0,10 120x16.8 "Body weight" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,801 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 102x2000000
+                                  matrix 1,0,0,1,135,801
+                                    text 0,10 102x16.8 "The role's own" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,815
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,843
+                              text 0,10 120x16.8 "Caption weight" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,843 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 102x2000000
+                                  matrix 1,0,0,1,135,843
+                                    text 0,10 102x16.8 "The role's own" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,857
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,885 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,311,885
+                              text 0,10 84.05x16.8 "Save theme" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,939
+                            text 0,0 706x16.8 "Palette overrides" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,962
+                              text 0,5 120x16.8 "base" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,962 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,965
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#2e3440" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,993
+                              text 0,4 120x16.8 "surface" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,993 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,996
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#3b4252" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1025
+                              text 0,5 120x16.8 "overlay" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1025 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1028
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#434c5e" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1057
+                              text 0,5 120x16.8 "muted" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1057 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1060
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#b0bcd3" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1088
+                              text 0,4 120x16.8 "subtle" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1088 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1091
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#d8dee9" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1120
+                              text 0,5 120x16.8 "text" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1120 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1123
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#eceff4" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1151
+                              text 0,4 120x16.8 "accent" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1151 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1154
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#88c0d0" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1183
+                              text 0,5 120x16.8 "blue" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1183 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1186
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#5e81ac" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1215
+                              text 0,5 120x16.8 "cyan" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1215 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1218
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#88c0d0" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1246
+                              text 0,4 120x16.8 "teal" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1246 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1249
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#8fbcbb" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1278
+                              text 0,5 120x16.8 "red" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1278 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1281
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#bf616a" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1309
+                              text 0,4 120x16.8 "orange" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1309 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1312
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#d08770" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1341
+                              text 0,5 120x16.8 "yellow" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1341 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1344
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#ebcb8b" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1373
+                              text 0,5 120x16.8 "green" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1373 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1376
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#a3be8c" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1404
+                              text 0,4 120x16.8 "purple" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1404 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1407
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#b48ead" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1436
+                              text 0,5 120x16.8 "success" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1436 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1439
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#a3be8c" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1467
+                              text 0,4 120x16.8 "warning" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1467 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1470
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#ebcb8b" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1499
+                              text 0,5 120x16.8 "error" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1499 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1502
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#ffa2a9" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1531
+                              text 0,5 120x16.8 "info" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1531 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1534
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#5e81ac" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1562
+                              text 0,4 120x16.8 "highlight_low" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1562 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1565
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#434c5e" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1594
+                              text 0,5 120x16.8 "highlight_med" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1594 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1597
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "#4c566a" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1625
+                              text 0,4 120x16.8 "highlight_high" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1625 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1628
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "#5e6980" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,1657 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,274,1657
+                              text 0,10 158.25x16.8 "Save palette overrides" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,1711
+                            text 0,0 706x16.8 "Shape" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1734
+                              text 0,10 120x16.8 "Frame ring" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,1734 51x36
+                            element group
+                              rect 126,1739 51x27 fill=#5e6980ff border=1.5 border-color=#97a2b8ff radius=13.5
+                              element group
+                                rect 128,1741 24x24 fill=#eceff4ff radius=12
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,1776 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,312,1776
+                              text 0,10 82x16.8 "Save shape" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,1830
+                            text 0,0 706x16.8 "Theme presets" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1853
+                              text 0,0 706x14.4 "No presets yet: name the theme below and save it." size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1873
+                              text 0,5 120x16.8 "Preset name" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1873 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1876
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "dusk" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,0,1905
+                            text 0,0 706x0 "" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                          end
+                        end
+                        element button
+                          rect 0,1911 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,256,1911
+                              text 0,10 194x16.8 "Save the theme as a preset" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,1965
+                            text 0,0 706x16.8 "Icons" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,1988
+                              text 0,4 120x16.8 "Provider" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,1988 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,1991
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "https://api.iconify.design" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2019
+                              text 0,5 120x16.8 "Default set" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,2019 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,2022
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "lucide" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2051
+                              text 0,10 120x16.8 "App icon theme" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,2051 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 141x2000000
+                                  matrix 1,0,0,1,135,2051
+                                    text 0,10 141x16.8 "As the desktop says" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,2065
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2093
+                              text 0,10 120x16.8 "App icon shape" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,2093 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 65x2000000
+                                  matrix 1,0,0,1,135,2093
+                                    text 0,10 65x16.8 "As drawn" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,2107
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,2135 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,315,2135
+                              text 0,10 76x16.8 "Save icons" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,2189
+                            text 0,0 706x16.8 "Animation" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2212
+                              text 0,10 120x16.8 "Enabled" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,2212 51x36
+                            element group
+                              rect 126,2217 51x27 fill=#88c0d0ff radius=13.5
+                              element group
+                                matrix 1,0,0,1,24,0
+                                  rect 128,2219 24x24 fill=#3b4252ff radius=12
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2254
+                              text 0,4 120x16.8 "Duration scale" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,2254 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,2257
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "1" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2285
+                              text 0,10 120x16.8 "Spring curve" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,2285 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 44x2000000
+                                  matrix 1,0,0,1,135,2285
+                                    text 0,10 44.38x16.8 "gentle" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,2299
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2327
+                              text 0,10 120x16.8 "Easing" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,2327 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 61x2000000
+                                  matrix 1,0,0,1,135,2327
+                                    text 0,10 61.09x16.8 "ease-out" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,2341
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2369
+                              text 0,0 120x33.6 "Panel duration (ms)" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,2373 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,2376
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "180" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2409
+                              text 0,0 120x33.6 "Bar hide duration (ms)" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,2413 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,2416
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "160" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,2449
+                              text 0,10 120x16.8 "Reduce motion" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            element combobox
+                              rect 126,2449 580x36 fill=#3b4252ff border=1 border-color=#88c0d0ff
+                              element group
+                                clip 135,-1000000 32x2000000
+                                  matrix 1,0,0,1,135,2449
+                                    text 0,10 32x16.8 "auto" size=14 family=sans-serif weight=400 color=#eceff4ff wrap=none lang=en
+                                  end
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,681,2463
+                                  path M0,0 L8,8 L16,0 stroke=1.5 stroke-color=#eceff4b3
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,2491 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,298,2491
+                              text 0,10 110x16.8 "Save animation" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,35 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          rect 16,16 232x48 fill=#3b4252ff
+          element group
+            element group
+              element progressbar
+                element group
+                  matrix 1,0,0,1,0,0
+                    rect 28,28 24x24
+                    element group
+                      matrix 1,0,0,1,29,29
+                        path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+          element group
+            rect 64,37 172x6 fill=#b0bcd3ff radius=3
+            element group
+              rect 64,37 110x6 fill=#88c0d0ff radius=3
+            end
+          end
+        end
+      end
+    end
+  end
+end

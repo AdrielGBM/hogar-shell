@@ -1,0 +1,191 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              rect 16,16 960x600 fill=#00000000
+              element group
+                element group
+                  rect 16,88 960x180
+                  element group
+                    element group
+                      element group
+                        element group
+                          rect 24,88 368x170
+                          element group
+                            element group
+                              element group
+                                matrix 1,0,0,1,59,97
+                                  text 0,0 298x112.34 "10:09" size=93.62 family=sans-serif weight=600 color=#eceff4ff lang=en shadow=0,2,12,0,#0000008c
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,138,217
+                                  text 0,0 140x31.46 "Thu 15 Jan" size=26.21 family=sans-serif weight=400 color=#eceff4ff lang=en shadow=0,2,12,0,#0000008c
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element group
+                        element group
+                          rect 24,280 368x114 fill=#3b4252ff
+                          element group
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 183,325 24x24
+                                      element group
+                                        matrix 1,0,0,1,184,326
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#d8dee9ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              matrix 1,0,0,1,255,289
+                                text 0,39 15x18 "—" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element group
+                        element group
+                          rect 408,88 368x114 fill=#3b4252ff
+                          element group
+                            element group
+                              element group
+                                rect 417,97 96x96 fill=#434c5eff
+                                element group
+                                  element group
+                                    element progressbar
+                                      element group
+                                        matrix 1,0,0,1,0,0
+                                          rect 427,107 24x24
+                                          element group
+                                            matrix 1,0,0,1,428,108
+                                              path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                            end
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,525,117
+                                  text 0,0 242x18 "Nothing playing" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,525,138
+                                  text 0,0 242x16.8 "—" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,525,158
+                                  text 0,0 242x14.4 "—" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element group
+                        element group
+                          rect 408,280 368x62 fill=#3b4252ff
+                          element group
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 414,286 24x24
+                                      element group
+                                        matrix 1,0,0,1,415,287
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#d8dee9ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,441,289
+                                  text 0,0 310x18 "Notifications" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              matrix 1,0,0,1,757,289
+                                text 0,0 10.44x18 "0" size=15 family=sans-serif weight=700 color=#88c0d0ff lang=en
+                              end
+                            end
+                          end
+                          element group
+                            matrix 1,0,0,1,417,313
+                              text 0,0 350x14.4 "No notifications" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            element group
+              element group
+                rect 306,273 380x86 fill=#3b4252ff
+                element group
+                  rect 324,291 344x38 fill=#2e3440ff
+                  element group
+                    matrix 1,0,0,1,336,297
+                      clip 0,0 320x26
+                        text 0,5 320x16.8 "Password" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                        rect 0,5 1.5x16.8 fill=#eceff4ff
+                      end
+                    end
+                  end
+                end
+                element group
+                  element group
+                    matrix 1,0,0,1,496,340
+                      text 0,0 0x0 "" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

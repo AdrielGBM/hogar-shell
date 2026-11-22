@@ -1,0 +1,49 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 360x240 fill=#3b4252ff radius=14
+            element group
+              rect 16,16 360x36 fill=#434c5eff
+              element group
+                element group
+                  matrix 1,0,0,1,25,26
+                    text 0,0 38.05x16.8 "Clock" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                  end
+                end
+              end
+              element group
+                element group
+                  element group
+                    rect 341,22 26x24
+                    element button
+                      rect 341,22 26x24
+                      element group
+                        matrix 1,0,0,1,347,27
+                          path M0,0 L14,14 M14,0 L0,14 stroke=1.5 stroke-color=#b0bcd3ff
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    element group
+                    end
+                  end
+                end
+              end
+            end
+            element group
+              element group
+                rect 86,109 220x90 fill=#434c5eff
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

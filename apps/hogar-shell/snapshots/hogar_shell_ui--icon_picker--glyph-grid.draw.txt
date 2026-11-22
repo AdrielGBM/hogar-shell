@@ -1,0 +1,371 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            rect 16,16 288x280 fill=#3b4252ff
+            element scrollarea
+              clip 22,22 276x240
+                matrix 1,0,0,1,22,22
+                  element group
+                    element group
+                      element button
+                        rect 0,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 0,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,1,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 44,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 44,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,45,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 88,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 88,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,89,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 132,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 132,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,133,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 176,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 176,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,177,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 220,0 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 220,0 24x24
+                                  element group
+                                    matrix 1,0,0,1,221,1
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element button
+                        rect 0,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 0,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,1,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 44,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 44,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,45,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 88,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 88,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,89,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 132,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 132,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,133,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 176,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 176,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,177,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 220,44 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 220,44 24x24
+                                  element group
+                                    matrix 1,0,0,1,221,45
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                    element group
+                      element button
+                        rect 0,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 0,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,1,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 44,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 44,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,45,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 88,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 88,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,89,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 132,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 132,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,133,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 176,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 176,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,177,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                      element button
+                        rect 220,88 40x40 fill=#2e3440ff
+                        element group
+                          element group
+                            element progressbar
+                              element group
+                                matrix 1,0,0,1,0,0
+                                  rect 220,88 24x24
+                                  element group
+                                    matrix 1,0,0,1,221,89
+                                      path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,2018 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              element group
+                matrix 1,0,0,1,16,16
+                  text 0,5 619x18 "Settings" size=15 family=sans-serif weight=700 color=#eceff4ff lang=en
+                end
+              end
+              element group
+                rect 644,16 220x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                element group
+                  matrix 1,0,0,1,650,19
+                    clip 0,0 208x22
+                      text 0,3 208x16.8 "Search settings" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                    end
+                  end
+                end
+              end
+              element button
+                rect 873,17 63x26 fill=#2e3440ff
+                element group
+                  matrix 1,0,0,1,882,23
+                    text 0,0 45x14.4 "Revert" size=12 family=sans-serif weight=700 color=#ffa2a9ff lang=en
+                  end
+                end
+              end
+            end
+            element group
+              element group
+                element button
+                  rect 16,56 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,58 24x24
+                            element group
+                              matrix 1,0,0,1,22,59
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,62
+                      text 0,0 147x16.8 "Appearance" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,86 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,88 24x24
+                            element group
+                              matrix 1,0,0,1,22,89
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,92
+                      text 0,0 147x16.8 "Modules & panels" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,117 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,119 24x24
+                            element group
+                              matrix 1,0,0,1,22,120
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,123
+                      text 0,0 147x16.8 "Audio & media" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,147 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,149 24x24
+                            element group
+                              matrix 1,0,0,1,22,150
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,153
+                      text 0,0 147x16.8 "Network" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,177 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,179 24x24
+                            element group
+                              matrix 1,0,0,1,22,180
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,183
+                      text 0,0 147x16.8 "Bluetooth" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,208 190x29 fill=#88c0d0ff
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,210 24x24
+                            element group
+                              matrix 1,0,0,1,22,211
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#2e3440ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,214
+                      text 0,0 147x16.8 "Applications" size=14 family=sans-serif weight=400 color=#2e3440ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,238 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,240 24x24
+                            element group
+                              matrix 1,0,0,1,22,241
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,244
+                      text 0,0 147x16.8 "Notifications" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,268 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,270 24x24
+                            element group
+                              matrix 1,0,0,1,22,271
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,274
+                      text 0,0 147x16.8 "Lock & idle" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,298 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,300 24x24
+                            element group
+                              matrix 1,0,0,1,22,301
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,304
+                      text 0,0 147x16.8 "Wallpaper & style" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,329 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,331 24x24
+                            element group
+                              matrix 1,0,0,1,22,332
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,335
+                      text 0,0 147x16.8 "Language & region" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,359 190x29
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,361 24x24
+                            element group
+                              matrix 1,0,0,1,22,362
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,365
+                      text 0,0 147x16.8 "Services" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+                element button
+                  rect 16,389 190x28
+                  element group
+                    element group
+                      element progressbar
+                        element group
+                          matrix 1,0,0,1,0,0
+                            rect 21,391 24x24
+                            element group
+                              matrix 1,0,0,1,22,392
+                                path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#eceff4ff
+                              end
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                  element group
+                    matrix 1,0,0,1,50,395
+                      text 0,0 147x16.8 "About" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                    end
+                  end
+                end
+              end
+              element scrollarea
+                clip 230,56 706x572
+                  matrix 1,0,0,1,230,56
+                    element group
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,0
+                            text 0,0 706x16.8 "Installed applications" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,23
+                              text 0,5 120x16.8 "Search" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,23 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,26
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "firefox" size=14 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          matrix 1,0,0,1,0,54
+                            text 0,0 706x14.4 "Showing 200 of 200 applications" size=12 family=sans-serif weight=400 color=#b0bcd3ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            rect 0,75 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,84 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,85
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,80
+                                  text 0,0 422x16.8 "Application 001" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,98
+                                  text 0,0 422x14.4 "org.example.app001" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,82 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,85
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,82 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,84 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,85
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,82 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,84 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,85
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,123 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,132 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,133
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,128
+                                  text 0,0 422x16.8 "Application 002" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,146
+                                  text 0,0 422x14.4 "org.example.app002" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,130 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,133
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,130 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,132 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,133
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,130 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,132 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,133
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,172 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,181 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,182
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,177
+                                  text 0,0 422x16.8 "Application 003" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,195
+                                  text 0,0 422x14.4 "org.example.app003" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,179 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,182
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,179 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,181 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,182
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,179 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,181 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,182
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,220 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,229 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,230
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,225
+                                  text 0,0 422x16.8 "Application 004" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,243
+                                  text 0,0 422x14.4 "org.example.app004" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,227 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,230
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,227 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,229 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,230
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,227 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,229 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,230
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,269 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,278 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,279
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,274
+                                  text 0,0 422x16.8 "Application 005" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,292
+                                  text 0,0 422x14.4 "org.example.app005" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,276 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,279
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,276 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,278 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,279
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,276 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,278 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,279
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,317 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,326 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,327
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,322
+                                  text 0,0 422x16.8 "Application 006" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,340
+                                  text 0,0 422x14.4 "org.example.app006" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,324 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,327
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,324 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,326 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,327
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,324 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,326 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,327
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,365 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,374 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,375
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,370
+                                  text 0,0 422x16.8 "Application 007" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,388
+                                  text 0,0 422x14.4 "org.example.app007" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,372 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,375
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,372 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,374 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,375
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,372 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,374 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,375
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,414 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,423 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,424
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,419
+                                  text 0,0 422x16.8 "Application 008" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,437
+                                  text 0,0 422x14.4 "org.example.app008" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,421 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,424
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,421 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,423 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,424
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,421 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,423 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,424
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,462 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,471 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,472
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,467
+                                  text 0,0 422x16.8 "Application 009" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,485
+                                  text 0,0 422x14.4 "org.example.app009" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,469 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,472
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,469 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,471 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,472
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,469 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,471 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,472
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,511 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,520 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,521
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,516
+                                  text 0,0 422x16.8 "Application 010" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,534
+                                  text 0,0 422x14.4 "org.example.app010" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,518 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,521
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,518 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,520 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,521
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,518 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,520 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,521
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,559 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,568 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,569
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,564
+                                  text 0,0 422x16.8 "Application 011" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,582
+                                  text 0,0 422x14.4 "org.example.app011" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,566 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,569
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,566 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,568 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,569
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,566 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,568 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,569
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,607 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,616 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,617
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,612
+                                  text 0,0 422x16.8 "Application 012" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,630
+                                  text 0,0 422x14.4 "org.example.app012" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,614 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,617
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,614 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,616 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,617
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,614 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,616 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,617
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,656 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,665 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,666
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,661
+                                  text 0,0 422x16.8 "Application 013" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,679
+                                  text 0,0 422x14.4 "org.example.app013" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,663 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,666
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,663 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,665 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,666
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,663 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,665 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,666
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,704 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,713 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,714
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,709
+                                  text 0,0 422x16.8 "Application 014" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,727
+                                  text 0,0 422x14.4 "org.example.app014" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,711 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,714
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,711 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,713 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,714
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,711 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,713 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,714
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,753 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,762 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,763
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,758
+                                  text 0,0 422x16.8 "Application 015" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,776
+                                  text 0,0 422x14.4 "org.example.app015" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,760 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,763
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,760 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,762 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,763
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,760 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,762 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,763
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,801 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,810 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,811
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,806
+                                  text 0,0 422x16.8 "Application 016" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,824
+                                  text 0,0 422x14.4 "org.example.app016" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,808 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,811
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,808 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,810 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,811
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,808 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,810 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,811
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,849 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,858 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,859
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,854
+                                  text 0,0 422x16.8 "Application 017" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,872
+                                  text 0,0 422x14.4 "org.example.app017" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,856 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,859
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,856 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,858 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,859
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,856 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,858 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,859
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,898 706x42 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,907 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,908
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,903
+                                  text 0,0 422x16.8 "Application 018" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,921
+                                  text 0,0 422x14.4 "org.example.app018" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,905 150x28 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,908
+                                  clip 0,0 138x22
+                                    text 0,4 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,905 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,907 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,908
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,905 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,907 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,908
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,946 706x43 fill=#2e3440ff
+                            element group
+                              element group
+                                element progressbar
+                                  element group
+                                    matrix 1,0,0,1,0,0
+                                      rect 9,955 24x24
+                                      element group
+                                        matrix 1,0,0,1,10,956
+                                          path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element group
+                              element group
+                                matrix 1,0,0,1,42,951
+                                  text 0,0 422x16.8 "Application 019" size=14 family=sans-serif weight=400 color=#eceff4ff lang=en
+                                end
+                              end
+                              element group
+                                matrix 1,0,0,1,42,969
+                                  text 0,0 422x14.4 "org.example.app019" size=12 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                                end
+                              end
+                            end
+                            element group
+                              rect 473,953 150x29 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                              element group
+                                matrix 1,0,0,1,479,956
+                                  clip 0,0 138x23
+                                    text 0,5 138x14.4 "(no icon)" size=12 family=sans-serif weight=400 color=#eceff4b3 line-height=1.2 wrap=none
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 632,953 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 634,955 24x24
+                                        element group
+                                          matrix 1,0,0,1,635,956
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                            element button
+                              rect 669,953 28x28 fill=#434c5eff
+                              element group
+                                element group
+                                  element progressbar
+                                    element group
+                                      matrix 1,0,0,1,0,0
+                                        rect 671,955 24x24
+                                        element group
+                                          matrix 1,0,0,1,672,956
+                                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#b0bcd3ff
+                                          end
+                                        end
+                                      end
+                                    end
+                                  end
+                                end
+                              end
+                            end
+                          end
+                          element group
+                            rect 0,995 706x8760
+                          end
+                        end
+                        element button
+                          rect 0,9761 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,291,9761
+                              text 0,10 124x16.8 "Save applications" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                      element group
+                        element group
+                          matrix 1,0,0,1,0,9815
+                            text 0,0 706x16.8 "Launcher" size=14 family=sans-serif weight=700 color=#eceff4ff lang=en
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,9838
+                              text 0,5 120x16.8 "Width" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,9838 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,9841
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "640" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,9869
+                              text 0,4 120x16.8 "Height" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,9869 580x25 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,9872
+                                clip 0,0 568x19
+                                  text 0,1 568x16.8 "420" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,9901
+                              text 0,5 120x16.8 "Max results" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element group
+                            rect 126,9901 580x26 fill=#2e3440ff border=1 border-color=#97a2b8ff
+                            element group
+                              matrix 1,0,0,1,132,9904
+                                clip 0,0 568x20
+                                  text 0,2 568x16.8 "12" size=14 family=sans-serif weight=400 color=#eceff4ff line-height=1.2 wrap=none
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,9933
+                              text 0,10 120x16.8 "Fuzzy matching" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,9933 51x36
+                            element group
+                              rect 126,9938 51x27 fill=#88c0d0ff radius=13.5
+                              element group
+                                matrix 1,0,0,1,24,0
+                                  rect 128,9940 24x24 fill=#3b4252ff radius=12
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,9975
+                              text 0,10 120x16.8 "Calculator" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,9975 51x36
+                            element group
+                              rect 126,9980 51x27 fill=#88c0d0ff radius=13.5
+                              element group
+                                matrix 1,0,0,1,24,0
+                                  rect 128,9982 24x24 fill=#3b4252ff radius=12
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,10017
+                              text 0,2 120x33.6 "Qalculate fallback" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,10017 51x36
+                            element group
+                              rect 126,10022 51x27 fill=#88c0d0ff radius=13.5
+                              element group
+                                matrix 1,0,0,1,24,0
+                                  rect 128,10024 24x24 fill=#3b4252ff radius=12
+                                end
+                              end
+                            end
+                          end
+                        end
+                        element group
+                          element group
+                            matrix 1,0,0,1,0,10059
+                              text 0,2 120x33.6 "Allow dangerous actions" size=14 family=sans-serif weight=400 color=#d8dee9ff lang=en
+                            end
+                          end
+                          element switch
+                            rect 126,10059 51x36
+                            element group
+                              rect 126,10064 51x27 fill=#5e6980ff border=1.5 border-color=#97a2b8ff radius=13.5
+                              element group
+                                rect 128,10066 24x24 fill=#eceff4ff radius=12
+                              end
+                            end
+                          end
+                        end
+                        element button
+                          rect 0,10101 706x36 fill=#88c0d0ff border=1.5 border-color=#00000000
+                          element group
+                            matrix 1,0,0,1,303,10101
+                              text 0,10 100x16.8 "Save launcher" size=14 family=sans-serif weight=400 color=#2e3440ff wrap=none lang=en
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

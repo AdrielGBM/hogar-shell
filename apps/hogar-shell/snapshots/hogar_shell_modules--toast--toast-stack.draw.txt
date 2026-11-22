@@ -1,0 +1,76 @@
+frame 800x600 lang=en
+element group
+  rect 0,0 800x600 fill=#3b4252ff
+  element group
+    element group
+      element group
+        element group
+          element group
+            element group
+              rect 16,16 300x57 fill=#3b4252ff radius=14
+              element group
+                element group
+                  element progressbar
+                    element group
+                      matrix 1,0,0,1,0,0
+                        rect 27,32 24x24
+                        element group
+                          matrix 1,0,0,1,28,33
+                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#88c0d0ff
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,59,28
+                    text 0,0 245x16.8 "Charging" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,59,46
+                    text 0,0 245x14.4 "84%" size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=2 ellipsis=true lang=en
+                  end
+                end
+              end
+            end
+            element group
+              rect 16,79 300x56 fill=#3b4252ff radius=14
+              element group
+                element group
+                  element progressbar
+                    element group
+                      matrix 1,0,0,1,0,0
+                        rect 27,95 24x24
+                        element group
+                          matrix 1,0,0,1,28,96
+                            path M11,0 C17.08,0 22,4.92 22,11 C22,17.08 17.08,22 11,22 C4.92,22 0,17.08 0,11 stroke=1.5 stroke-color=#88c0d0ff
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+              element group
+                element group
+                  matrix 1,0,0,1,59,91
+                    text 0,0 245x16.8 "Keyboard layout" size=14 family=sans-serif weight=700 color=#eceff4ff clamp=1 ellipsis=true lang=en
+                  end
+                end
+                element group
+                  matrix 1,0,0,1,59,109
+                    text 0,0 245x14.4 "Spanish" size=12 family=sans-serif weight=400 color=#b0bcd3ff clamp=2 ellipsis=true lang=en
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end
