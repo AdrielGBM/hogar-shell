@@ -3,15 +3,28 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**/*.md"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "**/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   fmt:
-    runs-on: ubuntu-latest
+    name: Format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       # Pinned to the toolchain nixpkgs currently ships, so the format check and `cargo clippy` locally are the same check this runs: rustfmt and clippy each flag more than the release before them.
@@ -22,7 +35,9 @@ jobs:
       - run: git ls-files -z '*.rs' | xargs -0 rustfmt --edition 2024 --check
 
   clippy:
-    runs-on: ubuntu-latest
+    name: Clippy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.1
@@ -30,31 +45,31 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
-      # rustc no longer expands a `.rsx` — the CLI transpiles each package into `.telar/` first, baking assets and translation catalogs on the way through. Every job that compiles runs this; the version has to match the `telar` the workspace declares, or the CLI refuses the build.
-      - run: cargo install cargo-telar --version 0.2.0 --locked
-      - run: cargo telar transpile
+      - uses: ./.github/actions/cargo-telar
       - run: cargo clippy --workspace --all-targets -- -D warnings
 
   test:
-    runs-on: ubuntu-latest
+    name: Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
-      - run: cargo install cargo-telar --version 0.2.0 --locked
-      - run: cargo telar transpile
+      - uses: ./.github/actions/cargo-telar
       # There is no compositor on this runner: everything that needs one is behind HOGAR_SHELL_WAYLAND_LIVE or TELAR_LIVE_*.
       - run: cargo test --workspace
 
   msrv:
-    runs-on: ubuntu-latest
+    name: MSRV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       # Must match `rust-version` in [workspace.package].
       - uses: dtolnay/rust-toolchain@1.95.0
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
-      - run: cargo install cargo-telar --version 0.2.0 --locked
-      - run: cargo telar transpile
+      - uses: ./.github/actions/cargo-telar
       - run: cargo check --workspace

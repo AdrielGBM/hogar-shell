@@ -1,0 +1,13 @@
+name: cargo-telar
+description: Installs the cargo-telar that matches the telar the workspace declares and transpiles every package into .telar/
+runs:
+  using: composite
+  steps:
+    - id: version
+      shell: bash
+      run: echo "telar=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["dependencies"]["telar"]["version"])')" >> "$GITHUB_OUTPUT"
+    # An older CLI writes compile_error! for attributes it does not know, so the CLI always follows the library's version.
+    - shell: bash
+      run: cargo install cargo-telar --version "${{ steps.version.outputs.telar }}" --locked
+    - shell: bash
+      run: cargo telar transpile
